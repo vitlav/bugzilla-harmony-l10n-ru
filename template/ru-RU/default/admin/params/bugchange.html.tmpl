@@ -1,0 +1,57 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+[%
+   title = "Редактирование ${terms.bugs_gen}"
+   desc = "Настройка параметров редактирования ${terms.bugs_gen}"
+%]
+
+[% PROCESS "global/field-descs.none.tmpl" %]
+
+[% accept_status = display_value('bug_status', 'IN_PROGRESS') FILTER html %]
+
+[% param_descs = {
+  duplicate_or_move_bug_status => "Использовать это состояние при принятии решения о дублировании " _
+                                  "${terms.bug_gen} или при перемещении в другую базу данных.",
+
+  letsubmitterchoosepriority => "Разрешить при регистрации $terms.bugs_gen выбирать " _
+                                "приоритет по своему усмотрению. " _
+                                "Если параметр не включен, все $terms.bugs изначально имеют " _
+                                "приоритет, установленный по умолчанию.",
+
+  letsubmitterchoosemilestone => "Разрешить при регистрации $terms.bugs_gen выбирать " _
+                                 "значение плана. " _
+                                 "Если параметр не включен, все $terms.bugs изначально имеют " _
+                                 "значение, установленное по умолчанию для продукта.",
+
+  musthavemilestoneonaccept => "При использовании ${field_descs.target_milestone} требовать указания"
+                             _ " значения плана для перевода ${terms.bug_gen} в состояние ${accept_status}.",
+
+  commentonchange_resolution => "Обязателен комментарий при изменении " _
+                                "решения по ${terms.bug_dat}.",
+
+  commentonduplicate => "Обязателен комментарий при принятии решения " _
+                        "о дублировании ${terms.bug_gen}.",
+
+  noresolveonopenblockers => "Запретить принятие решений по ${terms.bug_dat}, " _
+                             "имеющей нерешенные зависимости." }
+%]

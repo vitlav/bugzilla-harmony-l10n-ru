@@ -1,0 +1,39 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Frédéric Buclin.
+  #
+  # Contributor(s): Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl title = "Проверка целостности"
+                                   style_urls = ['skins/standard/admin.css'] %]
+
+<div>
+  <p>
+    [% terms.Bugzilla %] проверяет ссылочную целостность базы данных.
+    Этот процесс может занять несколько минут.
+  </p>
+
+  <p>
+    Найденные ошибки будут <span class="alert">выделены цветом</span>.
+    В зависимости от характера ошибок будут показаны ссылки на инструменты их
+    устранения.  После исправления ошибок проверка будет автоматически запущена
+    еще раз (и может занять больше времени, чем предыдущий запуск).
+  </p>
+</div>
+
+<hr>

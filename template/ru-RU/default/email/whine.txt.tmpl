@@ -1,0 +1,67 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Emmanuel Seyman <eseyman@linagora.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+
+[% PROCESS "global/field-descs.none.tmpl" %]
+From: [% Param("mailfrom") %]
+To: [% email %][% Param("emailsuffix") %]
+Subject: Изменения в Вашем списке [% terms.bugs_gen %] [%+ terms.Bugzilla %].
+Content-Type: text/plain; charset=utf-8
+X-Bugzilla-Type: whine
+
+[Данное сообщение сгенерировано автоматически.]
+
+Вам назначены [% terms.bugs %] в системе отслеживания [% terms.bug_gen %] [% terms.Bugzilla %] 
+([% urlbase %]), и они требуют Вашего внимания.
+
+Все эти [% terms.bugs %] находятся в состоянии '[% display_value("bug_status", "CONFIRMED") %]',
+и на них не было реакции в течение [% Param("whinedays") %] дней и более.
+Вам следует изучить их и принять первоначальное решение.
+
+Как правило, это один из трех вариантов:
+
+(1) Вы считаете, что решение очевидно (например, [% display_value("resolution", "INVALID") %]),
+    и закрываете вопрос немедленно.
+(2) Вы считаете, что [% terms.bug %] не принадлежит Вам и переадресуете ее другому
+    исполнителю. (Если неясно, кому следует ее переназначить, уточните значение
+    поля Компонент и используйте команду "Переадресовать ответственному за компонент".)
+(3) Вы считаете, что [% terms.bug %] принадлежит Вам, но не можете решить ее немедленно.
+    В этому случает возьмите на себя [% terms.bug %], установив его статус
+    в [% display_value("bug_status", "IN_PROGRESS") %].
+
+Используйте список всех [%+ terms.bugs_gen %] в состоянии [% display_value("bug_status", "CONFIRMED") %], 
+(при необходимости создайте закладку):
+
+ [% urlbase %]buglist.cgi?bug_status=CONFIRMED&assigned_to=[% email %]
+
+Также используйте форму поиска: 
+[%+ urlbase %]query.cgi
+
+Ниже приведены ссылки на все Ваши [%+ terms.bugs %] в состоянии '[% display_value("bug_status", "CONFIRMED") %]',
+на которые нет реакции в течение [% Param("whinedays") %] дней и более.
+
+Данное сообщение генерируется автоматически один раз в день до изменения состояния всех
+перечисленных [% terms.bugs_gen %]!
+
+[% FOREACH bug = bugs %]
+ [%+ bug.summary %]
+    -> [% urlbase %]show_bug.cgi?id=[% bug.id %]
+[% END %]

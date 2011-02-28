@@ -1,0 +1,59 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+[%
+   title = "Настройки поиска"
+   desc = "Настройки по умолчанию для поиска и списка ${terms.bugs_gen}"
+%]
+
+[% param_descs = {
+  quip_list_entry_control => "Управление доступом к списку цитат.
+                              <ul>
+                                <li>
+                                  открытый - Пользователи могут добавлять цитаты в список, и эти
+                                  записи немедленно могут быть показаны.
+                                </li>
+                                <li>
+                                  управляемый - Добавление цитат разрешено, но требуется 
+                                  подтверждение администратором для показа.
+                                </li>
+                                <li>
+                                  закрытый - Добавление цитат не допускается.
+                                </li>
+                              </ul>",
+
+  mostfreqthreshold => "Минимальное количество дублей ${terms.bug_gen} для включения ее в список " _
+                       "<a href=\"duplicates.cgi\">наиболее часто регистрируемых ${terms.bugs_gen}</a>. " _
+                       "В большой базе данных при долгой загрузке этой страницы рекомендуется " _
+                       "увеличить это значение.",
+
+  mybugstemplate => "Адрес URL для получения списка 'всех ${terms.bugs_gen} пользователя'. " _
+                    "%userid% будет заменен на учетную запись пользователя.",
+
+  defaultquery => "Запрос по умолчанию, составляющий страницу расширенного поиска. " _
+                  "Увы, он в формате URL и не вполне " _
+                  "удобен для чтения.",
+
+  specific_search_allow_empty_words => 
+    "Разрешать поиск $terms.bug_gen " 
+    _ "без указания терминов в поле 'Слова'.",
+} %]

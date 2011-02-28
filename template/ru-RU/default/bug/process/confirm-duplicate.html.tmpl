@@ -1,0 +1,79 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Myk Melez <myk@mozilla.org>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #                      Dmitry Pupkov <dpupkov@mccme.ru>
+  #%]
+
+[%# INTERFACE:
+  # original_bug_id: number; the bug number for the bug
+  #   against which a bug is being duped
+  # duplicate_bug_id: number; the bug number for the bug
+  #   being duped
+  # cclist_accessible: boolean; whether or not users on the cc: list
+  #   of the original bug can access that bug.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+[% PROCESS global/header.html.tmpl title="Предупреждение о дублировании" %]
+[% orig_bug = "$terms.bug $original_bug_id"
+     FILTER bug_link(original_bug_id) %]
+
+<p>
+  При признании [% terms.bug_gen %] дубликатом существующей, ее инициатор
+  добавляется в число подписчиков оригинала.  Настройки доступа к
+  оригиналу — [% terms.bug_dat %] [% orig_bug FILTER none %] — таковы,
+  что инициатор дубликата не имеет доступа к ней.
+</p>
+
+<p>
+  <b>Добавление инициатора в список подписчиков [% terms.bug_gen %] 
+    [%+ orig_bug FILTER none %]
+  [% IF cclist_accessible %]
+    немедленно даст
+  [% ELSE %]
+    может в будущем дать
+  [% END %]
+  инициатору доступ к оригиналу.</b>
+  Продолжить регистрацию дубликата?
+</p>
+
+<form method="post" action="process_bug.cgi">
+
+[% PROCESS "global/hidden-fields.html.tmpl" exclude="^Bugzilla_(login|password)$" %]
+
+<p>
+  <input type="radio" name="confirm_add_duplicate" value="1">
+    Да, подписать инициатора на [% terms.bug_acc %] [%+ orig_bug FILTER none %]
+</p>
+<p>
+  <input type="radio" name="confirm_add_duplicate" value="0" checked="checked">
+    Нет, не подписывать инициатора на [% terms.bug_acc %] [%+ orig_bug FILTER none %]
+</p>
+<p>
+  [% "Отменить изменения и вернуться к $terms.bug_dat $duplicate_bug_id"
+     FILTER bug_link(duplicate_bug_id) FILTER none %]
+</p>
+<p>
+  <input type="submit" id="process" value="Сохранить">
+</p>
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

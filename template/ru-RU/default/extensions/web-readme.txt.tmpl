@@ -1,0 +1,29 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Everything Solved, Inc.
+  # Portions created by the Initial Developer are Copyright (C) 2010 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #   Max Kanat-Alexander <mkanat@bugzilla.org>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+Файлы, доступные из Интернет, типа файлов JavaScript, CSS и изображений
+размещаются в этом каталоге. Вы можете ссылаться на них напрямую в вашем HTML.
+Например, если у вас есть файл с именем "style.css" и ваше расширение называется
+"Foo", вы можете поместить его в "extensions/Foo/web/style.css", и сослаться на
+него в HTML как:
+
+<link href="extensions/Foo/web/style.css" rel="stylesheet" type="text/css">

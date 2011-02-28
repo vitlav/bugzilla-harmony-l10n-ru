@@ -1,0 +1,61 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Frédéric Buclin.
+  # Portions created by the Initial Developer are Copyright (C) 2009
+  # the Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #  Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+
+[% series_name = BLOCK %]
+  [% series.category FILTER html %] /
+  [%+ series.subcategory FILTER html %] /
+  [%+ series.name FILTER html %]
+[% END %]
+
+[% PROCESS global/header.html.tmpl title = "Удаление серии данных"
+                                   style_urls = ['skins/standard/admin.css'] %]
+
+<p>
+  Вы собираетесь удалить серию <b>[% series_name FILTER none %]</b> 
+  из базы данных.  Все данные в этой серии будут удалены без возможности восстановления.
+</p>
+<p>
+  [% IF series.creator %]
+    Эта серия данных создана пользователем <a href="mailto:[% series.creator.email FILTER html %]">
+    [% series.creator.email FILTER html %]</a>
+  [% ELSE %]
+    Эта серия данных создана [% terms.Bugzilla %] автоматически
+  [% END %]
+
+  [% IF series.public %]
+    и является общедоступной.
+  [% ELSIF series.creator %]
+    и доступна только этому пользователю.
+  [% ELSE %]
+    и не может быть использована никем.
+  [% END %]
+</p>
+
+<p class="areyoureallyreallysure">Подтвердите удаление серии данных</p>
+
+<p>
+  <a href="chart.cgi?action=delete&amp;series_id=[% series.series_id FILTER html %]&amp;token=
+           [%- issue_hash_token([series.id, series.name]) FILTER url_quote %]">Да, удалить</a> |
+  <a href="chart.cgi">Нет, вернуться к диаграммам</a>
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

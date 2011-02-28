@@ -1,0 +1,80 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+[%
+   title = "Электронная почта"
+   desc = "Настройки отправки электронной почты"
+%]
+
+[% param_descs = {
+  mail_delivery_method => "Определяет возможность и способ отправки электронной почты.<br>
+                           <ul>
+                             <li>
+                               'Sendmail', 'SMTP' и 'Qmail': стандартные почтовые MTA.
+                               Для использования sendmail под Windows потребуется установить отдельно
+                               продукт, поддерживающий данный функционал.
+                             </li>
+                             <li>
+                               '" _ get_choice("Test") _ "' используется для отладки: вся исходящая почта 
+                               вместо отправки сохраняется в 'data/mailer.testfile'.
+                             </li>
+                             <li>
+                               '" _ get_choice("None") _ "': запретить использование электронной почты полностью. $terms.Bugzilla 
+                               продолжает работать и выдавать сообщения об отправке, но фактически ничего
+                               не отправляется и не сохраняется.
+                             </li>
+                           </ul>",
+
+  mailfrom => "Адрес электронной почты экземпляра ${terms.Bugzilla}.  Некоторые почтовые " _
+              "системы требуют, чтобы этот адрес был исправен.",
+
+  use_mailer_queue => "В больших базах данных $terms.Bugzilla сохранение"
+    _ " изменений ${terms.bugs_gen} замедляется отправкой большого количества"
+    _ " сообщений.  Этот параметр включает функцию постановки сообщений"
+    _ " в очередь для рассылки в фоновом режиме. Это требует"
+    _ " установки дополнительных модулей Perl (список приведен"
+    _ " в соответствующем разделе <kbd>checksetup.pl</kbd>), и запуска"
+    _ " по расписанию демона <code>jobqueue.pl</code> (в противном случае"
+    _ " сообщения не будут отправлены). Очередь действует для всех сообщений $terms.Bugzilla,"
+    _ " не только изменений ${terms.bugs_gen}.",
+
+  smtpserver => "Адрес сервера SMTP (при использовании метода 'SMTP' для отправки).",
+
+  smtp_username => "Имя пользователя для аутентификации на сервере SMTP. " _
+                   "Не заполняйте это поле если сервер SMTP не требует аутентификации.",
+
+  smtp_password => "Пароль для аутентификации на сервере SMTP. " _
+                   "Значение поля игнорируется если не установлен параметр smtp_username.",
+
+  smtp_debug => "Печать детальной информации об обмене terms.Bugzilla с " _
+                "сервером SMTP в журнал ошибок веб-сервера. " _
+                "Используется для диагностики проблем отправки сообщений.",
+
+
+  whinedays => "Количество дней, которые $terms.bug может находиться без движения в " _
+               "состоянии 'Подтверждённая' до начала автоматического оповещения владельцу.<br> " _
+               "Для отключения функции установите значение 0.",
+
+  globalwatchers => "Список пользователей через запятую.  Члены списка получат " _
+                    "копии всех сообщений, отправляемых системой." }
+
+%]

@@ -1,0 +1,58 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+[%
+   title = "Групповые права доступа"
+   desc = "Настройки разграничения доступа при помощи групп"
+%]
+
+[% param_descs = {
+  makeproductgroups => "Связать отдельную пользовательскую группу, с каждым продуктом " _
+                       "${terms.Bugzilla} для управления видимостью ${terms.bugs_gen}.",
+
+  chartgroup => "Группа, пользователи которой имеют доступ к отчетам и диаграммам. " _
+                "Прежде чем разрешить доступ внешним пользователям, администратор " _
+                "должен убедиться, что общедоступные серии данных не дают возможности " _
+                "анализировать конфиденциальную информацию. При пустом значении " _
+                "параметра статистические диаграммы недоступны никому.",
+
+  insidergroup => "Группа, члены которой имеют доступ к конфиденциальным комментариям " _
+                  "и приложениям.",
+
+  timetrackinggroup => "Группа, члены которой имеют доступ к данным " _
+                       "учета рабочего времени.",
+
+  querysharegroup => "Группа, члены которой могут публиковать хранимые " _
+                     "условия отбора для остальных.",
+
+  usevisibilitygroups => "Ограничить доступ к списку пользователей определенными " _
+                         "группами?",
+  
+  strict_isolation => "Не разрешать назначение пользователя исполнителем, " _
+                      "ответственным за приемку, " _
+                      "подписку на изменение, " _
+                      "создание и удаление зависимостей " _
+                      "по любым ${terms.bugs_dat}, изменение которых " _
+                      "данному пользователю недоступно.", 
+
+ }
+%]

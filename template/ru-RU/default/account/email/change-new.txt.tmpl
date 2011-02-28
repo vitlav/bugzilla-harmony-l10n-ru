@@ -1,0 +1,44 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s):     John Vandenberg <zeroj@null.net>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: [% emailaddress %]
+Subject: Запрос на изменение адреса email пользователя [% terms.Bugzilla %]
+X-Bugzilla-Type: admin
+Content-Type: text/plain; charset=utf-8
+
+Получен запрос на изменение адреса электронной почты пользователя
+[% terms.Bugzilla %] [% oldemailaddress %] на ваш адрес.
+
+Для подтверждения изменения выберите ссылку:
+
+[%+ urlbase %]token.cgi?t=[% token FILTER url_quote %]&a=cfmem
+
+Если вы не запрашивали этого изменения либо хотите его аннулировать,
+выберите ссылку:
+
+[%+ urlbase %]token.cgi?t=[% token FILTER url_quote %]&a=cxlem
+
+Если вы не ответите, запрос будет автоматически аннулирован через [% constants.MAX_TOKEN_AGE %] 
+дней ([% expiration_ts FILTER time("%d.%m.%Y %H:%M %Z") %]).

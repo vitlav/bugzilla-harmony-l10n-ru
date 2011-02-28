@@ -1,0 +1,60 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+
+[%# INTERFACE:
+  # token: random string used to authenticate the transaction.
+  # expiration_ts: expiration date of the token.
+  # email: email address of the new account.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: [% email %]
+Subject: [% terms.Bugzilla %]: подтверждение создания учетной записи
+Content-Type: text/plain; charset=utf-8
+X-Bugzilla-Type: admin
+
+Системой [%+ terms.Bugzilla %] получена заявка на создание учетной записи
+с адресом электронной почты ([% email %]).
+
+Для подтверждения создания учетной записи с этим адресом электронной
+почты перейдите по ссылке не позднее [%+ expiration_ts FILTER time("%H:%M %Z %d.%m.%Y") %]:
+
+[%+ urlbase %]token.cgi?t=[% token FILTER url_quote %]&a=request_new_account
+
+Если Вы не получили этого сообщения до [%+ expiration_ts FILTER time("%H:%M %Z %d.%m.%Y") %] или
+хотите создать учетную запись с другим адресом электронной почты, Вы можете
+начать регистрацию заново:
+
+[%+ urlbase %]createaccount.cgi
+
+[% IF Param('createemailregexp') == '.*' && Param('emailsuffix') == '' %]
+ОБРАТИТЕ ВНИМАНИЕ: [% terms.Bugzilla %] — общедоступная система отслеживания [% terms.bugs_gen %].
+Данные о многих [% terms.bugs_obj %], включая адреса электронной почты, находятся в 
+открытом доступе.  Рекомендуется использовать неосновной почтовый ящик или
+бесплатную почтовую службу (например, Gmail, mail.ru, Яндекс.Почта и т.п.)
+во избежание получения нежелательной почты (спама) в основной почтовый ящик.
+[% END %]
+
+Если вы не делали такой заявки или хотите ее аннулировать, перейдите 
+по ссылке:
+
+[%+ urlbase %]token.cgi?t=[% token FILTER url_quote %]&a=cancel_new_account
+
+Если упомянутые ссылки не работают или у Вас есть другие вопросы, связанные
+с Вашей учетной записью, обратитесь к администратору: [% Param('maintainer') %].

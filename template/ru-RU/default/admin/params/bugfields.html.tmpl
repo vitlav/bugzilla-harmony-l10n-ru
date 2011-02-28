@@ -1,0 +1,63 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+[%
+   title = "Поля ${terms.bugs_gen}"
+   desc = "Настройка используемых системой полей"
+%]
+
+[% param_descs = {
+  useclassification => "Использовать разделение продуктов по разделам. " _
+                       "Для настройки принадлежности продуктов разделам " _
+                       "требуется принадлежность к группе 'editclassification' .",
+
+  usetargetmilestone => "Использовать поле 'Запланировано'",
+
+  useqacontact => "Использовать поле 'Приемка'",
+
+  usestatuswhiteboard => "Использовать поле 'Заметки'",
+
+  usebugaliases => "Использовать поле 'Имя ${terms.bug_gen}' для назначения " _
+                   "${terms.bugs_dat} характерных имен, легких для запоминания и ссылок.",
+
+  use_see_also => 
+    "Хотите использовать поле Ссылки?  Оно позволяет ссылаться на"
+    _ " $terms.bugs в других экземплярах ${terms.Bugzilla}.  Если поле будет отключено,"
+    _ " уже установленные связи $terms.bugs_gen по прежнему будут отображаться в виде гиперссылок"
+    _ " без возможности их удалить.",
+
+  defaultpriority => "Значение приоритета по умолчанию для регистрируемых ${terms.bugs_gen}.",
+
+  defaultseverity => "Значение серьезности по умолчанию для регистрируемых ${terms.bugs_gen}.",
+
+  defaultplatform => "Платформа, выбранная по умолчанию на странице " _
+                     "регистрации ${terms.bug_gen}.<br> " _
+                     "Значение можно оставить пустым: " _
+                     "при этом $terms.Bugzilla определит значение автоматически " _
+                     "по данным, сообщаемым веб-обозревателем.",
+
+  defaultopsys => "Операционная система, выбранная по умолчанию на странице " _
+                  "регистрации ${terms.bug_gen}.<br> " _
+                  "Значение можно оставить пустым: " _
+                  "при этом $terms.Bugzilla определит значение автоматически " _
+                  "по данным, сообщаемым веб-обозревателем." }
+%]

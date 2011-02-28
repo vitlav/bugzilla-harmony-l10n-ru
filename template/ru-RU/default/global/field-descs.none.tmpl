@@ -1,0 +1,220 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Elliotte Martin <elliotte_martin@yahoo.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #%]
+
+[%# Remember to PROCESS rather than INCLUDE this template. %]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% SET search_descs = {
+  "noop"           => "---",
+  "equals"         => "равно",
+  "notequals"      => "не равно",
+  "anyexact"       => "равно любой из строк",
+  "substring"      => "содержит текст в любом регистре",
+  "casesubstring"  => "содержит текст в точности",
+  "notsubstring"   => "не содержит текста",
+  "anywordssubstr" => "содержит любое из слов (строк)",
+  "allwordssubstr" => "содержит все слова (строки)",
+  "nowordssubstr"  => "не содержит ни одного из слов",
+  "regexp"         => "содержит регулярное выражение",
+  "notregexp"      => "не содержит регулярного выражения",
+  "lessthan"       => "меньше",
+  "lessthaneq"     => "меньше или равно",
+  "greaterthan"    => "больше",
+  "greaterthaneq"  => "больше или равно",
+  "anywords"       => "содержит любое из этих слов",
+  "allwords"       => "содержит все эти слова",
+  "nowords"        => "не содержит ни одного из этих слов",
+  "changedbefore"  => "изменено до",
+  "changedafter"   => "изменено после",
+  "changedfrom"    => "изменено с",
+  "changedto"      => "изменено на",
+  "changedby"      => "изменено пользователем",
+  "matches"        => "соответствует регулярному выражению",
+  "notmatches"      => "не соответствует регулярному выражению",
+} %]
+
+[% field_types = { ${constants.FIELD_TYPE_UNKNOWN}       => "Неизвестный",
+                   ${constants.FIELD_TYPE_FREETEXT}      => "Текст",
+                   ${constants.FIELD_TYPE_SINGLE_SELECT} => "Выбор",
+                   ${constants.FIELD_TYPE_MULTI_SELECT}  => "Множественный выбор",
+                   ${constants.FIELD_TYPE_TEXTAREA}      => "Многострочный текст",
+                   ${constants.FIELD_TYPE_DATETIME}      => "Дата/Время",
+                   ${constants.FIELD_TYPE_BUG_ID}        => "Номер $terms.bug_gen",
+                } %]
+
+[%# You can use this hash to localize (translate) the values displayed
+  # for drop-down and multiple-select fields. Lines starting with "#"
+  # are comments.
+  #%]
+[% value_descs = {
+  "bug_status" => {
+    "UNCONFIRMED" => "Неподтвержденная",
+    "NEW"         => "Новая",
+    "CONFIRMED"   => "Подтвержденная",
+    "ASSIGNED"    => "Назначена",
+    "REOPENED"    => "Повторная",
+    "IN_PROGRESS" => "Решается",
+    "RESOLVED"    => "Решена",
+    "VERIFIED"    => "Принята",
+    "CLOSED"      => "Закрыта",
+  },
+
+  "resolution" => {
+    ""           => "---",
+    "FIXED"      => "Исправлена",
+    "INVALID"    => "Аннулирована",
+    "WONTFIX"    => "Отказано",
+    "DUPLICATE"  => "Дублирующая",
+    "WORKSFORME" => "Невоспроизводимая",
+    "MOVED"      => "Перемещена",
+    ""           => "---",
+  },
+
+  "bug_severity" => {
+    "blocker"     => "Чрезвычайная",
+    "critical"    => "Критическая",
+    "major"       => "Серьезная",
+    "normal"      => "Существенная",
+    "minor"       => "Незначительная",
+    "trivial"     => "Тривиальная",
+    "enhancement" => "Пожелание",
+  },
+
+  "priority" => {
+    "Highest"    => "Наивысший",
+    "High"       => "Высокий",
+    "Normal"     => "Обычный",  
+    "Low"        => "Низкий", 
+    "Lowest"     => "Наинизший",   
+  },  
+
+  "op_sys" => {
+    "All"   => "Любая",
+    "Other" => "Другая",
+  },
+
+  "rep_platform" => {
+    "All"   => "Любая",
+    "Other" => "Другая",
+  },
+} %]
+
+[%# We use "FILTER none" here because only the caller can know how to
+  # filter the result appropriately. 
+  #%]
+[% MACRO display_value(field_name, value_name) BLOCK %][% FILTER trim %]
+  [% IF value_descs.${field_name}.${value_name}.defined %]
+    [% value_descs.${field_name}.${value_name} FILTER none %]
+  [% ELSE %]
+    [% value_name FILTER none %]
+  [% END %]
+[% END %][% END %]
+
+[% IF in_template_var %]
+  [% vars.terms = terms %]
+
+  [%# field_descs is loaded as a global template variable and cached
+    # across all templates--see VARIABLES in Bugzilla/Template.pm.
+    #%]
+  [% vars.field_descs = {
+    "[Bug creation]"          => "[Регистрация $terms.bug_gen]",
+     "actual_time"             => "Трудозатраты",
+     "alias"                   => "Имя",
+     "assigned_to"             => "Исполнитель",
+     "assigned_to_realname"    => "Полное имя исполнителя",     
+     "attach_data.thedata"     => "Данные приложения",
+     "attachments.description" => "Описание приложения",
+     "attachments.filename"    => "Имя файла приложения",
+     "attachments.mimetype"    => "Тип MIME приложения",
+     "attachments.ispatch"     => "Приложение является патчем",
+     "attachments.isobsolete"  => "Приложение неактуально",
+     "attachments.isprivate"   => "Приложение конфиденциально",
+     "attachments.isurl"       => "Приложение в виде ссылки",
+     "attachments.submitter"   => "Создатель приложения",
+     "blocked"                 => "Блокирует",
+     "bug_file_loc"            => "URL",
+     "bug_group"               => "Группа",
+     "bug_id"                  => "Номер $terms.bug_gen",
+     "bug_severity"            => "Серьезность",
+     "bug_status"              => "Состояние",
+     "changeddate"             => "Дата последнего изменения",
+     "cc"                      => "Подписчики",
+     "classification"          => "Раздел",
+     "cclist_accessible"       => "Список подписчиков?",
+     "commenter"               => "Участник обсуждения",
+     "component_id"            => "Код компонента",
+     "component"               => "Компонент",
+     "content"                 => "Текст",
+     "creation_ts"             => "Дата регистрации",
+     "deadline"                => "Срок",
+     "delta_ts"                => "Время последнего изменения",
+     "dependson"               => "Зависимости",
+     "dup_id"                  => "Повторная",
+     "estimated_time"          => "Оценка времени",
+     "everconfirmed"           => "Подтверждена?",
+     "flagtypes.name"          => "Согласования",
+     "keywords"                => "Ключевые слова",
+     "longdesc"                => "Комментарий",
+     "longdescs.isprivate"     => "Комментарий конфиденциален",
+     "newcc"                   => "Подписчики",
+     "op_sys"                  => "ОС",
+     "opendate"                => "Дата открытия",
+     "owner_idle_time"         => "Время бездействия исполнителя",
+     "percentage_complete"     => "% выполнения",
+     "priority"                => "Приоритет",
+     "product_id"              => "Код продукта",
+     "product"                 => "Продукт",
+     "qa_contact"              => "Приемка",
+     "qa_contact_realname"     => "Полное имя приемщика",     
+     "remaining_time"          => "Осталось времени",
+     "rep_platform"            => "Платформа",
+     "reporter"                => "Инициатор",
+     "reporter_accessible"     => "Инициатор доступен?",
+     "reporter_realname"       => "Полное имя инициатора",     
+     "requestees.login_name"   => "Инициатор согласования",
+     "resolution"              => "Решение",
+     "see_also"                => "Ссылки",
+     "setters.login_name"      => "Исполнитель согласования",
+     "setting"                 => "Настройка",
+     "settings"                => "Настройки",
+     "short_desc"              => "Аннотация",
+     "status_whiteboard"       => "Заметки",
+     "target_milestone"        => "Запланировано",
+     "version"                 => "Версия",
+     "work_time"               => "Отработано времени",
+  } %]
+
+  [%# Also include any custom fields or fields which don't have a
+      Description here, by copying their Description from the
+      database. If you want to override this for your language
+      or your installation, just use a hook. %]
+  [% UNLESS Param('shutdownhtml') %]
+    [% FOREACH bz_field = bug_fields.values %]
+      [% SET vars.field_descs.${bz_field.name} = bz_field.description
+         IF !vars.field_descs.${bz_field.name}.defined %]
+    [% END %]
+  [% END %]
+[% END %]
+
+[% Hook.process("end") %]
