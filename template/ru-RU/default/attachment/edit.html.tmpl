@@ -75,14 +75,14 @@
         </div>
         [% IF NOT attachment.isurl %]
           <div class="details">
-            [% attachment.filename FILTER html %] ([% attachment.contenttype FILTER html %]) 
+            [% attachment.filename FILTER html %] ([% attachment.contenttype FILTER html %]),
             [% IF attachment.datasize %]
               [%+ attachment.datasize FILTER unitconvert %]
             [% ELSE %]
               <em>удалено</em>
             [% END %], создано  [%+ INCLUDE global/user.html.tmpl who = attachment.attacher %]
-            [% IF attachment.isprivate %]
-              <span class="bz_private">Видимо только для <strong>[% Param('insidergroup') FILTER html %]</strong></span>
+            [% IF attachment.isprivate %];
+              <span class="bz_private">видимо только для <strong>[% Param('insidergroup') FILTER html %]</strong> членов группы</span>
             [% END %]
           </div>
         [% END %]
