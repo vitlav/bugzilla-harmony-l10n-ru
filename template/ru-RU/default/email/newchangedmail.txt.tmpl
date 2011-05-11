@@ -27,7 +27,6 @@ From: [% Param('mailfrom') %]
 To: [% to_user.email %]
 Subject: [[% terms.Bug %] [%+ bug.id %]] [% 'Новая: ' IF isnew %][%+ bug.short_desc %]
 Date: [% date %]
-Content-Type: text/plain; charset=utf-8
 X-Bugzilla-Reason: [% reasonsheader %]
 X-Bugzilla-Type: [% isnew ? 'new' : 'changed' %]
 X-Bugzilla-Watch-Reason: [% reasonswatchheader %]
