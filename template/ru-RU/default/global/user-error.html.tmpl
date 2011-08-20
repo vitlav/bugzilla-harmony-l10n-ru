@@ -109,6 +109,11 @@
     [% title = "Слишком длинное имя" %]
     Имя [% terms.bug_gen %] не может быть длиннее 20 символов.
     Выберите более короткое имя.
+    
+  [% ELSIF error == "attachment_bug_id_mismatch" %]
+    [% title = "Неверные приложения" %]
+    Вы попытались произвести действие над приложениями из разных [% terms.bugs_gen %].
+    Эта операция требует, чтобы все приложения были из одной [% terms.bug_gen %].
 
   [% ELSIF error == "auth_cant_create_account" %]
     [% title = "Регистрация пользователя невозможна" %]
@@ -215,6 +220,8 @@
       версии
     [% ELSIF object == "workflow" %]
       настройки состояний
+    [% ELSE %]
+      [%+ Hook.process('auth_failure_object') %]      
     [% END %].
 
     [% Hook.process("auth_failure") %]
@@ -708,12 +715,6 @@
              [%- group.id FILTER url_quote %]">ссылки</a> на нее.
     Все ссылки на эту группу должны быть изменены перед удалением.
 
-  [% ELSIF error == "group_change_denied" %]
-    [% title = "Добавление/исключение группы запрещено" %]
-    Попытка добавить или исключить группу '[% group.name FILTER html %]'
-    для [% terms.bug_gen %] [%+ bug.id FILTER html %] отклонена:
-    недостаточно прав доступа.
-
   [% ELSIF error == "group_exists" %]
     [% title = "Группа уже существует" %]
     Группа [% name FILTER html %] уже существует.
@@ -734,16 +735,17 @@
 
 
   [% ELSIF error == "group_invalid_removal" %]
-    Попытка исключить [% terms.bug_obj %] [%+ bug.id FILTER html %]
-    из группы '[% group.name FILTER html %]', но [% terms.bugs %] продукта
-    '[% product FILTER html %]' не могут быть исключены из этой
-    группы.
-    
-  [% ELSIF error == "group_invalid_restriction" %]
-    Попытка ограничить доступ к [% terms.bug_dat %] [%+ bug.id FILTER html %]
-    группой '[% group.name FILTER html %]', но [% terms.bugs %] продукта
-    '[% product FILTER html %]' не могут быть ограничены
-    этой группой.
+    Попытка удалить [% terms.bug_acc %] [%+ bug_id FILTER html %]
+    из группы '[% name FILTER html %]', но либо эта группа не существует, 
+    либо вам не разрешено удалять [% terms.bugs %] из этой группы в 
+    продукте '[% product FILTER html %]'.
+
+  [% ELSIF error == "group_restriction_not_allowed" %]
+    [% title = "Group Restriction Not Allowed" %]
+    Попытка ограничить доступ к [% bug_id ? "$terms.bug $bug_id" : terms.abug FILTER html %]
+    группой '[% name FILTER html %]', но либо эта группа не существует,
+    либо вам не разрешено ограничивать доступ к [% terms.bugs %] этой группой в 
+    продукте '[% product FILTER html %]'.
 
   [% ELSIF error == "group_not_specified" %]
     [% title = "Группа не указана" %]
@@ -1324,7 +1326,7 @@
     [%+ constants.USER_PASSWORD_MIN_LENGTH FILTER html %] символов, являющихся
     новой минимальной длиной пароля.
     Чтобы войти в систему, вы должны 
-    <a href="token.cgi?a=reqpw&loginname=[% locked_user.email FILTER html %]">запросить 
+    <a href="token.cgi?a=reqpw&amp;loginname=[% locked_user.email FILTER url_quote %]">запросить 
     новый пароль</a>.
 
   [% ELSIF error == "password_too_short" %]
@@ -1557,17 +1559,17 @@
   [% ELSIF error == "sudo_password_required" %]
     [% title = "Введите пароль" %]
     Для работы от имени другого пользователя укажите Ваш пароль [% terms.Bugzilla %].
-    <a href="relogin.cgi?action=prepare-sudo&target_login=
-    [%- target_login FILTER html %]&reason=
-    [%- reason FILTER html %]">Вернуться</a> для ввода пароля.
+    <a href="relogin.cgi?action=prepare-sudo&amp;target_login=
+    [%- target_login FILTER url_quote %]&amp;reason=
+    [%- reason FILTER url_quote %]">Вернуться</a> для ввода пароля.
     
   [% ELSIF error == "sudo_preparation_required" %]
     [% title = "Требуется подготовка сеанса" %]
     Сеанс работы от имени другого пользователя не может быть 
     начат обычным способом.  
-    <a href="relogin.cgi?action=prepare-sudo&target_login=
-    [%- target_login FILTER html %]&reason=
-    [%- reason FILTER html %]">Перейти к подготовке сеанса</a>.
+    <a href="relogin.cgi?action=prepare-sudo&amp;target_login=
+    [%- target_login FILTER url_quote %]&amp;reason=
+    [%- reason FILTER url_quote %]">Перейти к подготовке сеанса</a>.
 
   [% ELSIF error == "sudo_protected" %]
     [% title = "Работа от имени пользователя запрещена" %]
@@ -1754,7 +1756,7 @@
                   
     [% FOREACH q = Bugzilla.user.queries %]
       [% IF q.name == namedcmd %]
-        или <a href="query.cgi?[% q.url FILTER html %]">изменить</a>
+        или <a href="query.cgi?[% q.url FILTER url_quote %]">изменить</a>
       [% END %]
     [% END %]
     
@@ -1797,4 +1799,5 @@
     [% SET field_name = matches.0 %]
     [% field_descs.$field_name FILTER html %]
   [% END %]
+  [% Hook.process('end_object_name', 'global/user-error.html.tmpl') %]  
 [% END %]

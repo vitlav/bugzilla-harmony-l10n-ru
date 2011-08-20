@@ -19,13 +19,15 @@
   #                 Max Kanat-Alexander <mkanat@bugzilla.org>
   #%]
 
-[%# This file describes both bug fields and search fields. %]
+[%# This file describes both bug fields and search fields.
+  # As calling this template once per label is very expensive,
+  # it is called only by Template.pm. %]
 
-[% PROCESS "global/field-descs.none.tmpl" %]
+[% RETURN UNLESS in_template_var %]
 
 [% PROCESS "global/variables.none.tmpl" %]
 
-[% help_html = {
+[% vars.help_html = {
 
 # Note that all these keys here are in alphabetical order, though
 # search-specific fields are at the bottom.
@@ -102,8 +104,8 @@ op_sys =>
 
 percentage_complete =>
   "Насколько завершение решения этого $terms.bugs_acc близко к 100% — производится
-   путём сравнения значения '$field_descs.work_time' с
-   значением '${field_descs.estimated_time}'.",
+   путём сравнения значения '$vars.field_descs.work_time' с
+   значением '$${vars.field_descs.estimated_time}'.",
 
 priority =>
   "Приоритет, назначенный $terms.bug_dat исполнителем.",
@@ -119,8 +121,8 @@ qa_contact =>
 
 remaining_time =>
   "Количество часов работы, которое осталось провести для решения этой
-   $terms.bug_gen — вычисляется путём вычитания '$field_descs.work_time' из
-   '${field_descs.estimated_time}'.",
+   $terms.bug_gen — вычисляется путём вычитания '$vars.field_descs.work_time' из
+   '${vars.field_descs.estimated_time}'.",
 
 rep_platform => 
   "Аппаратная платформа, к которой относится ${terms.bug}.",
@@ -140,8 +142,8 @@ see_also =>
 
    <p>Как правило это поле используется для ссылок на $terms.bugs в
      <em>других</em> установках системы. Если $terms.bugs зарегистрированы
-     в этом экземпляре, лучше использовать поля '$field_descs.dependson' и 
-     '${field_descs.blocked}'.</p>",
+     в этом экземпляре, лучше использовать поля '$vars.field_descs.dependson' и 
+     '$vars.field_descs.blocked'.</p>",
 
 short_desc =>
   "Аннотация ${terms.bug_gen} — краткое описание"
@@ -152,7 +154,7 @@ status_whiteboard =>
   _ " для добавления меток и информации о состоянии.",
 
 target_milestone =>
-   "Поле $field_descs.target_milestone определяет когда"
+   "Поле $vars.field_descs.target_milestone определяет когда"
    _ " исполнитель $terms.bug рассчитывает решить проблему.",
 
 version =>
@@ -188,7 +190,7 @@ chfieldvalue =>
 
 content =>
   "Это поле доступно в поисках, которые производят 'полнотекстовый' поиск
-   а-ля Google по полям '$field_descs.short_desc' и '$field_descs.longdesc'.",
+   а-ля Google по полям '$vars.field_descs.short_desc' и '$vars.field_descs.longdesc'.",
 
 # Duplicated to email2 below, also.
 email1 =>
@@ -197,10 +199,10 @@ email1 =>
 
 } %]
 
-[% help_html.email2 = help_html.email1 %]
-[% help_html.chfieldto = help_html.chfieldfrom %]
-[% help_html.deadlinefrom = help_html.deadline %]
-[% help_html.deadlineto = help_html.deadline %]
+[% vars.help_html.email2 = vars.help_html.email1 %]
+[% vars.help_html.chfieldto = vars.help_html.chfieldfrom %]
+[% vars.help_html.deadlinefrom = vars.help_html.deadline %]
+[% vars.help_html.deadlineto = vars.help_html.deadline %]
 
 [% help_all_note = BLOCK %]
   <strong>Примечание:</strong> При выборе при поиске опции "Любая"
@@ -208,34 +210,34 @@ email1 =>
   слово "Любая".
 [% END %]
 [% FOREACH all_field = ['op_sys', 'rep_platform'] %]
-  [% help_html.$all_field = help_html.$all_field _ ' ' _ help_all_note %]
+  [% vars.help_html.$all_field = vars.help_html.$all_field _ ' ' _ help_all_note %]
 [% END %]
 
 [% IF Param('useclassification') %]
-  [% help_html.product = help_html.product 
+  [% vars.help_html.product = vars.help_html.product
       _ " Для уточнения этого списка выберите классификацию." %]
 [% END %]
 
 [% FOREACH help_field = bug_fields.keys %]
 
   [%# Add help for custom fields. %]
-  [% IF !help_html.${help_field}.defined %]
+  [% IF !vars.help_html.${help_field}.defined %]
     [% SET field_type = bug_fields.${help_field}.type %]
     [% field_type_desc = BLOCK -%]
       [% field_types.$field_type FILTER html %]
     [%- END %]
-    [% help_html.${help_field} = 
+    [% vars.help_html.${help_field} = 
       "Настраиваемое поле $field_type_desc в этой установке"
       _ " ${terms.Bugzilla}." %]
   [% END %]
 
   [%# Add help for the search types, for query.cgi. %]
   [% type_desc = BLOCK %]
-    Тип [% field_descs.${help_field} FILTER html %] поиска который вы 
+    Тип [% vars.field_descs.${help_field} FILTER html %] поиска который вы 
     хотите произвести.
   [% END %]
   [% SET type_name = help_field _ '_type' %]
-  [% help_html.$type_name = type_desc %]
+  [% vars.help_html.$type_name = type_desc %]
 [% END %]
 
 [% Hook.process("end") %]
