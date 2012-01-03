@@ -650,7 +650,7 @@
 
   [% ELSIF message_tag == "install_fk_invalid" %]
     ОШИБКА: Обнаружены недопустимые значения поля [% column FILTER html %] в таблице [% table FILTER html %].
-    (Эти значения отсутствуют в поле [% foreign_column FILTER html %] таблицы 
+    (Эти значения отсутствуют в поле [%+ foreign_column FILTER html %] таблицы 
     [% foreign_table FILTER html %].)
 
     Прежде чем продолжить checksetup, необходимо исправить эти значения,
@@ -827,6 +827,10 @@
     [% ELSE %]
       Никаких изменений версии <em>[% version.name FILTER html %] не указано</em>.
     [% END %]
+    
+  [% ELSIF message_tag == "whine_query_failed" %]
+    Запрос '[% query_name FILTER html %]' произведённый [% author.login FILTER html %]
+    не сработал: [% reason FILTER html %]
 
   [% ELSIF message_tag == "workflow_updated" %]
     Состояния изменены.

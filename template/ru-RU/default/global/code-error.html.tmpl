@@ -130,7 +130,7 @@
 
   [% ELSIF error == "db_rename_conflict" %]
     Конфликт имен: невозможно переименовать [% old FILTER html %] в
-    [% new FILTER html %], поскольку [% new FILTER html %] уже существует.
+    [%+ new FILTER html %], поскольку [% new FILTER html %] уже существует.
 
   [% ELSIF error == "cookies_need_value" %]
     Для cookie должно быть установлено значение.
@@ -211,7 +211,7 @@
     Недопустимое значение поля [% field FILTER html %].
 
   [% ELSIF error == "invalid_attach_id_to_obsolete" %]
-    Недопустимый номер приложения [% attach_id FILTER html %] при
+    Недопустимый номер приложения [%+ attach_id FILTER html %] при
     попытке изменить состояние актуальности.
           
   [% ELSIF error == "invalid_customfield_type" %]
@@ -250,7 +250,7 @@
     Приложение [% attach_id FILTER html %] ([% description FILTER html %]) 
     является частью [% terms.bug_gen %] [%+ attach_bug_id FILTER html %]. 
     Попытка изменить его актуальность при добавлении приложения 
-    к [% terms.bug_acc %] [%+ my_bug_id FILTER html %] недопустима.
+    к [%+ terms.bug_acc %] [%+ my_bug_id FILTER html %] недопустима.
 
   [% ELSIF error == "feature_disabled" %]
     Функция [% install_string("feature_$feature") FILTER html %] недоступна
@@ -339,7 +339,7 @@
   [% ELSIF error == "mail_send_error" %]
     Ошибка отправки электронной почты от '[% mail.header('From') FILTER html %]'
     к '[% mail.header('To') FILTER html %]':
-    [% msg FILTER html %]
+    [%+ msg FILTER html %]
 
   [% ELSIF error == "missing_bug_id" %]
     Не задан номер [% terms.bug_gen %].

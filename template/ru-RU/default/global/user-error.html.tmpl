@@ -576,7 +576,7 @@
   [% ELSIF error == "fieldvalue_still_has_bugs" %]
     [% title = "Удаление значения атрибута недопустимо" %]
     Удаление значения '[% value.name FILTER html %]' атрибута
-    '[% field_descs.${field.name} FILTER html %]' невозможно.  Количество [% terms.bugs_gen %],
+    '[%+ field.description FILTER html %]' невозможно.  Количество [%+ terms.bugs_gen %],
     использующих значение: [%+ value.bug_count FILTER html %].
 
   [% ELSIF error == "fieldvalue_undefined" %]
@@ -916,8 +916,9 @@
   [% ELSIF error == "invalid_content_type" %]
     [% title = "Неправильный MIME тип приложения" %]
     Неправильный тип <em>[% contenttype FILTER html %]</em>.
-    MIME - тип должен быть в виде <em>foo/bar</em> где <em>foo</em>
-    один из <em>[% constants.LEGAL_CONTENT_TYPES.join(', ') FILTER html %]</em>.
+    MIME - тип должен быть в виде <em>foo/bar</em>, где <em>foo</em>
+    один из <em>[% constants.LEGAL_CONTENT_TYPES.join(', ') FILTER html %]</em>,
+    а <em>bar</em> не должен содержать никаких специальных символов (таких как "=", "?", ...).    
     
   [% ELSIF error == "invalid_context" %]
     [% title = "Недопустимый контекст" %]
@@ -1771,6 +1772,10 @@
     приложение
   [% ELSIF class == "Bugzilla::User" %]
     пользователь
+  [% ELSIF class == "Bugzilla::Classification" %]
+    классификация
+  [% ELSIF class == "Bugzilla::Product" %]
+    продукт    
   [% ELSIF class == "Bugzilla::Component" %]
     компонент
   [% ELSIF class == "Bugzilla::Version" %]
@@ -1789,8 +1794,6 @@
     раздел
   [% ELSIF class == "Bugzilla::Keyword" %]
     ключевое слово    
-  [% ELSIF class == "Bugzilla::Product" %]
-    продукт
   [% ELSIF class == "Bugzilla::Search::Recent" %]
     недавний поиск   
   [% ELSIF class == "Bugzilla::Search::Saved" %]
