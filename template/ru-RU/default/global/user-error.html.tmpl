@@ -830,10 +830,9 @@
       Правильный адрес содержит один символ '@',
       и как минимум одну '.' после '@'.
     [% ELSE %]
-      [%+ Param('emailregexpdesc') %]
+      [%+ Param('emailregexpdesc') FILTER html_light %]
     [% END %]
-    Также запрещены пробелы и спецсимволы:
-    <tt>\ ( ) &amp; &lt; &gt; , ; : &quot; [ ]</tt>.
+    Также адрес не должен содержать запрещённых символов.
     
   [% ELSIF error == "illegal_frequency" %]
     [% title = "Слишком часто" %]
@@ -1008,6 +1007,11 @@
     При использовании JSON-RPC через GET, вы должны указать параметр 'method'.
     Обратитесь к документации
     [%+ docs_urlbase FILTER html %]api/Bugzilla/WebService/Server/JSONRPC.html
+
+  [% ELSIF error == "json_rpc_illegal_content_type" %]
+    При использовании JSON-RPC через POST, вы не можете использовать 
+    в качестве типа содержимого [% content_type FILTER html %]. 
+    Рекомендуемым типом содержимого является application/json.
 
   [% ELSIF error == "json_rpc_invalid_params" %]
     Не удалось распарсить аргумент 'params' в виде корректного JSON.
