@@ -1686,6 +1686,11 @@
   [% ELSIF error == "xmlrpc_invalid_value" %]
     Недопустимое значение "[% value FILTER html %]" поля
     &lt;[% type FILTER html %]&gt;. (Подробности в спецификации XML-RPC.)
+    
+  [% ELSIF error == "xmlrpc_illegal_content_type" %]
+    При использовании XML-RPC, вы не можете отправлять данные в виде
+    [%+ content_type FILTER html %]. Допустимы только text/xml 
+    и application/xml.
 
   [% ELSIF error == "zero_length_file" %]
     [% title = "Файл нулевой длины" %]
