@@ -71,7 +71,7 @@
             [% END %]
             [% numeral( ids.size, terms.bug_gen, terms.bugs_gen, terms.bugs_gen) FILTER html %]
         [% ELSE %]
-            не зависит от других [% terms.bugs_gen %].
+            не зависит от других [% 'незакрытых ' IF hide_resolved %][% terms.bugs_gen %].
         [% END %]
     [% ELSIF type == 2 %]
         [% tree_name = "blocked_tree" %]
@@ -83,7 +83,7 @@
             [% END %]
             [% numeral( ids.size, terms.bug_acc, terms.bugs_acc, terms.bugs_acc) FILTER html %]
         [% ELSE %]
-            не блокирует других [% terms.bugs_gen %].
+            не блокирует другие [% 'незакрытые ' IF hide_resolved %][% terms.bugs_acc %].
         [% END %]
     [% END %]
   </h3>
@@ -151,7 +151,7 @@
       <span class="summ_text">[%+ bug.short_desc FILTER html %]</span>
       <span class="summ_info">[[% INCLUDE buginfo %]]</span>
     </a>
-    <a href="showdependencytree.cgi?id=[% bugid FILTER url_quote %]"
+    <a href="showdependencytree.cgi?id=[% bugid FILTER uri %]"
        class="tree_link">
       <img src="skins/standard/dependency-tree/tree.png"
            title="Показать дерево зависимостей [% terms.bug_gen %] [%+ bugid FILTER html %]">
