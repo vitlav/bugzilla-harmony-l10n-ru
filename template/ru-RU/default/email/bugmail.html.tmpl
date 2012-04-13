@@ -75,7 +75,7 @@
               которая изменила состояние.
         [% ELSE %]
               [% INCLUDE global/user.html.tmpl who = change.who %]
-              изменил [% "${terms.Bug} ${bug.id}" FILTER bug_link(bug, full_url => 1) FILTER none %]
+              изменил [% "${terms.Bug_acc} ${bug.id}" FILTER bug_link(bug, full_url => 1) FILTER none %]
         [% END %]
         <br>
           [% IF in_table == 0 %]
