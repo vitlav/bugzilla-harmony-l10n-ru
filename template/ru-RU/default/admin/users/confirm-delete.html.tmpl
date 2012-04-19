@@ -113,7 +113,7 @@
           <li>
             Пользователь [% otheruser.login FILTER html %]
             <a href="buglist.cgi?field0-0-0=attachments.submitter&type0-0-0=equals&value0-0-0=
-               [%- otheruser.login FILTER uri %]">создал
+               [%- otheruser.login FILTER url_quote %]">создал
                [%+ attachments %][%+ numeral(attachments,
                   "приложение","приложения","приложений")
                   FILTER html -%]</a> к [% terms.bugs_dat %].
@@ -125,7 +125,7 @@
           <li>
             Пользователем [% otheruser.login FILTER html %]
             <a href="buglist.cgi?emailreporter1=1&amp;emailtype1=exact&amp;email1=
-               [%- otheruser.login FILTER uri %]">
+               [%- otheruser.login FILTER url_quote %]">
                [% numeral(reporter,
                   "зарегистрирована ${reporter} ${terms.bug}",
                   "зарегистрировано ${reporter} ${terms.bug_gen}",
@@ -149,7 +149,7 @@
           <li>
             Пользователь [% otheruser.login FILTER html %] 
             <a href="buglist.cgi?field0-0-0=setters.login_name&amp;type0-0-0=equals&amp;value0-0-0=
-               [%- otheruser.login FILTER uri %]">
+               [%- otheruser.login FILTER url_quote %]">
             выполнил или запросил</a> [% flags.setter %]
             [% numeral(flags.setter,
                "согласование", "согласования", "согласований") FILTER html -%].
@@ -161,7 +161,7 @@
           <li>
             Пользователь [% otheruser.login FILTER html %] участвовал в 
             <a href="buglist.cgi?emaillongdesc1=1&amp;emailtype1=exact&amp;email1=
-               [%- otheruser.login FILTER uri %]">переписке
+               [%- otheruser.login FILTER url_quote %]">переписке
             по [% terms.bugs_abl %] [% longdescs %]
             [% numeral(longdescs, "раз", "раза", "раз") FILTER html -%].</a>.
             Удаление пользователя приведет к нарушению целостности базы
@@ -186,8 +186,7 @@
 
   [% IF assignee_or_qa || cc || component_cc || email_setting || flags.requestee ||
         namedqueries || profile_setting || quips || series || watch.watched ||
-        watch.watcher || whine_events || whine_schedules || otheruser.has_audit_entries ||
-        other_safe %]
+        watch.watcher || whine_events || whine_schedules || other_safe %]
     <div class="warningmessages">
       <p>Выполнение перечисленных ниже операций <b>безопасно</b>,
       и не приведет к нарушению целостности базы данных.</p>
@@ -197,7 +196,7 @@
           <li>
             Пользователь [% otheruser.login FILTER html %]
             <a href="buglist.cgi?emailassigned_to1=1&amp;emailqa_contact1=1&amp;emailtype1=exact&amp;email1=
-               [%- otheruser.login FILTER uri %]">является 
+               [%- otheruser.login FILTER url_quote %]">является 
             исполнителем или ответственным за приемку [%+ assignee_or_qa %] 
             [% numeral(assignee_or_qa,
                "${terms.bug_gen}", "${terms.bugs_gen}", "${terms.bugs_gen}")
@@ -210,7 +209,7 @@
           <li>
             Пользователь [% otheruser.login FILTER html %]
             <a href="buglist.cgi?emailcc1=1&amp;emailtype1=exact&amp;email1=
-               [%- otheruser.login FILTER uri %]">подписан
+               [%- otheruser.login FILTER url_quote %]">подписан
             на [% cc %] 
             [% numeral(cc,
                "${terms.bug_acc}", "${terms.bugs_acc}", "${terms.bugs_gen}")
@@ -238,7 +237,7 @@
           <li>
             У пользователя [% otheruser.login FILTER html %] 
             <a href="buglist.cgi?field0-0-0=requestees.login_name&amp;type0-0-0=equals&amp;value0-0-0=
-               [%- otheruser.login FILTER uri %]">запрошено
+               [%- otheruser.login FILTER url_quote %]">запрошено
             [% flags.requestee %]
             [% numeral(flags.requestee,
                "согласование", "согласования", "согласований") 
@@ -322,14 +321,6 @@
             но настройки оповещений сохранятся.
           </li>
         [% END %]
-        [% IF otheruser.has_audit_entries %]
-          <li>
-            Пользователь выполнял административные функции, 
-            журнал аудита которых вёлся в базе данных.
-            Если вы удалите этого пользователя, его записи журнала аудита
-            больше не удастся идентифицировать.
-          </li>
-        [% END %]        
         [% Hook.process('warn_safe') %]
       </ul>
     </div>

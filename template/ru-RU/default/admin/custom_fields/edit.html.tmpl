@@ -94,11 +94,11 @@
           <input type="text" id="reverse_desc" name="reverse_desc" size="40"
                 value="[% field.reverse_desc FILTER html %]">
           <br/>
-          Используйте эту метку для списка [% terms.bugs_gen %], который ссылается на
+          Используйте эту метку для списка [% terms.bugs %] который ссылается на
           [%+ terms.abug %] с этим полем 
           [%+ field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %].
           Например, если описанием является "Дубликат", то
-          обратным описанием будет "Дубликаты этой [% terms.bugs %]".
+          обратным описанием будет "Дубликаты этого [% terms.bug %]".
           Для отключения списка для этого поля оставьте его пустым.
         </td>
       [% ELSE %]
@@ -111,7 +111,7 @@
         <select name="visibility_field_id" id="visibility_field_id"
                 onchange="onChangeVisibilityField()">
           <option></option>
-          [% FOREACH sel_field = Bugzilla.fields({ is_select => 1 }) %]
+          [% FOREACH sel_field = Bugzilla.get_fields({ is_select => 1 }) %]
             [% NEXT IF sel_field.id == field.id %]
             <option value="[% sel_field.id FILTER html %]"
              [% ' selected="selected"' 
@@ -121,14 +121,12 @@
             </option>
           [% END %]
         </select>
-        <label for="visibility_values">
-          <strong>принимает любое из значений:</strong>
-        </label>
-        <select multiple="multiple" size="5" name="visibility_values" 
-                id="visibility_values" class="field_value">
+        <label for="visibility_value_id"><strong>принимает значение</strong></label>
+        <select name="visibility_value_id" id="visibility_value_id">
           [% FOREACH value = field.visibility_field.legal_values %]
             <option value="[% value.id FILTER html %]"
-              [% " selected" IF field.visibility_values.contains(value) %]>
+             [% ' selected="selected"' 
+                IF field.visibility_value.id == value.id %]>
               [% IF field.visibility_field.name == 'component' %]
                 [% display_value('product', value.product.name) FILTER html %]:
               [% END %]
@@ -142,7 +140,7 @@
       <tr>
         <th>&nbsp;</th>
         <td>
-          <a href="editvalues.cgi?field=[% field.name FILTER uri %]">Допустимые
+          <a href="editvalues.cgi?field=[% field.name FILTER url_quote %]">Допустимые
             значения атрибута</a>.
         </td>
 
@@ -156,7 +154,7 @@
         <td>
           <select name="value_field_id" id="value_field_id">
             <option></option>
-            [% FOREACH sel_field = Bugzilla.fields({ is_select => 1 }) %]
+            [% FOREACH sel_field = Bugzilla.get_fields({ is_select => 1 }) %]
               [% NEXT IF sel_field.id == field.id %]
               <option value="[% sel_field.id FILTER html %]"
                [% ' selected="selected"' 
