@@ -28,8 +28,8 @@
   title = title
 %]
 <p>
-[% IF changes.group_controls.now_na.size %]
-  [% FOREACH g = changes.group_controls.now_na %]
+[% IF changes._group_controls.now_na.size %]
+  [% FOREACH g = changes._group_controls.now_na %]
     Исключение [% terms.bugs_gen %] из группы '[% g.name FILTER html %]',
     более не сопоставленной продукту<p>
     [% g.bug_count FILTER html %]
@@ -41,8 +41,8 @@
   [% END %]
 [% END %]
 
-[% IF changes.group_controls.now_mandatory.size %]
-  [% FOREACH g = changes.group_controls.now_mandatory %]
+[% IF changes._group_controls.now_mandatory.size %]
+  [% FOREACH g = changes._group_controls.now_mandatory %]
     Включение [% terms.bugs_gen %] в обязательную для продукта 
     группу '[% g.name FILTER html %]'<p>
     [% g.bug_count FILTER html %]
