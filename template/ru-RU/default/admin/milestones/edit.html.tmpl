@@ -40,20 +40,16 @@
   <table border="0" cellpadding="4" cellspacing="0">
 
     <tr>
-      <th class="field_label"><label for="milestone">Название плана:</label></th>
+      <th valign="top"><label for="milestone">Название плана:</label></th>
       <td><input id="milestone" size="20" maxlength="20" name="milestone" value="
       [%- milestone.name FILTER html %]"></td>
     </tr>
     <tr>
-      <th class="field_label"><label for="sortkey">Порядок сортировки:</label></th>
+      <th align="right"><label for="sortkey">Порядок сортировки:</label></th>
       <td><input id="sortkey" size="20" maxlength="20" name="sortkey" value="
       [%- milestone.sortkey FILTER html %]"></td>
     </tr>
-    <tr>
-      <th class="field_label"><label for="isactive">Доступен для [% terms.Bugs_gen %]:</label></th>
-      <td><input id="isactive" name="isactive" type="checkbox" value="1"
-                 [% 'checked="checked"' IF milestone.isactive %]></td>
-    </tr>
+
   </table>
 
   <input type="hidden" name="milestoneold" value="[% milestone.name FILTER html %]">

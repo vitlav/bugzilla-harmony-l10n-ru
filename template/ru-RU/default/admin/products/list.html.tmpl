@@ -28,7 +28,7 @@
 
 [% IF classification %]
   [% classification_url_part = BLOCK %]&amp;classification=
-    [%- classification.name FILTER uri %]
+    [%- classification.name FILTER url_quote %]
   [%- END %]
   [% classification_title = BLOCK %] 
     в разделе '[% classification.name FILTER html %]'

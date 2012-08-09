@@ -42,7 +42,7 @@
 [% UNLESS no_add_milestone_link %]
   <a title="Создать план для продукта '[% product.name FILTER html %]'"
      href="editmilestones.cgi?action=add&amp;product=
-          [%- product.name FILTER uri %]">Создать</a> новый план. 
+          [%- product.name FILTER url_quote %]">Создать</a> новый план. 
 [% END %]
 
 [% IF milestone.name && !no_edit_milestone_link %]
@@ -50,20 +50,20 @@
   title="Изменить план '[% milestone.name FILTER html %]' продукта '
          [%- product.name FILTER html %]'"
   href="editmilestones.cgi?action=edit&amp;product=
-        [%- product.name FILTER uri %]&amp;milestone=
-        [%- milestone.name FILTER uri %]">
+        [%- product.name FILTER url_quote %]&amp;milestone=
+        [%- milestone.name FILTER url_quote %]">
         '[% milestone.name FILTER html %]'</a>.
 [% END %]
 
 [% UNLESS no_edit_other_milestones_link %]
   Изменить другие планы продукта <a 
   href="editmilestones.cgi?product=
-        [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
+        [%- product.name FILTER url_quote %]">'[% product.name FILTER html %]'</a>.
 
 [% END %]
 
   Изменить продукт <a 
   href="editproducts.cgi?action=edit&amp;product=
-        [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
+        [%- product.name FILTER url_quote %]">'[% product.name FILTER html %]'</a>.
 
 </p>
