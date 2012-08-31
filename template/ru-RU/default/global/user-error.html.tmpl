@@ -1179,7 +1179,7 @@
     [% title = "Условие отбора не найдено" %]
     [% docslinks = {'query.html' => "Поиск $terms.bugs_gen",
                     'query.html#list' => "Списки $terms.bugs_gen"} %]
-    Хранимое условие отбора <em>[% queryname FILTER html %]</em>
+    Хранимое условие отбора <em>[% name FILTER html %]</em>
     [% IF sharer_id && sharer_id != user.id %]
       не опубликовано для Вас.
     [% ELSE %]

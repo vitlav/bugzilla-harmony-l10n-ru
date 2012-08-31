@@ -117,6 +117,7 @@
       Если у вас уже есть учётная запись, но вы забыли свой пароль,
       введите в поле ниже свой адрес электронной почты, чтобы сменить пароль.<br>
       <input size="35" name="loginname">
+      <input type="hidden" id="token" name="token" value="[% issue_hash_token(['reqpw']) FILTER html %]">      
       <input type="submit" id="request" value="Сменить пароль">
     </form>
   [% END %]
