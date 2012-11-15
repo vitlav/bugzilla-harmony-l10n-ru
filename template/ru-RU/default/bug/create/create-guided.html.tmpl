@@ -84,7 +84,7 @@ function PutDescription() {
 [% ELSIF product.name == "Thunderbird" %]
   [% productstring = "product=Mozilla%20Application%20Suite&amp;product=Thunderbird" %]
 [% ELSE %]
-  [% productstring = BLOCK %]product=[% product.name FILTER url_quote %][% END %]
+  [% productstring = BLOCK %]product=[% product.name FILTER uri %][% END %]
 [% END %]
 
 <p>
@@ -207,7 +207,7 @@ function PutDescription() {
         Для правильного выбора компонента ориентируйтесь на значения, указанные
         в подобных [% terms.bugs_obj %] или ознакомьтесь с полным списком
         <a target="_blank" href="describecomponents.cgi?product=
-            [% product.name FILTER url_quote %]">описаний 
+            [% product.name FILTER uri %]">описаний 
         компонентов</a> (будет открыт в отдельном окне).
       </p>
     </td>

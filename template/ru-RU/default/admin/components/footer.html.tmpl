@@ -35,7 +35,7 @@
   компонент <a 
   title="Изменить компонент '[% comp.name FILTER html %]'"
   href="editcomponents.cgi?action=edit&amp;product=
-  [%- product.name FILTER url_quote %]&amp;component=[% comp.name FILTER url_quote %]">
+  [%- product.name FILTER uri %]&amp;component=[% comp.name FILTER uri %]">
    '[% comp.name FILTER html %]'</a> 
   или
 [% END %]
@@ -44,13 +44,13 @@
 другие компоненты продукта <a 
   title="Выберите компонент продукта '[% product.name FILTER html %]' to edit"
   href="editcomponents.cgi?product=
-  [%- product.name FILTER url_quote %]">'[% product.name FILTER html %]'</a>, 
+  [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>,
   или 
 [% END %]
 
 продукт <a 
   title="Изменить продукт '[% product.name FILTER html %]'"
   href="editproducts.cgi?action=edit&amp;product=
-  [%- product.name FILTER url_quote %]">'[% product.name FILTER html %]'</a>.
+  [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
 
 </p>

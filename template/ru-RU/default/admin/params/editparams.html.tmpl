@@ -75,12 +75,13 @@
         [% FOREACH panel = panels %]
           <tr>
             [% IF panel.current %]
+              [% Hook.process("current_panel") %]            
               <td class="selected_section">
                 <span title="[% panel.desc FILTER html %]">[% panel.title FILTER html %]</span>
               </td>
             [% ELSE %]
               <td>
-                <a href="editparams.cgi?section=[% panel.name FILTER url_quote %]"
+                <a href="editparams.cgi?section=[% panel.name FILTER uri %]"
                    title="[% panel.desc FILTER html %]">[% panel.title FILTER html %]</a>
               </td>
             [% END %]
@@ -94,10 +95,11 @@
       [% ELSE %]
 
         <div class="contribute"><strong>Обратите внимание:</strong>
-          [%+ terms.Bugzilla %] разработана добровольцами.  Лучший
-          способ отблагодарить создателей [% terms.Bugzilla %] --
+          B[% %]ugzilla разработана добровольцами.
+          Лучший способ отблагодарить создателей B[% %]ugzilla --
           <a href="http://www.bugzilla.org/contribute/">помочь проекту</a>
-          лично!  Для этого не обязательно быть программистом, 
+          лично!
+          Для этого не обязательно быть программистом, 
           пригодятся самые разные умения и навыки.
         </div>
 
@@ -113,7 +115,7 @@
           <input type="hidden" name="section" value="[% current_panel.name FILTER html %]">
           <input type="hidden" name="action" value="save">
           <input type="hidden" name="token" value="[% token FILTER html %]">
-          <input type="submit" name="action" value="Сохранить">
+          <input type="submit" id="save-params" value="Сохранить">
         </form>
       [% END %]
     </td>
