@@ -246,9 +246,8 @@
     в [% constants.bz_locations.localconfig FILTER html %].
 
   [% ELSIF error == "mismatched_bug_ids_on_obsolete" %]
-    Приложение [% attach_id FILTER html %] ([% description FILTER html %]) 
-    является частью [% terms.bug_gen %] [%+ attach_bug_id FILTER html %]. 
-    Попытка изменить его актуальность при добавлении приложения 
+    Приложение [% attach_id FILTER html %] является частью другой [% terms.bug_gen %].
+    Попытка изменить его актуальность при добавлении нового приложения 
     к [%+ terms.bug_acc %] [%+ my_bug_id FILTER html %] недопустима.
 
   [% ELSIF error == "feature_disabled" %]

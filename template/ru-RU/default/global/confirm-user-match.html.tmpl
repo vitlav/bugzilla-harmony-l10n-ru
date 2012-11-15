@@ -200,7 +200,7 @@
   [% ELSIF field_labels.$field_name %]
     [% field_labels.$field_name FILTER html %]
   [% ELSIF field_name.match("^requestee") %]
-    адресат согласования [% fields.${field_name}.flag_type.name %]
+    адресат согласования [% fields.${field_name}.flag_type.name FILTER html %]
   [% ELSE %]
     [% field_name FILTER html %]
   [% END %]
