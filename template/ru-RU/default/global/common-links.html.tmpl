@@ -37,7 +37,7 @@
                   { alert('Введите условие поиска.');
                     return false; } return true;">
     <input class="txt" type="text" id="quicksearch[% qs_suffix FILTER html %]" name="quicksearch" 
-           title="Быстрый поиск" value="[% quicksearch FILTER html %]">
+           value="[% quicksearch FILTER html %]">
     <input class="btn" type="submit" value="Искать" 
            id="find[% qs_suffix FILTER html %]">
     [%-# Work around FF bug: keep this on one line %]</form>
@@ -49,8 +49,8 @@
     [% IF Param('shutdownhtml') || Bugzilla.has_flags %]
       <span class="separator">| </span>
       [% IF user.id %]
-        <a href="request.cgi?requester=[% user.login FILTER uri %]&amp;requestee=
-                 [% user.login FILTER uri %]&amp;do_union=1&amp;group=type&amp;action=queue">Мои согласования</a>
+        <a href="request.cgi?requester=[% user.login FILTER url_quote %]&amp;requestee=
+                 [% user.login FILTER url_quote %]&amp;do_union=1&amp;group=type&amp;action=queue">Мои согласования</a>
       [% ELSE %]
         <a href="request.cgi">Согласования</a>
       [% END %]

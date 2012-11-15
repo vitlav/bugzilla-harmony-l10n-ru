@@ -42,7 +42,7 @@
     <li id="links-saved">
       <ul class="links">
         [% IF user.showmybugslink %]
-          [% filtered_username = user.login FILTER uri %]
+          [% filtered_username = user.login FILTER url_quote %]
           <li><a href="[% Param('mybugstemplate').replace('%userid%', filtered_username) %]">Мои&nbsp;[% terms.bugs %]</a></li>
           [% print_pipe = 1 %]
         [% END %]
@@ -50,7 +50,7 @@
         [% FOREACH q = user.queries %]
           [% IF q.link_in_footer %]
             <li>[% '<span class="separator">| </span>' IF print_pipe %]
-            <a href="buglist.cgi?cmdtype=runnamed&amp;namedcmd=[% q.name FILTER uri %]">[% q.name FILTER html %]</a></li>
+            <a href="buglist.cgi?cmdtype=runnamed&amp;namedcmd=[% q.name FILTER url_quote %]">[% q.name FILTER html %]</a></li>
             [% print_pipe = 1 %]
           [% END %]
         [% END %]
@@ -64,8 +64,8 @@
           <li>
             [% '<span class="separator">| </span>' IF print_pipe %]
             <a href="buglist.cgi?cmdtype=dorem&amp;remaction=run&amp;namedcmd=
-                     [% q.name FILTER uri %]&amp;sharer_id=
-                     [% q.user.id FILTER uri %]"
+                     [% q.name FILTER url_quote %]&amp;sharer_id=
+                     [% q.user.id FILTER url_quote %]"
                class="shared"
                title="Опубликован пользователем [% q.user.identity FILTER html %]"
                >[% q.name FILTER html FILTER no_break %]</a></li>

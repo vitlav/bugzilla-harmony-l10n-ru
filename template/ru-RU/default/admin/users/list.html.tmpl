@@ -71,7 +71,7 @@
 [% FOREACH thisuser = users %]
   [% IF !thisuser.realname %]
     [%# We cannot pass one class now and one class later. %]
-    [% SET classes = (thisuser.is_enabled ? "missing" : "bz_inactive missing") %]
+    [% SET classes = (thisuser.disabledtext ? "bz_inactive missing" : "missing") %]
     [% overrides.realname.login_name.${thisuser.login_name} = {
            content          => "не указано"
            override_content => 1
@@ -79,7 +79,7 @@
            override_class   => 1
        }
     %]
-  [% ELSIF !thisuser.is_enabled %]
+  [% ELSIF thisuser.disabledtext %]
     [% overrides.realname.login_name.${thisuser.login_name} = {
            class          => "bz_inactive"
            override_class => 1
@@ -87,7 +87,7 @@
     %]
   [% END %]
 
-  [% IF !thisuser.is_enabled %]
+  [% IF thisuser.disabledtext %]
     [% overrides.login_name.login_name.${thisuser.login_name} = {
            class          => "bz_inactive"
            override_class => 1

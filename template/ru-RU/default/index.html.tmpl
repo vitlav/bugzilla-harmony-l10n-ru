@@ -34,7 +34,7 @@
 [% PROCESS global/header.html.tmpl
    title = "$terms.Bugzilla: главная страница"
    header = "Главная страница" 
-   header_addl_info = "версия ${constants.BUGZILLA_VERSION} (ru: 4.2.3)"
+   header_addl_info = "версия ${constants.BUGZILLA_VERSION} (ru: 4.0.8)"
    style_urls = [ 'skins/standard/index.css' ]
 %]
 
@@ -47,6 +47,12 @@ function onLoadActions() {
     YAHOO.util.Dom.removeClass('quicksearch_plugin', 'bz_default_hidden');
   }
   document.getElementById('quicksearch_top').focus();
+}
+function addSidebar() {
+  var sidebarname=window.location.host;
+  if (!/bug/i.test(sidebarname))
+    sidebarname="[% terms.Bugzilla %] "+sidebarname;
+  window.sidebar.addPanel (sidebarname, "[% urlbase FILTER html %]sidebar.cgi", "");
 }
 var quicksearch_message = "Введите номер [% terms.bug_gen %] или текст для поиска";
 
@@ -94,23 +100,18 @@ YAHOO.util.Event.onDOMReady(onLoadActions);
       Настройка этого сообщения возможна в
       <a href="editparams.cgi?section=general#upgrade_notification_desc">настройках системы</a>.</p>
     [% ELSIF release.error == "cannot_download" %]
-      <p>Не удалось загрузить удалённый файл <a href="[% constants.REMOTE_FILE FILTER html %]">
-      [%~ constants.REMOTE_FILE FILTER html %]</a> (причина: [% release.reason FILTER html %]).<br>
-      Либо удалённый сервер временно недоступен, либо веб-сервер не имеет доступа в Интернет.
-      При использовании proxy установите
-      параметр <a href="editparams.cgi?section=advanced#proxy_url_desc">proxy_url</a>.</p>
-    [% ELSIF release.error == "no_write" %]
-      <p>Ошибка создания локального файла XML '[% constants.LOCAL_FILE FILTER html %]'
-      (причина: [% release.reason FILTER html %]).<br>
-      Убедитесь что у веб-сервера достаточно прав на создание файла в этом каталоге.
+      <p>Ошибка создания локального файла XML '[% release.xml_file FILTER html %]'.
+      Убедитесь что у веб-сервера достаточно прав на создание файла в этом каталоге,
+      а также в исправности доступа в интернет.  При использовании proxy установите параметр
+      <a href="editparams.cgi?section=advanced#proxy_url_desc">proxy_url</a>.</p>
     [% ELSIF release.error == "no_update" %]
-      <p>Ошибка обновления локального файла XML'[% constants.LOCAL_FILE FILTER html %]'.
+      <p>Ошибка обновления локального файла XML'[% release.xml_file FILTER html %]'.
       Убедитесь что у веб-сервера достаточно прав для изменения файла.</p>
     [% ELSIF release.error == "no_access" %]
-      <p>Ошибка чтения локального файла XML '[% constants.LOCAL_FILE FILTER html %]'.
+      <p>Ошибка чтения локального файла XML '[% release.xml_file FILTER html %]'.
       Проверьте права доступа к файлу.</p>
     [% ELSIF release.error == "corrupted" %]
-      <p>Недопустимый формат локального файла XML '[% constants.LOCAL_FILE FILTER html %]'.
+      <p>Недопустимый формат локального файла XML '[% release.xml_file FILTER html %]'.
       Удалите его и обновите эту страницу.</p>
     [% ELSIF release.error == "unknown_parameter" %]
       <p>Недопустимое значение параметра оповещения об обновлениях '[% Param("upgrade_notification") FILTER html %]' 
@@ -126,35 +127,27 @@ YAHOO.util.Event.onDOMReady(onLoadActions);
       <td>
         <h1 id="welcome"> Добро пожаловать в [% terms.Bugzilla %]</h1>
         <div class="intro">[% Hook.process('intro') %]</div>
-
-        <div class="bz_common_actions">
-          <ul>
-            <li>
-              <a id="enter_bug" href="enter_bug.cgi"><span>Зарегистрировать [% terms.bug_acc %]</span></a>
-            </li>
-            <li>
-              <a id="query" href="query.cgi"><span>Найти</span></a>
-            </li>
-            <li>
-              <a id="account"
-                 [% IF user.id %]
-                   href="userprefs.cgi"><span>Настройки пользователя</span></a>
-                 [% ELSIF Param('createemailregexp')
-                          && user.authorizer.user_can_create_account 
-                 %]
-                   href="createaccount.cgi"><span>Зарегистрировать нового пользователя</span></a>
-                 [% ELSE %]
-                   href="?GoAheadAndLogIn=1"><span>Войти</span></a>
-                 [% END %]
-            </li>
-          </ul>
-        </div>
+        <a id="enter_bug" class="bz_common_actions"
+           href="enter_bug.cgi"><span>Зарегистрировать [% terms.bug_acc %]</span></a>
+      
+        <a id="query" class="bz_common_actions" 
+           href="query.cgi"><span>Найти</span></a>
+      
+        <a id="account" class="bz_common_actions"
+          [% IF user.id %]
+            href="userprefs.cgi"><span>Настройки пользователя</span></a>
+          [% ELSIF Param('createemailregexp')
+                   && user.authorizer.user_can_create_account 
+          %]
+            href="createaccount.cgi"><span>Зарегистрировать нового пользователя</span></a>
+          [% ELSE %]
+            href="?GoAheadAndLogIn=1"><span>Войти</span></a>
+          [% END %]
 
         <form id="quicksearchForm" name="quicksearchForm" action="buglist.cgi"
               onsubmit="return checkQuicksearch(this);">
           <div>
             <input id="quicksearch_main" type="text" name="quicksearch"
-              title="Быстрый поиск"            
               onfocus="quicksearchHelpText(this.id, 'hide');"
               onblur="quicksearchHelpText(this.id, 'show');"
             >
