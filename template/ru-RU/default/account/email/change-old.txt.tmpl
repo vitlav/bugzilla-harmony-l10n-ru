@@ -41,7 +41,7 @@ X-Bugzilla-Type: admin
 Если Вы не запрашивали этого изменения либо хотите его аннулировать,
 выберите ссылку:
 
-[%+ urlbase %]token.cgi?t=[% token FILTER url_quote %]&a=cxlem
+[%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=cxlem
 
 Если Вы не ответите и [% newemailaddress %] подтвердит изменение, 
 новый адрес вступит в силу через [%- constants.MAX_TOKEN_AGE %] дней 

@@ -63,76 +63,10 @@
                    ${constants.FIELD_TYPE_BUG_ID}        => "Номер $terms.bug_gen",
                 } %]
 
-[%# You can use this hash to localize (translate) the values displayed
-  # for drop-down and multiple-select fields. Lines starting with "#"
-  # are comments.
-  #%]
-[% value_descs = {
-  "bug_status" => {
-    "UNCONFIRMED" => "Неподтвержденная",
-    "NEW"         => "Новая",
-    "CONFIRMED"   => "Подтвержденная",
-    "ASSIGNED"    => "Назначена",
-    "REOPENED"    => "Повторная",
-    "IN_PROGRESS" => "Решается",
-    "RESOLVED"    => "Решена",
-    "VERIFIED"    => "Принята",
-    "CLOSED"      => "Закрыта",
-  },
-
-  "resolution" => {
-    ""           => "---",
-    "FIXED"      => "Исправлена",
-    "INVALID"    => "Аннулирована",
-    "WONTFIX"    => "Отказано",
-    "DUPLICATE"  => "Дублирующая",
-    "WORKSFORME" => "Невоспроизводимая",
-    "MOVED"      => "Перемещена",
-    ""           => "---",
-  },
-
-  "bug_severity" => {
-    "blocker"     => "Чрезвычайная",
-    "critical"    => "Критическая",
-    "major"       => "Серьезная",
-    "normal"      => "Существенная",
-    "minor"       => "Незначительная",
-    "trivial"     => "Тривиальная",
-    "enhancement" => "Пожелание",
-  },
-
-  "priority" => {
-    "Highest"    => "Наивысший",
-    "High"       => "Высокий",
-    "Normal"     => "Обычный",  
-    "Low"        => "Низкий", 
-    "Lowest"     => "Наинизший",   
-  },  
-
-  "op_sys" => {
-    "All"   => "Любая",
-    "Other" => "Другая",
-  },
-
-  "rep_platform" => {
-    "All"   => "Любая",
-    "Other" => "Другая",
-  },
-} %]
-
-[%# We use "FILTER none" here because only the caller can know how to
-  # filter the result appropriately. 
-  #%]
-[% MACRO display_value(field_name, value_name) BLOCK %][% FILTER trim %]
-  [% IF value_descs.${field_name}.${value_name}.defined %]
-    [% value_descs.${field_name}.${value_name} FILTER none %]
-  [% ELSE %]
-    [% value_name FILTER none %]
-  [% END %]
-[% END %][% END %]
-
 [% IF in_template_var %]
-  [% vars.terms = terms %]
+  [% PROCESS "global/value-descs.none.tmpl" %]
+  [% SET vars.value_descs = value_descs %]
+  [% SET vars.terms = terms %]
 
   [%# field_descs is loaded as a global template variable and cached
     # across all templates--see VARIABLES in Bugzilla/Template.pm.
@@ -150,7 +84,6 @@
      "attachments.ispatch"     => "Приложение является патчем",
      "attachments.isobsolete"  => "Приложение неактуально",
      "attachments.isprivate"   => "Приложение конфиденциально",
-     "attachments.isurl"       => "Приложение в виде ссылки",
      "attachments.submitter"   => "Создатель приложения",
      "blocked"                 => "Блокирует",
      "bug_file_loc"            => "URL",
@@ -177,6 +110,7 @@
      "flagtypes.name"          => "Согласования",
      "keywords"                => "Ключевые слова",
      "longdesc"                => "Комментарий",
+     "longdescs.count"         => "Число комментариев",     
      "longdescs.isprivate"     => "Комментарий конфиденциален",
      "newcc"                   => "Подписчики",
      "op_sys"                  => "ОС",
@@ -200,7 +134,9 @@
      "setting"                 => "Настройка",
      "settings"                => "Настройки",
      "short_desc"              => "Аннотация",
+     "short_short_desc"        => "Аннотация",     
      "status_whiteboard"       => "Заметки",
+     "tag.name"                => "Условия отбора",     
      "target_milestone"        => "Запланировано",
      "version"                 => "Версия",
      "work_time"               => "Отработано времени",
