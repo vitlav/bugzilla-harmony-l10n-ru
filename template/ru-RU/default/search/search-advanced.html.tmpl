@@ -33,13 +33,7 @@
 
 
 [% js_data = BLOCK %]
-var queryform = "queryform";
-function remove_token() {
-  if (queryform.token) {
-    var asDefault = document.getElementById('remasdefault');
-    queryform.token.disabled = !asDefault.checked;
-  }
-}
+var queryform = "queryform"
 [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -61,8 +55,7 @@ function remove_token() {
 
 <p id="search_help">Для получения справки по нужному полю наведите на имя этого поля курсор мыши.</p>
 
-<form method="post" action="buglist.cgi" name="queryform" id="queryform"
-      onsubmit="remove_token()">
+<form method="post" action="buglist.cgi" name="queryform" id="queryform">
 
 [% PROCESS search/form.html.tmpl %]
 

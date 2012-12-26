@@ -39,7 +39,15 @@
 [% DEFAULT title = "Внутренняя ошибка" %]
 
 [% error_message = BLOCK %]
-  [% IF error == "auth_invalid_email" %]
+[% IF error == "attachment_local_storage_disabled" %]
+    [% title = "Сохранение на диск запрещено" %]
+    Сохранение приложений на диск запрещено. Эта функция отключена.
+
+  [% ELSIF error == "attachment_url_disabled" %]
+    [% title = "Использование адресов URL" %]
+    Указание URL приложения запрещено. Эта функция отключена.
+
+  [% ELSIF error == "auth_invalid_email" %]
     [% title = "Недопустимый адрес электронной почты" %]
     Адрес электронной почты (<b>[% addr FILTER html %]</b>),
     указанный при создании или изменении учетной записи,
@@ -91,12 +99,7 @@
   
   [% ELSIF error == "chart_file_open_fail" %]
     Ошибка открытия файла данных диаграммы <tt>[% filename FILTER html %]</tt>.
- 
-  [% ELSIF error == "column_alter_nonexistent_fk" %]
-    Вы попытались изменить чужой ключ для 
-    [%+ table FILTER html %].[% column FILTER html %], но в этом
-    столбце нет чужого ключа.
-
+  
   [% ELSIF error == "column_not_null_without_default" %]
     Ошибка добавления поля [% name FILTER html %]:
     Невозможно добавить в таблицу поле NOT NULL без значения по умолчанию,
@@ -188,6 +191,10 @@
     '[% field.description FILTER html %]' ([% field.name FILTER html %])
     не является настраиваемым атрибутом.
 
+  [% ELSIF error == "field_type_mismatch" %]
+    Атрибут <code>[% field FILTER html %]</code>
+    не соответствует типу <code>[% type FILTER html %]</code>.
+
   [% ELSIF error == "field_type_not_specified" %]
     [% title = "Не указан тип атрибута" %]
     Указание типа при создании атрибута обязательно.
@@ -231,12 +238,8 @@
 
   [% ELSIF error == "invalid_series_id" %]
     [% title = "Недопустимая серия" %]
-    Недопустимый код серии [% series_id FILTER html %]. Возможно,
+    Недопустимый код серии [% series_id FILTER html %].  Возможно,
     серия данных удалена.
-
-  [% ELSIF error == "invalid_timestamp" %]
-    Введённый штамп времени <code>[% timestamp FILTER html %]</code> не удалось
-    преобразовать в действительную дату и время.
 
   [% ELSIF error == "invalid_webservergroup" %]
     Группа [% group FILTER html %] не существует. Проверьте значение параметра $webservergroup
@@ -271,6 +274,9 @@
     Вид согласования [% type FILTER html %] запрещен, согласования этого вида
     не выполняются.
 
+  [% ELSIF error == "flag_type_nonexistent" %]
+    Код вида согласования <em>[% id FILTER html %]</em> не существует.
+
   [% ELSIF error == "flag_type_target_type_invalid" %]
     Недопустимый тип объекта <em>[% variables.target_type FILTER html %]</em>.
     Допустимыми типами являются <em>[% terms.bug %]</em> или <em>приложение</em>.
@@ -301,8 +307,7 @@
   [% ELSIF error == "jobqueue_no_job_mapping" %]
     Не выполнена настройка <code>Bugzilla::JobQueue</code> для задания
     "[% job FILTER html %]".  Необходимо добавить этот тип задания
-    в константу <code>JOB_MAP</code> модуля <code>Bugzilla::JobQueue</code>,
-    возможно путём использования хука 'job_map'.
+    в константу <code>JOB_MAP</code> модуля <code>Bugzilla::JobQueue</code>.
 
   [% ELSIF error == "ldap_bind_failed" %]
     Ошибка обращения к серверу LDAP: 
@@ -410,14 +415,6 @@
     [%+ ELSIF fld == "z" %]нескольких диаграмм или страниц
     [%+ ELSE %]оси[% END %].
 
-  [% ELSIF error == "search_cp_without_op" %]
-    Параметр поиска f[% id FILTER html %] является "CP", но перед ним
-    нет подходящего "OP".
-
-  [% ELSIF error == "search_invalid_joiner" %]
-    '[% joiner FILTER html %]' не является корректным оператором объединения
-    для поиска.
-
   [% ELSIF error == "setting_info_invalid" %]
     При создании новой настройки требуется указать название, список значений
     с ключами сортировки и значение по умолчанию.
@@ -463,12 +460,13 @@
   [% ELSIF error == "not_in_transaction" %]
     Попытка завершения неначатой транзакции.
 
+  [% ELSIF error == "comma_operator_deprecated" %]
+    [% title = "Внутренняя ошибка генератора запросов SQL" %]
+    Внутренняя ошибка в коде генератора запросов SQL,
+    создание запроса с неявным JOIN.
+
   [% ELSIF error == "invalid_post_bug_submit_action" %]
     Недопустимый параметр для post_bug_submit_action
-    
-  [% ELSIF error == "search_field_operator_unsupported" %]
-    [% terms.Bugzilla %] не поддерживает тип поиска
-    "[% operator FILTER html %]".
 
   [% ELSE %]
     [%# Try to find hooked error messages %]
@@ -524,8 +522,10 @@
 
 <table cellpadding="20">
   <tr>
-    <td id="error_msg" class="throw_error">
-      [% error_message FILTER none %]
+    <td bgcolor="#ff0000">
+      <font size="+2">
+        [% error_message FILTER none %]
+      </font>
     </td>
   </tr>
 </table>

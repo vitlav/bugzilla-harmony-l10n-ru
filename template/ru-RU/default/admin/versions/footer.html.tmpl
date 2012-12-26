@@ -40,7 +40,7 @@
 [% UNLESS no_add_version_link %]
   <a title="Создать версию продукта '[% product.name FILTER html %]'"
      href="editversions.cgi?action=add&amp;product=
-          [%- product.name FILTER uri %]">Создать</a> новую версию. 
+          [%- product.name FILTER url_quote %]">Создать</a> новую версию. 
 [% END %]
 
 [% IF version.name && !no_edit_version_link %]
@@ -48,20 +48,20 @@
   title="Edit Version '[% version.name FILTER html %]' продукта '
          [%- product.name FILTER html %]'"
   href="editversions.cgi?action=edit&amp;product=
-        [%- product.name FILTER uri %]&amp;version=
-        [%- version.name FILTER uri %]">
+        [%- product.name FILTER url_quote %]&amp;version=
+        [%- version.name FILTER url_quote %]">
         '[% version.name FILTER html %]'</a>.
 [% END %]
 
 [% UNLESS no_edit_other_versions_link %]
   Изменить другие версии продукта <a 
   href="editversions.cgi?product=
-        [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
+        [%- product.name FILTER url_quote %]">'[% product.name FILTER html %]'</a>.
 
 [% END %]
 
   Изменить продукт <a 
   href="editproducts.cgi?action=edit&amp;product=
-        [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
+        [%- product.name FILTER url_quote %]">'[% product.name FILTER html %]'</a>.
 
 </p>

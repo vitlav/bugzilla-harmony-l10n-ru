@@ -25,7 +25,6 @@
 
 [% PROCESS global/header.html.tmpl 
   title = "Простой поиск"
-  style_urls = [ "skins/standard/search_form.css" ]  
 %]
 
 [% WRAPPER search/tabs.html.tmpl %]
@@ -46,11 +45,11 @@
 <input type="hidden" name="query_format" value="specific">
 <input type="hidden" name="order" value="relevance desc">
 
-<table summary="Поля поиска" class="bz_simple_search_form">
+<table>
   <tr>
-    <th>
-      <label for="bug_status">[% field_descs.bug_status FILTER html %]:</label>
-    </th>
+    <td align="right" valign="baseline">
+      <b><label for="bug_status">Состояние:</label></b>
+    </td>
     <td>
       <select name="bug_status" id="bug_status">
         [% statuses = [ { name = 'open', label = "Открытые" },
@@ -66,9 +65,9 @@
     </td>
   </tr>
   <tr>
-    <th>
-      <label for="product">[% field_descs.product FILTER html %]:</label>
-    </th>
+    <td align="right" valign="baseline">
+      <b><label for="product">Продукт:</label></b>
+    </td>
     <td>
       <select name="product" id="product">
         <option value="">Все</option>
@@ -78,7 +77,7 @@
             [% FOREACH p = user.get_selectable_products(c.id) %]
               [% IF p.components.size %]
                 <option value="[% p.name FILTER html %]"
-                  [% " selected" IF default.product.contains(p.name) %]>
+                  [% " selected" IF lsearch(default.product, p.name) != -1 %]>
                   [% p.name FILTER html %]
                 </option>
               [% END %]
@@ -88,7 +87,7 @@
         [% ELSE %]
           [% FOREACH p = product %]
             <option value="[% p.name FILTER html %]"
-              [% " selected" IF default.product.contains(p.name) %]>
+              [% " selected" IF lsearch(default.product, p.name) != -1 %]>
               [% p.name FILTER html %]
             </option>
           [% END %]
@@ -97,9 +96,9 @@
     </td>
   </tr>
   <tr>
-    <th>
-      <label for="content">Слова:</label>
-    </th>
+    <td align="right" valign="baseline">
+      <b><label for="content">Слова:</label></b>
+    </td>
     <td>
       <input name="content" size="40" id="content"
              value="[% default.content.0 FILTER html %]">
@@ -113,7 +112,7 @@
     <td></td>
     <td>
     
-      [% IF Param('search_allow_no_criteria') %]
+      [% IF Param('specific_search_allow_empty_words') %]
         <input type="submit" id="search" value="Найти">
       [% ELSE %]
         <input type="submit" id="search" value="Найти"
