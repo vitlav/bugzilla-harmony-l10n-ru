@@ -78,8 +78,7 @@
         <a href="editcomponents.cgi">компоненты</a>, <a href="editversions.cgi">версии</a>
         и <a href="editmilestones.cgi">планы</a>.</dd>
 
-        [% class = (user.in_group('editcomponents')
-                   || user.get_products_by_permission('editcomponents').size) ? "" : "forbidden" %]
+        [% class = user.in_group('editcomponents') ? "" : "forbidden" %]
         <dt id="flags" class="[% class %]"><a href="editflagtypes.cgi">Согласования</a></dt>
         <dd class="[% class %]">Согласование — специальный атрибут [% terms.bugs_gen %]
         и/или приложений, который может принимать четыре состояния: запрошено, одобрено, отклонено и не определено.

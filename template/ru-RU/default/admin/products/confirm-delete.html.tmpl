@@ -60,7 +60,7 @@
   <tr>
     <td valign="top">Продукт:</td>
     <td valign="top">
-      <a href="editproducts.cgi?product=[% product.name FILTER uri %]">
+      <a href="editproducts.cgi?product=[% product.name FILTER url_quote %]">
         [% product.name FILTER html %]
       </a>
     </td>
@@ -106,7 +106,7 @@
   <tr>
     <td>
       [% IF product.components.size > 0 %]
-        <a href="editcomponents.cgi?product=[% product.name FILTER uri %]"
+        <a href="editcomponents.cgi?product=[% product.name FILTER url_quote %]
            title="Компоненты продукта '[% product.name FILTER html %]'">
           Компоненты:
         </a>
@@ -140,7 +140,7 @@
   <tr>
     <td>
       [% IF product.versions.size > 0 %]
-        <a href="editversions.cgi?product=[%- product.name FILTER uri %]">
+        <a href="editversions.cgi?product=[%- product.name FILTER url_quote %]">
           Версии:
         </a>
       [% ELSE %]
@@ -163,7 +163,7 @@
     <tr>
       <td valign="top">
         [% IF product.milestones.size > 0 %]
-          <a href="editmilestones.cgi?product=[%- product.name FILTER uri %]">
+          <a href="editmilestones.cgi?product=[%- product.name FILTER url_quote %]">
             Планы:
           </a>
         [% ELSE %]
@@ -186,7 +186,7 @@
     <td>[% terms.Bugs %]:</td>
     <td>
       [% IF product.bug_count %]
-        <a href="buglist.cgi?product=[% product.name FILTER uri %]"
+        <a href="buglist.cgi?product=[% product.name FILTER url_quote %]"
            title="Список [% terms.bugs_gen %] продукта '[% product.name FILTER html %]'">
           [% product.bug_count FILTER html %]
         </a>

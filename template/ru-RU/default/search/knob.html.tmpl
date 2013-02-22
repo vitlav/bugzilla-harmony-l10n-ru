@@ -42,9 +42,6 @@
    "Last Changed" => "Последнее изменение" } %]
 
 <input type="hidden" name="cmdtype" value="doit">
-[% IF user.id %]
-  <input type="hidden" name="token" value="[% issue_hash_token(['searchknob']) FILTER html %]">
-[% END %]
 
 <p>
   <label for="order">Порядок сортировки результатов</label>:
@@ -61,7 +58,7 @@
   <input type="submit" id="[% button_name FILTER html %]"
          value="[% button_name FILTER html %]">
   [% IF known_name %]
-    [%# We store known_name in case the user adds a boolean chart. %]
+    [%# We store known_name in case the user add a boolean chart. %]
     <input type="hidden" name="known_name" value="[% known_name FILTER html %]">
 
     [%# The name of the existing query will be passed to buglist.cgi. %]
@@ -73,21 +70,18 @@
   [% END %]
 </p>
 
-[% IF user.id %]
-  <p>
-    &nbsp;&nbsp;&nbsp;
-    <input type="checkbox" id="remasdefault"
-           name="remtype" value="asdefault">
-    <label for="remasdefault">
-      и сохранить как стандартное условие отбора
-    </label>
-  </p>
-[% END %]
+<p>
+  &nbsp;&nbsp;&nbsp;
+  <input type="checkbox" id="remasdefault"
+         name="remtype" value="asdefault">
+  <label for="remasdefault">
+    и сохранить как стандартное условие отбора
+  </label>
+</p>
         
 [% IF userdefaultquery %]
   <p>
-    <a href="query.cgi?nukedefaultquery=1&amp;token=
-       [%- issue_hash_token(['nukedefaultquery']) FILTER uri %]">
+    <a href="query.cgi?nukedefaultquery=1">
       Сбросить условие отбора в исходное значение</a>.
   </p>
 [% END %]

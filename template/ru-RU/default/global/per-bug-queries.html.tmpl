@@ -53,6 +53,12 @@
       //-->
     </script>
 
+    [%# Get existing lists of bugs for this user %]
+    [% lists_of_bugs = [] %]
+    [% FOREACH q = user.queries %]
+      [% NEXT UNLESS q.type == constants.LIST_OF_BUGS %]
+      [% lists_of_bugs.push(q.name) %]
+    [% END %]
     <div class="label"></div>
     <ul class="links"><li class="form">
       <form id="list_of_bugs" action="buglist.cgi" method="get">
@@ -62,7 +68,7 @@
         <input type="hidden" name="token" value="[% issue_hash_token(['savedsearch']) FILTER html %]">        
         <select id="lob_action" name="action" onchange="update_text();">
           <option value="add">Добавить</option>
-          [% IF user.tags.size %]
+          [% IF lists_of_bugs.size %]
             <option value="remove">Удалить</option>
           [% END %]
         </select>
@@ -73,15 +79,15 @@
           именованный список
         [% END %]
 
-        [% IF user.tags.size %]
+        [% IF lists_of_bugs.size %]
           <select id="lob_oldqueryname" name="oldqueryname">
-            [% FOREACH tag = user.tags.keys %]
-              <option value="[% tag FILTER html %]">[% tag FILTER html %]</option>
+            [% FOREACH query = lists_of_bugs %]
+              <option value="[% query FILTER html %]">[% query FILTER html %]</option>
             [% END %]
           </select>
         [% END %]
         <span id="lob_new_query_text">
-          [% " или создать новый список" IF user.tags.size %]
+          [% " или создать новый список" IF lists_of_bugs.size %]
           <input class="txt" type="text" id="lob_newqueryname"
                  size="20" maxlength="64" name="newqueryname"
                  onkeyup="manage_old_lists();">

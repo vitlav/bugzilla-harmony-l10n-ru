@@ -59,10 +59,6 @@
       графики, гистограммы и круговые диаграммы.
     </li>
   [% END %]
-  <li id="report_duplicates">
-    <strong><a href="duplicates.cgi">Дубли</a></strong> -
-    список наиболее часто регистрируемых [% terms.bugs_gen %].
-  </li>  
   [% Hook.process('current_state') %]
 </ul>
 
@@ -80,7 +76,7 @@
     [% IF feature_enabled('new_charts') AND user.in_group(Param("chartgroup")) %]
       <li id="new_charts">
         <strong><a href="chart.cgi">Новый способ</a></strong> - 
-        результат любого условия отбора во времени. Гораздо более 
+        результат любого условия отбора во времени.  Гораздо более 
         мощный инструмент.
       </li>
     [% END %]

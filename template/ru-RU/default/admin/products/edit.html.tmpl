@@ -47,7 +47,7 @@
 
     <tr>
       <th align="right" valign="top">
-        <a href="editcomponents.cgi?product=[% product.name FILTER uri %]">
+        <a href="editcomponents.cgi?product=[% product.name FILTER url_quote %]">
         Изменить компоненты:
         </a>
       </th>
@@ -69,7 +69,7 @@
     </tr>
     <tr>
       <th align="right" valign="top">
-        <a href="editversions.cgi?product=[% product.name FILTER uri %]">Изменить
+        <a href="editversions.cgi?product=[% product.name FILTER url_quote %]">Изменить
 версии:</a>
       </th>
       <td>
@@ -86,7 +86,7 @@
     [% IF Param('usetargetmilestone') %]
       <tr>
         <th align="right" valign="top">
-          <a href="editmilestones.cgi?product=[% product.name FILTER uri %]">
+          <a href="editmilestones.cgi?product=[% product.name FILTER url_quote %]">
           Изменить планы:</a>
         </th>
         <td>
@@ -104,7 +104,7 @@
     <tr>
       <th align="right" valign="top">
         <a href="editproducts.cgi?action=editgroupcontrols&product=
-          [%- product.name FILTER uri %]">
+          [%- product.name FILTER url_quote %]">
           Права доступа по группам:
         </a>
       </th>
@@ -132,7 +132,7 @@
     </tr>
     <tr>
       <th align="right">[% terms.Bugs_gen %]:</th>
-      <td><a href="buglist.cgi?product=[% product.name FILTER uri %]">
+      <td><a href="buglist.cgi?product=[% product.name FILTER url_quote %]">
             [% product.bug_count FILTER html %]</a></td>
     </tr>
   </table>
@@ -141,7 +141,7 @@
         value="[% product.name FILTER html %]">
   <input type="hidden" name="action" value="update">
   <input type="hidden" name="token" value="[% token FILTER html %]">
-  <input type="submit" id="update-product" value="Сохранить изменения">
+  <input type="submit" name="submit" value="Сохранить изменения">
 </form>
   
 [% PROCESS "admin/products/footer.html.tmpl"
