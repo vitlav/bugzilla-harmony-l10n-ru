@@ -29,7 +29,6 @@
   #%]
 
 [% PROCESS global/variables.none.tmpl %]
-[% PROCESS "admin/params/choice-descs.none.tmpl" %]
 
 [% PROCESS global/header.html.tmpl
            title = "Копилка перлов $terms.Bugzilla"
@@ -40,7 +39,7 @@
   <p>
     <font color="red">
       Ваша мысль '<tt>[% added_quip FILTER html %]</tt>' была добавлена.
-      [% IF Param("quip_list_entry_control") == "moderated" AND !user.in_group('admin') %]
+      [% IF Param("quip_list_entry_control") == "moderated" AND !user.in_group('bz_quip_moderators') %]
         Она будет использована после подтверждения.
       [% END %]
     </font>
@@ -61,7 +60,7 @@
 
 
 <p>
-  [% terms.Bugzilla %] выбирает случайную цитату из копилки в каждый
+  [% terms.Bugzilla %] выбирает случайную цитату из копилки для заголовка каждого
   список [% terms.bugs_gen %].
 </p>
 
@@ -70,7 +69,7 @@
     Вы можете добавлять свои свои изречения. Напишите что-нибудь мудрое, 
     остроумное или просто смешное (пожалуйста, не пишите грубостей и непристойностей) 
     и нажмите педаль.
-    [% IF Param("quip_list_entry_control") == "moderated" AND !user.in_group('admin') %]
+    [% IF Param("quip_list_entry_control") == "moderated" AND !user.in_group('bz_quip_moderators') %]
       Ваша цитата будет добавлена в копилку после подтверждения.
     [% END %]
   </p>
@@ -90,7 +89,7 @@
 [% END %]
 
 [% IF show_quips %]
-  [% IF !user.in_group('admin') %]
+  [% IF !user.in_group('bz_quip_moderators') %]
     <h2>
       Что сейчас в копилке:
     </h2>
@@ -105,7 +104,7 @@
     <p>
       <strong>Примечание:</strong> Только разрешенные цитаты будут показаны.
       Если в настройках системы параметр 'quip_list_entry_control' установлен 
-      в <q>[% get_choice("open") FILTER html %]</q>, введённые цитаты будут автоматически разрешены.
+      в <q>open</q>, введённые цитаты будут автоматически разрешены.
     </p>
     <form name="editform" method="post" action="quips.cgi">
       <input type="hidden" name="action" value="разрешить">
@@ -127,8 +126,8 @@
               [% "Неизвестен" IF NOT users.$userid %]
             </td>
             <td>
-              <a href="quips.cgi?action=delete&amp;quipid=[% quipid FILTER url_quote %]&amp;token=
-                 [%- issue_hash_token(['quips', quipid]) FILTER url_quote %]">
+              <a href="quips.cgi?action=delete&amp;quipid=[% quipid FILTER uri %]&amp;token=
+                 [%- issue_hash_token(['quips', quipid]) FILTER uri %]">
                 Удалить
               </a>
             </td>
@@ -167,7 +166,7 @@
   <p>
     Любители мудростей в большом количестве могут
     <a href="quips.cgi?action=show">посмотреть
-    [% IF user.in_group('admin') %]
+    [% IF user.in_group('bz_quip_moderators') %]
       и изменить
     [% END %]
     весь список цитат</a>.

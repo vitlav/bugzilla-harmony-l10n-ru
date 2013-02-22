@@ -73,7 +73,8 @@
   [% IF headers %]
     <a href="[% PROCESS viewurl id=attachid %]">Просмотр</a>
     | <a href="[% PROCESS editurl id=attachid %]">Свойства</a>
-    | <a href="[% PROCESS diffurl id=attachid %]&amp;context=[% context FILTER url_quote %]&amp;collapsed=[% collapsed FILTER url_quote %]&amp;headers=[% headers FILTER url_quote %]&amp;format=raw">Raw&nbsp;Unified</a>
+    | <a href="[% PROCESS diffurl id=attachid %]&amp;context=[% context FILTER uri %]&amp;collapsed=[% collapsed FILTER uri %]&amp;headers=[% headers FILTER uri %]&amp;format=raw">Raw&nbsp;Unified</a>
+    | Вернуться к [% "$terms.bug_dat $bugid" FILTER bug_link(bugid) FILTER none %]
         [%# FIXME-ru: переводить ли Raw и Unified? %]
   [% END %]
   [% IF other_patches.size > 0 %]
@@ -119,12 +120,12 @@
   [% IF context == "patch" %]
     (<strong>Патч</strong> / 
   [% ELSE %]
-    (<a href="[% PROCESS diffurl id=attachid %]&amp;headers=[% headers FILTER url_quote %]">Патч</a> / 
+    (<a href="[% PROCESS diffurl id=attachid %]&amp;headers=[% headers FILTER uri %]">Патч</a> / 
   [% END %]
   [% IF context == "file" %]
     <strong>Файл</strong> /
   [% ELSE %]
-    <a href="[% PROCESS diffurl id=attachid %]&amp;headers=[% headers FILTER url_quote %]&amp;context=file">Файл</a> / 
+    <a href="[% PROCESS diffurl id=attachid %]&amp;headers=[% headers FILTER uri %]&amp;context=file">Файл</a> / 
   [% END %]
 
   [% IF context == "patch" || context == "file" %]

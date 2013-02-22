@@ -23,15 +23,16 @@
   #%]
 
 <tr>
-  <td valign="top">Компонент:</td>
-  <td><input size="64" maxlength="64" name="component"
+  <th class="field_label"><label for="component">Компонент:</label></th>
+  <td><input size="64" maxlength="64" name="component" id="component"
              value="[%- comp.name FILTER html %]"></td>
 </tr>
 <tr>
-  <td valign="top">Описание:</td>
+  <th class="field_label"><label for="[% desc_name FILTER html %]">Описание:</label></th>
   <td>
     [% INCLUDE global/textarea.html.tmpl
       name           = 'description'
+      id             = 'description'      
       minrows        = 4
       cols           = 64
       wrap           = 'virtual'
@@ -40,7 +41,7 @@
   </td>
 </tr>
 <tr>
-  <td valign="top"><label for="initialowner">Ответственный исполнитель:</label></td>
+  <th class="field_label"><label for="initialowner">Ответственный исполнитель:</label></th>
   <td>
     [% INCLUDE global/userselect.html.tmpl
        name => "initialowner"
@@ -52,7 +53,7 @@
 </tr>
 [% IF Param('useqacontact') %]
   <tr>
-    <td valign="top"><label for="initialqacontact">Ответственный за приемку:</label></td>
+    <th class="field_label"><label for="initialqacontact">Ответственный за приемку:</label></th>
     <td>
       [% INCLUDE global/userselect.html.tmpl
          name => "initialqacontact"
@@ -65,9 +66,7 @@
   </tr>
 [% END %]
 <tr>
-  <td valign="top">
-    <label for="initialcc">Подписать пользователей:</label>
-  </td>
+<th class="field_label"><label for="initialcc">Подписать пользователей:</label></th>
   <td>
     [% INCLUDE global/userselect.html.tmpl
        name     => "initialcc"
