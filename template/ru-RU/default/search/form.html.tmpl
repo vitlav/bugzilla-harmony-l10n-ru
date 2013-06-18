@@ -157,9 +157,9 @@ TUI_hide_default('information_query');
   </div>
 
 [%# *** Classification Product Component *** %]
-
-        [% Hook.process('before_selects_top') %]
-        [% IF Param('useclassification') %]
+  
+[% Hook.process('before_selects_top') %]
+[% IF Param('useclassification') %]
       [% fake_classfication = { name => bug_fields.classification.name,
                                 type => constants.FIELD_TYPE_SINGLE_SELECT } %]
       [% INCLUDE "search/field.html.tmpl" 
@@ -167,8 +167,8 @@ TUI_hide_default('information_query');
             accesskey => "c"
             onchange => "doOnSelectProduct(1);" 
             value => default.classification
-      %] 
-        [% END %]
+      %]          
+[% END %]
 
 [% INCLUDE "search/field.html.tmpl" 
       field => bug_fields.product
@@ -191,8 +191,8 @@ TUI_hide_default('information_query');
       accesskey => "r" 
       value => default.resolution
 %]
-        
-        [% Hook.process('after_selects_top') %]
+
+[% Hook.process('after_selects_top') %]
 
 <div id="detailed_information" class="bz_section_title">
   <div id="information_query_controller" class="arrow">&#9660;</div>
@@ -217,7 +217,7 @@ TUI_hide_default('information_query');
     { field => bug_fields.bug_file_loc, accesskey => 'u' },
     { field => bug_fields.status_whiteboard, accesskey => 'w' },
     { field => bug_fields.keywords, accesskey => 'k', 
-      qtypes => ['allwords', 'anywords', 'nowords', 'regexp', 'notregexp'] } 
+      qtypes => ['allwords', 'anywords', 'nowords', 'regexp', 'notregexp'] }
   ] %]
   [% Hook.process('before_freetext_fields') %]
   
@@ -344,12 +344,12 @@ TUI_hide_default('information_query');
           [% " selected" IF default.emailtype.$n == qv.name %]>[% qv.description %]</option>
       [% END %]
       </select>
-      [% IF feature_enabled('jsonrpc') %]
+      [% IF feature_enabled('jsonrpc') && Param('ajax_user_autocompletion') %]
         <div id="email[% n %]_autocomplete">
   [% END %]
       <input name="email[% n %]" class="email" id="email[% n %]" 
              value="[% default.email.$n FILTER html %]">
-      [% IF feature_enabled('jsonrpc') %]
+      [% IF feature_enabled('jsonrpc') && Param('ajax_user_autocompletion') %]
         <div id="email[% n %]_autocomplete_container"></div>
         </div>
         <script type="text/javascript">
