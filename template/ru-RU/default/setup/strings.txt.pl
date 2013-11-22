@@ -1,22 +1,9 @@
-# The contents of this file are subject to the Mozilla Public
-# License Version 1.1 (the "License"); you may not use this file
-# except in compliance with the License. You may obtain a copy of
-# the License at http://www.mozilla.org/MPL/
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #
-# Software distributed under the License is distributed on an "AS
-# IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
-# implied. See the License for the specific language governing
-# rights and limitations under the License.
-#
-# The Initial Developer of the Original Code is Everything Solved.
-# Portions created by Everything Solved are Copyright (C) 2007
-# Everything Solved. All Rights Reserved.
-#
-# The Original Code is the Bugzilla Bug Tracking System.
-#
-# Contributor(s): Max Kanat-Alexander <mkanat@bugzilla.org>
-#
-# Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+# This Source Code Form is "Incompatible With Secondary Licenses", as
+# defined by the Mozilla Public License, v. 2.0.
 
 # This file contains a single hash named %strings, which is used by the
 # installation code to display strings before Template-Toolkit can safely
@@ -108,9 +95,11 @@ END
     feature_moving            => 'Перемещение ошибок между экземплярами Bugzilla',
     feature_patch_viewer      => 'Просмотр патчей',
     feature_smtp_auth         => 'Аутентификация SMTP',
+    feature_smtp_ssl          => 'Поддержка SSL для SMTP',
     feature_updates           => 'Автоматическое уведомление о новых версиях',
     feature_xmlrpc            => 'Интерфейс XML-RPC',
-    feature_detect_charset    => 'Automatic charset detection for text attachments',    
+    feature_detect_charset    => 'Автоматическое определение кодировки текстовых приложений',
+    feature_typesniffer       => 'Автоопределение типа MIME приложений',
 
     file_remove => 'Удаление ##name##...',
     file_rename => 'Переименование ##from## в ##to##...',
@@ -419,7 +408,7 @@ END
     webdot_bad_htaccess => <<END,
 WARNING: Dependency graph images are not accessible.
 Delete ##dir##/.htaccess and re-run checksetup.pl.
-END    
+END
 );
 
 1;
