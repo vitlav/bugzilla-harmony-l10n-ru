@@ -1,9 +1,18 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Max Kanat-Alexander <mkanat@bugzilla.org>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [%# INTERFACE:
@@ -27,7 +36,7 @@
 [% UNLESS no_add_link %]
   <a title="Создать значение атрибута '[% field_descs.${field.description} FILTER html %]'."
      href="editvalues.cgi?action=add&amp;field=
-          [%- field.name FILTER uri %]">Создать</a> новое значение.
+          [%- field.name FILTER url_quote %]">Создать</a> новое значение.
 [% END %]
 
 [% IF value.defined && !no_edit_link %]
@@ -35,15 +44,15 @@
   title="Изменить значение '[% value.name FILTER html %]' атрибута '
          [%- field_descs.${field.name} FILTER html %]'"
   href="editvalues.cgi?action=edit&amp;field=
-        [%- field.name FILTER uri %]&amp;value=
-        [%- value.name FILTER uri %]">
+        [%- field.name FILTER url_quote %]&amp;value=
+        [%- value.name FILTER url_quote %]">
         '[% value.name FILTER html %]'</a>.
 [% END %]
 
 [% UNLESS no_edit_other_link %]
   Изменить другие значения атрибута <a 
   href="editvalues.cgi?field=
-        [%- field.name FILTER uri %]">'[% field_descs.${field.name} FILTER html %]'</a>.
+        [%- field.name FILTER url_quote %]">'[% field_descs.${field.name} FILTER html %]'</a>.
 
 [% END %]
 

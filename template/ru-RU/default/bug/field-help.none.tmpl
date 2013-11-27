@@ -1,9 +1,22 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
   #%]
 
 [%# This file describes both bug fields and search fields.
@@ -80,7 +93,7 @@ estimated_time =>
 
 keywords =>
    "К $terms.bugs_dat могут быть добавлены ключевые слова из определенного списка"
-   _ "  для облегчения их идентификации и группировки.",
+   _ "  с целью их пометки и группировки.",
 
 longdesc =>
   "Пользователи $terms.Bugzilla добавляют к $terms.bugs_dat свои комментарии."
@@ -139,13 +152,6 @@ short_desc =>
 status_whiteboard =>
   "Каждая $terms.bug имеет однострочное поле для"
   _ " для добавления меток и информации о состоянии.",
-
-tag =>
-  "В отличие от ${vars.field_descs.keywords}, являющихся глобальными и видимыми
-   для всех пользователей, ${vars.field_descs.tag} являются персональными и
-   могут просматриваться и изменяться только их автором. Их редактирование
-   не отправит никаких уведомлений другим пользователям. Используйте их для
-   пометки и отслеживания ${terms.bugs_gen}.",
 
 target_milestone =>
    "Поле $vars.field_descs.target_milestone определяет когда"
@@ -216,17 +222,13 @@ email1 =>
 
   [%# Add help for custom fields. %]
   [% IF !vars.help_html.${help_field}.defined %]
-    [% IF bug_fields.${help_field}.long_desc %]
-      [% vars.help_html.${help_field} = bug_fields.${help_field}.long_desc %]
-    [% ELSE %]
-      [% SET field_type = bug_fields.${help_field}.type %]
-      [% field_type_desc = BLOCK -%]
-        [% field_types.$field_type FILTER html %]
-      [%- END %]
-      [% vars.help_html.${help_field} = 
-        "Настраиваемое поле $field_type_desc в этой установке"
+    [% SET field_type = bug_fields.${help_field}.type %]
+    [% field_type_desc = BLOCK -%]
+      [% field_types.$field_type FILTER html %]
+    [%- END %]
+    [% vars.help_html.${help_field} = 
+      "Настраиваемое поле $field_type_desc в этой установке"
       _ " ${terms.Bugzilla}." %]
-    [% END %]
   [% END %]
 
   [%# Add help for the search types, for query.cgi. %]

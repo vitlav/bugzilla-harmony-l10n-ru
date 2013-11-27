@@ -1,9 +1,27 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@syndicomm.com>
+  #                 Joel Peshkin <bugreport@peshkin.net>
+  #                 Jacob Steenhagen <jake@bugzilla.org>
+  #                 Vlad Dascalu <jocuri@softhome.net>
+  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [%# INTERFACE:
@@ -168,7 +186,7 @@
     </table>
   [% END %]
 
-  <input type="submit" id="update-group" value="Сохранить">
+  <input type="submit" value="Сохранить">
   <input type="hidden" name="token" value="[% token FILTER html %]">
 </form>
   
@@ -184,7 +202,7 @@
     <legend>Исключить из группы пользователей, учетные записи которых
       сответствуют шаблону:</legend>
     <input type="text" size="20" name="regexp">
-    <input type="submit" id="remove-membership" value="Исключить пользователей">
+    <input type="submit" value="Исключить пользователей">
 
     <p>Если шаблон не указан, из группы будут исключены все явно включенные 
       в нее пользователи.</p>

@@ -1,9 +1,23 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gavin Shelley <bugzilla@chimpychompy.org>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [%# INTERFACE:
@@ -19,7 +33,6 @@
 
 [% PROCESS global/header.html.tmpl
   title = title
-  style_urls = ['skins/standard/admin.css']
 %]
 
 <table border="1" cellpadding="4" cellspacing="0">
@@ -72,15 +85,15 @@
 </tr>
 <tr>
   <TD VALIGN="top">Открыт для регистрации [% terms.bugs_gen %]:</TD>
-  <TD VALIGN="top">[% IF product.is_active && comp.isactive %]Да[% ELSE %]Нет[% END %]</td>
+  <TD VALIGN="top">[% IF product.is_active %]Да[% ELSE %]Нет[% END %]</td>
 </tr>
 <tr>
   <td valign="top">[% terms.Bugs_gen %]:</td>
   <td valign="top">
 [% IF comp.bug_count %]
   <a title="Список [% terms.bugs_gen %] компонента '[% comp.name FILTER html %]'"
-     href="buglist.cgi?component=[% comp.name FILTER uri %]&amp;product=
-          [%- product.name FILTER uri %]">[% comp.bug_count %]</a>
+     href="buglist.cgi?component=[% comp.name FILTER url_quote %]&amp;product=
+          [%- product.name FILTER url_quote %]">[% comp.bug_count %]</a>
 [% ELSE %]
   Не зарегистрировано
 [% END %]
@@ -93,7 +106,7 @@
 [% IF comp.bug_count %]
 
   [% IF !Param("allowbugdeletion") %]
-  <p class="confirmation">
+  <p>
     Для компонента 
     [% numeral(comp.bug_count,
        "зарегистрирована ${comp.bug_count} ${terms.bug}",
@@ -112,7 +125,7 @@
          "зарегистрировано ${comp.bug_count} ${terms.bugs}",
          "зарегистрировано ${comp.bug_count} ${terms.bugs_gen}")
       FILTER html %]!  Удаление 
-      компонента приведет к удалению <b>ВСЕХ</b> его 
+      компонента приведет к удалению <b><blink>ВСЕХ</blink></b> его 
       [% terms.bugs_gen %] и переписки по ним.
       </td></tr></table>
 

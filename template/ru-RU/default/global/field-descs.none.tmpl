@@ -1,9 +1,24 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Elliotte Martin <elliotte_martin@yahoo.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [%# Remember to PROCESS rather than INCLUDE this template. %]
@@ -48,10 +63,76 @@
                    ${constants.FIELD_TYPE_BUG_ID}        => "Номер $terms.bug_gen",
                 } %]
 
+[%# You can use this hash to localize (translate) the values displayed
+  # for drop-down and multiple-select fields. Lines starting with "#"
+  # are comments.
+  #%]
+[% value_descs = {
+  "bug_status" => {
+    "UNCONFIRMED" => "Неподтвержденная",
+    "NEW"         => "Новая",
+    "CONFIRMED"   => "Подтвержденная",
+    "ASSIGNED"    => "Назначена",
+    "REOPENED"    => "Повторная",
+    "IN_PROGRESS" => "Решается",
+    "RESOLVED"    => "Решена",
+    "VERIFIED"    => "Принята",
+    "CLOSED"      => "Закрыта",
+  },
+
+  "resolution" => {
+    ""           => "---",
+    "FIXED"      => "Исправлена",
+    "INVALID"    => "Аннулирована",
+    "WONTFIX"    => "Отказано",
+    "DUPLICATE"  => "Дублирующая",
+    "WORKSFORME" => "Невоспроизводимая",
+    "MOVED"      => "Перемещена",
+    ""           => "---",
+  },
+
+  "bug_severity" => {
+    "blocker"     => "Чрезвычайная",
+    "critical"    => "Критическая",
+    "major"       => "Серьезная",
+    "normal"      => "Существенная",
+    "minor"       => "Незначительная",
+    "trivial"     => "Тривиальная",
+    "enhancement" => "Пожелание",
+  },
+
+  "priority" => {
+    "Highest"    => "Наивысший",
+    "High"       => "Высокий",
+    "Normal"     => "Обычный",  
+    "Low"        => "Низкий", 
+    "Lowest"     => "Наинизший",   
+  },  
+
+  "op_sys" => {
+    "All"   => "Любая",
+    "Other" => "Другая",
+  },
+
+  "rep_platform" => {
+    "All"   => "Любая",
+    "Other" => "Другая",
+  },
+} %]
+
+[%# We use "FILTER none" here because only the caller can know how to
+  # filter the result appropriately. 
+  #%]
+[% MACRO display_value(field_name, value_name) BLOCK %][% FILTER trim %]
+  [% IF value_descs.${field_name}.${value_name}.defined %]
+    [% value_descs.${field_name}.${value_name} FILTER none %]
+  [% ELSE %]
+    [% value_name FILTER none %]
+  [% END %]
+[% END %][% END %]
+
 [% IF in_template_var %]
-  [% PROCESS "global/value-descs.none.tmpl" %]
-  [% SET vars.value_descs = value_descs %]
-  [% SET vars.terms = terms %]
+  [% vars.terms = terms %]
 
   [%# field_descs is loaded as a global template variable and cached
     # across all templates--see VARIABLES in Bugzilla/Template.pm.
@@ -69,6 +150,7 @@
      "attachments.ispatch"     => "Приложение является патчем",
      "attachments.isobsolete"  => "Приложение неактуально",
      "attachments.isprivate"   => "Приложение конфиденциально",
+     "attachments.isurl"       => "Приложение в виде ссылки",
      "attachments.submitter"   => "Создатель приложения",
      "blocked"                 => "Блокирует",
      "bug_file_loc"            => "URL",
@@ -95,7 +177,6 @@
      "flagtypes.name"          => "Согласования",
      "keywords"                => "Ключевые слова",
      "longdesc"                => "Комментарий",
-     "longdescs.count"         => "Число комментариев",     
      "longdescs.isprivate"     => "Комментарий конфиденциален",
      "newcc"                   => "Подписчики",
      "op_sys"                  => "ОС",
@@ -119,9 +200,7 @@
      "setting"                 => "Настройка",
      "settings"                => "Настройки",
      "short_desc"              => "Аннотация",
-     "short_short_desc"        => "Аннотация",     
      "status_whiteboard"       => "Заметки",
-     "tag"                     => "Условия отбора",     
      "target_milestone"        => "Запланировано",
      "version"                 => "Версия",
      "work_time"               => "Отработано времени",
@@ -138,7 +217,7 @@
     [% END %]
   [% END %]
 
-  [% PROCESS "bug/field-help.none.tmpl" %]
+  [% PROCESS "bug/field-help.none.tmpl" %]  
 [% END %]
 
 [% Hook.process("end") %]

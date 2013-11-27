@@ -1,9 +1,24 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Myk Melez <myk@mozilla.org>
+  #
+  # Russian translation: Dmitry Pupkov <dpupkov@mccme.ru>
+  #                      Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [%# INTERFACE:
@@ -18,38 +33,13 @@
 
 [% PROCESS "global/field-descs.none.tmpl" %]
 
-[% USE Bugzilla %]
-[% cgi = Bugzilla.cgi %]
-
-[% unfiltered_title = "Список ${terms.bugs_gen}" %]
+[% title = "Список ${terms.bugs_gen}" %]
 [% IF searchname || defaultsavename %]
-  [% unfiltered_title = unfiltered_title _ ": " _ (searchname OR defaultsavename) %]
+  [% title = title _ ": " _ (searchname OR defaultsavename) FILTER html %]
 [% END %]
-[% title = unfiltered_title FILTER html %]
 
-[% qorder = order FILTER uri IF order %]
+[% qorder = order FILTER url_quote IF order %]
 
-[% javascript =  BLOCK %]
-  [% new_url = cgi.self_url %]
-  [% IF quicksearch %]
-    [% new_url = BLOCK ~%]
-      buglist.cgi?quicksearch=[% quicksearch FILTER uri %]
-      [%~ IF cgi.param('list_id') ~%]
-        &list_id=[% cgi.param('list_id') FILTER uri %]
-      [%~ END %]
-    [% END %]
-  [% ELSIF cgi.param('token') != '' %]
-    [% new_url = 'buglist.cgi?'
-                 _ cgi.canonicalise_query('token', 'cmdtype', 'remtype') %]
-  [% END %]
-
-  if (history && history.replaceState) {
-    history.replaceState(null, "[% unfiltered_title FILTER js %]",
-                         "[% new_url FILTER js %]");
-    document.title = "[% unfiltered_title FILTER js %]";
-  }
-  [% javascript FILTER none %]
-[% END %]
 
 [%############################################################################%]
 [%# Page Header                                                              #%]
@@ -60,33 +50,27 @@
   style = style
   atomlink = "buglist.cgi?$urlquerypart&title=$title&ctype=atom" 
   yui = [ 'autocomplete', 'calendar' ]
-  javascript_urls = [ "js/util.js", "js/field.js", "js/TUI.js" ]
+  javascript_urls = [ "js/util.js", "js/field.js" ]
   style_urls = [ "skins/standard/buglist.css" ]
   doc_section = "query.html#list"
 %]
 
-<div class="bz_query_head">
+<div class="bz_query_head" align="center">
   <span class="bz_query_timestamp">
-    [% currenttime FILTER time('%a %b %e %Y %T %Z') FILTER html %]<br>
+    <b>[% currenttime FILTER time('%a %b %e %Y %T %Z') FILTER html %]</b><br>
   </span>
 
   [% IF debug %]
-    <div class="bz_query_debug">
-      <p>Полное время выполнения: [% query_time FILTER html %] сек.</p>
-      [% FOREACH query = queries %]
-        <p>[% query.sql FILTER html %]</p>
-        <p>Время выполнения: [% query.time FILTER html %] сек</p>
-        [% IF query.explain %]
-          <pre>[% query.explain FILTER html %]</pre>
-        [% END %]
-      [% END %]
-    </div>
+    <p class="bz_query">[% query FILTER html %]</p>
+    [% IF query_explain.defined %]
+      <pre class="bz_query_explain">[% query_explain FILTER html %]</pre>
+    [% END %]
   [% END %]
 
   [% IF user.settings.display_quips.value == 'on' %]
     [% DEFAULT quip = "$terms.Bugzilla добавляет сюда произвольную цитату, но увы, сейчас сборник цитат пуст!" %]
     <span class="bz_quip">
-      <a href="quips.cgi"><em>[% quip FILTER html %]</em></a>
+      <a href="quips.cgi"><i>[% quip FILTER html %]</i></a>
     </span>
   [% END %]
 
@@ -105,15 +89,6 @@
   'changedfrom', 'changedto', 'changedby', 'notsubstring', 'nowords',
   'nowordssubstr', 'notmatches',
 ] %]
-<a id="search_description_controller" class="bz_default_hidden"
-   href="javascript:TUI_toggle_class('search_description')">Скрыть описание поиска</a>
-[%# Show the link if the browser supports JS %]
-<script type="text/javascript">
-  TUI_alternates['search_description'] = 'Показать описание поиска';
-  YAHOO.util.Dom.removeClass('search_description_controller', 
-                             'bz_default_hidden');
-</script>
-
 <ul class="search_description">
 [% FOREACH desc_item = search_description %]
   <li>
@@ -138,7 +113,13 @@
 [%############################################################################%]
 
 [% IF bugs.size > 9 %]
-  [% PROCESS num_results %]
+  <span class="bz_result_count">
+    [% numeral(bugs.size,
+       "Найдена ${bugs.size} ${terms.bug}",
+       "Найдено ${bugs.size} ${terms.bug_gen}",
+       "Найдено ${bugs.size} ${terms.bugs_gen}")
+    FILTER html %].
+  </span>
 [% END %]
 
 [%############################################################################%]
@@ -153,13 +134,24 @@
 [%# Bug Table                                                                #%]
 [%############################################################################%]
 
+[% FLUSH %]
 [% PROCESS list/table.html.tmpl %]
 
 [%############################################################################%]
 [%# Succeeding Status Line                                                   #%]
 [%############################################################################%]
 
-[% PROCESS num_results %]
+<span class="bz_result_count">
+  [% IF bugs.size == 0 %]
+    <span class="zero_results">[% terms.zeroSearchResults %].</span>
+  [% ELSE %]
+    [% numeral(bugs.size,
+       "Найдена ${bugs.size} ${terms.bug}",
+       "Найдено ${bugs.size} ${terms.bug_gen}",
+       "Найдено ${bugs.size} ${terms.bugs_gen}")
+    FILTER html %].
+  [% END %]
+</span>
 
 [% IF bugs.size == 0 %]
   <ul class="zero_result_links">
@@ -194,8 +186,9 @@
     [% IF bugs.size > 0 %]
       <td valign="middle" class="bz_query_buttons">
         <form method="post" action="show_bug.cgi">
-          [% id = buglist.join(",") %]
-          <input type="hidden" name="id" value="[% id FILTER html %]">
+          [% FOREACH id = buglist %]
+            <input type="hidden" name="id" value="[% id FILTER html %]">
+          [% END %]
           <input type="hidden" name="format" value="multiple">
           <input type="submit" id="long_format" value="Подробно">
         </form>
@@ -213,14 +206,6 @@
             <input type="hidden" name="id" value="[% buglist_joined FILTER html %]">
             <input type="submit" id="timesummary" value="Сводка времени">
           </form>
-          [% IF time_summary_limited %]
-            <small>
-              Сводка времени включает в себя только показанные выше [% terms.bugs %]. Чтобы
-              просмотреть сводку времени для всех [% terms.bugs_gen %], найденных поиском, вы можете
-              <a href="buglist.cgi?[% urlquerypart FILTER html %]
-                       [%- "&order=$qorder" FILTER html IF order %]&limit=0">
-                Отобразить все результаты поиска</a>.</small>
-          [% END %]          
         [% END %]
       </td>
       
@@ -228,7 +213,7 @@
       
       <td valign="middle" class="bz_query_links">
         <a href="buglist.cgi?
-        [% urlquerypart FILTER html %]&amp;ctype=csv&amp;human=1">CSV</a> |
+        [% urlquerypart FILTER html %]&amp;ctype=csv">CSV</a> |
         <a href="buglist.cgi?
         [% urlquerypart FILTER html %]&amp;title=
         [%- title FILTER html %]&amp;ctype=atom">RSS</a> |
@@ -236,7 +221,7 @@
         [% urlquerypart FILTER html %]&amp;ctype=ics">iCalendar</a> |
         <a href="colchange.cgi?
         [% urlquerypart FILTER html %]&amp;query_based_on=
-          [% defaultsavename OR searchname FILTER uri %]">Формат&nbsp;вывода</a> |
+          [% defaultsavename OR searchname FILTER url_quote %]">Формат&nbsp;вывода</a> |
 
         [% IF bugs.size > 1 && caneditbugs && !dotweak %]
           <a href="buglist.cgi?[% urlquerypart FILTER html %]
@@ -263,8 +248,8 @@
       <td valign="middle" nowrap="nowrap" class="bz_query_forget">
         |
         <a href="buglist.cgi?cmdtype=dorem&amp;remaction=forget&amp;namedcmd=
-                [% searchname FILTER uri %]&amp;token=
-                [% issue_hash_token([search_id, searchname]) FILTER uri %]">
+                [% searchname FILTER url_quote %]&amp;token=
+                [% issue_hash_token([search_id, searchname]) FILTER url_quote %]">
           Удалить&nbsp;отбор&nbsp;'[% searchname FILTER html %]'</a>
       </td>
     [% ELSE %]
@@ -279,7 +264,7 @@
           <input type="hidden" name="remtype" value="asnamed">
           <input type="hidden" name="token" value="[% issue_hash_token(['savedsearch']) FILTER html %]">          
           <input type="text" id="save_newqueryname" name="newqueryname" size="20"
-                 title="Имя нового запроса" value="[% defaultsavename FILTER html %]">
+                 value="[% defaultsavename FILTER html %]"> 
         </form> 
       </td>
     [% END %]  
@@ -298,43 +283,20 @@
 
 [% PROCESS global/footer.html.tmpl %]
 
-[%##########%]
-[%# Blocks #%]
-[%##########%]
-
 [% BLOCK edit_search_url %]
   [% editqueryname = searchname OR defaultsavename OR '' %]
   query.cgi?[% urlquerypart FILTER html %]
     [%- IF editqueryname != '' %]&amp;known_name=
-      [%- editqueryname FILTER uri %]
+      [%- editqueryname FILTER url_quote %]
     [% END %]
 [% END %]
 
 [% BLOCK enter_bug_link %]
   <a href="enter_bug.cgi
            [%- IF one_product.defined %]?product=
-             [%- one_product.name FILTER uri %][% END %]">Зарегистрировать
+             [%- one_product.name FILTER url_quote %][% END %]">Зарегистрировать
     новую [% terms.bug_acc %]
    [% IF one_product.defined %]
      для продукта "[% one_product.name FILTER html %]"
    [% END %]</a>
-[% END %]
-
-[% BLOCK num_results %]
-  <span class="bz_result_count">
-    [% IF bugs.size == 0 %]
-      <span class="zero_results">[% terms.zeroSearchResults %].</span>
-    [% ELSIF default_limited AND bugs.size >= Param('default_search_limit') %]
-      Этот результат был ограничен [% Param('default_search_limit') FILTER html %]
-      [%+ terms.bugs_abl %].
-      <a href="buglist.cgi?[% urlquerypart FILTER html %]
-              [%- "&order=$qorder" FILTER html IF order %]&limit=0">Отобразить
-        все результаты поиска для этого запроса</a>.
-      [% time_summary_limited = 1 %]
-    [% ELSIF bugs.size == 1 %]
-      Найдена одна [% terms.bug %].
-    [% ELSE %]
-      Найдено [% bugs.size %] [%+ terms.bugs_gen %].
-    [% END %]
-  </span>
 [% END %]
