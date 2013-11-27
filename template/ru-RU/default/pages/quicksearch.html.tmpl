@@ -1,23 +1,9 @@
-[%# The contents of this file are subject to the Mozilla Public
-  # License Version 1.1 (the "License"); you may not use this file
-  # except in compliance with the License. You may obtain a copy of
-  # the License at http://www.mozilla.org/MPL/
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
   #
-  # Software distributed under the License is distributed on an "AS
-  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
-  # implied. See the License for the specific language governing
-  # rights and limitations under the License.
-  #
-  # The Original Code is the Bugzilla Bug Tracking System.
-  #
-  # The Initial Developer of the Original Code is Everything Solved, Inc.
-  # Portions created by the Initial Developer are Copyright (C) 2009
-  # the Initial Developer. All Rights Reserved.
-  #
-  # Contributor(s):
-  #   Max Kanat-Alexander <mkanat@bugzilla.org>
-  #
-  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
   #%]
 
 [% PROCESS "global/variables.none.tmpl" %]
@@ -32,13 +18,14 @@
 
 [% USE Bugzilla %]
 
-<p>Введите одно или несколько слов (или фрагментов слов) для поиска:</p>
+<p><label for="quicksearch">Введите одно или несколько слов (или фрагментов слов)
+  для поиска:</label></p>
 
 <form name="f" action="buglist.cgi" method="get"
       onsubmit="if (this.quicksearch.value == '')
                 { alert('Введите слова для поиска.');
                   return false; } return true;">
-  <input type="text" size="40" name="quicksearch">
+  <input type="text" size="40" name="quicksearch" id="quicksearch">
   <input type="submit" value="Искать" id="find">
 </form>
 
@@ -59,17 +46,15 @@
     [%+ field_descs.product FILTER html %],
     [%+ field_descs.component FILTER html %], 
     [%+ IF use_keywords %][%+ field_descs.keywords FILTER html %],[% END %]
-    [%+ IF Param('usebugaliases') %][% field_descs.alias FILTER html %],[% END %]
+    [%+ field_descs.alias FILTER html %],
     [%+ field_descs.short_desc FILTER html %] 
     [%+ IF Param('usestatuswhiteboard') %][% field_descs.status_whiteboard FILTER html %],[% END %]
     и [% field_descs.longdesc FILTER html %].</li>
 
-  <li>Введя только <strong>номер</strong> в поле поиска перенесёт
-    вас прямо в [% terms.bug_acc %] с этим номером. 
-    [% IF Param('usebugaliases') %]
-      Кроме того, введя только <strong>имя</strong> [% terms.bug_gen %]
-      вы перейдете вас прямо в эту [% terms.bug_acc %].
-    [% END %]
+  <li>Введя только <strong>номер</strong> в поле поиска, вы перейдете прямо в
+     [% terms.bug_acc %] с этим номером. Кроме того, введя только
+     <strong>имя</strong> [% terms.bug_gen %], вы перейдете прямо в эту
+     [% terms.bug_acc %].
    </li>
 
   <li>Добавление дополнительных терминов <strong>сужает</strong> поиск, а не

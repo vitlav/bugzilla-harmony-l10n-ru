@@ -1,26 +1,9 @@
-[%# The contents of this file are subject to the Mozilla Public
-  # License Version 1.1 (the "License"); you may not use this file
-  # except in compliance with the License. You may obtain a copy of
-  # the License at http://www.mozilla.org/MPL/
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
   #
-  # Software distributed under the License is distributed on an "AS
-  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
-  # implied. See the License for the specific language governing
-  # rights and limitations under the License.
-  #
-  # The Original Code is the Bugzilla Bug Tracking System.
-  #
-  # The Initial Developer of the Original Code is Netscape Communications
-  # Corporation. Portions created by Netscape are
-  # Copyright (C) 1998 Netscape Communications Corporation. All
-  # Rights Reserved.
-  #
-  # Contributor(s): Myk Melez <myk@mozilla.org>
-  #                 Frédéric Buclin <LpSolit@gmail.com>
-  #
-  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
-  #                      Dmitry Pupkov <dpupkov@mccme.ru>
-  #                      Good <jeka@infotrans-logistic.ru>
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
   #%]
 
 [% RETURN UNLESS attachments.size || Param("maxattachmentsize") || Param("maxlocalattachment") %]
@@ -30,7 +13,7 @@
 function toggle_display(link) {
     var table = document.getElementById("attachment_table");
     var view_all = document.getElementById("view_all");
-    var hide_obsolete_url_parameter = "&hide_obsolete=1";    
+    var hide_obsolete_url_parameter = "&hide_obsolete=1";
     // Store current height for scrolling later
     var originalHeight = table.offsetHeight;
     var rows = YAHOO.util.Dom.getElementsByClassName(
@@ -68,6 +51,7 @@ function toggle_display(link) {
 
   [% count = 0 %]
   [% obsolete_attachments = 0 %]
+  [% user_cache = template_cache.users %]
 
   [% FOREACH attachment = attachments %]
     [% count = count + 1 %]
@@ -106,7 +90,14 @@ function toggle_display(link) {
                title="Перейти к комментарию, связанному с приложением">
               [%- attachment.attached FILTER time %]</a>,
 
-            [% INCLUDE global/user.html.tmpl who = attachment.attacher %]
+            [%# No need to recreate the exact same template if we already have it. %]
+            [% attacher_id = attachment.attacher.id %]
+            [% UNLESS user_cache.$attacher_id %]
+              [% user_cache.$attacher_id = BLOCK %]
+                [% INCLUDE global/user.html.tmpl who = attachment.attacher %]
+              [% END %]
+            [% END %]
+            [% user_cache.$attacher_id FILTER none %]
           </span>
         </td>
 
@@ -121,7 +112,7 @@ function toggle_display(link) {
                 [% ELSIF flag.setter.name %]
                   <span title="[% flag.setter.name FILTER html %]">[% flag.setter.nick FILTER html %]</span>:
                 [% ELSE %]
-                [% flag.setter.nick FILTER html %]:
+                  [% flag.setter.nick FILTER html %]:
                 [% END %]
                 [%+ flag.type.name FILTER html FILTER no_break %][% flag.status %]
                 [%+ IF flag.status == "?" && flag.requestee %]
@@ -130,7 +121,7 @@ function toggle_display(link) {
                   [% ELSIF flag.requestee.name %]
                     (<span title="[% flag.requestee.name FILTER html %]">[% flag.requestee.nick FILTER html %]</span>)
                   [% ELSE %]
-                  ([% flag.requestee.nick FILTER html %])
+                    ([% flag.requestee.nick FILTER html %])
                   [% END %]
                 [% END %]<br>
               [% END %]

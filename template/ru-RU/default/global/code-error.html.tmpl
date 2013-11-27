@@ -1,23 +1,9 @@
-[%# The contents of this file are subject to the Mozilla Public
-  # License Version 1.1 (the "License"); you may not use this file
-  # except in compliance with the License. You may obtain a copy of
-  # the License at http://www.mozilla.org/MPL/
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
   #
-  # Software distributed under the License is distributed on an "AS
-  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
-  # implied. See the License for the specific language governing
-  # rights and limitations under the License.
-  #
-  # The Original Code is the Bugzilla Bug Tracking System.
-  #
-  # The Initial Developer of the Original Code is Netscape Communications
-  # Corporation. Portions created by Netscape are
-  # Copyright (C) 1998 Netscape Communications Corporation. All
-  # Rights Reserved.
-  #
-  # Contributor(s): Gervase Markham <gerv@gerv.net>
-  #
-  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
   #%]
 
 [%# INTERFACE:
@@ -55,10 +41,6 @@
   [% ELSIF error == "authres_unhandled" %]
     Код возврата процедуры авторизации [% value FILTER html %] не обработан 
     процедурой входа в систему.
-
-  [% ELSIF error == "bad_page_cgi_id" %]
-    [% title = "Недопустимый идентификатор страницы" %]
-    Недопустимый идентификатор страницы: ID <code>[% page_id FILTER html %]</code>.
 
   [% ELSIF error == "bad_arg" %]
     Недопустимый аргумент <code>[% argument FILTER html %]</code>
@@ -117,7 +99,7 @@
     параметр <code>extra_data</code>.
 
   [% ELSIF error == "comment_extra_data_not_numeric" %]
-    YВы попытались присвоить полю <code>extra_data</code> значение
+    Вы попытались присвоить полю <code>extra_data</code> значение
     '[% extra_data FILTER html %]', но комментарии с типом  [% type FILTER html %]
     требуют чтобы был установлен численный параметр <code>extra_data</code>.
 
@@ -141,11 +123,6 @@
       указав имя переменной окружения, содержащей адрес 
       электронной почты пользователя.
     [% END %]
-
-  [% ELSIF error == "extension_disabled" %]
-    [% title = "Расширение отключено" %]
-    Вы не можете получить доступ к этой странице, так как расширение '[% name FILTER html %]'
-    отключено.
 
   [% ELSIF error == "extension_must_be_subclass" %]
     <code>[% package FILTER html %]</code> из 
@@ -192,27 +169,12 @@
     [% title = "Не указан тип атрибута" %]
     Указание типа при создании атрибута обязательно.
 
-  [% ELSIF error == "illegal_content_type_method" %]
-    Ошибка заполнения формы.  Поле <em>content method</em>, управляющее
-    определением типа содержимого формы, может принимать значения
-    <em>autodetect</em>, <em>list</em>, или <em>manual</em>.  Вместо этого
-    обнаружено значение 
-    <em>[% contenttypemethod FILTER html %]</em>.
-
   [% ELSIF error == "illegal_field" %]
     Недопустимое значение поля [% field FILTER html %].
 
-  [% ELSIF error == "invalid_attach_id_to_obsolete" %]
-    Недопустимый номер приложения [%+ attach_id FILTER html %] при
-    попытке изменить состояние актуальности.
-          
   [% ELSIF error == "invalid_customfield_type" %]
     [% title = "Недопустимый тип атрибута" %]
     Тип <em>[% type FILTER html %]</em> не является допустимым.
-
-  [% ELSIF error == "invalid_dimensions" %]
-    [% title = "Недопустимые размеры" %]
-    Высота или ширина могут быть заданы только положительным числом.
 
   [% ELSIF error == "invalid_feature" %]
     [% title = "Недопустимое имя функционала" %]
@@ -242,29 +204,10 @@
     Группа [% group FILTER html %] не существует. Проверьте значение параметра $webservergroup
     в [% constants.bz_locations.localconfig FILTER html %].
 
-  [% ELSIF error == "mismatched_bug_ids_on_obsolete" %]
-    Приложение [% attach_id FILTER html %] является частью другой [% terms.bug_gen %].
-    Попытка изменить его актуальность при добавлении нового приложения 
-    к [%+ terms.bug_acc %] [%+ my_bug_id FILTER html %] недопустима.
-
-  [% ELSIF error == "feature_disabled" %]
-    Функция [% install_string("feature_$feature") FILTER html %] недоступна
-    в этом экземпляре [% terms.Bugzilla %]. 
-    [% IF user.in_group('admin') %]
-      Для включения данной функции запустите 
-      <kbd>checksetup.pl</kbd> и следуйте указаниям для выполнения требований,
-      необходимых для работы этой функции.
-    [% END %]
-
   [% ELSIF error == "flag_unexpected_object" %]
     [% title = "Недопустимый объект согласования" %]
     Согласования невозможны для объектов типа [% caller FILTER html %].
     Поддерживаются согласования только для [% terms.bugs_gen %] и приложений.
-
-  [% ELSIF error == "flag_requestee_disabled" %]
-    [% title = "Согласование не может быть запрошено" %]
-    Согласование вида <em>[% name FILTER html %]</em> не может быть 
-    запрошено у конкретного пользователя.
 
   [% ELSIF error == "flag_type_inactive" %]
     [% title = "Вид согласования запрещен" %]
@@ -277,21 +220,6 @@
   
   [% ELSIF error == "invalid_field_name" %]
     Недопустимый формат имени поля [% field FILTER html %].
-
-  [% ELSIF error == "invalid_keyword_id" %]
-    Ключевое слово с кодом ID <em>[% id FILTER html %]</em> не 
-    найдено.
-
-  [% ELSIF error == "invalid_user" %]
-    [% title = "Неверная учетная запись" %]
-    Учетной записи
-    [% IF user_id %]
-      с идентификатором <em>[% user_id FILTER html %]</em>.
-    [% ELSIF user_login %]
-      с регистрационным именем <em>[% user_login FILTER html %]</em>.
-    [% ELSE %]
-      не существует.
-    [% END %]
 
   [% ELSIF error == "jobqueue_insert_failed" %]
    [% title = "Ошибка очереди заданий" %]
@@ -334,18 +262,12 @@
     к '[% mail.header('To') FILTER html %]':
     [%+ msg FILTER html %]
 
-  [% ELSIF error == "missing_bug_id" %]
-    Не задан номер [% terms.bug_gen %].
-    
   [% ELSIF error == "missing_series_id" %]
     При попытке добавления серии данных не получен код серии. 
     Серия: [% series.category FILTER html %] / 
     [%+ series.subcategory FILTER html %] / 
     [%+ series.name FILTER html %].
     
-  [% ELSIF error == "need_quipid" %]
-    Не указан код цитаты.
-
   [% ELSIF error == "object_dep_sort_loop" %]
     В VALIDATOR_DEPENDENCIES имеется петля, включающая
     '[%+ field FILTER html %]'. Мы приняли во внимание следующие поля:
@@ -390,8 +312,10 @@
         с аргументом <code>[% argument FILTER html %]</code>
     [% END %]
 
+    из
+
     [% IF caller %]
-        из <code>[%+ caller FILTER html %]</code>, которая вне
+        <code>[%+ caller FILTER html %]</code>, которая вне
     [% ELSE %]
         извне
     [% END %]
@@ -402,13 +326,6 @@
   [% ELSIF error == "radius_preparation_error" %]
     Ошибка подготовки запроса аутентификации RADIUS:
     <code>[% errstr FILTER html %]</code>.
-
-  [% ELSIF error == "report_axis_invalid" %]
-    <em>[% val FILTER html %]</em> не является допустимым значением для
-    [%+ IF    fld == "x" %]горизонтальной оси
-    [%+ ELSIF fld == "y" %]вертикальной оси
-    [%+ ELSIF fld == "z" %]нескольких диаграмм или страниц
-    [%+ ELSE %]оси[% END %].
 
   [% ELSIF error == "search_cp_without_op" %]
     Параметр поиска f[% id FILTER html %] является "CP", но перед ним
@@ -437,7 +354,7 @@
 
   [% ELSIF error == "token_generation_error" %]
     Серьезная ошибка генерации номера жетона.
-    
+
   [% ELSIF error == "cancel_token_does_not_exist" %]
     Отменяемый жетон не существует.
 
@@ -509,13 +426,15 @@
    admindocslinks = admindocslinks
 %]
 
+<p>
+  Произошла неожиданная ошибка. Это может быть временной проблемой, или 
+  какой-либо код ведёт себя некорректно. Если эта проблема не прекратится,
+  пожалуйста, отправьте эту страницу по адресу
+  <a href="mailto:[% Param("maintainer") %]">[% Param("maintainer") %]</a>
+  с описанием, того, что вы делали в момент возникновения этого сообщения.
+</p>
+
 <tt>
-  <p>
-    При работе [% terms.Bugzilla %] произошла внутренняя ошибка.  
-    Пожалуйста, сохраните это сообщение и отправьте его по адресу 
-    [% Param("maintainer") %].  Опишите, что Вы делали в момент возникновения
-    этого сообщения.
-  </p>
   <script type="text/javascript"> <!--
     document.write("<p>URL: " + 
                     document.location.href.replace(/&/g,"&amp;")
