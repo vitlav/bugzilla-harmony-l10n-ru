@@ -36,8 +36,8 @@
     [% errortext FILTER html %]: [% INCLUDE bug_list badbugs = badbugs %]
 
   [% ELSIF san_tag == "bug_check_repair" %]
-    <a href="sanitycheck.cgi?[% param FILTER url_quote %]=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER url_quote %]">[% text FILTER html %]</a>.
+    <a href="sanitycheck.cgi?[% param FILTER uri %]=1&amp;token=
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">[% text FILTER html %]</a>.
 
   [% ELSIF san_tag == "bug_check_creation_date" %]
     Поиск [% terms.bugs_gen %] без даты регистрации (такие [% terms.bugs %] невидимы).
@@ -152,12 +152,12 @@
 
   [% ELSIF san_tag == "cross_check_attachment_has_references" %]
     <a href="sanitycheck.cgi?remove_invalid_attach_references=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER url_quote %]">Удалить
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Удалить
     ссылки на несуществующие приложения.</a>
 
   [% ELSIF san_tag == "cross_check_bug_has_references" %]
     <a href="sanitycheck.cgi?remove_invalid_bug_references=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER url_quote %]">Удалить
+        [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Удалить
     ссылки на несуществующие [% terms.bugs %].</a>
 
   [% ELSIF san_tag == "double_cross_check_to" %]
@@ -204,8 +204,8 @@
 
   [% ELSIF san_tag == "flag_fix" %]
     <a href="sanitycheck.cgi?remove_invalid_flags=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER url_quote %]">Удалить
-    надопустимые согласования</a>
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Удалить
+    недопустимые согласования</a>
 
   [% ELSIF san_tag == "group_control_map_entries_creation" %]
     Генерация записей доступа <code>Разрешено</code> 
@@ -276,7 +276,7 @@
 
   [% ELSIF san_tag == "unsent_bugmail_fix" %]
     <a href="sanitycheck.cgi?rescanallBugMail=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER url_quote %]">Отправить оповещения</a>.
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Отправить оповещения</a>.
 
   [% ELSIF san_tag == "whines_obsolete_target_deletion_start" %]
     OK, удаляем несуществующих пользователей и группы из оповещений.
@@ -295,7 +295,7 @@
 
   [% ELSIF san_tag == "whines_obsolete_target_fix" %]
     <a href="sanitycheck.cgi?remove_old_whine_targets=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER url_quote %]">Удалить 
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Удалить 
     несуществующих пользователей или группы из оповещений</a>
     
       [% ELSE %]
@@ -326,12 +326,12 @@
      # which itself calls this template again, generating a recursion error.
      # I doubt having a tooltip with the bug status and summary is so
      # important here anyway, as you can click the "(as buglist)" link. %]
-    <a href="show_bug.cgi?id=[% bug_id FILTER url_quote %]">[% bug_id FILTER html %]</a>
+    <a href="show_bug.cgi?id=[% bug_id FILTER uri %]">[% bug_id FILTER html %]</a>
     [% ", " IF !loop.last %]
   [% END %]
-  (<a href="buglist.cgi?bug_id=[% badbugs.join(",") FILTER url_quote %]">в виде списка [% terms.bugs_gen %]</a>).
+  (<a href="buglist.cgi?bug_id=[% badbugs.join(",") FILTER uri %]">в виде списка [% terms.bugs_gen %]</a>).
 [% END %]
 
 [% BLOCK bug_link %]
-  <a href="show_bug.cgi?id=[% bug_id FILTER url_quote %]">[% terms.bug %] [%+ bug_id FILTER html %]</a>
+  <a href="show_bug.cgi?id=[% bug_id FILTER uri %]">[% terms.bug %] [%+ bug_id FILTER html %]</a>
 [% END %]

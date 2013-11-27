@@ -36,7 +36,12 @@
   subheader = filtered_summary
   style_urls = ['skins/standard/attachment.css']
 %]
-
+[% IF hide_obsolete %]
+  <div id="hidden_obsolete_message">
+    Неактуальные приложения скрыты. Чтобы просмотреть все приложения (включая неактуальные) 
+    <a href="attachment.cgi?bugid=[% bug.id FILTER html %]&amp;action=viewall">нажмите здесь</a>.
+  </div>
+[% END %]
 <br>
 
 [% FOREACH a = attachments %]
