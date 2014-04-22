@@ -75,7 +75,7 @@
 %]
 
 <p><a href="editusers.cgi?action=edit&amp;userid=
-  [%- otheruser.id FILTER url_quote %]"
+  [%- otheruser.id FILTER uri %]"
   title="Изменить данные пользователя '[% otheruser.login FILTER html %]'">Изменить пользователя</a> или
   <a title="Поиск пользователей" href="editusers.cgi">Искать другие учетные записи</a>
   [% IF listselectionvalues.matchtype != 'exact' %]
