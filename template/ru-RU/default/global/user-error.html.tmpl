@@ -217,15 +217,6 @@
     [% END %].
 
     [% Hook.process("auth_failure") %]
-    
-  [% ELSIF error == "auth_untrusted_request" %]
-    [% title = "Недоверенный запрос аутентификации" %]
-    Вы пытались войти с использованием учётной записи
-    <em>[% login FILTER html %]</em>, но [% terms.Bugzilla %] не может
-    доверять вашему запросу. Убедитесь, что ваш веб-браузер принимает cookies
-    и что вы не были перенаправлены сюда с внешнего веб-сайта.
-    <a href="index.cgi?GoAheadAndLogIn=1">Щёлкните здесь</a>, если вы
-    действительно хотите войти.
 
   [% ELSIF error == "attachment_deletion_disabled" %]
     [% title = "Удаление приложений запрещено" %]
@@ -846,10 +837,10 @@
     [% title = "Доступ запрещен" %]
     Попытка изменения значения поля
     <strong>[% field_descs.$field FILTER html %]</strong>.
-    [% IF oldvalue.defined AND oldvalue != "" %]
+    [% IF oldvalue.defined %]
       Старое значение: <em>[% oldvalue.join(', ') FILTER html %]</em>
     [% END %]
-    [% IF newvalue.defined AND newvalue != "" %]
+    [% IF newvalue.defined %]
       Новое значение: <em>[% newvalue.join(', ') FILTER html %]</em>
     [% END %]
     Недостаточно прав: изменить поле в состоянии только

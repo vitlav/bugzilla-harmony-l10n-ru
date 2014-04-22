@@ -67,10 +67,9 @@
     <p>
       Введите <label for="Bugzilla_password">ваш пароль 
       [% terms.Bugzilla %]</label>:
-      <input type="hidden" name="Bugzilla_login" value="[% user.login FILTER html %]">
+      <input type="hidden" name="Bugzilla_login" value="
+      [%- user.login FILTER html %]">
       <input type="password" id="Bugzilla_password" name="Bugzilla_password" size="20">
-      <input type="hidden" name="Bugzilla_login_token"
-             value="[% login_request_token FILTER html %]">
       <br>
       У этого требования есть две причины. Во-первых это снижает 
       вероятность неавторизованного использования рабочего места 

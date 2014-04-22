@@ -43,13 +43,11 @@
     [% new_param = cgi.canonicalise_query %]
   [% END %]
 
-  [% IF new_param.length + 12 < constants.CGI_URI_LIMIT %]
-    if (history && history.replaceState) {
-      history.replaceState(null, "[% unfiltered_title FILTER js %]",
-                           "buglist.cgi?[% new_param FILTER js %]");
-      document.title = "[% unfiltered_title FILTER js %]";
-    }
-  [% END %]
+  if (history && history.replaceState) {
+    history.replaceState(null, "[% unfiltered_title FILTER js %]",
+                         "buglist.cgi?[% new_param FILTER js %]");
+    document.title = "[% unfiltered_title FILTER js %]";
+  }
   [% javascript FILTER none %]
 [% END %]
 
