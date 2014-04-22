@@ -1,9 +1,18 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Max Kanat-Alexander <mkanat@bugzilla.org>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [%# INTERFACE:
@@ -44,8 +53,8 @@
   <a title="Список [% terms.bugs_gen %], использующих значение 
             '[% value.name FILTER html %]' 
             атрибута '[% field_descs.${field.name} FILTER html %]'"
-     href="buglist.cgi?[% field.name FILTER uri %]=
-           [%- value.name FILTER uri %]">
+     href="buglist.cgi?[% field.name FILTER url_quote %]=
+           [%- value.name FILTER url_quote %]">
    [%- value.bug_count FILTER html %]</a>
 [% ELSE %]
   Нет
@@ -84,8 +93,7 @@
         Перед удалением следует выбрать другое значение атрибута для 
         <a title="Список [% terms.bugs_gen %], использующих значение '[% value FILTER html %]' 
                   атрибута '[% field_descs.${field.name} FILTER html %]'"
-             href="buglist.cgi?[% field.name FILTER uri %]=
-                   [%- value.name FILTER uri %]">
+           href="buglist.cgi?[% field.name FILTER url_quote %]=[% value.name FILTER url_quote %]">
            этих [%+ terms.bugs_gen %]</a>
       </li>
     [% END %]
@@ -100,7 +108,7 @@
       <li>От этого значения зависит видимость следующих атрибутов:<br>
         [% FOREACH field = value.controls_visibility_of_fields %]
           <a href="editfields.cgi?action=edit&name=
-                   [%- field.name FILTER uri %]">
+                   [%- field.name FILTER url_quote %]">
             [%- field.description FILTER html %] 
             ([% field.name FILTER html %])</a><br>
         [% END %]
@@ -113,8 +121,8 @@
        [% FOREACH field_name = value.controlled_values.keys %]
          [% FOREACH controlled = value.controlled_values.${field_name} %]
            <a href="editvalues.cgi?action=edit&field=
-                    [%- controlled.field.name FILTER uri %]&value=
-                    [%- controlled.name FILTER uri %]">
+                    [%- controlled.field.name FILTER url_quote %]&value=
+                    [%- controlled.name FILTER url_quote %]">
              [% field_descs.${controlled.field.name} FILTER html %]
              ([% controlled.field.name FILTER html %]):
              [%+ controlled.name FILTER html %]</a><br>

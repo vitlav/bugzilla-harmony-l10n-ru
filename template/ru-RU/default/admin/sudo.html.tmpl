@@ -1,9 +1,23 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 2005 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): A. Karl Kornel <karl@kornel.name>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
   
 [% PROCESS global/variables.none.tmpl %]
@@ -23,7 +37,7 @@
 </p>
 
 <p class="areyoureallyreallysure">
-  Эта функция очень мощная, и её использовать следует с осторожностью.  
+  Функция очень мощная, и использовать ее следует с осторожностью.  
   Действия пользователя протоколируются более подробно, чем обычно.
 </p>
 
@@ -46,7 +60,7 @@
   
   [% IF !Param('usemenuforusers') %]
     <p>
-      Имя пользователя должно быть введено точно. Поиск похожих не производится.
+      Имя пользователя должно быть введено точно.  Поиск подобных не выполняется.
     </p>
   [% END %]
   
@@ -59,7 +73,7 @@
   
   <p>
     Введенный здесь текст будет отправлен владельцу учетной записи по 
-    электронной почте.  Можно ничего не писать, но владелец будет 
+    электронной почте.  Можно не писать ничего, но владелец будет 
     оповещен в любом случае.
   </p>
   
@@ -71,16 +85,16 @@
       [%- user.login FILTER html %]">
       <input type="password" id="Bugzilla_password" name="Bugzilla_password" size="20">
       <br>
-      У этого требования есть две причины. Во-первых это снижает 
-      вероятность неавторизованного использования рабочего места 
-      уже вошедшего в систему пользователя.  Во-вторых это шанс ещё раз 
+      У этого требования две причины.  Прежде всего, для снижения 
+      шансов неавторизованного использования рабочего места 
+      уже вошедшего в систему пользователя.  Во-вторых это шанс еще раз 
       обдумать необходимость работы под чужой учетной записью.
     </p>
   [% END %]
   
   <p>
-    Нажмите на кнопку, чтобы начать сессию:
-    <input type="submit" id="begin_sudo" value="Начать сессию">
+    Click the button to begin the session:
+    <input type="submit" value="Начать сессию">
     <input type="hidden" name="action" value="begin-sudo">
     <input type="hidden" name="token" value="[% token FILTER html %]">
   </p>

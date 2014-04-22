@@ -1,9 +1,25 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Lawrence <dkl@redhat.com>
+  #                 Pascal Held <paheld@gmail.com>
+  #
+  # Russian translation: Dmitry Pupkov <dpupkov@mccme.ru>
+  #                      Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [% PROCESS global/variables.none.tmpl %]
@@ -16,7 +32,7 @@
 
 <p>
   Выберите поля которые вы хотите видеть в списке [% terms.bugs_gen %].
-  (Требуется поддержка cookies)
+  (Требуется поддержка cookies.)
 </p>
 
 [% PROCESS "global/field-descs.none.tmpl" %]
@@ -44,7 +60,8 @@
       <tr>
         <th><div id="avail_header" class="bz_default_hidden">Доступные поля</div></th>
         <th></th>
-        <th colspan="2">Выбранные поля</th>
+        <th>Выбранные поля</th>
+        <th></th>
       </tr>
       <tr>
         <td>
@@ -54,13 +71,11 @@
           </select>
         </td>
         <td>
-          <button type="button" id="select_button" name="select"
-                  class="bz_default_hidden arrow_button"
-                  onclick="move_select()">&rarr;</button>
+          <input class="image_button bz_default_hidden" type="button" 
+                 id="select_button" name="select" onclick="move_select()">
           <br><br>
-          <button type="button" id="deselect_button" name="deselect"
-                  class="bz_default_hidden arrow_button"
-                  onclick="move_deselect()">&larr;</button>
+          <input class="image_button bz_default_hidden" type="button" 
+                 id="deselect_button" name="deselect" onclick="move_deselect()">
         </td>
         <td>
           <select name="selected_columns" id="selected_columns" 
@@ -81,13 +96,11 @@
           </select>
         </td>
         <td>
-          <button type="button" id="up_button" name="up"
-                  class="bz_default_hidden arrow_button"
-                  onclick="move_up()">&uarr;</button>
+          <input class="image_button bz_default_hidden" type="button" 
+                 id="up_button" name="up" onclick="move_up()">
           <br><br>
-          <button type="button" id="down_button" name="down"
-                  class="bz_default_hidden arrow_button"
-                  onclick="move_down()">&darr;</button>
+          <input class="image_button bz_default_hidden" type="button"
+                 id="down_button" name="down" onclick="move_down()">
         </td>
       </tr>
     </table>
@@ -132,3 +145,4 @@
 </form>
 
 [% PROCESS global/footer.html.tmpl %]
+

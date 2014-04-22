@@ -1,9 +1,30 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Vaskin Kissoyan <vkissoyan@yahoo.com>
+  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #                 Olav Vitters <olav@bkor.dhs.org>
+  #                 Guy Pyrzak <guy.pyrzak@gmail.com>
+  #                 Elliotte Martin <emartin@everythingsolved.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #                      Dmitry Pupkov <dpupkov@mccme.ru>
   #%]
 
 [% PROCESS global/variables.none.tmpl %]
@@ -12,8 +33,84 @@
 
 [% PROCESS bug/time.html.tmpl %]
 
-<script type="text/javascript">
-<!--
+  <script type="text/javascript">
+  <!--
+  
+  /* Outputs a link to call replyToComment(); used to reduce HTML output */
+  function addReplyLink(id, real_id) {
+      /* XXX this should really be updated to use the DOM Core's
+       * createElement, but finding a container isn't trivial.
+       */
+      [% IF user.settings.quote_replies.value != 'off' %]
+        document.write('[<a href="#add_comment" onclick="replyToComment(' + 
+                       id + ',' + real_id + '); return false;">ответить<' + '/a>]');
+      [% END %]
+  }
+
+  /* Adds the reply text to the `comment' textarea */
+  function replyToComment(id, real_id) {
+      var prefix = "(В ответ на comment #" + id + ")\n";
+      var replytext = "";
+      [% IF user.settings.quote_replies.value == 'quoted_reply' %]
+        /* pre id="comment_name_N" */
+        var text_elem = document.getElementById('comment_text_'+id);
+        var text = getText(text_elem);
+
+        /* make sure we split on all newlines -- IE or Moz use \r and \n
+         * respectively.
+         */
+        text = text.split(/\r|\n/);
+
+        for (var i=0; i < text.length; i++) {
+            replytext += "> " + text[i] + "\n"; 
+        }
+
+        replytext = prefix + replytext + "\n";
+      [% ELSIF user.settings.quote_replies.value == 'simple_reply' %]
+        replytext = prefix;
+      [% END %]
+
+    [% IF user.is_insider %]
+      if (document.getElementById('isprivate_' + real_id).checked) {
+          document.getElementById('newcommentprivacy').checked = 'checked';
+          updateCommentTagControl(document.getElementById('newcommentprivacy'), 'comment');          
+      }
+    [% END %]
+
+      /* <textarea id="comment"> */
+      var textarea = document.getElementById('comment');
+      textarea.value += replytext;
+
+      textarea.focus();
+  }
+
+  if (typeof Node == 'undefined') {
+      /* MSIE doesn't define Node, so provide a compatibility object */
+      window.Node = {
+          TEXT_NODE: 3,
+          ENTITY_REFERENCE_NODE: 5
+      };
+  }
+
+  /* Concatenates all text from element's childNodes. This is used
+   * instead of innerHTML because we want the actual text (and
+   * innerText is non-standard).
+   */
+  function getText(element) {
+      var child, text = "";
+      for (var i=0; i < element.childNodes.length; i++) {
+          child = element.childNodes[i];
+          var type = child.nodeType;
+          if (type == Node.TEXT_NODE || type == Node.ENTITY_REFERENCE_NODE) {
+              text += child.nodeValue;
+          } else {
+              /* recurse into nodes of other types */
+              text += getText(child);
+          }
+      }
+      return text;
+  }
+
 [% IF user.is_timetracker %]
   var fRemainingTime = [% bug.remaining_time %]; // holds the original value
   function adjustRemainingTime() {
@@ -32,9 +129,9 @@
       // if the remaining time is changed manually, update fRemainingTime
       fRemainingTime = document.changeform.remaining_time.value;
   }
+
 [% END %]
 
-[% IF user.id %]
   /* Index all classifications so we can keep track of the classification
    * for the selected product, which could control field visibility.
    */
@@ -43,9 +140,9 @@
       all_classifications['[% product.name FILTER js %]'] = '
           [%- product.classification.name FILTER js %]';
   [%- END %]
-[% END %]
-//-->
-</script>
+
+  //-->
+  </script>
 
 <form name="changeform" id="changeform" method="post" action="process_bug.cgi">
 
@@ -80,10 +177,8 @@
           [% PROCESS section_url_keyword_whiteboard %]
           
           [% PROCESS section_spacer %]
-
-          [%# *** Dependencies and duplicates *** %]
-          [% PROCESS section_duplicates %]
-
+          
+          [%# *** Dependencies *** %]
           [% PROCESS section_dependson_blocks %]
           
         </table>
@@ -127,18 +222,18 @@
       [% PROCESS section_timetracking %]
     [% END %]
 
-    [%# *** Attachments *** %]
+  [%# *** Attachments *** %]
 
     [% PROCESS attachment/list.html.tmpl
-               attachments = bug.attachments
+              attachments = bug.attachments
                bugid       = bug.bug_id
                num_attachment_flag_types = bug.num_attachment_flag_types
                show_attachment_flags = bug.show_attachment_flags
     %]
-
-    [% IF user.settings.comment_box_position.value == 'before_comments' %]
-      [% PROCESS comment_box %]
-    [% END %]
+    
+    [% IF user.settings.comment_box_position.value == 'before_comments' %]    
+    [% PROCESS comment_box %]
+    [% END %]    
   </td>
   <td>
     [% PROCESS section_restrict_visibility %]
@@ -152,7 +247,7 @@
       mode = user.id ? "edit" : "show"
     %]
   </div>
-
+  
   [% IF user.settings.comment_box_position.value == 'after_comments' %]
     <hr>
     [% PROCESS comment_box %]
@@ -171,8 +266,10 @@
      <a href="show_bug.cgi?id=[% bug.bug_id %]">
         [%-# %]<b>[% terms.Bug %]&nbsp;[% bug.bug_id FILTER html %]</b>
      [%-# %]</a> -<span id="summary_alias_container" class="bz_default_hidden">
-      [% IF bug.alias != "" %]
-        (<span id="alias_nonedit_display">[% bug.alias FILTER html %]</span>)
+      [% IF Param("usebugaliases") %]
+        [% IF bug.alias != "" %]
+          (<span id="alias_nonedit_display">[% bug.alias FILTER html %]</span>) 
+        [% END %]
       [% END %]
       <span id="short_desc_nonedit_display">[% bug.short_desc FILTER quoteUrls(bug) %]</span>
       [% IF bug.check_can_change_field('short_desc', 0, 1) || 
@@ -184,13 +281,16 @@
        
     <div id="summary_alias_input">
       <table id="summary"> 
-        <tr>
-          [% IF bug.check_can_change_field('alias', 0, 1) %]
-            [% INCLUDE "bug/field-label.html.tmpl"
-               field = bug_fields.alias
-               editable = 1
-            %]
+        [% IF Param("usebugaliases") %]
+          <tr>
+          [% IF bug.check_can_change_field('alias', 0, 1) %]      
             <td>
+              <label 
+                for="alias" 
+                title="имя [% terms.bug_gen %], 
+                       которое может быть использовано вместо номера, 
+                       [%%] например при указании зависимостей"
+                >Имя</label>:</td><td>
           [% ELSIF bug.alias %]
             <td colspan="2">(
           [% ELSE %]
@@ -204,13 +304,12 @@
                                   && bug.alias %]
           </td>
         </tr>
+        [% END %] 
         [%# *** Summary *** %]
         <tr>
-          [% INCLUDE "bug/field-label.html.tmpl"
-            field = bug_fields.short_desc
-            editable = 1
-            accesskey = "s"
-          %]
+          <td>
+            <label accesskey="s" for="short_desc">Аннотация</label>:
+          </td>
           <td>
             [% PROCESS input inputname => "short_desc" size => "80" colspan => 2
                              maxlength => 255 spellcheck => "true" no_td => 1 %]
@@ -252,7 +351,7 @@
             override_legal_values = bug.choices.classification
             value = bug.classification
             editable = bug.check_can_change_field('product', 0, 1) %]
-    </tr>
+    </tr>    
     [%###############%]    
     [%#  Component  #%]
     [%###############%]
@@ -265,17 +364,19 @@
       %]
     </tr>
     <tr>
-      [% INCLUDE "bug/field-label.html.tmpl"
-        field = bug_fields.version editable = 1 %]
-        
+      <td class="field_label">
+        <label for="version"><b>Версия</b></label>:
+      </td>
+
       [% PROCESS select selname => "version" %]
     </tr>
     [%############%]    
     [%# PLATFORM #%]
     [%############%]    
     <tr>
-      [% INCLUDE "bug/field-label.html.tmpl"
-           field = bug_fields.rep_platform, editable = 1, accesskey = "h" %]
+      <td class="field_label">
+        <label for="rep_platform" accesskey="h"><b>Платформа</b></label>:
+      </td>
       <td class="field_value">
        [% INCLUDE bug/field.html.tmpl
             bug = bug, field = bug_fields.rep_platform,
@@ -285,6 +386,9 @@
             bug = bug, field = bug_fields.op_sys, 
             no_tds = 1, value = bug.op_sys
             editable = bug.check_can_change_field('op_sys', 0, 1) %]
+       <script type="text/javascript">
+         assignToDefaultOnChange(['product', 'component']);
+       </script>
       </td>
     </tr>
 
@@ -298,9 +402,9 @@
 
 [% BLOCK section_status %]
   <tr>
-    <th class="field_label">
-      <a href="page.cgi?id=fields.html#bug_status">Состояние</a>:
-    </th>
+    <td class="field_label">
+      <b><a href="page.cgi?id=fields.html#status">Состояние</a></b>:
+    </td>
     <td id="bz_field_status">
       <span id="static_bug_status">
         [% display_value("bug_status", bug.bug_status) FILTER html %]
@@ -329,10 +433,10 @@
  [%# Importance (priority and severity) #%]
  [%###############################################################%]
     <tr>
-      <th class="field_label">
+      <td class="field_label">
         <label for="priority" accesskey="i">
-          <a href="page.cgi?id=fields.html#importance">Важность</a></label>:
-      </th>
+          <b><a href="page.cgi?id=fields.html#importance">Важность</a></b></label>:
+      </td>
       <td>
        [% INCLUDE bug/field.html.tmpl
             bug = bug, field = bug_fields.priority,
@@ -348,11 +452,11 @@
 
     [% IF Param("usetargetmilestone") && bug.target_milestone %]
       <tr>
-        <th class="field_label">
+        <td class="field_label">
           <label for="target_milestone">
               <a href="page.cgi?id=fields.html#target_milestone">
             Запланировано</a></label>:
-        </th>
+        </td>
         [% PROCESS select selname = "target_milestone" %]
       </tr>
     [% END %]
@@ -366,19 +470,15 @@
 [% BLOCK section_people %]
 
     <tr>
-      <th class="field_label">
-        <a href="page.cgi?id=fields.html#assigned_to">Исполнитель</a>:
-      </th>
+      <td class="field_label">
+        <b><a href="page.cgi?id=fields.html#assigned_to">Исполнитель</a></b>:
+      </td>
       <td>
         [% IF bug.check_can_change_field("assigned_to", 0, 1) %]
           <div id="bz_assignee_edit_container" class="bz_default_hidden">
             <span>
               [% INCLUDE global/user.html.tmpl who = bug.assigned_to %]
               (<a href="#" id="bz_assignee_edit_action">изменить</a>)
-              [% IF bug.assigned_to.id != user.id %]
-                (<a title="Взять исполнение на себя" 
-                    href="#" id="bz_assignee_take_action">взять на себя</a>)
-              [% END %]              
             </span>
           </div>
           <div id="bz_assignee_input">
@@ -399,12 +499,6 @@
                              'bz_assignee_edit_action', 
                              'assigned_to', 
                              '[% bug.assigned_to.login FILTER js %]' );
-           hideEditableField('bz_assignee_edit_container',
-                             'bz_assignee_input',
-                             'bz_assignee_take_action',
-                             'assigned_to',
-                             '[% bug.assigned_to.login FILTER js %]',
-                             '[% user.login FILTER js %]' );                             
            initDefaultCheckbox('assignee');                  
           </script>
         [% ELSE %]
@@ -415,48 +509,41 @@
 
     [% IF Param('useqacontact') %]
     <tr>
-      [% INCLUDE "bug/field-label.html.tmpl"
-        field = bug_fields.qa_contact
-        editable = 1
-        accesskey = "q"
-      %]
+      <td class="field_label">
+        <label for="qa_contact" accesskey="q"><b>Приемка</b></label>:
+      </td>
       <td>
         [% IF bug.check_can_change_field("qa_contact", 0, 1) %]
-          <div id="bz_qa_contact_edit_container" class="bz_default_hidden">
+          [% IF bug.qa_contact != "" %]
+           <div id="bz_qa_contact_edit_container" class="bz_default_hidden">
             <span>
-              [% INCLUDE global/user.html.tmpl who = bug.qa_contact %]
+              <span id="bz_qa_contact_edit_display">
+              [% INCLUDE global/user.html.tmpl who = bug.qa_contact %]</span>
               (<a href="#" id="bz_qa_contact_edit_action">изменить</a>)
-              [% IF bug.qa_contact.id != user.id %]
-                (<a title="Взять приемку на себя" 
-                    href="#" id="bz_qa_contact_take_action">взять на себя</a>)
-              [% END %]              
             </span>
           </div>
+          [% END %]
           <div id="bz_qa_contact_input">
             [% INCLUDE global/userselect.html.tmpl
-               id      => "qa_contact"
-               name    => "qa_contact"
-               value   => bug.qa_contact.login
-               size    => 30
-               classes => ["bz_userfield"]
-               emptyok => 1
+                id => "qa_contact"
+                name => "qa_contact"
+                value => bug.qa_contact.login
+                size => 30
+                classes => ["bz_userfield"]                
+                emptyok => 1
             %]
             <br>
             <input type="checkbox" id="set_default_qa_contact" name="set_default_qa_contact" value="1">
             <label for="set_default_qa_contact" id="set_default_qa_contact_label">Вернуть ответственному за приемку по умолчанию</label>
           </div>
           <script type="text/javascript">
-            hideEditableField('bz_qa_contact_edit_container', 
-                              'bz_qa_contact_input', 
-                              'bz_qa_contact_edit_action', 
-                              'qa_contact', 
-                              '[% bug.qa_contact.login FILTER js %]');
-            hideEditableField('bz_qa_contact_edit_container', 
-                              'bz_qa_contact_input', 
-                              'bz_qa_contact_take_action', 
-                              'qa_contact', 
-                              '[% bug.qa_contact.login FILTER js %]',
-                              '[% user.login FILTER js %]');
+            [% IF bug.qa_contact != "" %]
+              hideEditableField('bz_qa_contact_edit_container', 
+                                 'bz_qa_contact_input', 
+                                 'bz_qa_contact_edit_action', 
+                                 'qa_contact', 
+                                 '[% bug.qa_contact.login FILTER js %]');
+            [% END %]
             initDefaultCheckbox('qa_contact');
           </script>
         [% ELSE %]
@@ -465,23 +552,23 @@
       </td>
     </tr>
     [% END %]
-    <script type="text/javascript">
-      assignToDefaultOnChange(['product', 'component'],
-        '[% bug.component_obj.default_assignee.login FILTER js %]',
-        '[% bug.component_obj.default_qa_contact.login FILTER js %]');
-    </script>
 [% END %]
 
 [%############################################################################%]
 [%# Block for URL Keyword and Whiteboard                                     #%]
 [%############################################################################%]
 [% BLOCK section_url_keyword_whiteboard %]
+[%# *** URL Whiteboard Keywords *** %]
   <tr>
-    [% INCLUDE "bug/field-label.html.tmpl"
-      field = bug_fields.bug_file_loc
-      editable = 1
-      accesskey = "u"
-    %]
+    <td class="field_label">
+      <label for="bug_file_loc" accesskey="u"><b>
+        [% IF is_safe_url(bug.bug_file_loc) %]
+          <a href="[% bug.bug_file_loc FILTER html %]">Адрес (URL)</a>
+        [% ELSE %]
+          <u>Адрес (URL)
+        [% END %]
+      [%%]</b></label>:
+    </td>
     <td>
       [% IF bug.check_can_change_field("bug_file_loc", 0, 1) %]
         <span id="bz_url_edit_container" class="bz_default_hidden"> 
@@ -497,7 +584,7 @@
       <span id="bz_url_input_area">
         [% url_output =  PROCESS input no_td=1 inputname => "bug_file_loc" size => "40" colspan => 2 %]
         [% IF NOT bug.check_can_change_field("bug_file_loc", 0, 1)
-              AND is_safe_url(bug.bug_file_loc) %]
+              AND is_safe_url(bug.bug_file_loc)  %]
           <a href="[% bug.bug_file_loc FILTER html %]">[% url_output FILTER none %]</a>
         [% ELSE %]
           [% url_output FILTER none %]
@@ -517,78 +604,42 @@
   
   [% IF Param('usestatuswhiteboard') %]
     <tr>
-      [% INCLUDE "bug/field-label.html.tmpl"
-        field = bug_fields.status_whiteboard
-        editable = 1
-        accesskey = "w"
-      %]
+      <td class="field_label">
+        <label for="status_whiteboard" accesskey="w"><b>Заметки</b></label>:
+      </td>
       [% PROCESS input inputname => "status_whiteboard" size => "40" colspan => 2 %]
     </tr>
   [% END %]
   
   [% IF use_keywords %]
     <tr>
-      <th class="field_label">
+      <td class="field_label">
         <label for="keywords" accesskey="k">
-          <a href="describekeywords.cgi">Ключевые слова</a></label>:
-      </th>
+          <b><a href="describekeywords.cgi">Ключевые слова</a></b></label>:
+      </td>
       <td class="field_value" colspan="2">
         [% INCLUDE bug/field.html.tmpl
            bug = bug, field = bug_fields.keywords, value = bug.keywords
            editable = bug.check_can_change_field("keywords", 0, 1),
-           no_tds = 1, possible_values = all_keywords
+           no_tds = 1
         %]
       </td>
     </tr>
   [% END %]
-
-  [% IF user.id %]
-    <tr>
-      [% INCLUDE bug/field.html.tmpl
-         bug = bug, field = bug_fields.tag, value = bug.tags.join(", "),
-         editable = 1, possible_values = user.tags.keys
-      %]
-    </tr>
-  [% END %]
 [% END %]
 
 [%############################################################################%]
-[%# Block for Duplicates                                                     #%]
+[%# Block for Depends On / Blocks                                              #%]
 [%############################################################################%]
-
-[% BLOCK section_duplicates %]
-  [% RETURN UNLESS bug.duplicates.size %]
-  <tr>
-    <th class="field_label">
-      <label for="duplicates">Дубликаты</label>:
-    </th>
-    <td class="field_value" colspan="2">
-      <span id="duplicates">
-        [% FOREACH dupe = bug.duplicates %]
-          [% dupe.id FILTER bug_link(dupe, use_alias => 1) FILTER none %][% " " %]
-        [% END %]
-      </span>
-      (<a href="buglist.cgi?bug_id=[% bug.duplicate_ids.join(",") FILTER html %]">
-       [%-%]показать как список [% terms.bugs_gen %]</a>)
-    </td>
-  </tr>
-  
-[% END %]
-
-[%############################################################################%]
-[%# Block for Depends On / Blocks                                            #%]
-[%############################################################################%]
-
 [% BLOCK section_dependson_blocks %]
   <tr>
-    [% INCLUDE dependencies 
-         field = bug_fields.dependson deps = bug.depends_on_obj %]
+    [% PROCESS dependencies
+               dep = { title => "Зависит&nbsp;от", fieldname => "dependson" } %]
   </tr>
   
   <tr>
-    [% INCLUDE dependencies 
-         field = bug_fields.blocked deps = bug.blocks_obj %]
-  </tr>         
+    [% PROCESS dependencies accesskey = "b"
+               dep = { title => "Блокирует", fieldname => "blocked" } %]
   
   <tr>
     <th>&nbsp;</th>
@@ -627,7 +678,7 @@
           <div id="bz_restrict_group_visibility_help">
             <b>[%+ terms.bug %] видна только пользователям, входящим в каждую из групп:</b>
              <p class="instructions">
-               Снятие отметок делает [% terms.bug_acc %] более доступной.
+               Снятие отметок делает [% terms.bug %] более доступной.
              </p>
           </div>
       [% END %]
@@ -703,18 +754,18 @@
 
 [% BLOCK section_dates %]
   <tr>
-    <th class="field_label">
-      Зарегистрирована:
-    </th>
+    <td class="field_label">
+      <b>Зарегистрирована</b>:
+    </td>
     <td>
      [% bug.creation_ts FILTER time %] пользователем [% INCLUDE global/user.html.tmpl who = bug.reporter %]
     </td>
   </tr>
   
   <tr>
-    <th class="field_label">
-      Изменена:
-    </th>
+    <td class="field_label">
+      <b> Изменена</b>:
+    </td>
     <td>
       [% bug.delta_ts FILTER time FILTER replace(':\d\d$', '') FILTER replace(':\d\d ', ' ')%] 
       (<a href="show_activity.cgi?id=[% bug.bug_id %]">История изменений</a>)
@@ -728,22 +779,27 @@
 [%############################################################################%]
 [% BLOCK section_cclist %]
     <tr>
-      <th class="field_label">
-        <label for="newcc" accesskey="a">Подписчики:</label>
-      </th>
+      <td class="field_label">
+        <label for="newcc" accesskey="a"><b>Подписчики</b>:</label>
+      </td>
       <td>
         [% IF user.id %]
-          [% IF NOT bug.cc.contains(user.login) %]
+          [% IF NOT bug.cc || NOT bug.cc.contains(user.login) %]
+            [% has_role = bug.user.isreporter
+                          || bug.assigned_to.id == user.id
+                          || (Param('useqacontact')
+                              && bug.qa_contact
+                              && bug.qa_contact.id == user.id) %]
             <input type="checkbox" id="addselfcc" name="addselfcc"
               [% " checked=\"checked\""
                    IF user.settings.state_addselfcc.value == 'always'
-                      || (!bug.user.has_any_role
+                      || (!has_role
                           && user.settings.state_addselfcc.value == 'cc_unless_role') %]>
             <label for="addselfcc">Добавить себя</label>
             <br> 
           [% END %]
         [% END %]
-        [% bug.cc.size FILTER html %]&nbsp;[% numeral(bug.cc.size, 
+        [% bug.cc.size || 0  FILTER html%]&nbsp;[% numeral(bug.cc.size, 
           "пользователь", "пользователя", "пользователей") FILTER html %]
         [% IF user.id %]
           [% IF bug.cc.contains( user.email ) %]
@@ -770,27 +826,17 @@
                 %]
             </div>
           [% END %]
-          [% IF bug.cc.size %]
-            <select id="cc" multiple="multiple" size="5"
-              [% IF bug.user.canedit %]name="cc"[% END %]>
+          [% IF bug.cc %]
+            <select id="cc" name="cc" multiple="multiple" size="5">
               [% FOREACH c = bug.cc %]
                 <option value="[% c FILTER email FILTER html %]">
                   [% c FILTER email FILTER html %]</option>
               [% END %]
             </select>
-            [% IF user.id && !bug.user.canedit %]
-              <input type="hidden" name="cc" value="[% user.login FILTER email FILTER html %]">
-            [% END %]
-            [% IF user.id AND (bug.user.canedit OR bug.cc.contains(user.login)) %]
+            [% IF user.id %]
               <br>
               <input type="checkbox" id="removecc" name="removecc">
-              <label for="removecc">
-                [% IF bug.user.canedit %]
-                  Отменить подписку выбранных пользователей
-                [% ELSE %]
-                  Отменить мою подписку
-                [% END %]
-              </label>
+              [%%]<label for="removecc">Отменить подписку выбранных пользователей</label>
               <br>
             [% END %]
           [% END %]
@@ -830,51 +876,25 @@
 [% BLOCK section_flags %]
   [%# *** Flags *** %]
   [% show_bug_flags = 0 %]
-  [% bug_flags_set = 0 %]
-  [% show_more_flags = 0 %]
   [% FOREACH type = bug.flag_types %]
-    [% IF type.flags.size || (user.id && type.is_active && user.can_request_flag(type)) %]
+    [% IF (type.flags && type.flags.size > 0) || (user.id && type.is_active) %]
       [% show_bug_flags = 1 %]
+      [% LAST %]
     [% END %]
-    [% IF user.id && type.is_active && (!type.flags.size || type.is_multiplicable) %]
-      [% show_more_flags = 1 %]
-    [% END %]
-    [% IF type.flags.size %]
-      [% bug_flags_set = 1 %]
-    [% END %]
-    [% LAST IF show_bug_flags && show_more_flags && bug_flags_set %]
   [% END %]
   [% IF show_bug_flags %]
     <tr>
-      <th class="field_label">
-        <label>Согласования:</label>
-      </th>
-      <td>
-        [% IF bug.flag_types.size %]
+      <td class="field_label flags_label">
+        <label><b>Согласования:</b></label>
+      </td>
+      <td></td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        [% IF bug.flag_types.size > 0 %]
           [% PROCESS "flag/list.html.tmpl" flag_no_header = 1
                                            flag_types = bug.flag_types
                                            any_flags_requesteeble = bug.any_flags_requesteeble %]
-        [% END %]
-        [% IF show_more_flags %]
-          <span id="bz_flags_more_container" class="bz_default_hidden">
-            [% IF !bug_flags_set %]<em>Ещё не установлены</em>[% END %]
-            (<a href="#" id="bz_flags_more_action">[% IF !bug_flags_set %]послать на[% ELSE %]добавить[% END %] согласование</a>)
-          </span>
-          <script type="text/javascript">
-            YAHOO.util.Dom.removeClass('bz_flags_more_container', 'bz_default_hidden');
-            var table = YAHOO.util.Dom.get("flags");
-            var rows = YAHOO.util.Dom.getElementsByClassName('bz_flag_type', 'tbody', table);
-            for (var i = 0; i < rows.length; i++) {
-                YAHOO.util.Dom.addClass(rows[i], 'bz_default_hidden');
-            }
-            YAHOO.util.Event.addListener('bz_flags_more_action', 'click', function (e) {
-                YAHOO.util.Dom.addClass('bz_flags_more_container', 'bz_default_hidden');
-                for (var i = 0; i < rows.length; i++) {
-                    YAHOO.util.Dom.removeClass(rows[i], 'bz_default_hidden');
-                }
-                YAHOO.util.Event.preventDefault(e);
-            }); 
-          </script>
         [% END %]
       </td>
     </tr>
@@ -922,35 +942,37 @@
 
 [% BLOCK dependencies %]
 
-  [% INCLUDE "bug/field-label.html.tmpl" %]
-
-  <td>
-    <span id="[% field.name FILTER html %]_input_area">
-      [% IF bug.check_can_change_field(field.name, 0, 1) %]
-        <input name="[% field.name FILTER html %]" 
-               id="[% field.name FILTER html %]" class="text_input"
-               value="[% bug.${field.name}.join(', ') FILTER html %]">
+  <th class="field_label">
+    <label for="[% dep.fieldname %]"[% " accesskey=\"$accesskey\"" IF accesskey %]>
+    [% dep.title %]</label>:
+  </th>
+  <td>    
+    <span id="[% dep.fieldname %]_input_area">
+      [% IF bug.check_can_change_field(dep.fieldname, 0, 1) %]
+        <input name="[% dep.fieldname %]" id="[% dep.fieldname %]"
+               class="text_input"
+               value="[% bug.${dep.fieldname}.join(', ') %]">
       [% END %]
     </span>
     
-    [% FOREACH dep_bug = deps %]
-      [% dep_bug.id FILTER bug_link(dep_bug, use_alias => 1)
-                    FILTER none %][% " " %]
+    [% FOREACH depbug = bug.${dep.fieldname} %]
+      [% depbug FILTER bug_link(depbug, use_alias => 1) FILTER none %][% " " %]
     [% END %]
-    [% IF bug.check_can_change_field(field.name, 0, 1) %]
-      <span id="[% field.name FILTER html %]_edit_container" 
-            class="edit_me bz_default_hidden">
-        (<a href="#" id="[% field.name FILTER html %]_edit_action">изменить</a>)
+    [% IF bug.check_can_change_field(dep.fieldname, 0, 1) %]
+      <span id="[% dep.fieldname %]_edit_container" class="edit_me bz_default_hidden" >
+        (<a href="#" id="[% dep.fieldname %]_edit_action">изменить</a>)
       </span>
       <script type="text/javascript">
-        hideEditableField('[% field.name FILTER js %]_edit_container', 
-                          '[% field.name FILTER js %]_input_area', 
-                          '[% field.name FILTER js %]_edit_action', 
-                          '[% field.name FILTER js %]', 
-                          '[% bug.${field.name}.join(', ') FILTER js %]');
+        hideEditableField('[% dep.fieldname %]_edit_container', 
+                          '[% dep.fieldname %]_input_area', 
+                          '[% dep.fieldname %]_edit_action', 
+                          '[% dep.fieldname %]', 
+                          "[% bug.${dep.fieldname}.join(', ') %]");
       </script>
     [% END %]
   </td>
+  
+  [% accesskey = undef %]
   
 [% END %]
 
@@ -961,27 +983,27 @@
 [% BLOCK section_timetracking %]
   <table class="bz_time_tracking_table">
     <tr>
-      [% INCLUDE "bug/field-label.html.tmpl"
-         field = bug_fields.estimated_time, editable = 1
-      %]
       <th>
-        Текущая оценка:
+        <label for="estimated_time">Первоначальная оценка</label>
       </th>
-      [% INCLUDE "bug/field-label.html.tmpl"
-         field = bug_fields.work_time, editable = 1
-      %]
-      [% INCLUDE "bug/field-label.html.tmpl"
-         field = bug_fields.remaining_time, editable = 1
-      %]
-      [% INCLUDE "bug/field-label.html.tmpl"
-         field = bug_fields.percentage_complete, editable = 1
-      %]      
       <th>
-        Отклонение:
+        Текущая оценка
       </th>
-      [% INCLUDE "bug/field-label.html.tmpl"
-         field = bug_fields.deadline, editable = 1
-      %]
+      <th>
+        <label for="work_time">Отработано</label>
+      </th>
+      <th>
+        <label for="remaining_time">Осталось</label>
+      </th>
+      <th>
+        % завершения
+      </th>
+      <th>
+        Отклонение
+      </th>
+      <th>
+        <label for="deadline">Срок</label>
+      </th>
     </tr>
     <tr>
       <td>
@@ -1038,7 +1060,7 @@
       <label for="comment" accesskey="c"><b>Дополнительные 
         <u>К</u>омментарии</b></label>:
 
-      [% IF user.is_insider && bug.check_can_change_field('longdesc', 0, 1) %]
+      [% IF user.is_insider %]
         <input type="checkbox" name="comment_is_private" value="1"
                id="newcommentprivacy"
                onClick="updateCommentTagControl(this, 'comment')">
@@ -1050,27 +1072,23 @@
 
       <!-- This table keeps the submit button aligned with the box. -->
       <table><tr><td>
-        [% IF bug.check_can_change_field('longdesc', 0, 1) %]
-          [% INCLUDE global/textarea.html.tmpl
-                     name      = 'comment'
-                     id        = 'comment'
-                     minrows   = 10
-                     maxrows   = 25
-                     cols      = constants.COMMENT_COLS
-          %]
-          [% Hook.process("after_comment_textarea", 'bug/edit.html.tmpl') %]
-        [% ELSE %]
-          Вам не разрешено добавлять дополнительные комментарии в эту [% terms.bug_acc %].
-        [% END %]
+        [% INCLUDE global/textarea.html.tmpl
+                   name      = 'comment'
+                   id        = 'comment'
+                   minrows   = 10
+                   maxrows   = 25
+                   cols      = constants.COMMENT_COLS
+        %]
+        [% Hook.process("after_comment_textarea", 'bug/edit.html.tmpl') %]
         <br>
         [% PROCESS commit_button id=""%]
 
         <table id="bug_status_bottom"
                class="status" cellspacing="0" cellpadding="0">
           <tr>
-            <th class="field_label">
-              <a href="page.cgi?id=fields.html#bug_status">Состояние</a>:
-            </th>
+            <td class="field_label">
+              <b><a href="page.cgi?id=fields.html#status">Состояние</a></b>:
+            </td>
             <td>
               [% PROCESS bug/knob.html.tmpl %]
             </td>
@@ -1104,10 +1122,8 @@
   <td>
     [% IF bug.check_can_change_field(selname, 0, 1) 
           AND bug.choices.${selname}.size > 1 %]
-      <input type="hidden" id="[% selname %]_dirty">
       <select id="[% selname %]" name="[% selname %]">
         [% FOREACH x = bug.choices.${selname} %]
-          [% NEXT IF NOT x.is_active AND x.name != bug.${selname} %]        
           <option value="[% x.name FILTER html %]"
             [% " selected" IF x.name == bug.${selname} %]>
             [%- x.name FILTER html %]

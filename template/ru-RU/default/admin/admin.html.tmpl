@@ -1,9 +1,18 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [% PROCESS global/variables.none.tmpl %]
@@ -69,8 +78,7 @@
         <a href="editcomponents.cgi">компоненты</a>, <a href="editversions.cgi">версии</a>
         и <a href="editmilestones.cgi">планы</a>.</dd>
 
-        [% class = (user.in_group('editcomponents')
-                   || user.get_products_by_permission('editcomponents').size) ? "" : "forbidden" %]
+        [% class = user.in_group('editcomponents') ? "" : "forbidden" %]
         <dt id="flags" class="[% class %]"><a href="editflagtypes.cgi">Согласования</a></dt>
         <dd class="[% class %]">Согласование — специальный атрибут [% terms.bugs_gen %]
         и/или приложений, который может принимать четыре состояния: запрошено, одобрено, отклонено и не определено.

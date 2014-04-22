@@ -1,44 +1,73 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Myk Melez <myk@mozilla.org>
+  #                 Joel Peshkin <bugreport@peshkin.net>
+  #                 Erik Stambaugh <erik@dasbistro.com>
+  #                 Marc Schumann <wurblzap@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  #                      Dmitry Pupkov <dpupkov@mccme.ru>
   #%]
 
-[% max_local = Param('maxlocalattachment') * 1024 %]
-[% max_limit = Param('maxattachmentsize')> max_local ? Param('maxattachmentsize') : max_local %]
-<tr class="attachment_data">
+<tr>
   <th><label for="data">Файл</label>:</th>
   <td>
-    <em>Введите путь к файлу на вашем компьютере</em> (или
-    <a id="attachment_data_controller" href="javascript:TUI_toggle_class('attachment_text_field');
-                                             javascript:TUI_toggle_class('attachment_data')"
-    >вставьте текст как приложение</a>).<br>
-    <input type="file" id="data" name="data" size="50" onchange="DataFieldHandler()">
-    <br><em>(Максимальный размер файла: [% max_limit FILTER html %] КБ)</em>
+    <em>Введите путь к файлу на вашем компьютере.</em><br>
+    <input type="file" id="data" name="data" size="50"
+      [% IF Param("allow_attach_url") %]
+        onchange="DataFieldHandler()" 
+      [% END %]
+    >
   </td>
 </tr>
-<tr class="attachment_text_field">
-  <th><label for="attach_text">Файл</label>:</th>
+[% IF Param("maxlocalattachment") %]
+<tr class="expert_fields">
+  <th>Большой файл:</th>
   <td>
-    <em>Вставьте текст, чтобы добавить его как приложение</em> (или
-    <a id="attachment_text_field_controller" href="javascript:TUI_toggle_class('attachment_text_field');
-                                                   javascript:TUI_toggle_class('attachment_data')"
-    >приложите файл</a>).<br>
-    <textarea id="attach_text" name="attach_text" cols="80" rows="15"
-              onkeyup="TextFieldHandler()" onblur="TextFieldHandler()"></textarea>
+    <input type="checkbox" id="bigfile"
+           name="bigfile" value="bigfile">
+    <label for="bigfile">
+      большой файл хранится отдельно от базы данных и может быть
+      удален администратором.
+    </label>
   </td>
 </tr>
+[% END %]
+[% IF Param("allow_attach_url") %]
+<tr class="expert_fields">
+  <th><label for="attachurl">Ссылка на файл</label>:</th>
+  <td>
+    <em>Ссылка на внешнее размещение файла.</em><br>
+    <input type="text" id="attachurl" name="attachurl" size="60" 
+           maxlength="2000"
+           onkeyup="URLFieldHandler()" onblur="URLFieldHandler()">
+  </td>
+</tr>
+</tbody>
+[% END %]
 <tr>
-  <th class="required"><label for="description">Описание</label>:</th>
+  <th><label for="description">Описание</label>:</th>
   <td>
     <em>Кратко опишите приложение.</em><br>
-    <input type="text" id="description" name="description" class="required"
-           size="60" maxlength="200">
+    <input type="text" id="description" name="description" size="60" maxlength="200">
   </td>
 </tr>
-<tr[% ' class="expert_fields"' UNLESS bug.id %]>
+<tr class="expert_fields">
   <th>Тип приложения:</th>
   <td>
     <em>Является ли приложение патчем?</em><br>
@@ -71,11 +100,11 @@
              onchange="if (this.value) this.form.contenttypemethod[2].checked = true;">
   </td>
 </tr>
-<tr[% ' class="expert_fields"' UNLESS bug.id %]>
+<tr class="expert_fields">
   <td> </td>
   <td>
     [% IF flag_types && flag_types.size > 0 %]
-      [% PROCESS "flag/list.html.tmpl" %]<br>
+      [% PROCESS "flag/list.html.tmpl" bug_id=bugid attach_id=attachid %]<br>
     [% END %]
   </td>
 </tr>
@@ -87,7 +116,6 @@
                   {type => "image/gif",  desc => "изображение GIF"},
                   {type => "image/jpeg", desc => "изображение JPEG"},
                   {type => "image/png",  desc => "изображение PNG"},
-                  {type => "application/pdf", desc => "документ PDF"},
                   {type => "application/octet-stream", desc => "бинарный файл"}]
   %]
   [% Hook.process("mimetypes", "attachment/createformcontents.html.tmpl") %]

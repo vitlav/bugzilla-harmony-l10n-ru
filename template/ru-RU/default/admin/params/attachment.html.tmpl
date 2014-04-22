@@ -1,9 +1,24 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #
+  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 [%
    title = "Приложения"
@@ -47,17 +62,18 @@
   allow_attachment_deletion => "Разрешает администраторам удалять " _
                                "содержимое приложений.",
 
-  maxattachmentsize => "Максимальный размер приложений в килобайтах, хранимых " _
-                       "в базе данных. Если к ${terms.bug_obj} прикладывается " _
-                       "файл большего размера, $terms.Bugzilla проверяет " _
-                       "значение <a href='#maxlocalattachment'>параметра <tt>maxlocalattachment</tt></a>, " _
-                       "чтобы определить, можно ли сохранить файл локально на веб-сервере. " _
-                       "Если размер файла превышает оба лимита, то запрос на " _
-                       "сохранение приложения отклоняется. Установка обоих " _
-                       "параметров в 0 сделает добавление приложений к ${terms.bugs} невозможным.",
+  allow_attach_url => "Позволяет использовать вместо файлов приложений " _
+                      "гиперссылки на внешние ресурсы.  В дальнейшем " _
+                      "работа с таким приложением не отличается от традиционной.",
 
-  maxlocalattachment => "Максимальный размер приложений в мегабайтах, хранимых " _
-                        "локально на веб-сервере. Если этот параметр установлен в " _
-                        "значение меньшее чем <a href='#maxattachmentsize'>параметр <tt>maxattachmentsize</tt></a>, " _
-                        "приложения никогда не будут сохраняться на локальной файловой системе." }
+  maxattachmentsize => "Максимальный размер приложения в килобайтах. $terms.Bugzilla " _
+                       "не будет разрешать приложения более указанного размера. " _
+                       "Установка этого параметра в 0 сделает добавление приложений " _
+                       "к ${terms.bugs} невозможным.",
+
+
+  maxlocalattachment => "Максимальный размер 'больших' приложений в мегабайтах. " _
+                        "Большие приложения хранятся в файловой системе. " _
+                        "Для отключения локального хранения приложений установите " _
+                        "значение 0." }
 %]

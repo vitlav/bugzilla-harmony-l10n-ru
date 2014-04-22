@@ -1,9 +1,25 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Terry Weissman <terry@mozilla.org>
+  #                 Gervase Markham <gerv@gerv.net>
+  #
+  # Russian translation: Ilya Shevchik <ilyasia@users.sourceforge.net>
+  #                      Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [% PROCESS "global/field-descs.none.tmpl" %]
@@ -44,10 +60,10 @@
   <tr>
     <td>
       <dl>
-        <dt class="unconfirmed">
+        <dt>
           [% display_value("bug_status", "UNCONFIRMED") FILTER html %]
         </dt>
-        <dd class="unconfirmed">
+        <dd>
           Эта [% terms.bug %] недавно зарегистрирована в базе данных. 
           Никто не подтвердил, что проблема действительно имеет место. 
           Пользователи с правом "canconfirm" могут подтвердить [% terms.bug_acc %] 
@@ -58,10 +74,10 @@
           <b>[% display_value("bug_status", "RESOLVED") FILTER html %]</b>.
         </dd>
 
-        <dt class="confirmed">
+        <dt>
           [% display_value("bug_status", "CONFIRMED") FILTER html %]
         </dt>
-        <dd class="confirmed">
+        <dd>
          Эта [% terms.bug %] была недавно добавлена к списку и подтверждена. 
          [%+ terms.Bugs %] в таком состоянии переходят в состояние  
          <b>[% display_value("bug_status", "IN_PROGRESS") FILTER html %]</b>,
@@ -69,10 +85,10 @@
          состояние <b>[% display_value("bug_status", "RESOLVED") FILTER html %]</b>.
         </dd>
 
-        <dt class="in_progress">
+        <dt>
           [% display_value("bug_status", "IN_PROGRESS") FILTER html %]
         </dt>
-        <dd class="in_progress">
+        <dd>
           Эта [% terms.bug %] ещё не решена, но уже передана конкретному 
           исполнителю который работает над [% terms.bug_abl %]. Из этого состояния
           [%+ terms.bug %] может быть передана другому исполнителю и перейти
@@ -81,8 +97,6 @@
           или может быть решена и получит состояние
           <b>[% display_value("bug_status", "RESOLVED") FILTER html %]</b>.
         </dd>
-        
-        [% Hook.process('open-status') %]        
       </dl>
     </td>
 
@@ -98,73 +112,69 @@
   <tr>
     <td>
       <dl>
-        <dt class="resolved">
+        <dt>
           [% display_value("bug_status", "RESOLVED") FILTER html %]
         </dt>
-        <dd class="resolved">
+        <dd>
           Решение было произведено и ожидает проверки приемки.
           Отсюда [% terms.bugs %] могут быть либо открыты вновь и получить
           один из открытых статусов, либо проверены приемкой и помечены как
           <b>[% display_value("bug_status", "VERIFIED") FILTER html %]</b>.
         </dd>
 
-        <dt class="verified">
+        <dt>
           [% display_value("bug_status", "VERIFIED") FILTER html %]
         </dt>
-        <dd class="verified">
+        <dd>
           Принятое решение подтверждено ответственным за приемку.
           Это окончательное состояние для [% terms.bugs %]. 
         </dd>
-        
-        [% Hook.process('closed-status') %]        
       </dl>
     </td>
 
     <td>
       <dl>
-        <dt class="fixed">
+        <dt>
           [% display_value("resolution", "FIXED") FILTER html %]
         </dt>
-        <dd class="fixed">
+        <dd>
           Необходимые изменения внесены и протестированы.
         </dd>
 
-        <dt class="invalid">
+        <dt>
           [% display_value("resolution", "INVALID") FILTER html %]
         </dt>
-        <dd class="invalid">
+        <dd>
           [% terms.Bug %] по описанию не является проблемой или оформлена неверно.
         </dd>
 
-        <dt class="wontfix">
+        <dt>
           [% display_value("resolution", "WONTFIX") FILTER html %]
         </dt>
-        <dd class="wontfix">
+        <dd>
           Описываемая проблема признана, но в её исправлении отказано.
         </dd>
 
-        <dt class="duplicate">
+        <dt>
          [% display_value("resolution", "DUPLICATE") FILTER html %]
         </dt>
-        <dd class="duplicate">
+        <dd>
           Повторная регистрация существующей [% terms.bug_gen %].
           Когда [% terms.abug %] помечается как
           <b>[% display_value("resolution", "DUPLICATE") FILTER html %]</b>,
           то рядом с решением вы увидите номер существующей [% terms.bug_gen %].
         </dd>
 
-        <dt class="worksforme">
+        <dt>
           [% display_value("resolution", "WORKSFORME") FILTER html %]
         </dt>
-        <dd class="worksforme">
+        <dd>
           Все попытки воспроизвести проблему были безуспешны,
           анализ не позволил понять возможные причины появления 
           описанной проблемы. При получении дополнительной информации, 
           [% terms.bug_acc %] следует открыть повторно, до тех пор работы над 
           [% terms.bug_abl %] прекращены.
         </dd>
-        
-        [% Hook.process('resolution') %]        
       </dl>
     </td>
   </tr>
@@ -179,11 +189,6 @@
   [% field_help_map.$field_desc = { help  => help_html.$field, 
                                     field => field } %]
 [% END %]
-
-[%# This field is not a real one, but its label is visible in bugs. %]
-
-[% field_help_map.Importance = { help  => help_html.importance,
-                                 field => "важность" } %]
 
 [%# These are fields that don't need to be documented, either because
   # they have docs somewhere else in the UI, or they don't show up on bugs. 
@@ -210,15 +215,17 @@
 
   [% NEXT IF field == 'status_whiteboard' AND !Param('usestatuswhiteboard') %]
   [% NEXT IF field == 'target_milestone' AND !Param('usetargetmilestone') %]
+  [% NEXT IF field == 'alias' AND !Param('usebugaliases') %]
 
   [%# For now we don't have help for attachment fields and so on. %]
   [% NEXT IF field.match('\.') %]
 
   [% NEXT IF skip_fields.contains(field) %]
-
+  
   <dt id="[% field FILTER html %]">[% field_desc FILTER html %]</dt>
     <dd>
-      [% field_help_map.${field_desc}.help FILTER html_light %]
+      [% SET help_text = field_help_map.${field_desc}.help %]
+      [% help_text FILTER none %]
     </dd>
 [% END %]
 </dl>

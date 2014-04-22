@@ -1,9 +1,31 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Eli Goldberg <eli@prometheus-music.com>
+  #                 Gervase Markham <gerv@gerv.net>
+  #                 Vera Horiuchi
+  #                 Claudius Gayle
+  #                 Peter Mock
+  #                 Chris Pratt
+  #                 Tom Schutter
+  #                 Chris Yeh
+  #
+  # Russian translation: Ilya Shevchik <ilyasia@users.sourceforge.net>
+  #                      Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [% PROCESS "global/field-descs.none.tmpl" %]
@@ -56,13 +78,12 @@
     Нажав на ссылку "Компонент", можно увидеть краткое описание компонентов 
     продукта.  Если ничего не подходит, ищите компонент "General".</p>
 
-    <p><b>[% field_descs.op_sys FILTER html %]:</b> В какой операционной системе
-    проявляется [% terms.bug %]?
+    <p><b>ОС:</b> В какой операционной системе проявляется 
+          [% terms.bug %]?
     (например: Linux, Windows XP, Mac OS X.)<br>
     Если известно, что [% terms.bug %] происходит в любой операционной системе,
-    выберите <em>[% display_value("op_sys", "All") FILTER html %]</em>.
-    Если вашей [% field_descs.op_sys FILTER html %] нет в списке, используйте
-    <em>[% display_value("op_sys", "Other") FILTER html %]</em>.</p>
+    выберите "[% display_value("op_sys", "All") FILTER html %]".
+    Если вашей системы нет в списке, используйте "[% display_value("op_sys", "Other") FILTER html %]".</p>
 
     <p><b>Аннотация:</b> <b>Краткое, в пределах 60 символов, описание 
     [% terms.bug_gen %].</b><br>
@@ -120,13 +141,12 @@ resource:/res/samples/test0.html)
 </pre>
       </blockquote>
 
-      <p><b>Версия и [% field_descs.rep_platform FILTER html %]:</b>
-      Дата и [% field_descs.rep_platform FILTER lower FILTER html %] версии,
-      в которой впервые замечена [% terms.bug %].</p>
+      <p><b>Версия и платформа:</b> Дата и платформа версии, в которой
+      впервые замечена [% terms.bug %].</p>
 
       <blockquote>
 <pre>
-Релиз от 10.08.2006 для Mac OS 10.4.3
+Релиз от 15.03.2002 для Mac OS 9.0
 </pre>
       </blockquote>
 

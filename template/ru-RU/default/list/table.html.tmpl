@@ -1,9 +1,25 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Myk Melez <myk@mozilla.org>
+  #                 Jesse Clark <jjclark1982@gmail.com>
+  #
+  # Russian translation: Dmitry Pupkov <dpupkov@mccme.ru>
+  #                      Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
   #%]
 
 [%############################################################################%]
@@ -33,7 +49,7 @@
   {
     "bug_severity"         => { maxlength => 3 , title => "Сер" } , 
     "priority"             => { maxlength => 7 , title => "Прт" } , 
-    "rep_platform"         => { maxlength => 3 , title => "Жлз" } , 
+    "rep_platform"         => { maxlength => 3 , title => "Плф" } , 
     "bug_status"           => { maxlength => 4 , title => "Сост" } , 
     "assigned_to"          => { maxlength => 30 , ellipsis => "..." } , 
     "assigned_to_realname" => { maxlength => 20 , ellipsis => "..." } , 
@@ -53,7 +69,6 @@
     "op_sys"            => { maxlength => 4 } , 
     "bug_file_loc"      => { maxlength => 30 } ,    
     "target_milestone"  => { title => "Запланировано" } , 
-    "longdescs.count"   => { title => "# Комментариев" },    
     "percentage_complete" => { format_value => "%d %%" } , 
   }
 %]
@@ -77,7 +92,7 @@
                   [% urlquerypart FILTER html %]&amp;order=
                   [% PROCESS new_order id='bug_id' %]
                   [%-#%]&amp;query_based_on=
-                  [% defaultsavename OR searchname FILTER uri %]">ID
+                  [% defaultsavename OR searchname FILTER url_quote %]">ID
           [% PROCESS order_arrow id='bug_id' ~%]
         </a>
       </th>
@@ -119,7 +134,7 @@
     <a href="buglist.cgi?[% urlquerypart FILTER html %]&amp;order=
       [% PROCESS new_order %]
       [%-#%]&amp;query_based_on=
-      [% defaultsavename OR searchname FILTER uri %]">
+      [% defaultsavename OR searchname FILTER url_quote %]">
         [%- abbrev.$id.title || field_descs.$id || column.title FILTER html -%]
         [% PROCESS order_arrow ~%]
     </a>
@@ -131,9 +146,9 @@
   [% IF (om = order.match("\\b$id( DESC)?")) %]
     [% desc = ' DESC' IF NOT om.0 %]
   [% END %]
-  [% id _ desc FILTER uri %]
+  [% id _ desc FILTER url_quote %]
   [% IF id != 'bug_id' AND order %]
-    [% ',' _ order.remove("\\b$id( DESC)?(,\\s*|\$)") FILTER uri %]
+    [% ',' _ order.remove("\\b$id( DESC)?(,\\s*|\$)") FILTER url_quote %]
   [% END %]
 [% END %]
 

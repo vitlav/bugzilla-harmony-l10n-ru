@@ -1,9 +1,23 @@
-# This Source Code Form is subject to the terms of the Mozilla Public
-# License, v. 2.0. If a copy of the MPL was not distributed with this
-# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+# -*- Mode: perl; indent-tabs-mode: nil -*-
 #
-# This Source Code Form is "Incompatible With Secondary Licenses", as
-# defined by the Mozilla Public License, v. 2.0.
+# The contents of this file are subject to the Mozilla Public
+# License Version 1.1 (the "License"); you may not use this file
+# except in compliance with the License. You may obtain a copy of
+# the License at http://www.mozilla.org/MPL/
+#
+# Software distributed under the License is distributed on an "AS
+# IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+# implied. See the License for the specific language governing
+# rights and limitations under the License.
+#
+# The Original Code are the Bugzilla tests.
+#
+# The Initial Developer of the Original Code is Jacob Steenhagen.
+# Portions created by Jacob Steenhagen are
+# Copyright (C) 2001 Jacob Steenhagen. All
+# Rights Reserved.
+#
+# Contributor(s): Gervase Markham <gerv@gerv.net>
 
 # Important! The following classes of directives are excluded in the test,
 # and so do not need to be added here. Doing so will cause warnings.
@@ -20,7 +34,7 @@
 #                                   [% foo.push() %]
 # TT loop variables               - [% loop.count %]
 # Already-filtered stuff          - [% wibble FILTER html %]
-#   where the filter is one of html|csv|js|quoteUrls|time|uri|xml|none
+#   where the filter is one of html|csv|js|url_quote|quoteUrls|time|uri|xml|none
 
 %::safe = (
 
@@ -38,8 +52,18 @@
 ],
 
 'flag/list.html.tmpl' => [
+  'flag.id', 
   'flag.status', 
   'type.id', 
+],
+
+'search/boolean-charts.html.tmpl' => [
+  '"field${chartnum}-${rownum}-${colnum}"', 
+  'field.name', 
+  '"${chartnum}-${rownum}-${newor}"', 
+  '"${chartnum}-${newand}-0"', 
+  'newchart',
+  'jsmagic',
 ],
 
 'search/form.html.tmpl' => [
@@ -73,6 +97,7 @@
 ],
 
 'reports/report-table.html.tmpl' => [
+  '"&amp;$tbl_vals" IF tbl_vals', 
   '"&amp;$col_vals" IF col_vals', 
   '"&amp;$row_vals" IF row_vals', 
   'classes.$row_idx.$col_idx', 
@@ -89,7 +114,9 @@
   'imageurl', 
   'formaturl', 
   'other_format.name', 
+  'sizeurl', 
   'switchbase',
+  'format',
   'cumulate',
 ],
 
@@ -174,6 +201,9 @@
   'series.frequency * 2',
 ],
 
+'global/per-bug-queries.html.tmpl' => [
+  '" value=\"$bugids\"" IF bugids',
+],
 
 'global/select-menu.html.tmpl' => [
   'options', 
@@ -206,7 +236,6 @@
 
 'bug/comments.html.tmpl' => [
   'comment.id',
-  'comment.count',
   'bug.bug_id',
 ],
 
@@ -233,7 +262,11 @@
   'bug.delta_ts', 
   'bug.bug_id', 
   'group.bit', 
+  'dep.title', 
+  'dep.fieldname', 
+  'bug.${dep.fieldname}.join(\', \')', 
   'selname',
+  '" accesskey=\"$accesskey\"" IF accesskey',
   'inputname',
   '" colspan=\"$colspan\"" IF colspan',
   '" size=\"$size\"" IF size',
@@ -308,6 +341,7 @@
 'attachment/edit.html.tmpl' => [
   'attachment.id', 
   'attachment.bug_id', 
+  'a',
   'editable_or_hide',
 ],
 
@@ -356,7 +390,7 @@
 ],
 
 'admin/table.html.tmpl' => [
-  'contentlink'
+  'link_uri'
 ],
 
 'admin/custom_fields/cf-js.js.tmpl' => [
@@ -396,6 +430,8 @@
 ],
 
 'admin/flag-type/edit.html.tmpl' => [
+  'typeLabelLowerPlural',
+  'typeLabelLowerSingular',
   'selname',
 ],
 
