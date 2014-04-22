@@ -1,24 +1,9 @@
-[%# The contents of this file are subject to the Mozilla Public
-  # License Version 1.1 (the "License"); you may not use this file
-  # except in compliance with the License. You may obtain a copy of
-  # the License at http://www.mozilla.org/MPL/
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
   #
-  # Software distributed under the License is distributed on an "AS
-  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
-  # implied. See the License for the specific language governing
-  # rights and limitations under the License.
-  #
-  # The Original Code is the Bugzilla Bug Tracking System.
-  #
-  # The Initial Developer of the Original Code is Netscape Communications
-  # Corporation. Portions created by Netscape are
-  # Copyright (C) 1998 Netscape Communications Corporation. All
-  # Rights Reserved.
-  #
-  # Contributor(s): Gervase Markham <gerv@gerv.net>
-  #
-  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
-  #                      Ilya Shevchik <ilyasia@users.sourceforge.net>
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
   #%]
 
 [%# INTERFACE
@@ -53,11 +38,22 @@
   <a href="mailto:[% Param("maintainer") %]">[% Param("maintainer") %]</a>.
 </p>
 
+<p>
+  Для регистрации новых [% terms.bugs_gen %] или добавления комментариев в
+  существующие ошибки необходимо иметь учётную запись, чтобы с вами могли
+  связаться, если потребуется дополнительная информация.
+  Это также позволит другим пользователям чётко определить, кто является
+  автором комментариев или изменений, произведённых в [% terms.bugs_dat %]. 
+  <b>Обратите внимание, что ваш адрес электронной почты <u>никогда</u> не будет
+  показан незарегистрированным пользователям. Его смогут увидеть только
+  зарегистрированные пользователи.</b>
+</p>
+
 [% IF Param('createemailregexp') == '.*' && Param('emailsuffix') == '' %]
 <p>
   <b>ОБРАТИТЕ ВНИМАНИЕ:</b> [% terms.Bugzilla %] — общедоступная система
   отслеживания [% terms.bugs_gen %].  Данные о многих [% terms.bugs_obj %],
-  включая адреса электронной почты, находятся в открытом доступе.
+  включая адреса электронной почты, доступны зарегистрированным пользователям.
   <b>Рекомендуется</b> использовать неосновной почтовый ящик или
   бесплатную почтовую службу (например, Gmail, Яндекс.Почта, Mail.ru и т.п.)
   во избежание получения нежелательной почты (спама) в основной почтовый ящик.

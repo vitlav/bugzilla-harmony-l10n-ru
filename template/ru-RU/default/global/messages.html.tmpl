@@ -1,24 +1,9 @@
-[%# The contents of this file are subject to the Mozilla Public
-  # License Version 1.1 (the "License"); you may not use this file
-  # except in compliance with the License. You may obtain a copy of
-  # the License at http://www.mozilla.org/MPL/
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
   #
-  # Software distributed under the License is distributed on an "AS
-  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
-  # implied. See the License for the specific language governing
-  # rights and limitations under the License.
-  #
-  # The Original Code is the Bugzilla Bug Tracking System.
-  #
-  # The Initial Developer of the Original Code is Netscape Communications
-  # Corporation. Portions created by Netscape are
-  # Copyright (C) 1998 Netscape Communications Corporation. All
-  # Rights Reserved.
-  #
-  # Contributor(s): Gervase Markham <gerv@gerv.net>
-  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
-  #
-  # Russian translation: Vitaly Fedrushkov <fedrushkov@users.sourceforge.net>
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
   #%]
 
 [%# This is a list of all the possible messages. Please keep them in
@@ -60,9 +45,9 @@
             [% ELSIF field == 'cryptpassword' %]
               Установлен новый пароль.
             [% ELSIF field == 'disabledtext' %]
-              Изменен текст сообщения о блокировке.
+               Текст сообщения "вход заблокирован" был изменен.
             [% ELSIF field == 'is_enabled' %]
-              Пользователь был [% otheruser.is_enabled ? 'включён' : 'отключён' %].
+              Вход под этой учётной записью пользователя был [% otheruser.is_enabled ? 'включён' : 'отключён' %].
             [% ELSIF field == 'extern_id' %]
               ID внешней учетной записи пользователя был изменён.              
             [% ELSIF field == 'disable_mail' %]
@@ -113,7 +98,7 @@
     Учетная запись [% otheruser.login FILTER html %] успешно удалена.
 
   [% ELSIF message_tag == "account_disabled" %]
-    Учетная запись [% account FILTER html %] заблокирована,
+    Вход под учётной записью пользователя [% account FILTER html %] заблокирован,
     изменение пароля запрещено.
 
   [% ELSIF message_tag == "attachment_creation_failed" %]
@@ -220,7 +205,7 @@
         <li>Ответственный исполнитель заменен на '[% comp.default_assignee.login FILTER html %]'</li>
       [% END %]
       [% IF changes.initialqacontact.defined %]
-        [% IF comp.default_qa_contact.id %]
+        [% IF comp.default_qa_contact %]
           <li>Ответственный за приемку заменен на '[% comp.default_qa_contact.login FILTER html %]'</li>
         [% ELSE %]
           <li>Ответственный за приемку не назначен</li>
@@ -287,9 +272,8 @@
    Восстановлены старые параметры пользователя.
 
   [% ELSIF message_tag == "extension_created" %]
-    По адресу [% path FILTER html %] было создано расширение с именем [% name FILTER html %].
-    Убедитесь, что вы изменили "YOUR NAME" и "YOUR EMAIL ADDRESS" в коде на ваше реальное
-    имя и ваш адрес электронной почты.
+    По адресу [% path FILTER html %] было создано расширение с именем
+    [% name FILTER html %].
 
   [% ELSIF message_tag == "field_value_created" %]
     [% title = "Значение атрибута создано" %]
@@ -438,6 +422,8 @@
           [% CASE 'visible_to_me_remove' %]
             <li>У группы отозвано право видеть состав групп:
               [%+ changes.visible_to_me_remove.join(', ') FILTER html %]</li>
+          [% CASE %]
+            [% Hook.process('group_updated_fields') %]
         [% END %]
       [% END %]
       </ul>
@@ -486,7 +472,7 @@
     [% title = "Выход из системы" %]
     [% url = "index.cgi?GoAheadAndLogIn=1" %]
     [% link = "Войти заново." %]
-    <b>Параметры входа в систему удалены</b>.
+    <b>Выход из системы успешно завершен</b>.
     Cookie с данными о сеансе пользователя удален.  При следующем
     входе система запросит имя пользователя и пароль.
 
@@ -799,9 +785,7 @@
 
   [% ELSIF message_tag == "product_created" %]
     [% title = "Продукт создан" %]
-    Продукт <em>[% product.name FILTER html %]</em> создан. Перейдите к
-    <a href="editcomponents.cgi?action=add&product=[% product.name FILTER uri %]">
-    добавлению компонентов</a> до начала регистрации [% terms.bugs_gen %] для этого продукта.
+    Продукт <em>[% product.name FILTER html %]</em> создан.
 
   [% ELSIF message_tag == "product_deleted" %]
     [% title = "Продукт удален" %]
@@ -815,7 +799,16 @@
   [% ELSIF message_tag == "product_invalid" %]
     [% title = "Описания компонентов $terms.Bugzilla" %]
     Продукт <em>[% product FILTER html %]</em> не существует либо
-    отсутствуют права доступа к нему.  Список доступных продуктов:
+    отсутствуют права доступа к нему. Список доступных продуктов:
+
+  [% ELSIF message_tag == "report_created" %]
+    Вы сохранили новый отчёт с именем <em>[% reportname FILTER html %]</em>.
+
+  [% ELSIF message_tag == "report_deleted" %]
+    Отчёт <em>[% reportname FILTER html %]</em> удалён.
+
+  [% ELSIF message_tag == "report_updated" %]
+    Сохранённый отчёт <em>[% reportname FILTER html %]</em> был обновлён.
 
   [% ELSIF message_tag == "remaining_time_zeroed" %]
     Поле [% field_descs.remaining_time FILTER html %] обнулено
@@ -843,8 +836,8 @@
   
   [% ELSIF message_tag == "sudo_ended" %]
     [% title = "Работа от имени другого пользователя завершена" %]
-      Завершен сеанс от имени другого пользователя.  С этого момента 
-      все изменения происходят от вашего имени.
+      Завершен сеанс от имени другого пользователя. Все будущие действия
+      будут происходить под вашей учётной записью.
 
   [% ELSIF message_tag == "series_created" %]
     [% title = "Серия данных создана" %]
@@ -869,18 +862,6 @@
       <p>В целях безопасности произведен автоматический выход из системы.
       Данные о сеансе пользователя удалены.
     [% END %]
-
-  [% ELSIF message_tag == "tag_updated" %]
-    [% title = "Условие отбора обновлено" %]
-    Условие отбора '<a href="buglist.cgi?tag=[% tag FILTER uri %]">[% tag FILTER html %]</a>'
-    было
-    [% IF action == "add" %]
-      добавлено в
-    [% ELSE %]
-      удалено из
-    [% END %]
-    [%+ buglist.size > 1 ? terms.bugs_gen : terms.bug_gen %]
-    [%+ buglist.join(", ") FILTER html %].
 
   [% ELSIF message_tag == "term" %]
     [% terms.$term FILTER html %]
@@ -942,8 +923,8 @@
     Некорректный вызов функции выдачи сообщений [% terms.Bugzilla %].
     Не определен код сообщения '[% message_tag %]'.  Для выдачи сообщения
     код должен быть развернут в сообщение об ошибке в файле
-    messages.html.tmpl.<br>
-    <br>
+    <kbd>messages.html.tmpl</kbd>.<br>
+     <br>
     Если Вы — пользователь [% terms.Bugzilla %], сохраните это сообщение
     и отправьте его по адресу [% Param('maintainer') %].
   [% END %]
