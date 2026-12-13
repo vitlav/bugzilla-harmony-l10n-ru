@@ -22,7 +22,7 @@ The historical coverage files below describe that subset. For this branch
 see [the inventory](FULL-TREE-INVENTORY.tsv).
 
 The pinned English tree has 322 core and 431 extension template files. This
-draft includes 275 core and 341 extension overlays. Many phrases in this
+draft includes 278 core and 341 extension overlays. Many phrases in this
 branch were generated using the Argos Translate English-to-Russian 1.9 model
 and still require editorial review in context. The three setup catalogs were
 reviewed separately. File existence and compilation do not demonstrate that
@@ -35,7 +35,7 @@ For an isolated test of this branch, copy all of its `template/ru-RU` and
 Harmony. With many localized extensions enabled, the unmodified core may
 return a template error claiming that INCLUDE_PATH exceeds 64 directories.
 See [Harmony pull request 217](https://github.com/bugzilla/harmony/pull/217).
-With this change, all 616 Russian template overlays and 753 English templates
+With this change, all 619 Russian template overlays and 753 English templates
 compiled. Chromium checks exercised both languages, sign-in, both search
 forms, creating bugs, posting comments, uploading attachments, account
 preferences and editing product settings. Four account emails were rendered

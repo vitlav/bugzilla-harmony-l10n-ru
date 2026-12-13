@@ -599,7 +599,7 @@ template/en/default/bug/dependency-graph.html.tmpl	template/ru-RU/default/bug/de
 template/en/default/bug/dependency-tree.html.tmpl	template/ru-RU/default/bug/dependency-tree.html.tmpl	review in context
 template/en/default/bug/edit.html.tmpl	template/ru-RU/default/bug/edit.html.tmpl	review in context
 template/en/default/bug/field-events.js.tmpl		English fallback; review for visible strings
-template/en/default/bug/field-help.none.tmpl		English fallback; review for visible strings
+template/en/default/bug/field-help.none.tmpl	template/ru-RU/default/bug/field-help.none.tmpl	manually reviewed
 template/en/default/bug/field-label.html.tmpl		English fallback; review for visible strings
 template/en/default/bug/field.html.tmpl	template/ru-RU/default/bug/field.html.tmpl	review in context
 template/en/default/bug/format_comment.txt.tmpl	template/ru-RU/default/bug/format_comment.txt.tmpl	review in context
@@ -700,7 +700,7 @@ template/en/default/pages/quicksearch.html.tmpl	template/ru-RU/default/pages/qui
 template/en/default/pages/release-notes.html.tmpl	template/ru-RU/default/pages/release-notes.html.tmpl	review in context
 template/en/default/pages/release-notes3.html.tmpl	template/ru-RU/default/pages/release-notes3.html.tmpl	review in context
 template/en/default/pages/sudo.html.tmpl	template/ru-RU/default/pages/sudo.html.tmpl	review in context
-template/en/default/reports/chart.csv.tmpl		English fallback; review for visible strings
+template/en/default/reports/chart.csv.tmpl	template/ru-RU/default/reports/chart.csv.tmpl	manually reviewed
 template/en/default/reports/chart.html.tmpl	template/ru-RU/default/reports/chart.html.tmpl	review in context
 template/en/default/reports/chart.png.tmpl		English fallback; review for visible strings
 template/en/default/reports/components.html.tmpl	template/ru-RU/default/reports/components.html.tmpl	review in context
@@ -719,7 +719,7 @@ template/en/default/reports/report-bar.png.tmpl		English fallback; review for vi
 template/en/default/reports/report-line.png.tmpl		English fallback; review for visible strings
 template/en/default/reports/report-pie.png.tmpl		English fallback; review for visible strings
 template/en/default/reports/report-simple.html.tmpl	template/ru-RU/default/reports/report-simple.html.tmpl	review in context
-template/en/default/reports/report-table.csv.tmpl		English fallback; review for visible strings
+template/en/default/reports/report-table.csv.tmpl	template/ru-RU/default/reports/report-table.csv.tmpl	manually reviewed
 template/en/default/reports/report-table.html.tmpl	template/ru-RU/default/reports/report-table.html.tmpl	review in context
 template/en/default/reports/report.csv.tmpl		English fallback; review for visible strings
 template/en/default/reports/report.html.tmpl	template/ru-RU/default/reports/report.html.tmpl	review in context
