@@ -1,31 +1,81 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Ville Skyttä <ville.skytta@iki.fi>
+  #                 Shane H. W. Travis <travis@sedsystems.ca>
+  #                 Marc Schumann <wurblzap@gmail.com>
+  #                 Akamai Technologies <bugzilla-dev@akamai.com>
+  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
   #%]
 
 [% PROCESS "global/field-descs.none.tmpl" %]
 
-[% title = BLOCK %]Регистрация [% terms.bug_gen %]: [% product.name FILTER html %][% END %]
+[% title = BLOCK %]Создание задачи: [% product.name FILTER html %][% END %]
 
 [% PROCESS global/header.html.tmpl
   title = title
-  yui = [ 'autocomplete', 'calendar', 'datatable', 'button' ]
+  generate_api_token = 1
   style_urls = [ 'skins/standard/attachment.css',
-                 'skins/standard/enter_bug.css' ]
-  javascript_urls = [ "js/attachment.js", "js/util.js",
-                      "js/field.js", "js/TUI.js", "js/bug.js" ]
-  onload = "set_assign_to(); hideElementById('attachment_true');
-            showElementById('attachment_false'); showElementById('btn_no_attachment');"
+                 'skins/standard/enter_bug.css',
+                 'skins/standard/create_bug.css' ]
+  javascript_urls = [ "js/attachment.js",
+                      "js/field.js", "js/TUI.js", "js/bug.js",
+                      "js/create_bug.js" ]
+  onload = "init();"
 %]
 
-<script type="text/javascript">
+<script [% script_nonce FILTER none %]>
 <!--
+
+function init() {
+  const $comment = document.querySelector('#comment');
+
+  // Change the description edit state if the comment text is already entered. This could happen if the `comment` URL
+  // param is passed, the user has cloned other b[%%]ug, or the page is loaded during session restore or from BFCache.
+  if ($comment.value.match(/\S/)) {
+    desc_edited = true;
+  }
+
+  set_assign_to();
+  hideElementById('attachment_true');
+  showElementById('attachment_false');
+  showElementById('btn_no_attachment');
+  init_take_handler('[% user.login FILTER js %]');
+  bz_attachment_form.update_requirements(false);
+
+  document.querySelector('#bug_type').addEventListener('change', () => {
+    bug_type_specified = true;
+  }, { once: true });
+
+  $comment.addEventListener('input', () => {
+    desc_edited = true;
+  }, { once: true });
+}
+
+const params = new URLSearchParams(location.search);
+let bug_type_specified = params.has('bug_type') || params.has('cloned_bug_id') || params.has('regressed_by');
+let desc_edited = false;
 
 var initialowners = new Array([% product.components.size %]);
 var last_initialowner;
+var default_bug_types = new Array([% product.components.size %]);
+var desc_templates = new Array([% product.components.size %]);
 var initialccs = new Array([% product.components.size %]);
 var components = new Array([% product.components.size %]);
 var comp_desc = new Array([% product.components.size %]);
@@ -35,27 +85,27 @@ var flags = new Array([% product.components.size %]);
     var last_initialqacontact;
 [% END %]
 [% count = 0 %]
-[%- FOREACH c = product.components %]
-    [% NEXT IF NOT c.is_active %]
-    components[[% count %]] = "[% c.name FILTER js %]";
-    comp_desc[[% count %]] = "[% c.description FILTER html_light FILTER js %]";
-    initialowners[[% count %]] = "[% c.default_assignee.login FILTER js %]";
+[%- FOREACH comp = product.components %]
+    [% NEXT IF NOT comp.is_active %]
+    components[[% count %]] = "[% comp.name FILTER js %]";
+    comp_desc[[% count %]] = "[% comp.description FILTER html_light FILTER js %]";
+    initialowners[[% count %]] = "[% comp.default_assignee.login FILTER js %]";
+    default_bug_types[[% count %]] = "[% comp.default_bug_type FILTER js %]";
+    desc_templates[[% count %]] = "[% comp.bug_description_template.replace('\\r', '') FILTER js %]";
     [% flag_list = [] %]
-    [% FOREACH f = c.flag_types.bug %]
-      [% NEXT UNLESS f.is_active %]
+    [% FOREACH f = comp.flag_types.bug %]
       [% flag_list.push(f.id) %]
     [% END %]
-    [% FOREACH f = c.flag_types.attachment %]
-      [% NEXT UNLESS f.is_active %]
+    [% FOREACH f = comp.flag_types.attachment %]
       [% flag_list.push(f.id) %]
     [% END %]
     flags[[% count %]] = [[% flag_list.join(",") FILTER js %]];
     [% IF Param("useqacontact") %]
-        initialqacontacts[[% count %]] = "[% c.default_qa_contact.login FILTER js %]";
+        initialqacontacts[[% count %]] = "[% comp.default_qa_contact.login FILTER js %]";
     [% END %]
 
     [% SET initial_cc_list = [] %]
-    [% FOREACH cc_user = c.initial_cc %]
+    [% FOREACH cc_user = comp.initial_cc %]
       [% initial_cc_list.push(cc_user.login) %]
     [% END %]
     initialccs[[% count %]] = "[% initial_cc_list.join(', ') FILTER js %]";
@@ -91,8 +141,27 @@ function set_assign_to() {
             last_initialowner = owner;
         }
 
+        if (!bug_type_specified) {
+          form.bug_type.value = default_bug_types[index];
+        }
+
+        // Fill the Description field with the product- or component-specific
+        // template if defined. Skip if the Description is edited by the user.
+        const desc_template = desc_templates[index];
+        if ((!desc_edited && form.comment.value !== desc_template) || !form.comment.value) {
+          form.comment.value = desc_template;
+        }
+
         document.getElementById('initial_cc').innerHTML = initialccs[index];
         document.getElementById('comp_desc').innerHTML = comp_desc[index];
+
+        if (initialccs[index]) {
+          showElementById('initial_cc_label');
+          showElementById('initial_cc');
+        } else {
+          hideElementById('initial_cc_label');
+          hideElementById('initial_cc');
+        }
 
         [% IF Param("useqacontact") %]
             var contact = initialqacontacts[index];
@@ -109,8 +178,8 @@ function set_assign_to() {
         for (var i = 0; i < flag_rows.length; i++) {
             // Each flag table row should have one flag form select element
             // We get the flag type id from the id attribute of the select.
-            var flag_select = YAHOO.util.Dom.getElementsByClassName('flag_select', 
-                                                                    'select', 
+            var flag_select = YAHOO.util.Dom.getElementsByClassName('flag_select',
+                                                                    'select',
                                                                     flag_rows[i])[0];
             var type_id = flag_select.id.split('-')[1];
             var can_set = flag_select.options.length > 1 ? 1 : 0;
@@ -136,26 +205,26 @@ function set_assign_to() {
 
 var status_comment_required = new Array();
 [% FOREACH status = bug_status %]
-  status_comment_required['[% status.name FILTER js %]'] = 
+  status_comment_required['[% status.name FILTER js %]'] =
     [% status.comment_required_on_change_from() ? 'true' : 'false' %]
 [% END %]
 
-TUI_alternates['expert_fields'] = 'Показать дополнительные поля';
+TUI_alternates['expert_fields'] = 'Show Advanced Fields';
 // Hide the Advanced Fields by default, unless the user has a cookie
 // that specifies otherwise.
 TUI_hide_default('expert_fields');
-// Also hide the "Paste text as attachment" textarea by default.
-TUI_hide_default('attachment_text_field');
 -->
 </script>
 
-<form name="Create" id="Create" method="post" action="post_bug.cgi"
+<form name="Create" id="Create" method="post" action="[% basepath FILTER none %]post_bug.cgi"
       class="enter_bug_form" enctype="multipart/form-data"
       onsubmit="return validateEnterBug(this)">
+<input type="hidden" name="filed_via" value="standard_form">
 <input type="hidden" name="product" value="[% product.name FILTER html %]">
 <input type="hidden" name="token" value="[% token FILTER html %]">
+<input type="hidden" name="bug_ignored" value="[% bug_ignored ? "1" : "0" %]">
 
-<table>
+<table role="none">
 <tbody>
   <tr>
     <td colspan="4">
@@ -168,41 +237,39 @@ TUI_hide_default('attachment_text_field');
 
   <tr>
     <td colspan="2">
-      <a id="expert_fields_controller" class="controller bz_default_hidden"
-         href="javascript:TUI_toggle_class('expert_fields')">Скрыть
-        дополнительные поля</a>
+      <input type="button" id="expert_fields_controller"
+             value="Hide Advanced Fields" onClick="toggleAdvancedFields()">
       [%# Show the link if the browser supports JS %]
-      <script type="text/javascript">
-        YAHOO.util.Dom.removeClass('expert_fields_controller', 
+      <script [% script_nonce FILTER none %]>
+        YAHOO.util.Dom.removeClass('expert_fields_controller',
                                    'bz_default_hidden');
       </script>
     </td>
-    <td colspan="2">
-      (<span class="required_star">*</span> =
-      <span class="required_explanation">Необходимое поле</span>)
-   </td>
+    <td colspan="2">&nbsp;</td>
   </tr>
 
   <tr>
     [% INCLUDE bug/field.html.tmpl
       bug = default, field = bug_fields.product, editable = 0,
       value = product.name %]
-    [% INCLUDE bug/field.html.tmpl
-      bug = default, field = bug_fields.reporter, editable = 0,
-      value = user.login %]
+    <td colspan="2" id="required_marker">
+      (<span class="required_star">*</span> =
+      <span class="required_explanation">Required Field</span>)
+    </td>
   </tr>
 
   [%# We can't use the select block in these two cases for various reasons. %]
   <tr>
     [% component_desc_url = BLOCK -%]
-      describecomponents.cgi?product=[% product.name FILTER uri %]
+      [% basepath FILTER none %]describecomponents.cgi?product=[% product.name FILTER uri %]
     [% END %]
     [% INCLUDE "bug/field-label.html.tmpl"
       field = bug_fields.component editable = 1
       desc_url = component_desc_url
-    %]      
+    %]
     <td id="field_container_component">
       <select name="component" id="component" onchange="set_assign_to();"
+              aria-description="[% help_html.component FILTER txt FILTER collapse FILTER html %]"
               size="7" aria-required="true" class="required">
         [%# Build the lists of assignees and QA contacts if "usemenuforusers" is enabled. %]
         [% IF Param("usemenuforusers") %]
@@ -210,30 +277,30 @@ TUI_hide_default('attachment_text_field');
           [% qa_contacts_list = user.get_userlist.clone %]
         [% END %]
 
-        [%- FOREACH c = product.components %]
-          [% NEXT IF NOT c.is_active %]
-          <option value="[% c.name FILTER html %]"
-                  id="v[% c.id FILTER html %]_component"
-            [% IF c.name == default.component_ %]
+        [%- FOREACH comp = product.components %]
+          [% NEXT IF NOT comp.is_active %]
+          <option value="[% comp.name FILTER html %]"
+                  id="v[% comp.id FILTER html %]_component"
+            [% IF comp.name == default.component_ %]
               [%# This is for bug/field.html.tmpl, for visibility-related
                 # controls. %]
-              [% default.component_id = c.id %]
+              [% default.component_id = comp.id %]
               selected="selected"
             [% END %]>
-            [% c.name FILTER html -%]
+            [% comp.name FILTER html -%]
           </option>
           [% IF Param("usemenuforusers") %]
-            [% INCLUDE build_userlist default_user = c.default_assignee,
+            [% INCLUDE build_userlist default_user = comp.default_assignee,
                                       userlist = assignees_list %]
-            [% INCLUDE build_userlist default_user = c.default_qa_contact,
+            [% INCLUDE build_userlist default_user = comp.default_qa_contact,
                                       userlist = qa_contacts_list %]
           [% END %]
         [%- END %]
       </select>
 
-      <script type="text/javascript">
+      <script [% script_nonce FILTER none %]>
        <!--
-         [%+ INCLUDE "bug/field-events.js.tmpl" 
+         [%+ INCLUDE "bug/field-events.js.tmpl"
                      field = bug_fields.component, product = product %]
        //-->
        </script>
@@ -242,12 +309,12 @@ TUI_hide_default('attachment_text_field');
     <td colspan="2" id="comp_desc_container">
       [%# Enclose the fieldset in a nested table so that its width changes based
         # on the length on the component description. %]
-      <table>
+      <table role="none">
         <tr>
           <td>
             <fieldset>
-              <legend>Описание компонента</legend>
-              <div id="comp_desc" class="comment">Выберите компонент для просмотра описания.</div>
+              <legend>Component Description</legend>
+              <div id="comp_desc" class="comment">Select a component to read its description.</div>
             </fieldset>
           </td>
         </tr>
@@ -257,11 +324,11 @@ TUI_hide_default('attachment_text_field');
 
   <tr>
     [% INCLUDE "bug/field-label.html.tmpl"
-      field = bug_fields.version editable = 1 rowspan = 3 
+      field = bug_fields.version editable = 1 rowspan = 3
     %]
     <td rowspan="3">
-      <select name="version" id="version" size="5" aria-required="true"
-              class="required">
+      <select name="version" id="version" size="5"
+          aria-description="[% help_html.version FILTER txt FILTER collapse FILTER html %]">
         [%- FOREACH v = version %]
           [% NEXT IF NOT v.is_active %]
           <option value="[% v.name FILTER html %]"
@@ -272,35 +339,48 @@ TUI_hide_default('attachment_text_field');
     </td>
 
     [% INCLUDE bug/field.html.tmpl
-      bug = default, field = bug_fields.bug_severity, editable = 1, 
-      value = default.bug_severity %]
+      bug = default, field = bug_fields.bug_type, editable = 1, use_buttons = 1,
+      value = default.bug_type, required = Param('require_bug_type') %]
   </tr>
 
+  [% needs_extra_tr = 1 %]
   <tr>
-    [% INCLUDE bug/field.html.tmpl
-      bug = default, field = bug_fields.rep_platform, editable = 1,
-      value = default.rep_platform %]
+    <th>
+      Platform:
+    </th>
+    <td>
+      <div>
+        <span title="Hardware">
+          [% INCLUDE bug/field.html.tmpl
+            no_tds = 1, bug = default, field = bug_fields.rep_platform, editable = 1,
+            value = default.rep_platform, aria_label = field_descs.rep_platform %]
+        </span>
+        <span title="Operating System">
+          [% INCLUDE bug/field.html.tmpl
+            no_tds = 1, bug = default, field = bug_fields.op_sys, editable = 1,
+            value = default.op_sys, aria_label = field_descs.op_sys %]
+        </span>
+      </div>
+      [% IF !cloned_bug_id %]
+        <div class="comment">
+          Update the <i>platform</i> field if this [% terms.bug %] is applicable to specific platforms.<br>
+          <span id="rep_hw_os">
+            (<a href="javascript:void(0)" role="button" aria-controls="rep_platform op_sys"
+                onclick="$('#rep_platform').val('[% rep_platform FILTER js FILTER html %]');
+                         $('#op_sys').val('[% rep_op_sys FILTER js FILTER html %]')">use my platform</a>)
+            (<a href="javascript:void(0)" role="button" aria-controls="rep_platform op_sys"
+                onclick="$('#rep_platform').val('All');
+                         $('#op_sys').val('All')">applies to all platforms</a>)
+          </span>
+        </div>
+        [% needs_extra_tr = 0 %]
+      [% END %]
+    </td>
   </tr>
 
-  <tr>
-    [% INCLUDE bug/field.html.tmpl 
-       bug = default, field = bug_fields.op_sys, editable = 1, 
-       value = default.op_sys %]
-  </tr>
-  [% IF (!Param('defaultplatform') || !Param('defaultopsys')) && !cloned_bug_id %]
+  [% IF needs_extra_tr %]
     <tr>
-      <th colspan="3">&nbsp;</th>
-      <td id="os_guess_note" class="comment">
-        <div>Ваша
-        [% IF Param('defaultplatform') %]
-          операционная система определена автоматически. Проверьте это значение
-        [% ELSIF Param('defaultopsys') %]
-          платформа определена автоматически. Проверьте это значение
-        [% ELSE %]
-          операционная система и платформа определены автоматически. Проверьте эти значения
-        [% END %]
-        и при необходимости внесите исправления.</div>
-      </td>
+      <td>&nbsp;</td>
     </tr>
   [% END %]
 </tbody>
@@ -315,17 +395,11 @@ TUI_hide_default('attachment_text_field');
 
     [% IF Param('letsubmitterchoosepriority') %]
       [% INCLUDE bug/field.html.tmpl
-        bug = default, field = bug_fields.priority, editable = 1, 
+        bug = default, field = bug_fields.priority, editable = 1,
         value = default.priority %]
     [% ELSE %]
       <td colspan="2">&nbsp;</td>
     [% END %]
-  </tr>
-</tbody>
-
-<tbody class="expert_fields">
-  <tr>
-    <td colspan="4">&nbsp;</td>
   </tr>
 
   <tr>
@@ -333,156 +407,102 @@ TUI_hide_default('attachment_text_field');
       bug = default, field = bug_fields.bug_status,
       editable = (bug_status.size > 1), value = default.bug_status
       override_legal_values = bug_status %]
-
-    <td>&nbsp;</td>
-    [%# Calculate the number of rows we can use for flags %]
-    [% num_rows = 7 + (Param("useqacontact") ? 1 : 0) +
-                      (user.is_timetracker ? 3 : 0)
-    %]
-
-    <td rowspan="[% num_rows FILTER html %]">
-      [% IF product.flag_types.bug.size > 0 %]
-        [% display_flag_headers = 0 %]
-        [% any_flags_requesteeble = 0 %]
-
-        [% FOREACH flag_type = product.flag_types.bug %]
-          [% NEXT UNLESS flag_type.is_active %]
-          [% display_flag_headers = 1 %]
-          [% SET any_flags_requesteeble = 1 IF flag_type.is_requestable && flag_type.is_requesteeble %]
-        [% END %]
-
-        [% IF display_flag_headers %]
-          [% PROCESS "flag/list.html.tmpl" flag_types = product.flag_types.bug
-                                           any_flags_requesteeble = any_flags_requesteeble
-                                           flag_table_id = "bug_flags"
-          %]
-        [% END %]
-      [% END %]
-    </td>
+    [% INCLUDE bug/field.html.tmpl
+      bug = default, field = bug_fields.bug_severity, editable = 1,
+      value = default.bug_severity %]
   </tr>
 
   <tr>
     [% INCLUDE "bug/field-label.html.tmpl"
       field = bug_fields.assigned_to editable = 1
     %]
-    <td colspan="2">
+    <td>
+      [% assigned_to_desc = help_html.assigned_to FILTER txt FILTER collapse %]
       [% INCLUDE global/userselect.html.tmpl
-         id => "assigned_to"
-         name => "assigned_to"
-         value => assigned_to
+         id       => "assigned_to"
+         name     => "assigned_to"
+         value    => assigned_to
          disabled => assigned_to_disabled
-         size => 30
-         emptyok => 1
+         size     => 30
+         emptyok  => 1
          custom_userlist => assignees_list
-       %]
-      <noscript>(По умолчанию — ответственный исполнитель компонента)</noscript>
-    </td>
-  </tr>
-  
-[% IF Param("useqacontact") %]
-    <tr>
-      [% INCLUDE "bug/field-label.html.tmpl"
-        field = bug_fields.qa_contact editable = 1
+         aria_description => assigned_to_desc
       %]
-      <td colspan="2">
-      [% INCLUDE global/userselect.html.tmpl
-         id => "qa_contact"
-         name => "qa_contact"
-         value => qa_contact
-         disabled => qa_contact_disabled
-         size => 30
-         emptyok => 1
-         custom_userlist => qa_contacts_list
-       %]
-        <noscript>(По умолчанию — ответственный за приемку компонента)</noscript>
-      </td>
-    </tr>
+      [% UNLESS assigned_to_disabled %]
+        <span id="take_bug">
+          <button title="Assign to yourself"
+                  type="button" class="minor" aria-controls="assigned_to"
+                  onclick="return take_bug('[% user.login FILTER js %]')">Take</button>
+        </span>
+      [% END %]
+      <noscript>(Leave blank to assign to component's default assignee)</noscript>
+    </td>
+
+[% IF Param("useqacontact") %]
+    [% INCLUDE "bug/field-label.html.tmpl"
+      field = bug_fields.qa_contact editable = 1
+    %]
+    <td>
+    [% qa_contact_desc = help_html.qa_contact FILTER txt FILTER collapse %]
+    [% INCLUDE global/userselect.html.tmpl
+       id       => "qa_contact"
+       name     => "qa_contact"
+       value    => qa_contact
+       disabled => qa_contact_disabled
+       size     => 30
+       emptyok  => 1
+       custom_userlist => qa_contacts_list
+       aria_description => qa_contact_desc
+     %]
+      <noscript>(Leave blank to assign to default qa contact)</noscript>
+    </td>
+  </tr>
 [% END %]
 
   <tr>
     [% INCLUDE "bug/field-label.html.tmpl"
-      field = bug_fields.cc editable = 1 
+      field = bug_fields.cc editable = 1
     %]
-    <td colspan="2">
+    <td>
+      [% cc_desc = help_html.cc FILTER txt FILTER collapse %]
       [% INCLUDE global/userselect.html.tmpl
-         id => "cc"
-         name => "cc"
-         value => cc
+         id       => "cc"
+         name     => "cc"
+         value    => cc
          disabled => cc_disabled
-         size => 30
+         size     => 30
          multiple => 5
+         aria_description => cc_desc
        %]
+     </td>
+     <th>
+      <span id="initial_cc_label" class="bz_default_hidden">
+        Default [% field_descs.cc FILTER html %]:
+      </span>
+    </th>
+    <td>
+      <span id="initial_cc"></span>
     </td>
-  </tr>
-
-  <tr>
-    <th>[% field_descs.cc FILTER html %] по умолчанию:</th>
-    <td colspan="2">
-      <div id="initial_cc">
-      </div>
-   </td>
-  </tr>
-  
-  <tr>
-    <td colspan="3">&nbsp;</td>
-  </tr>
-
-[% IF user.is_timetracker %]
-  <tr>
-    [% INCLUDE "bug/field-label.html.tmpl"
-      field = bug_fields.estimated_time editable = 1
-    %]
-    <td colspan="2">
-      <input name="estimated_time" size="6" maxlength="6" value="[% estimated_time FILTER html %]">
-    </td>
-  </tr>
-  <tr>
-    [% INCLUDE bug/field.html.tmpl
-      bug = default, field = bug_fields.deadline, value = deadline,
-      editable = 1, value_span = 2 %] 
   </tr>
 
   <tr>
     <td colspan="3">&nbsp;</td>
   </tr>
-[% END %]
 
+[% IF Param("usebugaliases") %]
   <tr>
     [% INCLUDE "bug/field-label.html.tmpl"
       field = bug_fields.alias editable = 1
     %]
     <td colspan="2">
-      <input name="alias" size="20" value="[% alias FILTER html %]">
+      <input id="alias" name="alias" size="30" maxlength="40" value="[% alias FILTER html %]"
+             aria-description="[% help_html.alias FILTER txt FILTER collapse FILTER html %]">
     </td>
   </tr>
-
-  <tr>
-    [% INCLUDE "bug/field-label.html.tmpl"
-      field = bug_fields.bug_file_loc editable = 1
-    %]
-    <td colspan="2" class="field_value">
-      <input name="bug_file_loc" id="bug_file_loc" class="text_input"
-             size="40" value="[% bug_file_loc FILTER html %]">
-    </td>
-  </tr>
+[% END %]
 </tbody>
 
 <tbody>
-  [% USE Bugzilla %]
-
-  [% FOREACH field = Bugzilla.active_custom_fields %]
-    [% NEXT UNLESS field.enter_bug %]
-    [% SET value = ${field.name}.defined ? ${field.name} : "" %]
-    <tr [% 'class="expert_fields"' IF !field.is_mandatory %]>
-      [% INCLUDE bug/field.html.tmpl 
-        bug = default, field = field, value = value, editable = 1, 
-        value_span = 3 %]
-    </tr>
-  [% END %]
-</tbody>
-
-<tbody>
-
   <tr>
     [% INCLUDE "bug/field-label.html.tmpl"
       field = bug_fields.short_desc editable = 1
@@ -490,20 +510,22 @@ TUI_hide_default('attachment_text_field');
     <td colspan="3" class="field_value">
       <input name="short_desc" size="70" value="[% short_desc FILTER html %]"
              maxlength="255" spellcheck="true" aria-required="true"
+             aria-description="[% help_html.short_desc FILTER txt FILTER collapse FILTER html %]"
              class="required text_input" id="short_desc">
     </td>
   </tr>
 
-  [% IF feature_enabled('jsonrpc') AND !cloned_bug_id %]
+  [% IF feature_enabled('jsonrpc') AND !cloned_bug_id
+        AND user.settings.possible_duplicates.value == 'on' %]
     <tr id="possible_duplicates_container" class="bz_default_hidden">
-      <th>Возможные<br>дубликаты:</th>
+      <th>Possible<br>Duplicates:</th>
       <td colspan="3">
         <div id="possible_duplicates"></div>
-        <script type="text/javascript">
-          var dt_columns = [ 
+        <script [% script_nonce FILTER none %]>
+          var dt_columns = [
               { key: "id", label: "[% field_descs.bug_id FILTER js %]",
                 formatter: YAHOO.bugzilla.dupTable.formatBugLink },
-              { key: "summary", 
+              { key: "summary",
                 label: "[% field_descs.short_desc FILTER js %]",
                 formatter: "text" },
               { key: "status",
@@ -519,23 +541,23 @@ TUI_hide_default('attachment_text_field');
             product_name: '[% product.name FILTER js %]',
             summary_field: 'short_desc',
             options: {
-              MSG_LOADING: 'Поиск возможных дубликатов...',
-              MSG_EMPTY:   'Возможные дубликаты не найдены.',
-              SUMMARY:     'Возможные дубликаты'
+              MSG_LOADING: 'Поиск возможных дубликатов…',
+              MSG_EMPTY:   'No possible duplicates found.',
+              SUMMARY:     'Possible Duplicates'
             }
           });
         </script>
-    </td>
-  </tr>
+      </td>
+    </tr>
   [% END %]
 
   <tr>
-    <th>Описание:</th>
+    <th><label for="comment">Описание</label>:</th>
     <td colspan="3">
-    
+
       [% defaultcontent = BLOCK %]
         [% IF cloned_bug_id %]
-+++ Данная [% terms.bug %] создана размножением [% terms.bug_gen %] [%+ cloned_bug_id %] +++
++++ This [% terms.bug %] was initially created as a clone of [% terms.Bug %] #[% cloned_bug_id %] +++
 
 
         [% END %]
@@ -543,11 +565,9 @@ TUI_hide_default('attachment_text_field');
           # by global/textarea.html.tmpl. So we must not escape the comment here. %]
         [% comment FILTER none %]
       [%- END %]
-      [% INCLUDE global/textarea.html.tmpl
-         name           = 'comment'
-         id             = 'comment'
-         minrows        = 10
-         maxrows        = 25
+      [% INCLUDE bug/comment.html.tmpl
+         minrows        = 5
+         maxrows        = 15
          cols           = constants.COMMENT_COLS
          defaultcontent = defaultcontent
        %]
@@ -555,99 +575,221 @@ TUI_hide_default('attachment_text_field');
     </td>
   </tr>
 
-  [% IF user.is_insider %]
-    <tr class="expert_fields">
-      <th>&nbsp;</th>
-      <td colspan="3">
-        &nbsp;&nbsp;
-        <input type="checkbox" id="comment_is_private" name="comment_is_private"
-          [% ' checked="checked"' IF comment_is_private %]
-               onClick="updateCommentTagControl(this, 'comment')">
-        <label for="comment_is_private">
-          Сделать описание [% terms.bug_gen %] и все новые приложения
-          конфиденциальными (видимыми только членам группы
-          <strong>[% Param('insidergroup') FILTER html %]</strong>)
-        </label>
-      </td>
-    </tr>
-  [% END %]
-
-  [% IF Param("maxattachmentsize") || Param("maxlocalattachment") %]
+<tbody class="expert_fields">
   <tr>
-    <th>Приложение:</th>
+    [% INCLUDE "bug/field-label.html.tmpl"
+      field = bug_fields.bug_file_loc editable = 1
+    %]
+    <td colspan="3" class="field_value">
+      <input name="bug_file_loc" id="bug_file_loc" class="text_input"
+             aria-description="[% help_html.bug_file_loc FILTER txt FILTER collapse FILTER html %]"
+             size="40" value="[% bug_file_loc FILTER html %]" placeholder="https://">
+    </td>
+  </tr>
+</tbody>
+
+  <tr>
+    <th>Вложение:</th>
     <td colspan="3">
       <div id="attachment_false" class="bz_default_hidden">
-        <input type="button" value="Добавить приложение" onClick="handleWantsAttachment(true)">
+        <input type="button" value="Добавить вложение" onClick="handleWantsAttachment(true)">
       </div>
 
       <div id="attachment_true">
-        <input type="button" id="btn_no_attachment" value="Не добавлять приложение"
+        <input type="button" id="btn_no_attachment" value="Don't add an attachment"
                class="bz_default_hidden"  onClick="handleWantsAttachment(false)">
         <fieldset>
-          <legend>Добавить приложение</legend>
-          <table class="attachment_entry">
+          <legend>Добавить вложение</legend>
+          <table role="none" class="attachment_entry">
             [% PROCESS attachment/createformcontents.html.tmpl
                        flag_types = product.flag_types.attachment
                        any_flags_requesteeble = 1
                        flag_table_id ="attachment_flags" %]
           </table>
+
+          [% IF user.is_insider %]
+            <input type="checkbox" id="comment_is_private" name="comment_is_private"
+                   [% ' checked="checked"' IF comment_is_private %]
+                   onClick="updateCommentTagControl(this, 'comment')">
+            <label for="comment_is_private">
+              Make this attachment and [% terms.bug %] description private (visible only
+              to members of the <strong>[% Param('insidergroup') FILTER html %]</strong> group)
+            </label>
+          [% END %]
         </fieldset>
       </div>
     </td>
   </tr>
-  [% END %]
 </tbody>
 
 <tbody class="expert_fields">
   [% IF user.in_group('editbugs', product.id) %]
+    <tr>
+      [% INCLUDE "bug/field-label.html.tmpl"
+        field = bug_fields.dependson editable = 1
+      %]
+      <td>
+        <input id="dependson" name="dependson" accesskey="d" value="[% dependson FILTER html %]" size="30"
+               aria-description="[% help_html.dependson FILTER txt FILTER collapse FILTER html %]">
+      </td>
+      [% INCLUDE "bug/field-label.html.tmpl"
+        field = bug_fields.blocked editable = 1
+      %]
+      <td>
+        <input id="blocked" name="blocked" accesskey="b" value="[% blocked FILTER html %]" size="30"
+               aria-description="[% help_html.blocked FILTER txt FILTER collapse FILTER html %]">
+      </td>
+    </tr>
+
+    [% IF Param('use_regression_fields') %]
+      <tr>
+        [% INCLUDE "bug/field-label.html.tmpl"
+          field = bug_fields.regressed_by
+          editable = 1
+        %]
+        <td>
+          <input id="regressed_by" name="regressed_by" value="[% regressed_by FILTER html %]" size="30"
+                 aria-description="[% help_html.regressed_by FILTER txt FILTER collapse FILTER html %]">
+        </td>
+        <td colspan="2">
+          [%~# Regressions field is hidden from new bugs ~%]
+        </td>
+      </tr>
+    [% END %]
+
     [% IF use_keywords %]
       <tr>
         [% INCLUDE bug/field.html.tmpl
            bug = default, field = bug_fields.keywords, editable = 1,
-           value = keywords, possible_values = all_keywords,
-           desc_url = "describekeywords.cgi", value_span = 2
+           value = keywords, desc_url = basepath _ "describekeywords.cgi",
+           value_span = 3
         %]
       </tr>
     [% END %]
 
     <tr>
-      [% INCLUDE "bug/field-label.html.tmpl"
-        field = bug_fields.dependson editable = 1
-      %]
-      <td colspan="3">
-        <input name="dependson" accesskey="d" value="[% dependson FILTER html %]">
+      <th><label for="status_whiteboard">Whiteboard</label>:</th>
+      <td colspan="3" class="field_value">
+        <input id="status_whiteboard" name="status_whiteboard" size="70"
+               value="[% status_whiteboard FILTER html %]" class="text_input">
       </td>
     </tr>
+  [% END %]
+
+  [% IF user.is_timetracker %]
     <tr>
       [% INCLUDE "bug/field-label.html.tmpl"
-        field = bug_fields.blocked editable = 1
+        field = bug_fields.estimated_time editable = 1
       %]
-      <td colspan="3">
-        <input name="blocked" accesskey="b" value="[% blocked FILTER html %]">
+      <td>
+        <input name="estimated_time" size="6" maxlength="6" value="[% estimated_time FILTER html %]">
       </td>
+      [% INCLUDE bug/field.html.tmpl
+        bug = default, field = bug_fields.deadline, value = deadline, editable = 1
+      %]
+    </tr>
+  [% END %]
+
+  [% IF Param('use_see_also') %]
+    <tr>
+      [% INCLUDE bug/field.html.tmpl
+         bug        = default
+         field      = bug_fields.see_also
+         editable   = 1
+         value      = see_also
+         value_span = 3
+      %]
     </tr>
   [% END %]
 </tbody>
 
+<tbody>
+[%# non-tracking flags custom fields %]
+[% FOREACH field = Bugzilla.active_custom_fields(product=>product) %]
+  [% NEXT IF field.type == constants.FIELD_TYPE_EXTENSION %]
+  [% NEXT UNLESS field.enter_bug %]
+  [% Hook.process('custom_field', 'bug/create/create.html.tmpl') %]
+  [% NEXT IF field.hidden %]
+  [% SET value = ${field.name}.defined ? ${field.name} : "" %]
+  <tr [% 'class="expert_fields"' IF !field.is_mandatory %]>
+    [% INCLUDE bug/field.html.tmpl
+      bug = default, field = field, value = value, editable = 1,
+      value_span = 3 %]
+  </tr>
+[% END %]
+[% Hook.process('after_custom_fields') %]
+</tbody>
+
+[% display_flags = 0 %]
+[% any_flags_requesteeble = 0 %]
+[% FOREACH flag_type = product.flag_types.bug %]
+  [% display_flags = 1 %]
+  [% IF flag_type.is_requestable && flag_type.is_requesteeble %]
+    [% SET any_flags_requesteeble = 1 %]
+  [% END %]
+  [% LAST IF display_flags && any_flags_requesteeable %]
+[% END %]
+
+[% IF tracking_flags.size || display_flags %]
+  <tbody class="expert_fields">
+    <tr>
+      <th>Flags:</th>
+      <td colspan="3">
+        <div id="bug_flags_false" class="bz_default_hidden">
+          <input type="button" value="Set [% terms.bug FILTER html %] flags" onClick="handleWantsBugFlags(true)">
+        </div>
+
+        <div id="bug_flags_true">
+          <input type="button" id="btn_no_bug_flags" value="Don't set [% terms.bug %] flags"
+                 class="bz_default_hidden"  onClick="handleWantsBugFlags(false)">
+
+          <fieldset>
+            <legend>Set [% terms.bug %] flags</legend>
+            <table>
+              <tr>
+                [% Hook.process('bug_flags') %]
+                [% IF display_flags %]
+                  <td>
+                    [% PROCESS "flag/list.html.tmpl" flag_types = product.flag_types.bug
+                                                     any_flags_requesteeble = any_flags_requesteeble
+                                                     flag_table_id = "bug_flags"
+                    %]
+                  </td>
+                [% END %]
+              </tr>
+            </table>
+          </fieldset>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+[% END %]
+
 <tbody class="expert_fields">
-  [% IF product.groups_available.size %]
+  [%# BMO - exclude the default security from from the groups_available %]
+  [%# list, as it will be added by the BMO extension %]
+  [% groups_available = [] %]
+  [% FOREACH group = product.groups_available %]
+    [% NEXT IF group.name == product.default_security_group %]
+    [% groups_available.push(group) %]
+  [% END %]
+  [% IF groups_available.size %]
   <tr>
     <th>&nbsp;</th>
     <td colspan="3">
-      <br>
         <strong>
-          [%+ terms.bug %] доступна только членам следующих групп:
+          Only users in all of the selected groups can view this
+          [%+ terms.bug %]:
         </strong>
       <br>
       <font size="-1">
-        (Снятие всех отметок делает [% terms.bug_acc %] общедоступной.)
+        (Leave all boxes unchecked to make this a public [% terms.bug %].)
       </font>
-      <br>
       <br>
 
       <!-- Checkboxes -->
-      <input type="hidden" name="defined_groups" value="1">      
-      [% FOREACH group = product.groups_available %]
+      <input type="hidden" name="defined_groups" value="1">
+      [% FOREACH group = groups_available %]
         <input type="checkbox" id="group_[% group.id FILTER html %]"
                name="groups" value="[% group.name FILTER html %]"
                [% ' checked="checked"' IF default.groups.contains(group.name)
@@ -667,20 +809,35 @@ TUI_hide_default('attachment_text_field');
   <tr>
     <th>&nbsp;</th>
     <td colspan="3">
-      <input type="submit" id="commit" value="Зарегистрировать [% terms.bug_acc %]">
+      <input type="submit" id="commit" value="Создать задачу">
       &nbsp;&nbsp;&nbsp;&nbsp;
-      <input type="submit" name="maketemplate" id="maketemplate"
-             value="Сохранить в качестве образца"
+      <input type="submit" name="maketemplate" id="maketemplate" class="secondary"
+             value="Remember values as bookmarkable template"
              onclick="bz_no_validate_enter_bug=true" class="expert_fields">
     </td>
   </tr>
 </tbody>
+  [%# "whiteboard" and "qa contact" are the longest labels
+    # add them here to avoid shifting the page when toggling advanced fields %]
+  <tr>
+    <th class="hidden_text">Whiteboard:</th>
+    <td>&nbsp;</td>
+    <th class="hidden_text">QA Contact:</th>
+  </tr>
   </table>
   <input type="hidden" name="form_name" value="enter_bug">
 </form>
 
 [%# Links or content with more information about the bug being created. %]
 [% Hook.process("end") %]
+
+<div id="guided">
+  <a id="guided_img" href="[% basepath FILTER none %]enter_bug.cgi?format=guided&amp;product=[% product.name FILTER uri %]">
+    <img src="[% basepath FILTER none %]extensions/BMO/web/images/guided.png" width="16" height="16" alt="">
+    Switch to the [% terms.Bugzilla %] Helper
+  </a>
+  | <a href="[% basepath FILTER none %]page.cgi?id=custom_forms.html">Custom [% terms.bug %] entry forms</a>
+</div>
 
 [% PROCESS global/footer.html.tmpl %]
 
@@ -694,8 +851,8 @@ TUI_hide_default('attachment_text_field');
     field = field editable = 1
   %]
   <td>
-    <select name="[% field.name FILTER html %]" 
-            id="[% field.name FILTER html %]">
+    <select name="[% field.name FILTER html %]" id="[% field.name FILTER html %]"
+            aria-description="[% help_html.${field.name} FILTER txt FILTER collapse FILTER html %]">
     [%- FOREACH x = ${field.name} %]
       [% NEXT IF NOT x.is_active %]
       <option value="[% x.name FILTER html %]"

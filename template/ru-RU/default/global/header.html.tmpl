@@ -1,9 +1,25 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Vaskin Kissoyan <vkissoyan@yahoo.com>
+  #                 Vitaly Harisov <vitaly@rathedg.com>
+  #                 Svetlana Harisova <light@rathedg.com>
+  #                 Kohei Yoshino <kohei.yoshino@gmail.com>
   #%]
 
 [%# INTERFACE:
@@ -11,15 +27,19 @@
   # title: string. Page title.
   # header: string. Main page header.
   # subheader: string. Page subheader.
-  # header_addl_info: string. Additional header information.
   # bodyclasses: array of extra CSS classes for the <body>
   # onload: string. JavaScript code to run when the page finishes loading.
-  # javascript: string. Javascript to go in the header.
-  # javascript_urls: list. List of URLs to Javascript.
+  # javascript: string. JavaScript to go in the header.
+  # javascript_urls: list. List of URLs to JavaScript.
   # style: string. CSS style.
   # style_urls: list. List of URLs to CSS style sheets.
   # message: string. A message to display to the user. May contain HTML.
   # atomlink: Atom link URL, May contain HTML
+  # generate_api_token: generate a token which can be used to make authenticated webservice calls
+  # no_body: if true the body element will not be generated
+  # allow_mobile: allow special CSS and viewport for detected mobile user agents
+  # use_login_page: display a link to the full login page, rather than an inline login.
+  # robots: index / noindex (default: index)
   #%]
 
 [% IF message %]
@@ -28,43 +48,45 @@
 
 [% DEFAULT
   subheader = ""
-  header_addl_info = ""
   onload = ""
+  javascript_urls = []
   style_urls = []
-  yui = []
+  no_yui = 0
+  jquery = []
+  jquery_css = []
+  generate_api_token = 1
+  robots = 'index'
 %]
-
-[% SET yui_css = {
-  autocomplete => 1,
-  calendar     => 1,
-  datatable    => 1,
-  button       => 1,
-} %]
-
-[%# Note: This is simple dependency resolution--you can't have dependencies
-  # that depend on each other. You have to specify all of a module's deps,
-  # if that module is going to be specified in "yui".
-  #%]
-[% SET yui_deps = {
-  autocomplete => ['json', 'connection', 'datasource'],
-  datatable    => ['json', 'connection', 'datasource', 'element'],
-} %]
-
-[%# When using certain YUI modules, we need to process certain
-  # extra JS templates.
-  #%]
-[% SET yui_templates = {
-  datatable => ['global/value-descs.js.tmpl'],
-} %]
 
 [%# These are JS URLs that are *always* on the page and come before
   # every other JS URL.
   #%]
 [% SET starting_js_urls = [
-    "js/yui/yahoo-dom-event/yahoo-dom-event.js",
-    "js/yui/cookie/cookie-min.js",
+  "js/jquery/jquery-min.js",
+  "js/jquery/ui/jquery-ui-min.js"
 ] %]
 
+[% IF NOT no_yui %]
+  [% starting_js_urls.push("js/yui.js") %]
+[% END %]
+
+[% SET jq_css_urls = [
+  "js/jquery/ui/jquery-ui-min.css",
+  "js/jquery/ui/jquery-ui-structure-min.css",
+  "js/jquery/ui/jquery-ui-theme-min.css",
+] %]
+[% style_urls.import(jquery_css, jq_css_urls) FILTER null %]
+
+[%# Add our required jQuery plugins %]
+[% jquery.push("devbridgeAutocomplete") %]
+
+[% IF allow_mobile && is_mobile_browser %]
+  [% style_urls.push("skins/standard/mobile.css") %]
+[% END %]
+
+[%# Enable syntax highlighting with Prism.js %]
+[% javascript_urls.push('js/lib/prism.js') %]
+[% style_urls.push('skins/lib/prism.css') %]
 
 [%# We should be able to set the default value of the header variable
   # to the value of the title variable using the DEFAULT directive,
@@ -74,153 +96,155 @@
   # value of title anyway.  To get around that problem we explicitly
   # set header's default value here only if it is undefined. %]
 [% IF !header.defined %][% header = title %][% END %]
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-                      "http://www.w3.org/TR/html4/loose.dtd">
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
   <head>
+    [% IF Param('utf8') %]
+      <meta charset="UTF-8">
+    [% END %]
+    [% IF meta_refresh %]
+      <meta http-equiv="refresh"
+        content="[% meta_refresh FILTER html %]">
+    [% END %]
+    [% USE Bugzilla %]
+
+    [%- js_BUGZILLA = {
+            config => {
+                basepath => basepath,
+            }
+            user => {
+                # TODO: Move all properties form bug_modal/header.html.tmpl
+                login => user.login,
+            },
+            param => {
+                maxattachmentsize => Param('maxattachmentsize'),
+                maxusermatches => Param('maxusermatches'),
+                splinter_base => Param('splinter_base'),
+            },
+            constant => {
+                COMMENT_COLS => constants.COMMENT_COLS,
+            },
+            string => {
+                # Please keep these in alphabetical order.
+                bug_type_required =>
+                    "You must select a Type for this $terms.bug",
+                component_required =>
+                    "You must select a Component for this $terms.bug",
+                description_required =>
+                    "You must enter a Description for this $terms.bug",
+                short_desc_required =>
+                    "You must enter a Summary for this $terms.bug",
+                version_required =>
+                    "You must select a Version for this $terms.bug"
+            }
+        };
+    %]
     [% Hook.process("start") %]
+    [%
+       IF generate_api_token;
+        js_BUGZILLA.api_token = get_api_token();
+       END;
+    %]
+
+    <meta name="viewport" content="width=1024">
+    <meta name="color-scheme" content="dark light">
+    <meta name="generator" content="[% terms.Bugzilla _ " " _ constants.BUGZILLA_VERSION FILTER html %]">
+    <meta name="bugzilla-global" content="dummy"
+        id="bugzilla-global" data-bugzilla="[% json_encode(js_BUGZILLA) FILTER html %]">
     <title>[% title %]</title>
 
-    [% IF Param('utf8') %]
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    [% IF robots == "noindex" %]
+      <meta name="robots" content="noindex">
     [% END %]
-
-[%# Migration note: contents of the old Param 'headerhtml' would go here %]
 
     [% PROCESS "global/site-navigation.html.tmpl" %]
 
     [% PROCESS 'global/setting-descs.none.tmpl' %]
 
-    [% SET yui = yui_resolve_deps(yui, yui_deps) %]
-    [% SET css_sets = css_files(style_urls, yui, yui_css) %]
-
-    [%# CSS cascade, parts 1 & 2: YUI & Standard Bugzilla stylesheet set (persistent).
-      # Always present. %]
-    <link href="[% 'skins/standard/global.css' FILTER mtime FILTER html %]"
-          rel="alternate stylesheet" 
-          title="[% setting_descs.standard FILTER html %]">
-    [% FOREACH style_url = css_sets.standard %]
-      [% PROCESS format_css_link css_set_name = 'standard' %]
+    [% SET css_sets = css_files(style_urls.unique, no_yui) %]
+    [% FOREACH asset_url = css_sets.standard %]
+      [% PROCESS format_css_link %]
+    [% END %]
+    [% FOREACH asset_url = css_sets.skin %]
+      [% PROCESS format_css_link %]
     [% END %]
 
-    [%# CSS cascade, part 3: Third-party stylesheet set, per user prefs. %]
-    [% FOREACH style_url = css_sets.skin %]
-      [% PROCESS format_css_link css_set_name = user.settings.skin.value %]
-    [% END %]
-
-    [%# CSS cascade, part 4: page-specific styles. %]
     [% IF style %]
-      <style type="text/css">
+      <style>
         [% style %]
       </style>
     [% END %]
 
-    [%# CSS cascade, part 5: Custom Bugzilla stylesheet set (persistent).
-      # Always present. Site administrators may override all other style
-      # definitions, including skins, using custom stylesheets.
-      #%]
-    [% FOREACH style_url = css_sets.custom %]
-      [% PROCESS format_css_link css_set_name = 'standard' %]
+    [% FOREACH asset_url = css_sets.custom %]
+      [% PROCESS format_css_link %]
     [% END %]
 
-    [%# YUI Scripts %]
-    [% FOREACH yui_name = yui %]
-      [% starting_js_urls.push("js/yui/$yui_name/${yui_name}-min.js") %]
+    [%# jQuery Plugins %]
+    [% FOREACH jq_name = jquery.unique %]
+      [% starting_js_urls.push("js/jquery/plugins/$jq_name/${jq_name}-min.js") %]
     [% END %]
-    [% starting_js_urls.push('js/global.js') %]
+    [% starting_js_urls.push('js/global.js', 'js/util.js', 'js/dropdown.js') %]
 
-    [% FOREACH javascript_url = starting_js_urls %]
+    [% FOREACH asset_url = starting_js_urls %]
       [% PROCESS format_js_link %]
     [% END %]
 
-    <script type="text/javascript">
-    <!--
-        YAHOO.namespace('bugzilla');
-        YAHOO.util.Event.addListener = function (el, sType, fn, obj, overrideContext) {
-               if ( ("onpagehide" in window || YAHOO.env.ua.gecko) && sType === "unload") { sType = "pagehide"; };
-               var capture = ((sType == "focusin" || sType == "focusout") && !YAHOO.env.ua.ie) ? true : false;
-               return this._addListener(el, this._getType(sType), fn, obj, overrideContext, capture);
-         };
-        if ( "onpagehide" in window || YAHOO.env.ua.gecko) {
-            YAHOO.util.Event._simpleRemove(window, "unload", 
-                                           YAHOO.util.Event._unload);
-        }
-        [%# The language selector needs javascript to set its cookie,
-          # so it is hidden in HTML/CSS by the "bz_default_hidden" class.
-          # If the browser can run javascript, it will then "unhide"
-          # the language selector using the following code.
-          #%]
-        function unhide_language_selector() { 
-            YAHOO.util.Dom.removeClass(
-                'lang_links_container', 'bz_default_hidden'
-            ); 
-        } 
-        YAHOO.util.Event.onDOMReady(unhide_language_selector);
-
-        [%# Make some Bugzilla information available to all scripts. 
-          # We don't import every parameter and constant because we
-          # don't want to add a lot of uncached JS to every page. 
-          #%]
-        var BUGZILLA = {
-            param: {
-                cookiepath: '[% Param('cookiepath') FILTER js %]',
-                maxusermatches: [% Param('maxusermatches') FILTER js %]
-            },
-            constant: {
-                COMMENT_COLS: [% constants.COMMENT_COLS FILTER js %]
-            },
-            string: {
-                [%# Please keep these in alphabetical order. %]
-
-                attach_desc_required:
-                    'Вы должны ввести описание для этого приложения.',
-                component_required:
-                    'Вы должны выбрать компонент для этой [% terms.bugs %].',
-                description_required:
-                    'Вы должны ввести описание для этой [% terms.bugs %].',
-                short_desc_required:
-                    'Вы должны ввести аннотацию для этой [% terms.bugs %].',
-                version_required:
-                    'Вы должны ввести выбрать версию для этой [% terms.bugs %].'
-            }
-        };
-
-        [% FOREACH yui_name = yui %]
-          [% FOREACH yui_template = yui_templates.$yui_name %]
-            [% INCLUDE $yui_template %]
-          [% END %]
+    [% inline_javascript = BLOCK %]
+        [% IF NOT no_yui %]
+          YAHOO.namespace('bugzilla');
+          if ( "onpagehide" in window || YAHOO.env.ua.gecko) {
+              YAHOO.util.Event._simpleRemove(window, "unload",
+                                             YAHOO.util.Event._unload);
+          }
+          [% INCLUDE 'global/value-descs.js.tmpl' %]
         [% END %]
+
         [% IF javascript %]
           [% javascript %]
         [% END %]
-    // -->
-    </script>
+    [% END %]
+    [% IF inline_javascript.search("\\S") %]
+      <script [% script_nonce FILTER none %]>
+        [% inline_javascript FILTER none %]
+      </script>
+    [% END %]
 
-    [% FOREACH javascript_url = javascript_urls %]
+    [% FOREACH asset_url = javascript_urls %]
       [% PROCESS format_js_link %]
     [% END %]
 
-    [%# this puts the live bookmark up on firefox for the Atom feed %]
+    [%# this puts the live bookmark up on Firefox for the Atom feed %]
     [% IF atomlink %]
-       <link rel="alternate" 
-             type="application/atom+xml" title="Подписка (Atom)" 
+       <link rel="alternate"
+             type="application/atom+xml" title="Atom feed"
              href="[% atomlink FILTER html %]">
     [% END %]
 
-    [%# Required for the 'Autodiscovery' feature in Firefox 2 and IE 7. %]
+    [%# Required for the 'Auto-discovery' feature in Firefox 2 and IE 7. %]
     <link rel="search" type="application/opensearchdescription+xml"
-                       title="[% terms.Bugzilla %]" href="./search_plugin.cgi">
-    <link rel="shortcut icon" href="images/favicon.ico" >
+                       title="[% terms.BugzillaTitle %]" href="[% basepath FILTER none %]search_plugin.cgi">
+    [% IF allow_mobile && is_mobile_browser %]
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+    [% END %]
     [% Hook.process("additional_header") %]
   </head>
+
+[% RETURN IF no_body %]
 
 [%# Migration note: contents of the old Param 'bodyhtml' go in the body tag,
   # but set the onload attribute in the DEFAULT directive above.
   #%]
-
-  <body onload="[% onload %]"
+  [% IF onload %]
+  <script [% script_nonce FILTER none %]>
+  $(function() { [% onload %] });
+  </script>
+  [% END %]
+  <body
         class="[% urlbase.replace('^https?://','').replace('/$','').replace('[-~@:/.]+','-') FILTER css_class_quote %]
+               skin-[% user.settings.skin.value FILTER css_class_quote %]
+               [% IF Bugzilla.request_cache.mfa_warning %]
+                mfa-warning
+               [% END %]
                [% FOREACH class = bodyclasses %]
                  [% ' ' %][% class FILTER css_class_quote %]
                [% END %] yui-skin-sam">
@@ -229,56 +253,202 @@
   # 'bannerhtml'
   #%]
 
-<div id="header">
+<div id="wrapper">
 
-[% INCLUDE global/banner.html.tmpl %]
-
-<table border="0" cellspacing="0" cellpadding="0" id="titles">
-<tr>
-    <td id="title">
-      <p>[% terms.Bugzilla %]
-      [% " &ndash; $header" IF header %]</p>
-    </td>
-
-  [% IF subheader %]
-    <td id="subtitle">
-      <p class="subheader">[% subheader %]</p>
-    </td>
+<aside id="message-container" role="complementary">
+  <noscript>
+    <div class="noscript">
+      <div class="inner">
+        <p>Please enable JavaScript in your browser to use all the features on this site.</p>
+      </div>
+    </div>
+  </noscript>
+  [% IF Bugzilla.request_cache.mfa_warning
+        AND user.mfa_required_date
+        AND NOT Bugzilla.request_cache.on_mfa_page %]
+    <div class="warning">
+      <div class="inner">
+        <p>
+          Please <a href="[% basepath FILTER none %]userprefs.cgi?tab=mfa">enable two-factor authentication</a>
+          [% IF Param('mfa_group_grace_period') %]
+            before <i>[% user.mfa_required_date FILTER time %]</i>.
+          [% ELSE %]
+            now.
+          [% END %]
+        </p>
+      </div>
+    </div>
   [% END %]
-
-  [% IF header_addl_info %]
-    <td id="information">
-      <p class="header_addl_info">[% header_addl_info %]</p>
-    </td>
+  [% announcehtml = Param('announcehtml') %]
+  [% checksum     = md5(announcehtml) %]
+  [% IF announcehtml AND c.session.announcement_checksum != checksum %]
+    <div id="new_announcement" class="new_announcement" data-checksum="[% checksum FILTER html %]">
+      <div class="inner">
+        [% announcehtml FILTER none %]
+      </div>
+    </div>
   [% END %]
-</tr>
-</table>
+</aside>
 
-<table id="lang_links_container" cellpadding="0" cellspacing="0"
-       class="bz_default_hidden"><tr><td>
-[% IF Bugzilla.languages.size > 1 %]
-  <ul class="links">
-  [% FOREACH lang = Bugzilla.languages.sort %]
-    <li>[% IF NOT loop.first %]<span class="separator"> | </span>[% END %]
-    [% IF lang == current_language %]
-      <span class="lang_current">[% lang FILTER html FILTER upper %]</span>
+<header id="header" role="banner">
+  <div class="inner">
+    <h1 id="header-title" class="title"><a href="[% c.url_for('/home').to_abs FILTER html %]" title="Go to home page">[% terms.Bugzilla %]</a></h1>
+    <form role="search" id="header-search" class="quicksearch" action="[% basepath FILTER none %]buglist.cgi" data-no-csrf>
+      <section class="searchbox-outer dropdown" role="combobox" aria-expanded="false" aria-haspopup="listbox"
+               aria-labelledby="header-search-label" aria-owns="header-search-dropdown">
+        <h2 id="header-search-label">Быстрый поиск</h2>
+        <span class="icon" aria-hidden="true"></span>
+        <input role="searchbox" id="quicksearch_top" class="dropdown-button" name="quicksearch" autocomplete="off"
+               value="[% quicksearch FILTER html %]" placeholder="Search [% terms.Bugs %]"
+               title="Enter a [% terms.bug %] number or some search terms" aria-controls="header-search-dropdown"
+               aria-labelledby="header-search-label">
+        [% PROCESS "global/header-search-dropdown.html.tmpl" %]
+      </section>
+    </form>
+    <nav id="header-nav">
+      <ul class="links">
+        <li class="link-browse">
+          <a href="[% basepath FILTER none %]describecomponents.cgi" title="Browse [% terms.bugs %] by component">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="label">Browse</span>
+          </a>
+        </li>
+        <li class="link-search">
+          <a href="[% basepath FILTER none %]query.cgi?format=advanced" title="Поиск задач по различным критериям">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="label">Расширенный поиск</span>
+          </a>
+        </li>
+        [% IF user.id %]
+          <li class="link-file">
+            <a href="[% basepath FILTER none %]enter_bug.cgi" title="File a new [% terms.bug %]">
+              <span class="icon" aria-hidden="true"></span>
+              <span class="label">Создать задачу</span>
+            </a>
+          </li>
+        [% END %]
+        [% Hook.process('action-links') %]
+      </ul>
+      <div class="dropdown">
+        <button type="button" id="header-tools-menu-button" class="dropdown-button minor" title="More tools…"
+                aria-label="More tools…" aria-expanded="false" aria-haspopup="true" aria-controls="header-tools-menu">
+          <span class="icon" aria-hidden="true"></span>
+        </button>
+        <ul class="dropdown-content left" id="header-tools-menu" role="menu" style="display:none;">
+          [% IF user.id %]
+            <li role="presentation">
+              <a href="[% basepath FILTER none %]request.cgi?requester=[% user.login FILTER uri %]&amp;requestee=[% user.login FILTER uri %]&amp;do_union=1&amp;group=type&amp;action=queue" role="menuitem" tabindex="-1">My Requests</a>
+            </li>
+          [% END %]
+          <li role="presentation">
+            <a href="[% basepath FILTER none %]report.cgi" role="menuitem" tabindex="-1">Reports</a>
+          </li>
+          [% IF user.in_group('tweakparams') || user.in_group('editusers') || user.can_bless || user.in_group('disableusers')
+                || (Param('useclassification') && user.in_group('editclassifications'))
+                || user.in_group('editcomponents') || user.in_group('admin') || user.in_group('creategroups')
+                || user.in_group('editkeywords') || user.in_group('bz_canusewhines')
+                || user.get_products_by_permission("editcomponents").size %]
+            <li role="presentation">
+              <a href="[% basepath FILTER none %]admin.cgi" role="menuitem" tabindex="-1">Администрирование</a>
+            </li>
+          [% END %]
+          [% IF Param('docs_urlbase') %]
+            <li role="separator"></li>
+            <li role="presentation">
+              <a href="[% docs_urlbase FILTER html %]" role="menuitem" tabindex="-1">Документация</a>
+            </li>
+          [% END %]
+        </ul>
+      </div>
+    </nav>
+    [% Hook.process("badge") %]
+    [% IF user.id %]
+      <div id="header-account" class="dropdown">
+        <button type="button" id="header-account-menu-button" class="dropdown-button minor" title="Account"
+                aria-label="Account" aria-expanded="false" aria-haspopup="true" aria-controls="header-account-menu">
+          [% IF user.gravatar %]
+            <img src="[% user.gravatar FILTER html %]" width="32" height="32" alt="">
+          [% ELSE %]
+            <span class="icon" aria-hidden="true"></span>
+          [% END %]
+        </button>
+        <ul class="dropdown-content left" id="header-account-menu" role="menu" style="display:none;">
+          <li role="presentation">
+            <div class="account-label">
+              <div class="name">[% user.name FILTER html %]</div>
+              <div class="email">[% user.login FILTER html %]</div>
+            </div>
+          </li>
+          <li role="separator"></li>
+          <li role="presentation">
+            <a href="[% basepath FILTER none %]user_profile?user_id=[% user.id FILTER none %]" role="menuitem" tabindex="-1">My Profile</a>
+          </li>
+          <li role="presentation">
+            <a href="[% basepath FILTER none %]page.cgi?id=user_activity.html&amp;action=run&amp;who=[% user.login FILTER uri %]" role="menuitem"
+               tabindex="-1">My Activity</a>
+          </li>
+          <li role="presentation">
+            <a href="[% basepath FILTER none %]userprefs.cgi" role="menuitem" tabindex="-1">Настройки</a>
+          </li>
+          <li role="separator"></li>
+          <li role="presentation">
+            <a href="[% basepath FILTER none %]index.cgi?logout=1" role="menuitem" tabindex="-1">Выйти</a>
+          </li>
+          [% IF sudoer %]
+            <li role="presentation">
+              <a href="[% basepath FILTER none %]relogin.cgi?action=end-sudo" role="menuitem" tabindex="-1">End sudo session impersonating [% user.login FILTER html %]</a>
+            </li>
+          [% END %]
+        </ul>
+      </div>
     [% ELSE %]
-      <a href="#" onclick="set_language('[% lang FILTER none %]');">
-       [%- lang FILTER html FILTER upper %]</a>
+      <ul id="header-login" class="links">
+          [% PROCESS "account/auth/signup-small.html.tmpl" qs_suffix = "_top" %]
+        [% IF user.authorizer.can_login %]
+          [% PROCESS "account/auth/login-small.html.tmpl" qs_suffix = "_top" use_login_page = use_login_page %]
+        [% END %]
+      </ul>
     [% END %]
-    </li>
-  [% END %]
-  </ul>
+    [% Hook.process('external-links') %]
+  </div>
+</header> [%# header %]
+
+[%
+  IF bug && bug.groups_in.size;
+    is_security_bug = 0;
+    FOREACH group IN bug.groups_in;
+      is_security_bug = 1 IF group.secure_mail;
+    END;
+%]
+  <div id="private-bug-banner" class="[% IF is_security_bug %]security[% ELSE %]confidential[% END %]">
+    <span class="icon" aria-hidden="true"></span>
+    <strong>
+      [% IF is_security_bug %]
+        Security Issue - <a href="https://firefox-source-docs.mozilla.org/bug-mgmt/processes/security-approval.html">
+        Approval Process</a>
+      [% ELSE %]
+        Confidential
+      [% END %]
+    </strong>
+  </div>
 [% END %]
-</td></tr></table>
 
-[% PROCESS "global/common-links.html.tmpl" qs_suffix = "_top" %]
-</div> [%# header %]
+<main id="bugzilla-body" tabindex="-1">
+<div id="main-inner">
 
-<div id="bugzilla-body">
+[%# in most cases the "header" variable provides redundant information, however
+  # there are exceptions where not displaying this text is problematic. %]
+[% IF template.name.match('^attachment/')
+      && !header.match('^Bug&nbsp;\d+$') %]
+  <h2>[% header FILTER none %]</h2>
+[% END %]
 
-[% IF Param('announcehtml') %]
-[% Param('announcehtml') FILTER none %]
+[%# Show banner for users who have email disabled due to bounces %]
+[% IF user.bounce_count AND user.email_disabled %]
+  <div id="message">
+    Change notification emails have been disabled for your account due to issues delivering to your address.
+    <a href="/bounced_emails/[% user.id FILTER uri %]" id="bounced_emails_link">View recent errors and reactivate email</a>.
+  </div>
 [% END %]
 
 [% IF message %]
@@ -286,28 +456,11 @@
 [% END %]
 
 [% BLOCK format_css_link %]
-  [% IF style_url.match('/IE-fixes\.css') %]
-    <!--[if lte IE 7]>
-      [%# Internet Explorer treats [if IE] HTML comments as uncommented.
-        # We use it to import CSS fixes so that Bugzilla looks decent on IE 7
-        # and below.
-        #%]
-  [% END %]
-
-  [% IF css_set_name == 'standard' %]
-    [% SET css_title_link = '' %]
-  [% ELSE %]
-    [% css_title_link = BLOCK ~%]
-      title="[% setting_descs.${user.settings.skin.value} || user.settings.skin.value FILTER html %]"
-    [% END %]
-  [% END %]
-
-  <link href="[% style_url FILTER html %]" rel="stylesheet"
-        type="text/css" [% css_title_link FILTER none %]>
-
-  [% '<![endif]-->' IF style_url.match('/IE-fixes\.css') %]
+  <link href="[% asset_url FILTER html %]" rel="stylesheet" type="text/css">
+  [% "\n" %]
 [% END %]
 
 [% BLOCK format_js_link %]
-  <script type="text/javascript" src="[% javascript_url FILTER mtime FILTER html %]"></script>
+  <script [% script_nonce FILTER none %] src="[% asset_url FILTER version FILTER html %]"></script>
+  [% "\n" %]
 [% END %]

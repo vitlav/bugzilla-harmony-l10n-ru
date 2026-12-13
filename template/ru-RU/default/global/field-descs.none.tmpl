@@ -1,144 +1,194 @@
-[%# This Source Code Form is subject to the terms of the Mozilla Public
-  # License, v. 2.0. If a copy of the MPL was not distributed with this
-  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
   #
-  # This Source Code Form is "Incompatible With Secondary Licenses", as
-  # defined by the Mozilla Public License, v. 2.0.
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Elliotte Martin <elliotte_martin@yahoo.com>
   #%]
 
 [%# Remember to PROCESS rather than INCLUDE this template. %]
 
-[% PROCESS global/variables.none.tmpl %]
+[% RAWPERL %]
 
-[% SET search_descs = {
-  "noop"           => "---",
-  "equals"         => "равно",
-  "notequals"      => "не равно",
-  "anyexact"       => "равно любой из строк",
-  "substring"      => "содержит текст в любом регистре",
-  "casesubstring"  => "содержит текст в точности",
-  "notsubstring"   => "не содержит текста",
-  "anywordssubstr" => "содержит любое из слов (строк)",
-  "allwordssubstr" => "содержит все слова (строки)",
-  "nowordssubstr"  => "не содержит ни одного из слов",
-  "regexp"         => "содержит регулярное выражение",
-  "notregexp"      => "не содержит регулярного выражения",
-  "lessthan"       => "меньше",
-  "lessthaneq"     => "меньше или равно",
-  "greaterthan"    => "больше",
-  "greaterthaneq"  => "больше или равно",
-  "anywords"       => "содержит любое из этих слов",
-  "allwords"       => "содержит все эти слова",
-  "nowords"        => "не содержит ни одного из этих слов",
-  "changedbefore"  => "изменено до",
-  "changedafter"   => "изменено после",
-  "changedfrom"    => "изменено с",
-  "changedto"      => "изменено на",
-  "changedby"      => "изменено пользователем",
-  "matches"        => "соответствует регулярному выражению",
-  "notmatches"      => "не соответствует регулярному выражению",
-} %]
+$context->process("global/variables.none.tmpl");
 
-[% field_types = { ${constants.FIELD_TYPE_UNKNOWN}       => "Неизвестный",
-                   ${constants.FIELD_TYPE_FREETEXT}      => "Текст",
-                   ${constants.FIELD_TYPE_SINGLE_SELECT} => "Выбор",
-                   ${constants.FIELD_TYPE_MULTI_SELECT}  => "Множественный выбор",
-                   ${constants.FIELD_TYPE_TEXTAREA}      => "Многострочный текст",
-                   ${constants.FIELD_TYPE_DATETIME}      => "Дата/Время",
-                   ${constants.FIELD_TYPE_BUG_ID}        => "Номер $terms.bug_gen",
-                } %]
+my $terms = $stash->get("terms");
+$stash->set(
+    search_descs => {
+        "noop"           => "---",
+        "equals"         => "равно",
+        "notequals"      => "не равно",
+        "anyexact"       => "совпадает с одной из строк",
+        "substring"      => "содержит текст в любом регистре",
+        "casesubstring"  => "содержит текст в точности",
+        "notsubstring"   => "не содержит текста",
+        "anywordssubstr" => "содержит любое из слов (строк)",
+        "allwordssubstr" => "содержит все слова (строки)",
+        "nowordssubstr"  => "не содержит ни одного из слов",
+        "regexp"         => "содержит регулярное выражение",
+        "notregexp"      => "не содержит регулярного выражения",
+        "lessthan"       => "меньше",
+        "lessthaneq"     => "меньше или равно",
+        "greaterthan"    => "больше",
+        "greaterthaneq"  => "больше или равно",
+        "anywords"       => "содержит любое из этих слов",
+        "allwords"       => "содержит все эти слова",
+        "nowords"        => "не содержит ни одного из этих слов",
+        "everchanged"    => "когда-либо изменялось",
+        "changedbefore"  => "изменено до",
+        "changedafter"   => "изменено после",
+        "changedfrom"    => "изменено с",
+        "changedto"      => "изменено на",
+        "changedby"      => "изменено пользователем",
+        "matches"        => "соответствует регулярному выражению",
+        "notmatches"     => "не соответствует регулярному выражению",
+        "isempty"        => "пусто",
+        "isnotempty"     => "не пусто",
+    }
+);
 
-[% IF in_template_var %]
-  [% PROCESS "global/value-descs.none.tmpl" %]
-  [% SET vars.value_descs = value_descs %]
-  [% SET vars.terms = terms %]
+$stash->set(
+    field_types => {
+        Bugzilla::Constants::FIELD_TYPE_UNKNOWN()       => "Unknown Type",
+        Bugzilla::Constants::FIELD_TYPE_FREETEXT()      => "Free Text",
+        Bugzilla::Constants::FIELD_TYPE_SINGLE_SELECT() => "Drop Down",
+        Bugzilla::Constants::FIELD_TYPE_MULTI_SELECT()  => "Multiple-Selection Box",
+        Bugzilla::Constants::FIELD_TYPE_TEXTAREA()      => "Large Text Box",
+        Bugzilla::Constants::FIELD_TYPE_DATETIME()      => "Date/Time",
+        Bugzilla::Constants::FIELD_TYPE_BUG_ID()        => "$terms->{Bug} ID",
+        Bugzilla::Constants::FIELD_TYPE_BUG_URLS()      => "$terms->{Bug} URL List",
+        Bugzilla::Constants::FIELD_TYPE_KEYWORDS()      => "Keywords",
+        Bugzilla::Constants::FIELD_TYPE_DATE()          => "Date",
+        Bugzilla::Constants::FIELD_TYPE_INTEGER()       => "Integer",
+        Bugzilla::Constants::FIELD_TYPE_BOOLEAN()       => "Boolean",
+        Bugzilla::Constants::FIELD_TYPE_USER()          => "User",
+        Bugzilla::Constants::FIELD_TYPE_USERS()         => "User List",
+        Bugzilla::Constants::FIELD_TYPE_BUG_LIST()      => "$terms->{Bug} ID List",
+        Bugzilla::Constants::FIELD_TYPE_EXTENSION()     => "Extension",
+    }
+);
 
-  [%# field_descs is loaded as a global template variable and cached
+if ( $stash->get("in_template_var") ) {
+    my $vars = $stash->get("vars");
+    $context->process("global/value-descs.none.tmpl");
+    $vars->{value_descs} = $stash->get("value_descs");
+    $vars->{terms}       = $terms;
+
+    # field_descs is loaded as a global template variable and cached
     # across all templates--see VARIABLES in Bugzilla/Template.pm.
-    #%]
-  [% vars.field_descs = {
-    "[Bug creation]"          => "[Регистрация $terms.bug_gen]",
-     "actual_time"             => "Трудозатраты",
-     "alias"                   => "Имя",
-     "assigned_to"             => "Исполнитель",
-     "assigned_to_realname"    => "Полное имя исполнителя",     
-     "attach_data.thedata"     => "Данные приложения",
-     "attachments.description" => "Описание приложения",
-     "attachments.filename"    => "Имя файла приложения",
-     "attachments.mimetype"    => "Тип MIME приложения",
-     "attachments.ispatch"     => "Приложение является патчем",
-     "attachments.isobsolete"  => "Приложение неактуально",
-     "attachments.isprivate"   => "Приложение конфиденциально",
-     "attachments.submitter"   => "Создатель приложения",
-     "blocked"                 => "Блокирует",
-     "bug_file_loc"            => "URL",
-     "bug_group"               => "Группа",
-     "bug_id"                  => "Номер $terms.bug_gen",
-     "bug_severity"            => "Серьезность",
-     "bug_status"              => "Состояние",
-     "changeddate"             => "Дата последнего изменения",
-     "cc"                      => "Подписчики",
-     "classification"          => "Раздел",
-     "cclist_accessible"       => "Список подписчиков?",
-     "commenter"               => "Участник обсуждения",
-     "component_id"            => "Код компонента",
-     "component"               => "Компонент",
-     "content"                 => "Текст",
-     "creation_ts"             => "Дата регистрации",
-     "days_elapsed"            => "Дней с момента изменения $terms.bug_gen",
-     "deadline"                => "Срок",
-     "delta_ts"                => "Время последнего изменения",
-     "dependson"               => "Зависимости",
-     "dup_id"                  => "Повторная",
-     "estimated_time"          => "Оценка времени",
-     "everconfirmed"           => "Подтверждена?",
-     "flagtypes.name"          => "Согласования",
-     "keywords"                => "Ключевые слова",
-     "longdesc"                => "Комментарий",
-     "longdescs.count"         => "Число комментариев",     
-     "longdescs.isprivate"     => "Комментарий конфиденциален",
-     "newcc"                   => "Подписчики",
-     "op_sys"                  => "ОС",
-     "opendate"                => "Дата открытия",
-     "owner_idle_time"         => "Время бездействия исполнителя",
-     "percentage_complete"     => "% выполнения",
-     "priority"                => "Приоритет",
-     "product_id"              => "Код продукта",
-     "product"                 => "Продукт",
-     "qa_contact"              => "Приемка",
-     "qa_contact_realname"     => "Полное имя приемщика",     
-     "remaining_time"          => "Осталось времени",
-     "rep_platform"            => "Платформа",
-     "reporter"                => "Инициатор",
-     "reporter_accessible"     => "Инициатор доступен?",
-     "reporter_realname"       => "Полное имя инициатора",     
-     "requestees.login_name"   => "Инициатор согласования",
-     "resolution"              => "Решение",
-     "see_also"                => "Ссылки",
-     "setters.login_name"      => "Исполнитель согласования",
-     "setting"                 => "Настройка",
-     "settings"                => "Настройки",
-     "short_desc"              => "Аннотация",
-     "short_short_desc"        => "Аннотация",     
-     "status_whiteboard"       => "Заметки",
-     "tag"                     => "Условия отбора",     
-     "target_milestone"        => "Запланировано",
-     "version"                 => "Версия",
-     "work_time"               => "Отработано времени",
-  } %]
+    #
+    $vars->{field_descs} = {
+        "[Bug creation]"          => "[Создание задачи]",
+        "actual_time"             => "Отработанное время",
+        "alias"                   => "Псевдоним",
+        "anything"                => "Любое поле",
+        "assigned_to"             => "Исполнитель",
+        "assigned_to_realname"    => "Полное имя исполнителя",
+        "assignee_last_login"     => "Assignee Last Login Date",
+        "attach_data.thedata"     => "Данные вложения",
+        "attachments.count"       => "Число вложений",
+        "attachments.description" => "Описание вложения",
+        "attachments.filename"    => "Имя файла вложения",
+        "attachments.mimetype"    => "Тип MIME вложения",
+        "attachments.ispatch"     => "Вложение является патчем",
+        "attachments.isobsolete"  => "Вложение устарело",
+        "attachments.isprivate"   => "Вложение закрыто",
+        "attachments.submitter"   => "Автор вложения",
+        "blocked"                 => "Блокирует",
+        "blocked.count"           => "Number of Blocks",
+        "bug_file_loc"            => "URL",
+        "bug_group"               => "Группа",
+        "bug_id"                  => "Номер задачи",
+        "bug_severity"            => "Серьезность",
+        "bug_status"              => "Состояние",
+        "bug_type"                => "Тип задачи",
+        "changeddate"             => "Дата последнего изменения",
+        "cc"                      => "Подписчики",
+        "cc_count"                => "Number of CC",
+        "classification"          => "Раздел",
+        "cclist_accessible"       => "Список подписчиков?",
+        "commenter"               => "Участник обсуждения",
+        "component_id"            => "Код компонента",
+        "component"               => "Компонент",
+        "content"                 => "Текст",
+        "creation_ts"             => "Дата регистрации",
+        "days_elapsed"            => "Days since $terms->{bug} changed",
+        "deadline"                => "Срок",
+        "delta_ts"                => "Время последнего изменения",
+        "dependson"               => "Зависимости",
+        "dependson.count"         => "Number of Depends on",
+        "dup_id"                  => "Повторная",
+        "dupe_count"              => "Number of Duplicates",
+        "duplicates"              => "Duplicates",
+        "estimated_time"          => "Оценка времени",
+        "everconfirmed"           => "Подтверждена?",
+        "filed_via"               => "Filed via",
+        "flagtypes.name"          => "Согласования",
+        "keywords"                => "Ключевые слова",
+        "keywords.count"          => "Number of Keywords",
+        "last_visit_ts"           => "Последнее посещение",
+        "longdesc"                => "Комментарий",
+        "longdescs.count"         => "Число комментариев",
+        "longdescs.isprivate"     => "Комментарий конфиденциален",
+        "newcc"                   => "Подписчики",
+        "op_sys"                  => "ОС",
+        "opendate"                => "Дата открытия",
+        "owner_idle_time"         => "Время бездействия исполнителя",
+        "percentage_complete"     => "%Complete",
+        "priority"                => "Приоритет",
+        "product_id"              => "Код продукта",
+        "product"                 => "Продукт",
+        "qa_contact"              => "Приемка",
+        "qa_contact_realname"     => "Полное имя приемщика",
+        "regressed_by"            => "Regressed by",
+        "regressed_by.count"      => "Number of Regressed by",
+        "regresses"               => "Regressions",
+        "regresses.count"         => "Number of Regressions",
+        "remaining_time"          => "Осталось времени",
+        "rep_platform"            => "Платформа",
+        "reporter"                => "Автор",
+        "reporter_accessible"     => "Инициатор доступен?",
+        "reporter_realname"       => "Полное имя инициатора",
+        "requestees.login_name"   => "Инициатор согласования",
+        "resolution"              => "Решение",
+        "see_also"                => "Ссылки",
+        "setters.login_name"      => "Исполнитель согласования",
+        "setting"                 => "Настройка",
+        "settings"                => "Настройки",
+        "short_desc"              => "Заголовок",
+        "short_short_desc"        => "Аннотация",
+        "status_whiteboard"       => "Заметки",
+        "tag.name"                => "Tags",
+        "target_milestone"        => "Запланировано",
+        "triage_owner"            => "Triage Owner",
+        "version"                 => "Версия",
+        "work_time"               => "Отработано времени",
+    };
 
-  [%# Also include any custom fields or fields which don't have a
-      Description here, by copying their Description from the
-      database. If you want to override this for your language
-      or your installation, just use a hook. %]
-  [% UNLESS Param('shutdownhtml') %]
-    [% FOREACH bz_field = bug_fields.values %]
-      [% SET vars.field_descs.${bz_field.name} = bz_field.description
-         IF !vars.field_descs.${bz_field.name}.defined %]
-    [% END %]
-  [% END %]
+    # Also include any custom fields or fields which don't have a
+    #   Description here, by copying their Description from the
+    #   database. If you want to override this for your language
+    #   or your installation, just use a hook. %]
+    my $bug_fields = $stash->get("bug_fields");
+    foreach my $bz_field ( values %$bug_fields ) {
+        $vars->{field_descs}{$bz_field->name} //= $bz_field->description;
+    }
 
-  [% PROCESS "bug/field-help.none.tmpl" %]
+    $context->process("bug/field-help.none.tmpl");
+}
 [% END %]
 
 [% Hook.process("end") %]
