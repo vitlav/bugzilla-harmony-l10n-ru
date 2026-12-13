@@ -1,0 +1,51 @@
+[% title = BLOCK %]Создание учётной записи для '[% email FILTER html %]'[% END %]
+[% PROCESS "global/header.html.tmpl"
+   title           = title
+   style_urls      = ['skins/standard/signup.css']
+   javascript_urls      = ['js/signup.js']
+%]
+
+[% IF signup_token %]
+  <form class="signup" method="post" action="[% c.url_for('signup_email_finish') FILTER html %]">
+    <p class="notes">
+      Чтобы создать учётную запись, заполните эту форму до
+      <u>[% expires FILTER time("%B %e, %Y at %H:%M %Z") %]</u>.
+    </p>
+    <input type="hidden" name="csrf_token" value="[% c.csrf_token FILTER html %]">
+    <input type="hidden" name="signup_token" value="[% signup_token FILTER html %]">
+
+    <label for="email">Адрес электронной почты:</label>
+    <input type="text" id="email" readonly value="[% email FILTER html %]">
+
+    <label for="realname">Отображаемое имя</label>
+    <input type="text" id="realname" name="realname" value="" placeholder="Полное имя :псевдоним (местоимения)">
+
+    <label for="password">Введите пароль</label>
+    <input type="password" id="password" name="password" value="" required>
+
+    <label for="passwd2">Подтвердите пароль</label>
+    <input type="password" id="password_confirm" name="password_confirm" value="" required>
+
+    <div class="buttons">
+      <input type="checkbox" id="etiquette" name='etiquette' value="agreed" required>
+      <label for="etiquette"> [% Param('etiquettehtml') FILTER html_light %]</label>
+    </div>
+
+    <div class="buttons">
+      <button class="secondary" type="submit" id="signup_cancel" name="cancel" value="cancel">Отмена</button>
+      <button type="submit" id="signup_create" name="create" value="create">Создать</button>
+    </div>
+  </form>
+[% ELSE %]
+  <form class="fresh-signup" method="post" action="[% c.url_for('signup_email') FILTER html %]">
+    <p class="notes">
+      Срок действия ссылки для подтверждения адреса истёк.
+      Укажите адрес электронной почты, чтобы получить новую ссылку.
+    </p>
+    <input type="hidden" name="csrf_token" value="[% c.csrf_token FILTER html %]">
+    <input type="text" placeholder="Адрес электронной почты" id="email">
+    <button type="submit" id="confirm" name="submit" value="create">Зарегистрироваться</button>
+  </form>
+[% END %]
+
+[% PROCESS global/footer.html.tmpl %]

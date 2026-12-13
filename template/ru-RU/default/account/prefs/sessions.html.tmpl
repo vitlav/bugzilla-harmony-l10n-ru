@@ -1,0 +1,54 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%# INTERFACE:
+  # sessions: array. Array of sessions this user has.
+  # session_max: int. Number of sessions that can be displayed at once.
+  # session_count: int. Total of number of sessions for the user.
+  # too_many_sessions: boolean. True if there are more than 20 sessions.
+   #%]
+
+<p>Здесь показаны ваши активные сеансы [% terms.Bugzilla %]. Завершив сеанс,
+  вы заново войдёте в [% terms.Bugzilla %] с соответствующего устройства.</p>
+
+<p>Чтобы завершить текущий сеанс, нажмите «Выйти» в меню учётной записи в правом верхнем углу.</p>
+
+<h3>Активные сеансы</h3>
+
+[% IF too_many_sessions %]
+  <p>Всего сеансов: [% session_count FILTER html %]. Показаны последние [% session_max FILTER html %].</p>
+[% END %]
+
+<p>
+  <input type="submit" name="session_logout_all" value="Завершить все другие сеансы">
+</p>
+
+<table class="standard">
+<thead>
+  <tr>
+    <th>Последняя активность</th>
+    <th>IP-адрес</th>
+    <th>Завершить сеанс</th>
+  </tr>
+</thead>
+<tbody>
+  [% FOREACH session IN sessions %]
+    <tr>
+      <td>[% session.lastused FILTER time %]</td>
+      <td>[% session.ipaddr OR "Неизвестен" FILTER html %]</td>
+      <td>
+        [% IF session.current %]
+          <b>(текущий)</b>
+        [% ELSE %]
+          <input type="checkbox" name="session_logout_id"
+                 value="[% session.id FILTER html %]"></td>
+        [% END %]
+    </tr>
+  [% END %]
+</tbody>
+</table>

@@ -1,0 +1,65 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #%]
+
+[%# INTERFACE
+  # none
+  #
+  # Param("maintainer") is used to display the maintainer's email.
+  # Param("emailsuffix") is used to pre-fill the email field.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% title = BLOCK %]
+  Создание учётной записи в [% terms.Bugzilla %]
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+           title = title
+           onload = "var email = document.getElementById('signup_email_standalone'); if (email) email.focus();" %]
+
+<p>
+  Чтобы создать учётную запись в [% terms.Bugzilla %], укажите
+[% IF Param('emailsuffix') == '' %]
+  адрес электронной почты.
+[% ELSE %]
+  имя почтового ящика, которое в комбинации с [% Param('emailsuffix') %]
+  соответствует вашему адресу электронной почты.
+[% END %]
+  На этот адрес придёт письмо для подтверждения регистрации.
+  <b>Войти в систему можно после получения письма.</b>
+  Если письмо долго не приходит, обратитесь к администратору этой установки [% terms.Bugzilla %]
+  по адресу <a href="mailto:[% Param("maintainer") %]">[% Param("maintainer") %]</a>.
+</p>
+
+[% IF Param('createemailregexp') == '.*' && Param('emailsuffix') == '' %]
+<p>
+  <b>ОБРАТИТЕ ВНИМАНИЕ:</b> [% terms.Bugzilla %] — открытая система отслеживания задач.
+  Действия по большинству задач, в том числе адреса электронной почты, видны всем.
+  Мы <b>рекомендуем</b> использовать дополнительный адрес или бесплатную почтовую
+  службу, чтобы избежать спама на основном адресе.
+</p>
+[% END %]
+
+[% INCLUDE "account/auth/signup-form.html.tmpl" qs_suffix = "_standalone" %]
+
+[% Hook.process('additional_methods') %]
+
+[% PROCESS global/footer.html.tmpl %]

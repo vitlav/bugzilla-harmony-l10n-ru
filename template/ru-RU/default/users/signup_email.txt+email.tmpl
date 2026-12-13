@@ -1,0 +1,29 @@
+[%# INTERFACE:
+  # verify_url: random string used to authenticate the transaction.
+  # expiration_ts: expiration date of the token.
+  # email: email address of the new account.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: [% email FILTER none %]
+Subject: [% terms.Bugzilla %]: завершение регистрации
+X-Bugzilla-Type: admin
+
+В [%+ terms.Bugzilla %] поступил запрос на создание учётной записи
+с вашим адресом электронной почты ([% email FILTER none %]).
+
+Чтобы подтвердить адрес электронной почты и продолжить регистрацию,
+перейдите по ссылке до [% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %]:
+
+[%+ verify_url FILTER none %]
+
+[% IF Param('createemailregexp') == '.*' && Param('emailsuffix') == '' %]
+ОБРАТИТЕ ВНИМАНИЕ: [% terms.Bugzilla %] — открытая система отслеживания задач. Действия по большинству
+задач, в том числе адреса электронной почты, будут видны всем. Чтобы избежать спама на основном адресе, рекомендуем
+использовать дополнительный адрес или бесплатную почтовую службу.
+[% END %]
+
+Если вы не хотите создавать учётную запись или получили это письмо по ошибке,
+проигнорируйте его.

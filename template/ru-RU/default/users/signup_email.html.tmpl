@@ -1,0 +1,14 @@
+[% title = BLOCK %]Новая учётная запись для '[% email FILTER html %]'[% END %]
+[% PROCESS "global/header.html.tmpl"
+   title = title
+   style_urls      = ['skins/standard/admin.css']
+   javascript_urls = ['js/account.js']
+%]
+
+<p>
+    Мы отправили письмо для подтверждения на адрес [% email FILTER html %].
+    Получив письмо, вы сможете завершить регистрацию.
+</p>
+
+
+[% PROCESS global/footer.html.tmpl %]

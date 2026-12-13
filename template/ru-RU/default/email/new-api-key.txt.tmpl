@@ -1,0 +1,37 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%# INTERFACE:
+  # user: The Bugzilla::User object of the user being created
+  # new_key: The API key created
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: [% user.email %]
+Subject: [% terms.Bugzilla %]: Создан новый ключ API
+X-Bugzilla-Type: admin
+
+[Это письмо отправлено автоматически]
+
+Создан новый ключ API в [% terms.Bugzilla %][% IF new_key.description %] с описанием «[% new_key.description FILTER truncate(10) %]»[% END %]. Посмотреть или изменить ключ можно по ссылке:
+
+[%+ urlbase %]userprefs.cgi?tab=apikey
+
+[% IF new_key.app_id == Param('phabricator_app_id') %]
+Этот ключ API автоматически создал Phabricator Mozilla. Если вы недавно не входили
+в Phabricator, отключите ключ по ссылке выше и сразу смените пароль.
+[% ELSE %]
+ВАЖНО: если вы не запрашивали новый ключ, кто-то мог получить доступ к вашей учётной
+записи [% terms.Bugzilla %]. Отключите ключ по ссылке выше и сразу смените пароль.
+[% END %]
+
+В целях безопасности новый ключ отсутствует в этом письме.
+
+Если у вас возникли проблемы с учётной записью, обратитесь по адресу [% Param('maintainer') %].

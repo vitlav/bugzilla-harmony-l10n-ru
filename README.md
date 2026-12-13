@@ -2,13 +2,16 @@
 
 This preview targets Bugzilla Harmony commit
 [3da95cc44](https://github.com/bugzilla/harmony/commit/3da95cc44f0c0c3bcef6be1f3d6a57d1db6ee267).
-It includes 11 Russian templates covering the home page, sign-in, simple and
-advanced search, bug viewing and creation, and common field labels.
-Other templates fall back to English.
+This review build contains 229 Russian locale templates: 11 from the original
+preview and 218 ports or adaptations for the current Harmony revision. Some
+templates contain English text where coverage is still incomplete.
+
+See [translation status](TRANSLATION-STATUS.md) for what was reused, checks
+performed, and the remaining work.
 
 ## Installation
 
-Download the archive for the `harmony-ru-preview-3da95cc44` tag and extract it.
+Download and extract the archive for the `harmony-ru-expanded-3da95cc44` tag.
 Copy `template/ru-RU` into the `template` directory of your Harmony installation,
 alongside `template/en`. If you installed the earlier preview under `template/ru`,
 back up and remove that copy before installing. The preview uses the same
@@ -31,4 +34,4 @@ The Harmony preview builds on the work of earlier Russian localization
 contributors, including Vitaly Fedrushkov, Alexander L. Slovesnik, Alexey
 Gladkov, and Alexandr Hanadeev. The templates retain their original notices.
 They derive from Bugzilla code initially provided by Netscape Communications
-Corporation and are distributed under the Mozilla Public License 1.1.
+Corporation. See the notice in each file and the included Mozilla Public License texts.
