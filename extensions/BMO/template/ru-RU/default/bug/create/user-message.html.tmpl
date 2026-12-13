@@ -1,0 +1,49 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+<p>
+  [% UNLESS cloned_bug_id || no_guided_bug_link %]
+    Подумайте об использовании
+    <a href="[% basepath FILTER none %]enter_bug.cgi?product=[% product.name FILTER html %]&amp;format=guided"
+    ><img src="[% basepath FILTER none %]extensions/BMO/web/images/guided.png" width="16" height="16" align="absmiddle" border="0">
+    [%+ terms.Bugzilla %] Помощник</a> Вместо этой формы.
+  [% END +%]
+  [% UNLESS no_bug_guidelines %]
+    Перед тем, как сообщить о [% terms.bug %], Убедитесь, что вы прочитали наш
+    <a href="https://developer.mozilla.org/docs/Mozilla/QA/Bug_writing_guidelines">
+    [% terms.bug %] Писать руководящие принципы</a> Двойная проверка, что ваш [% terms.bug %] Об этом еще не сообщалось. Ознакомьтесь с нашим списком <a href="https://bugzilla.mozilla.org/duplicates.cgi">
+    наиболее часто регистрируемых [% terms.bugs %]</a> и <a href="https://bugzilla.mozilla.org/query.cgi">
+    Поиск по описаниям</a> ранее сообщенный [% terms.bugs %].
+  [% END %]
+</p>
+
+[%
+  PROCESS bug/create/custom_forms.none.tmpl;
+  visible_forms = [];
+  FOREACH form = custom_forms.${product.name};
+    NEXT IF form.hide;
+    NEXT IF form.group && !user.in_group(form.group);
+    visible_forms.push(form);
+  END;
+  RETURN UNLESS visible_forms.size;
+%]
+
+<div id="custom_form_list">
+  <img src="[% basepath FILTER none %]extensions/BMO/web/images/notice.png" width="48" height="48" id="custom_form_list_image">
+  <div id="custom_form_list_text">
+    Этот продукт имеет специфические задачи. [% terms.bug %] бланки, которые следует использовать в случае необходимости:
+
+    <ul>
+      [% FOREACH form = visible_forms.sort("title") %]
+        <li><a href="[% form.link FILTER none %]">[% form.title FILTER html %]</a></li>
+      [% END %]
+    </ul>
+  </div>
+</div>

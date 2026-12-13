@@ -1,0 +1,25 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "push_invalid_payload" %]
+  [% title = "Недействительная полезная нагрузка" %]
+  Недействительная или пустая полезная нагрузка была передана Push.
+
+[% ELSIF error == "push_invalid_change_set" %]
+  [% title = "Недействительное изменение_set" %]
+  Недействительный или пустой набор изменений был передан Push.
+
+[% ELSIF error == "push_invalid_routing_key" %]
+  [% title = "Недействительная маршрутизация_key" %]
+  Недействительный или пустой ключ маршрутизации был передан Push.
+
+[% ELSIF error == "push_invalid_connector" %]
+  [% title = "Недействительный разъем" %]
+  Недействительный разъем был передан Push.
+
+[% END %]

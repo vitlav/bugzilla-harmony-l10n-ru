@@ -35,12 +35,12 @@
     <div id="bz_ctag_div" class="bz_default_hidden">
       <a href="javascript:void(0)" onclick="YAHOO.bugzilla.commentTagging.hideInput()">x</a>
       <span>
-        <input id="bz_ctag_add" size="10" placeholder="add tag"
+        <input id="bz_ctag_add" size="10" placeholder="Добавить тег"
               maxlength="[% constants.MAX_COMMENT_TAG_LENGTH FILTER html %]">
         <span id="bz_ctag_autocomp"></span>
       </span>
       [<a href="https://wiki.mozilla.org/BMO/comment_tagging"
-          target="_blank" rel="noopener noreferrer" title="About Comment Tagging">help</a>]
+          target="_blank" rel="noopener noreferrer" title="Оставить комментарий Tagging">помочь</a>]
       &nbsp;
     </div>
     <div id="bz_ctag_error" class="bz_default_hidden">
@@ -146,7 +146,7 @@
             <tr>
               <td colspan="2">
                 <span style="float:left">
-                  <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields">What do these fields mean?</a>
+                  <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields">Что означают эти поля?</a>
                 </span>
                 [% PROCESS commit_button id="_top"%]
               </td>
@@ -246,7 +246,7 @@
   <div class="bz_alias_short_desc_container edit_form">
      <span class="last_comment_link">
        <a href="#c[% bug.comments.size - 1 %]"
-          accesskey="l"><b>L</b>ast Comment</a>
+          accesskey="l"><b>L</b>Комментарий</a>
      </span>
      <a href="[% basepath FILTER none %]show_bug.cgi?id=[% bug.bug_id %]">
         [%-# %]<b>[% terms.Bug %]&nbsp;[% bug.bug_id FILTER html %]</b>
@@ -259,7 +259,7 @@
       <span role="heading" aria-level="1" id="short_desc_nonedit_display">[% bug.short_desc FILTER quoteUrls(bug) FILTER wbr %]</span>
       [% IF bug.check_can_change_field('short_desc', 0, 1) ||
             bug.check_can_change_field('alias', 0, 1)  %]
-        <small class="editme">(<a href="#" id="editme_action">edit</a>)</small>
+        <small class="editme">(<a href="#" id="editme_action">изменить</a>)</small>
       [% END %]
      </span>
 
@@ -272,10 +272,10 @@
             <td>
               <label
                 for="alias"
-                title="a name for the
-                       [% terms.bug %] that can be used in place of its ID number,
-                       [%%] e.g. when adding it to a list of dependencies"
-                >Alias</label>:</td><td>
+                title="Имя для которого
+                       [% terms.bug %] который может быть использован вместо его идентификационного номера,
+                       [%%] Например, при добавлении его в список зависимостей."
+                >Псевдоним</label>:</td><td>
           [% ELSIF bug.alias %]
             <td colspan="2">(
           [% ELSE %]
@@ -350,7 +350,7 @@
     </tr>
     <tr>
       <th class="field_label">
-        <label for="version">Version</label>:
+        <label for="version">Версия</label>:
       </th>
 
       [% PROCESS select selname => "version" %]
@@ -360,7 +360,7 @@
     [%############%]
     <tr>
       <th class="field_label">
-        <label for="rep_platform" accesskey="h">Platform</label>:
+        <label for="rep_platform" accesskey="h">Платформа</label>:
       </th>
       <td class="field_value">
        [% INCLUDE bug/field.html.tmpl
@@ -387,7 +387,7 @@
 [% BLOCK section_status %]
   <tr>
     <th class="field_label">
-      <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Status</a>:
+      <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Статус</a>:
     </th>
     <td id="bz_field_status">
       <span id="static_bug_status">
@@ -395,12 +395,12 @@
         [% IF bug.resolution %]
           [%+ display_value("resolution", bug.resolution) FILTER html %]
           [% IF bug.dup_id %]
-            of [% "${terms.bug} ${bug.dup_id}" FILTER bug_link(bug.dup_id) FILTER none %]
+            из [% "${terms.bug} ${bug.dup_id}" FILTER bug_link(bug.dup_id) FILTER none %]
           [% END %]
         [% END %]
         [% IF bug.user.canedit || bug.user.isreporter %]
           (<a href="#add_comment"
-              onclick="window.setTimeout(function() { document.getElementById('bug_status').focus(); }, 10)">edit</a>)
+              onclick="window.setTimeout(function() { document.getElementById('bug_status').focus(); }, 10)">изменить</a>)
         [% END %]
       </span>
     </td>
@@ -421,7 +421,7 @@
     <tr>
       <th class="field_label">
         <label for="keywords" accesskey="k">
-          <a href="[% basepath FILTER none %]describekeywords.cgi"><u>K</u>eywords</a></label>:
+          <a href="[% basepath FILTER none %]describekeywords.cgi"><u>K</u>глаголы</a></label>:
       </th>
       <td class="field_value" colspan="2">
         [% INCLUDE bug/field.html.tmpl
@@ -459,7 +459,7 @@
     <tr>
       <th class="field_label">
         <label for="priority" accesskey="i">
-          <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#importance"><u>I</u>mportance</a></label>
+          <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#importance"><u>I</u>важность</a></label>
       </th>
       <td>
        [% INCLUDE bug/field.html.tmpl
@@ -479,7 +479,7 @@
         <th class="field_label">
           <label for="target_milestone">
             <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#target_milestone">
-            Target&nbsp;Milestone</a></label>:
+            Цель&nbsp;Этап</a></label>:
         </th>
         [% PROCESS select selname = "target_milestone" %]
       </tr>
@@ -495,17 +495,17 @@
 
     <tr>
       <th class="field_label">
-        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#assigned_to">Assigned To</a>:
+        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#assigned_to">Исполнитель</a>:
       </th>
       <td>
         [% IF bug.check_can_change_field("assigned_to", 0, 1) %]
           <div id="bz_assignee_edit_container" class="bz_default_hidden">
             <span>
               [% INCLUDE global/user.html.tmpl who = bug.assigned_to %]
-              (<a href="#" id="bz_assignee_edit_action">edit</a>)
+              (<a href="#" id="bz_assignee_edit_action">изменить</a>)
               [% IF bug.assigned_to.id != user.id %]
-                (<a title="Reassign to yourself"
-                    href="#" id="bz_assignee_take_action">take</a>)
+                (<a title="Переназначьте себя"
+                    href="#" id="bz_assignee_take_action">брать</a>)
               [% END %]
             </span>
           </div>
@@ -519,7 +519,7 @@
             %]
             <br>
             <input type="checkbox" id="set_default_assignee" name="set_default_assignee" value="1">
-            <label id="set_default_assignee_label" for="set_default_assignee">Reset Assignee to default</label>
+            <label id="set_default_assignee_label" for="set_default_assignee">Перезагрузить Assignee до дефолта</label>
           </div>
           <script>
            hideEditableField('bz_assignee_edit_container',
@@ -544,17 +544,17 @@
     [% IF Param('useqacontact') %]
     <tr>
       <th class="field_label">
-        <label for="qa_contact" accesskey="q"><u>Q</u>A Contact</label>:
+        <label for="qa_contact" accesskey="q"><u>Q</u>Контакт</label>:
       </th>
       <td>
         [% IF bug.check_can_change_field("qa_contact", 0, 1) %]
           <div id="bz_qa_contact_edit_container" class="bz_default_hidden">
             <span>
               [% INCLUDE global/user.html.tmpl who = bug.qa_contact %]
-              (<a href="#" id="bz_qa_contact_edit_action">edit</a>)
+              (<a href="#" id="bz_qa_contact_edit_action">изменить</a>)
               [% IF bug.qa_contact.id != user.id %]
-                (<a title="Change QA contact to yourself"
-                    href="#" id="bz_qa_contact_take_action">take</a>)
+                (<a title="Измените QA-контакт для себя"
+                    href="#" id="bz_qa_contact_take_action">брать</a>)
               [% END %]
             </span>
           </div>
@@ -569,7 +569,7 @@
             %]
             <br>
             <input type="checkbox" id="set_default_qa_contact" name="set_default_qa_contact" value="1">
-            <label for="set_default_qa_contact" id="set_default_qa_contact_label">Reset QA Contact to default</label>
+            <label for="set_default_qa_contact" id="set_default_qa_contact_label">Перезагрузить QA-контакт по умолчанию</label>
           </div>
           <script>
             hideEditableField('bz_qa_contact_edit_container',
@@ -596,7 +596,7 @@
       <th class="field_label">
         <label for="triage_owner">
         <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#triage_owner">
-        Triage&nbsp;Owner</a></label>:
+        Сортировка&nbsp;владелец</a></label>:
       </th>
       <td>
         [% INCLUDE global/user.html.tmpl who = bug.component_obj.triage_owner %]
@@ -632,15 +632,15 @@
             [% IF NOT is_safe_url(bug.bug_file_loc) %]
               onclick="
                 try {
-                  return confirm('This is considered an unsafe URL and could possibly be harmful. ' +
-                    'The full URL is:\n\n[% bug.bug_file_loc FILTER js FILTER html %]\n\nContinue?');
+                  return confirm('Это считается небезопасным URL-адресом и может быть вредным. ' +
+                    'Полный URL-адрес:\n\n[% bug.bug_file_loc FILTER js FILTER html %]\n\nПродолжай?');
                 } catch(e) {
                   return false;
                 }
               "
              [% END %]>
           [% bug.bug_file_loc FILTER truncate(40) FILTER html %]</a>
-          (<a href="#" id="bz_url_edit_action">edit</a>)
+          (<a href="#" id="bz_url_edit_action">изменить</a>)
         </span>
       [% END %]
       <span id="bz_url_input_area">
@@ -680,7 +680,7 @@
   [% RETURN UNLESS bug.duplicates.size %]
   <tr>
     <th class="field_label">
-      <label for="duplicates">Duplicates</label>:
+      <label for="duplicates">Дубли</label>:
     </th>
     <td class="field_value" colspan="2">
       <span id="duplicates">
@@ -689,7 +689,7 @@
         [% END %]
       </span>
       (<a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% bug.duplicate_ids.join(",") FILTER html %]">
-       [%-%]view as [% terms.bug %] list</a>)
+       [%-%]рассматривать как [% terms.bug %] список</a>)
     </td>
   </tr>
 [% END %]
@@ -712,10 +712,10 @@
     <th>&nbsp;</th>
 
     <td colspan="2" align="left" id="show_dependency_tree_or_graph">
-      Show dependency <a href="[% basepath FILTER none %]showdependencytree.cgi?id=[% bug.bug_id %]&amp;hide_resolved=1">tree</a>
+      Показать зависимость <a href="[% basepath FILTER none %]showdependencytree.cgi?id=[% bug.bug_id %]&amp;hide_resolved=1">дерево</a>
 
       [% IF Param('webdotbase') %]
-        /&nbsp;<a href="[% basepath FILTER none %]showdependencygraph.cgi?id=[% bug.bug_id %]">graph</a>
+        /&nbsp;<a href="[% basepath FILTER none %]showdependencygraph.cgi?id=[% bug.bug_id %]">граф</a>
       [% END %]
     </td>
   </tr>
@@ -761,10 +761,10 @@
       [% IF NOT emitted_description %]
         [% emitted_description = 1 %]
           <div id="bz_restrict_group_visibility_help">
-            <b>Only users in all of the selected groups can view this
+            <b>Только пользователи во всех выбранных группах могут просмотреть это.
               [%+ terms.bug %]:</b>
              <p class="instructions">
-               Unchecking all boxes makes this a more public [% terms.bug %].
+               Проверка всех коробок делает это более публичным. [% terms.bug %].
              </p>
           </div>
       [% END %]
@@ -785,15 +785,13 @@
 
     [% IF emitted_description %]
       [% IF NOT inallgroups %]
-        <p class="instructions">Only members of a group can change the
-          visibility of [% terms.abug %] for that group.</p>
+        <p class="instructions">Только члены группы могут изменить видимость. [% terms.abug %] для этой группы.</p>
       [% END %]
     [% END %]
 
     [% IF inagroup %]
       <div id="bz_enable_role_visibility_help">
-        <b>Users in the roles selected below can always view
-          this [% terms.bug %]:</b>
+        <b>Пользователи в ролях, выбранных ниже, всегда могут увидеть это. [% terms.bug %]:</b>
       </div>
       <div id="bz_enable_role_visibility">
         <div>
@@ -807,7 +805,7 @@
                  name="reporter_accessible" id="reporter_accessible"
                  [% " checked" IF bug.reporter_accessible %]
                  [% " disabled=\"disabled\"" UNLESS user_can_edit_accessible %]>
-          <label for="reporter_accessible">Reporter</label>
+          <label for="reporter_accessible">Автор</label>
         </div>
         <div>
           [% user_can_edit_accessible =
@@ -820,16 +818,14 @@
                  name="cclist_accessible" id="cclist_accessible"
                  [% " checked" IF bug.cclist_accessible %]
                  [% " disabled=\"disabled\"" UNLESS user_can_edit_accessible %]>
-          <label for="cclist_accessible">CC List</label>
+          <label for="cclist_accessible">Список копий</label>
         </div>
         <p class="instructions">
-          The assignee
+          цессионарий
           [% IF (Param('useqacontact')) %]
-             and QA contact
+             Контакты QA
           [% END %]
-          can always see [% terms.abug %], and this section does not
-          take effect unless the [% terms.bug %] is restricted to at
-          least one group.
+          Всегда можно увидеть [% terms.abug %], и этот раздел не вступает в силу, если [% terms.bug %] ограничивается по меньшей мере одной группой.
         </p>
       </div>
     [% END %]
@@ -846,7 +842,7 @@
       Создана:
     </th>
     <td>
-     [% bug.creation_ts FILTER time("%Y-%m-%d %H:%M %Z") %] by [% INCLUDE global/user.html.tmpl who = bug.reporter %]
+     [% bug.creation_ts FILTER time("%Y-%m-%d %H:%M %Z") %] через [% INCLUDE global/user.html.tmpl who = bug.reporter %]
     </td>
   </tr>
 
@@ -856,7 +852,7 @@
     </th>
     <td>
       [% bug.delta_ts FILTER time("%Y-%m-%d %H:%M %Z") %]
-      (<a href="[% basepath FILTER none %]show_activity.cgi?id=[% bug.bug_id %]">[%# terms.Bug %]History</a>)
+      (<a href="[% basepath FILTER none %]show_activity.cgi?id=[% bug.bug_id %]">[%# terms.Bug %]История</a>)
     </td>
 
   </tr>
@@ -868,7 +864,7 @@
 [% BLOCK section_cclist %]
     <tr>
       <th class="field_label">
-        <label for="newcc" accesskey="a">CC List:</label>
+        <label for="newcc" accesskey="a">Список копий:</label>
       </th>
       <td>
         [% IF user.id %]
@@ -883,24 +879,24 @@
                    IF user.settings.state_addselfcc.value == 'always'
                       || (!has_role
                           && user.settings.state_addselfcc.value == 'cc_unless_role') %]>
-            <label for="addselfcc">Add me to CC list</label>
+            <label for="addselfcc">Добавить в список CC</label>
             <br>
           [% END %]
         [% END %]
         [% bug.cc.size || 0  FILTER html %]
         [% IF bug.cc.size == 1 %]
-          user
+          пользователь
         [% ELSE %]
-          users
+          пользователи
         [% END %]
         [% IF user.id %]
           [% IF bug.cc.contains( user.email ) %]
-            including you
+            включая вас
           [% END %]
         [% END %]
         [% IF user.id || bug.cc.size %]
           <span id="cc_edit_area_showhide_container" class="bz_default_hidden">
-            (<a href="#" id="cc_edit_area_showhide">[% IF user.id %]edit[% ELSE %]show[% END %]</a>)
+            (<a href="#" id="cc_edit_area_showhide">[% IF user.id %]изменить[% ELSE %]шоу[% END %]</a>)
           [% IF user.id && bug.cc.size %]
             <br>
             <ul class="cc_list_display">
@@ -914,7 +910,7 @@
         <div id="cc_edit_area">
           [% IF user.id %]
             <div>
-              <div><label for="cc"><b>Add</b></label></div>
+              <div><label for="cc"><b>Добавить</b></label></div>
               [% INCLUDE global/userselect.html.tmpl
                   id => "newcc"
                   name => "newcc"
@@ -941,9 +937,9 @@
               <input type="checkbox" id="removecc" name="removecc">
               <label for="removecc">
                 [% IF bug.user.canedit %]
-                  Remove selected CCs
+                  Удалить выбранные CC
                 [% ELSE %]
-                  Remove me from the CC list
+                  Удалите меня из списка CC
                 [% END %]
               </label>
               <br>
@@ -970,16 +966,16 @@
   [% IF user.id %]
     <tr>
       <th class="field_label">
-        <label for="bug_ignored" title="Ignore all email for this [% terms.bug %]">
-          Ignore [% terms.Bug %] Mail:
+        <label for="bug_ignored" title="Игнорируйте все электронные письма для этого [% terms.bug %]">
+          Игнорировать [% terms.Bug %] Почта:
         </label>
       </th>
       <td>
         <input type="hidden" name="defined_bug_ignored" value="1">
-        <span title="You will still receive emails for flag requests directed at you.">
+        <span title="Вы по-прежнему будете получать электронные письма с запросами флага, направленными на вас.">
           <input type="checkbox" name="bug_ignored" id="bug_ignored" value="1"
                  [% ' checked="checked"' IF user.is_bug_ignored(bug.id) %]>
-          (never email me about this [% terms.bug %])
+          (Никогда не пишите мне об этом) [% terms.bug %])
         </span>
       </td>
     </tr>
@@ -1025,7 +1021,7 @@
   [% IF show_bug_flags %]
     <tr>
       <th class="field_label">
-        <label>Flags:</label>
+        <label>Флаги:</label>
       </th>
       <td>
         [% IF bug.flag_types.size > 0 %]
@@ -1035,8 +1031,8 @@
         [% END %]
         [% IF show_more_flags && bug.check_can_change_field('flagtypes.name', 0, 1) %]
           <span id="bz_flags_more_container" class="bz_default_hidden">
-            [% IF !bug_flags_set %]<em>None yet set</em>[% END %]
-            (<a href="#" id="bz_flags_more_action">[% IF !bug_flags_set %]set[% ELSE %]more[% END %] flags</a>)
+            [% IF !bug_flags_set %]<em>Пока еще никто не установил</em>[% END %]
+            (<a href="#" id="bz_flags_more_action">[% IF !bug_flags_set %]набор[% ELSE %]больше[% END %] флаги</a>)
           </span>
           <script [% script_nonce FILTER none %]>
             YAHOO.util.Dom.removeClass('bz_flags_more_container', 'bz_default_hidden');
@@ -1123,7 +1119,7 @@
     [% IF bug.check_can_change_field(field.name, 0, 1) %]
       <span id="[% field.name FILTER html %]_edit_container"
             class="edit_me bz_default_hidden">
-        (<a href="#" id="[% field.name FILTER html %]_edit_action">edit</a>)
+        (<a href="#" id="[% field.name FILTER html %]_edit_action">изменить</a>)
       </span>
       <script>
         hideEditableField('[% field.name FILTER js %]_edit_container',
@@ -1157,10 +1153,10 @@
         <label for="remaining_time">Осталось часов</label>
       </th>
       <th>
-        %Complete
+        % Полный
       </th>
       <th>
-        Gain
+        Прибыль
       </th>
       <th>
         <label for="deadline">Срок</label>
@@ -1205,8 +1201,8 @@
     <tr>
       <td colspan="7" class="bz_summarize_time">
         <a href="[% basepath FILTER none %]summarize_time.cgi?id=[% bug.bug_id %]&amp;do_depends=1">
-        Summarize time (including time for [% terms.bugs %]
-        blocking this [% terms.bug %])</a>
+        Обобщение времени (включая время для [% terms.bugs %]
+        блокировать это [% terms.bug %])</a>
       </td>
     </tr>
   </table>
@@ -1219,16 +1215,16 @@
 [% BLOCK comment_box %]
   <div id="add_comment" class="bz_section_additional_comments">
     [% IF user.id %]
-      <label for="comment" accesskey="c"><b>Additional
-        <u>C</u>omments</b></label>:
+      <label for="comment" accesskey="c"><b>Дополнительный
+        <u>C</u>омменты</b></label>:
 
       [% IF user.is_insider && bug.check_can_change_field('longdesc', 0, 1) %]
         <input type="checkbox" name="comment_is_private" value="1"
                id="newcommentprivacy"
                onClick="updateCommentTagControl(this, 'comment')">
         <label for="newcommentprivacy">
-          Make comment private (visible only to members of the
-          <strong>[% Param('insidergroup') FILTER html %]</strong> group)
+          Комментировать лично (видимо только для членов группы)
+          <strong>[% Param('insidergroup') FILTER html %]</strong> группа
         </label>
       [% END %]
 
@@ -1244,8 +1240,8 @@
         [% ELSE %]
           <div id="comment">
             <fieldset>
-              <legend>Note</legend>
-              You are not allowed to make an additional comment on this [% terms.bug %].
+              <legend>Замечание</legend>
+              Вам не разрешается делать дополнительные комментарии по этому вопросу. [% terms.bug %].
             </fieldset>
           </div>
         [% END %]
@@ -1258,7 +1254,7 @@
                class="status" cellspacing="0" cellpadding="0">
           <tr>
             <th class="field_label">
-              <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Status</a>:
+              <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Статус</a>:
             </th>
             <td>
               [% PROCESS bug/knob.html.tmpl %]
@@ -1273,11 +1269,11 @@
         <tr>
           <td>
             <fieldset>
-              <legend>Note</legend>
-              You need to
+              <legend>Замечание</legend>
+              Тебе нужно
               <a href="[% basepath FILTER none %]show_bug.cgi?id=
-                      [%- bug.bug_id %]&amp;GoAheadAndLogIn=1">log in</a>
-              before you can comment on or make changes to this [% terms.bug %].
+                      [%- bug.bug_id %]&amp;GoAheadAndLogIn=1">войти</a>
+              Прежде чем вы сможете прокомментировать или внести изменения в это [% terms.bug %].
             </fieldset>
           </td>
         </tr>

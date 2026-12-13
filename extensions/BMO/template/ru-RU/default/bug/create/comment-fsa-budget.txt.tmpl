@@ -1,0 +1,35 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Запрашивающая информация:
+
+Запрашивающий: [% cgi.param('firstname') %] [%+ cgi.param('lastname') %]
+Страница профиля: [% cgi.param('profilepage') %]
+Страница событий: [% cgi.param('eventpage') %]
+Должность: [% cgi.param('position') %]
+Страна, в которой вы проживаете: [% cgi.param('country') %]
+Требуется авансовый платеж: [% IF cgi.param('advancepayment') %]Да[% ELSE %]Нет[% END %]
+
+Разбивка бюджета:
+
+Общая сумма, запрашиваемая $USD: [% cgi.param('budgettotal') %]
+Стоимость за услугу:
+Услуги 1: [% cgi.param('service1') %]  Стоимость: [% cgi.param('cost1') %]
+Услуги 2: [% cgi.param('service2') %]  Стоимость: [% cgi.param('cost2') %]
+Услуга 3: [% cgi.param('service3') %]  Стоимость: [% cgi.param('cost3') %]
+Сервис 4: [% cgi.param('service4') %]  Стоимость: [% cgi.param('cost4') %]
+Услуга 5: [% cgi.param('service5') %]  Стоимость: [% cgi.param('cost5') %]
+
+Дополнительные расходы:
+[%+ cgi.param('costadditional') %]
+
+[%+ cgi.param("comment") IF cgi.param("comment") %]
+

@@ -1,0 +1,149 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): John Keiser <jkeiser@netscape.com>
+  #%]
+
+[%# Define strings that will serve as the title and header of this page %]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% title = BLOCK %]
+  [% IF attachid %]
+Вложение №[% attachid %] для [% terms.bug %] #[% bugid %]
+  [% ELSE %]
+Интердифф #[% oldid %] и #[% newid %] для [% terms.bug %] #[% bugid %]
+  [% END %]
+[% END %]
+
+[% onload = 'restore_all(); document.checkboxform.restore_indicator.checked = true' %]
+
+[% BLOCK viewurl %]attachment.cgi?id=[% id %][% END %]
+[% BLOCK editurl %][% PROCESS viewurl %]&amp;action=edit[% END %]
+[% BLOCK diffurl %][% PROCESS viewurl %]&amp;action=diff[% END %]
+
+[% IF headers %]
+  [% header = BLOCK %]
+    [% IF attachid %]
+      Приложение #[% attachid %]: [% description FILTER html %]
+    [% ELSE %]
+      Сравнение приложений #[% oldid %]: <a href="[% PROCESS diffurl id=oldid %]">[% old_desc FILTER html %]</a>
+      и #[% newid %]: <a href="[% PROCESS diffurl id=newid %]">[% new_desc FILTER html %]</a>
+    [% END %]
+    для <a href="[% basepath FILTER none %]show_bug.cgi?id=[% bugid %]">[% terms.bug %] #[% bugid %]</a>
+  [% END %]
+  [% subheader = BLOCK %]
+    [% bugsummary FILTER html %]
+  [% END %]
+  [% PROCESS global/header.html.tmpl doc_section = "attachments.html#patchviewer"
+                                     javascript_urls = [ "js/attachment.js" ]
+                                     style_urls = ['skins/standard/attachment.css'] %]
+[% ELSE %]
+  <html>
+  <head>
+  <link href="[% 'skins/standard/attachment.css' FILTER version %]"
+        rel="stylesheet" type="text/css">
+  <script src="[% 'js/attachment.js' FILTER version %]"></script>
+  </head>
+  <body onload="[% onload FILTER html %]">
+[% END %]
+
+[%# If we have attachid, we are in diff, otherwise we're in interdiff %]
+[% IF attachid %]
+  [%# HEADER %]
+  [% IF headers %]
+    <a href="[% PROCESS viewurl id=attachid %]">Просмотр</a>
+    | <a href="[% PROCESS editurl id=attachid %]">Подробности</a>
+    | <a href="[% PROCESS diffurl id=attachid %]&amp;context=[% context FILTER uri %]&amp;collapsed=[% collapsed FILTER uri %]&amp;headers=[% headers FILTER uri %]&amp;format=raw">сырой&nbsp;единый</a>
+    Возвращаясь к [% "$terms.bug $bugid" FILTER bug_link(bugid) FILTER none %]
+  [% END %]
+  [% IF other_patches.size > 0 %]
+    [% IF headers %] |[%END%]
+    Сравнение
+    <form style="display: inline" action="[% basepath FILTER none %]attachment.cgi">
+      <select name="oldid">
+      [% FOREACH patch = other_patches %]
+        <option value="[% patch.id %]"
+        [% IF patch.selected %] selected[% END %]
+        >[% patch.desc FILTER html %]</option>
+      [% END %]
+      </select>
+      и данным патчем
+      <input type="submit" id="diff" value="Сравнить">
+      <input type="hidden" name="action" value="interdiff">
+      <input type="hidden" name="newid" value="[% attachid %]">
+      <input type="hidden" name="headers" value="[% headers FILTER html %]">
+    </form>
+  [% END %]
+  <br>
+[% ELSE %]
+  [% IF headers %]
+    <a href="[% basepath FILTER none %]attachment.cgi?oldid=[% oldid %]&amp;newid=[% newid %]&amp;action=interdiff&amp;format=raw">Сырой единый</a>
+    Возвращаясь к [% "$terms.bug $bugid" FILTER bug_link(bugid) FILTER none %]
+    |
+  [% END %]
+[% END %]
+
+[%# Collapse / Expand %]
+<a href="#"
+   onmouseover="lastStatus = window.status; window.status='Collapse All'; return true"
+   onmouseout="window.status = lastStatus; return true"
+   onclick="return collapse_all()">Свернуть все</a> |
+<a href="#"
+   onmouseover="lastStatus = window.status; window.status='Expand All'; return true"
+   onmouseout="window.status = lastStatus; return true"
+   onclick="return expand_all()">Развернуть все</a>
+
+[% IF do_context %]
+  [%# only happens for normal viewing, not interdiff %]
+  | <span style='font-weight: bold'>Контекст:</span>
+  [% IF context == "patch" %]
+    (<strong>Патч</strong> /
+  [% ELSE %]
+    (<a href="[% PROCESS diffurl id=attachid %]&amp;headers=[% headers FILTER uri %]">Патч</a> /
+  [% END %]
+  [% IF context == "file" %]
+    <strong>Файл</strong> /
+  [% ELSE %]
+    <a href="[% PROCESS diffurl id=attachid %]&amp;headers=[% headers FILTER uri %]&amp;context=file">Файл</a> /
+  [% END %]
+
+  [% IF context == "patch" || context == "file" %]
+    [% context = 3 %]
+  [% END %]
+  [%# textbox for context %]
+  <form style="display: inline" action="[% basepath FILTER none %]attachment.cgi"><input type="hidden" name="action" value="diff"><input type="hidden" name="id" value="[% attachid %]"><input type="hidden" name="collapsed" value="[% collapsed FILTER html %]"><input type="hidden" name="headers" value="[% headers FILTER html %]"><input type="text" name="context" value="[% context FILTER html %]" size="3"></form>)
+[% END %]
+
+[% IF warning %]
+<h2 class="warning">
+  Внимание:
+  [% IF warning == "interdiff1" %]
+    данное сравнение двух патчей может некорректно отображать расположение изменений в силу ограничений [% terms.Bugzilla %] при сравнении патчей между разными наборами файлов.
+  [% ELSIF warning == "interdiff2" %]
+    сравнение двух патчей может быть неточным в силу ограничений [%+ terms.Bugzilla %] при сравнении патчей между разными ревизиями файла.
+  [% ELSIF warning == "interdiff3" %]
+    Interdiff столкнулся с ошибками при сравнении этих патчей.
+  [% END %]
+</h2>
+[% ELSE %]
+    <br><br>
+[% END %]
+
+[%# Restore Stuff %]
+<form name="checkboxform" action="[% basepath FILTER none %]attachment.cgi">
+<input type="checkbox" name="restore_indicator" style="display: none">

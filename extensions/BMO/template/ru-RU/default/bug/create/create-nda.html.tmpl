@@ -1,0 +1,160 @@
+[%# 1.0@bugzilla.org %]
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Mozilla Corporation.
+  # Portions created by Mozilla are Copyright (C) 2008 Mozilla
+  # Corporation. All Rights Reserved.
+  #
+  # Contributor(s): Mark Smith <mark@mozilla.com>
+  #                 Reed Loden <reed@mozilla.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+.row {
+  padding-bottom: 10px;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+$(function() {
+  $('#nda_needed').on('change', function() {
+    if ($('#nda_needed').val() == 'Yes') {
+      $('#nda_needed_reason_row').show();
+    } else {
+      $('#nda_needed_reason_row').hide();
+    }
+  });
+  $('#ndaForm').submit(function () {
+    if ($('#nda_needed').val() == 'Yes' && $('#nda_needed_reason').val() == '') {
+      alert('Please explain why confidential information needs to be shared at this stage.');
+      return false;
+    }
+    return true;
+  });
+});
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title              = "Форма запроса NDA"
+   generate_api_token = 1
+   style              = inline_style
+   javascript         = inline_javascript
+%]
+
+<h1>Форма запроса NDA</h1>
+
+<p><b>Примечание:</b> Не добавляйте к этому неработающих. [% terms.bug %]. Для сохранения привилегий и конфиденциальности адвоката-клиента, юридических [% terms.bugs %] Они видны только репортеру, команде юристов и списку cc.</p>
+<p>Если у вас уже есть билет CASA (продавец и т. д.), пожалуйста, закажите NDA в разделе «Правовые вопросы» билета.</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="ndaForm">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" id="short_desc" name="short_desc" value="New NDA Request">
+  <input type="hidden" name="product" value="Legal">
+  <input type="hidden" name="component" value="NDA">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="format" value="nda">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+  [% IF user.in_group('canconfirm') %]
+    <input type="hidden" name="bug_status" value="NEW">
+  [% END %]
+
+  <div class="row">
+    <div class="row_desc">
+      <label for="nda_needed">
+        <strong>Действительно ли нам нужно получать конфиденциальную информацию от другой стороны или предоставлять ее на этом этапе отношений?</strong>
+      </label>
+    </div>
+    <select required="true" name="nda_needed" id="nda_needed">
+      <option value="">-- Select --</option>
+      <option value="Yes">Да</option>
+      <option value="No">Нет</option>
+    </select>
+  </div>
+
+  <div id="nda_needed_reason_row" class="row" style="display:none;">
+    <div class="row_desc">
+      <label for="nda_needed_reason">
+        <strong>Если да, пожалуйста, объясните.</strong>
+      </label>
+    </div>
+    <textarea name="nda_needed_reason" id="nda_needed_reason" cols="80" rows="10"></textarea>
+  </div>
+
+  <div class="row">
+    <div class="row_desc">
+      <label for="nda_purpose">
+        <strong>Какова цель обмена конфиденциальной информацией с другой стороной?</strong>
+      </label>
+    </div>
+    <textarea required="true" name="nda_purpose" id="nda_purpose" cols="80" rows="10"></textarea>
+  </div>
+
+  <div class="row">
+    <div class="row_desc">
+      <label for="mozilla_sharing">
+        <strong>Какой конфиденциальной информацией будет делиться Mozilla?</strong>
+      </label>
+    </div>
+    <textarea required="true" name="mozilla_sharing" id="mozilla_sharing" cols="80" rows="10"></textarea>
+  </div>
+
+  <div class="row">
+    <div class="row_desc">
+      <label for="other_sharing">
+        <strong>Какую конфиденциальную информацию будет передавать другая сторона?</strong>
+      </label>
+    </div>
+    <textarea required="true" name="other_sharing" id="other_sharing" cols="80" rows="10"></textarea>
+  </div>
+
+  <div class="row">
+    <div class="row_desc">
+      <strong>Другая Сторона Информация</strong>
+    </div>
+    <table>
+    <tr>
+      <td>
+        <label for="party_name">Партийное имя</label>
+      </td>
+      <td><input type="text" name="party_name" id="party_name" size="60" required="true"></td>
+    </tr>
+    <tr>
+      <td>
+        <label for="party_address">Бизнес-адрес</label>
+      </td>
+      <td><input type="text" name="party_address" id="party_address" size="60" required="true"></td>
+    </tr>
+    <tr>
+      <td>
+        <label for="party_contact_name">Имя контактного лица</label>
+      </td>
+      <td><input type="text" name="party_contact_name" id="party_contact_name" size="60" required="true"></td>
+    <tr>
+      <td>
+        <label for="party_contact_email">Электронная почта контактного лица</label>
+      </td>
+      <td><input type="text" name="party_contact_email" id="party_contact_email" size="60" required="true"></td>
+    </tr>
+    </table>
+  </div>
+
+  <input type="submit" id="commit" value="Отправить запрос">
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

@@ -1,0 +1,75 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "Настройки поиска"
+   desc = "Параметры по умолчанию для запроса и $terms.bug список"
+%]
+
+[% param_descs = {
+  quip_list_entry_control => "Контролирует, насколько легко пользователи могут добавлять записи в список quip.
+                              <ul>
+                                <li>
+                                  Открытый - Пользователи могут свободно добавлять в список quip, и их записи будут немедленно доступны для просмотра.
+                                </li>
+                                <li>
+                                  модерируемые – вводятся перья, но их необходимо утвердить модератором до того, как они будут показаны.
+                                </li>
+                                <li>
+                                  закрытые - новые дополнения к списку quips не допускаются.
+                                </li>
+                              </ul>",
+
+  mostfreqthreshold => "Минимальное количество дубликатов $terms.abug Необходимо показать на " _
+                       "<a href=\"${basepath}duplicates.cgi\">наиболее часто регистрируемых " _
+                       "$terms.bugs страница</a>. Если у вас большая база данных, и эта страница " _
+                       "Для того, чтобы нагружать долго, попробуйте увеличить это число.",
+
+  mybugstemplate => "Это URL-адрес, который можно использовать для создания простого «всего моего» $terms.bugs' " _
+                    "Список для пользователя. %userid% будет заменен именем пользователя.",
+
+  defaultquery => "Это запрос по умолчанию, который первоначально возникает, когда вы " _
+                  "Получите доступ к расширенной странице запроса. Это в параметре URL " _
+                  "Формат, который затрудняет чтение. Прости!",
+
+  search_allow_no_criteria =>
+    "Если код не позволяет все $terms.bugs Чтобы вернуть, это " _
+    "Параметр позволяет блокировать выполнение запросов без критериев. " _
+    "При выключении запрос должен иметь некоторые критерии, определенные для ограничения " _
+    "количество $terms.bugs Вернемся к пользователю. Когда включено, пользователь " _
+    "Допускается запускать запрос без критериев и получать все $terms.bugs Они могут " _
+    "Смотрите в их списке. Включение этого параметра не рекомендуется на больших " _
+    "installations.",
+
+  default_search_limit =>
+    "По умолчанию, $terms.Bugzilla Ограничения поиска, выполняемого в Интернете"
+    _ " Интерфейс для возврата только этого количества результатов, для производительности"
+    _ " (Это влияет только на HTML-формат результатов поиска - CSV,"
+    _ " XML и другие форматы освобождены.) Пользователи могут нажать ссылку на"
+    _ " Страница результатов поиска, чтобы увидеть все результаты."
+    _ "<p>Обычно вам не нужно менять это значение по умолчанию."
+    _ " Это должно быть приемлемо для большинства установок.</p>",
+
+  max_search_results =>
+    "Максимальное количество $terms.bugs что поиск может"
+    _ " <strong>вечно</strong> Возвращайся. Табличные и графические отчеты"
+    _ " Однако они освобождаются от этого предела.",
+
+} %]

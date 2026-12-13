@@ -1,0 +1,162 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Marc Schumann <wurblzap@gmail.com>
+  #%]
+
+[%# INTERFACE:
+  #
+  # editform:  is this an edit form? (It's a create form otherwise)
+  # editusers: is viewing user member of editusers?
+  # otheruser: Bugzilla::User object of user to edit
+  #%]
+
+<tr>
+  <th><label for="login">Учетная запись:</label></th>
+  <td>
+    [% IF editusers %]
+      <input size="64" maxlength="255" name="login"
+             id="login" value="[% otheruser.login FILTER html %]">
+      [% IF editform %]
+        [% IF !otheruser.in_group('bz_sudo_protect') %]
+          <br>
+          <a href="[% basepath FILTER none %]relogin.cgi?action=prepare-sudo&amp;target_login=
+          [%- otheruser.login FILTER uri %]">Олицетворение этого пользователя</a>
+        [% END %]
+      [% END %]
+    [% ELSE %]
+      [% otheruser.login FILTER html %]
+    [% END %]
+  </td>
+</tr>
+[% IF default_authorizer.extern_id_used %]
+  <tr>
+    <th><label for="extern_id">ID внешней учетной записи:</label></th>
+    <td>
+      [% IF editusers %]
+        <input size="64" maxlength="64" name="extern_id"
+               id="extern_id" value="[% otheruser.extern_id FILTER html %]">
+      [% ELSE %]
+        [% otheruser.extern_id FILTER html %]
+      [% END %]
+    </td>
+  </tr>
+[% END %]
+<tr>
+  <th><label for="name">Полное имя:</label></th>
+  <td>
+    [% IF editusers || disableusers %]
+      <input size="64" maxlength="255" name="name"
+             autocomplete="off"
+             id="name" value="[% otheruser.name FILTER html %]">
+    [% ELSE %]
+      [% otheruser.name FILTER html %]
+    [% END %]
+  </td>
+</tr>
+
+[% IF editusers %]
+  <tr>
+    <th>
+      <label for="password">
+        [% IF editform %]
+          [% otheruser.cryptpassword == '*' ? "Set" : "Update" =%]
+        [% END %]
+        Пароль:
+      </label>
+    </th>
+    <td>
+      <input type="password" size="16" name="password" id="password" value="" autocomplete="off">
+      [%# if a user's cryptpassword is '*' it means they use an auth provider
+        # such as GitHub, or you can't log in with that account.  in either case
+        # forcing a password reset isn't valid %]
+      [% IF otheruser.cryptpassword != '*' && editform %]
+        <br>
+        <input type="checkbox" name="password_change_required" id="password_change_required" maxlength="64"
+          [% " checked" IF otheruser.password_change_required %]>
+        <label for="password_change_required">Пользователь должен немедленно изменить свой пароль</label>
+        <div id="password_change_reason_container">
+          Причина изменения пароля (будет отображаться пользователю):<br>
+          <input type="text" size="64"
+                 name="password_change_reason" id="password_change_reason"
+                 value="[% otheruser.password_change_reason || "You are required to change your password." FILTER html %]"
+          >
+        </div>
+      [% END %]
+    </td>
+  </tr>
+[% END %]
+
+[% IF editusers || disableusers %]
+  <tr>
+    <th><label for="disable_mail">[% terms.Bug %]Почта отключена:</label></th>
+    <td>
+      <input type="checkbox" name="disable_mail" id="disable_mail" value="1"
+      [% IF otheruser.email_disabled %] checked="checked" [% END %]>
+      <label for="disable_mail">
+        (Это влияет на [% terms.bug %]почтовая рассылка и хьюнимейл, а не сброс пароля или другие не-[% terms.bug %]- связанные электронные письма
+      </label>
+    </td>
+  </tr>
+  [% IF otheruser.bounce_count %]
+  <tr>
+    <th><label for="reset_bounce">Скачать Bounce Count</label></th>
+    <td>
+      <input type="checkbox" name="reset_bounce" id="reset_bounce" value="1">
+      (<a href="/bounced_emails/[% otheruser.id FILTER uri %]" title="View Bounce История электронной почты">
+        [% otheruser.bounce_count FILTER html %]</a>)
+    </td>
+  </tr>
+  [% END %]
+  <tr>
+    <th><label for="disabledtext">Блокировка пользователя:</label></th>
+    <td>
+      [% INCLUDE global/textarea.html.tmpl
+         name           = 'disabledtext'
+         id             = 'disabledtext'
+         minrows        = 2
+         maxrows        = 10
+         defaultrows    = 10
+         cols           = 60
+         defaultcontent = otheruser.disabledtext
+       %]<br>
+      (Если не пустой, то аккаунт будет отключен, и этот текст должен объяснить почему.)
+    </td>
+  </tr>
+[% END %]
+
+[% IF editform && editusers %]
+  <tr>
+    <th><label for="mfa">Двухфакторный аут:</label></th>
+    <td>
+      [% IF user.in_group('bz_can_disable_mfa') %]
+        [% IF otheruser.mfa %]
+          <select name="mfa" value="mfa">
+            <option value="">инвалид</option>
+            [% SWITCH otheruser.mfa %]
+              [% CASE "TOTP" %]
+                <option value="TOTP" selected>Включено - TOTP</option>
+              [% CASE "Duo" %]
+                <option value="Duo" selected>Обсуждение Duo Security</option>
+            [% END %]
+          </select>
+        [% ELSE %]
+          инвалид
+        [% END %]
+      [% ELSE %]
+        [% otheruser.mfa ? "Enabled - " _ otheruser.mfa : "Disabled" FILTER html %]
+      [% END %]
+    </td>
+  </tr>
+[% END %]
+
+[% Hook.process('end') %]

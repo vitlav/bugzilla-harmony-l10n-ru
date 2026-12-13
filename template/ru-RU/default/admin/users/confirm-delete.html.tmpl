@@ -1,0 +1,443 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Marc Schumann <wurblzap@gmail.com>
+  #%]
+
+[%# INTERFACE:
+  #
+  # listselectionvalues:      selection values to recreate the current user
+  #                           list.
+  # editusers:                is viewing user member of editusers?
+  # otheruser:                Bugzilla::User object of the viewed user.
+  # reporter:                 number of bugs reported by the user
+  # assignee_or_qa:           number of bugs the user is either the assignee
+  #                           or the QA contact
+  # bugs_activity:            number of bugs the viewed user has activity
+  #                           entries on
+  # cc                        number of bugs the viewed user is cc list member
+  #                           of
+  # flags.requestee:          number of flags the viewed user is being asked for
+  # flags.setter:             number of flags the viewed user has set
+  # longdescs:                number of bug comments the viewed user has written
+  # namedqueries:             number of named queries the user has created
+  # namedquery_group_map:     number of named queries the user has shared
+  # profiles_activity:        number of changes made to other users' profiles
+  # series:                   number of series the viewed user has created
+  # watch.watched:            number of users the viewed user is being watched
+  #                           by
+  # watch.watcher:            number of users the viewed user is watching
+  # whine_events:             number of whine events the viewed user has created
+  # whine_schedules:          number of whine schedules the viewed user has
+  #                           created
+  #%]
+
+[% title = BLOCK %]Подтвердите удаление [% otheruser.login FILTER html %][% END %]
+
+[% PROCESS global/header.html.tmpl
+  title = title
+  style_urls = ['skins/standard/admin.css',
+                'skins/standard/editusers.css']
+  doc_section = "useradmin.html#user-account-deletion"
+%]
+
+[% PROCESS admin/users/listselectvars.html.tmpl
+  listselectionvalues = listselectionvalues
+%]
+
+<table class="main">
+  <tr>
+    <th>Учетная запись:</th>
+    <td>[% otheruser.login FILTER html %]</td>
+  </tr>
+  <tr>
+    <th>Полное имя:</th>
+    <td>[% otheruser.name FILTER html %]</td>
+  </tr>
+  <tr>
+    <th>Группы:</th>
+    <td>
+      [% IF otheruser.groups.size %]
+        <ul>
+          [% FOREACH group = otheruser.groups %]
+            <li>[% group.name FILTER html %]</li>
+          [% END %]
+        </ul>
+      [% ELSE %]
+        нет
+      [% END %]
+    </td>
+  </tr>
+  [% IF otheruser.product_responsibilities.size %]
+    <tr>
+      <th>Ответственность по продуктам:</th>
+      <td>
+        [% PROCESS admin/users/responsibilities.html.tmpl otheruser = otheruser %]
+      </td>
+    </tr>
+  [% END %]
+</table>
+
+[% IF otheruser.product_responsibilities.size %]
+  <p>
+    Пользователь
+    [%+ otheruser.login FILTER html %] не может быть удален поскольку отвечает за один или несколько продуктов.
+  </p>
+  <p>
+    [% IF user.in_group("editcomponents", component.product_id) %]
+      Вы можете изменить параметры продуктов (см. ссылки выше),
+    [% ELSE %]
+      Вы можете только
+    [% END %]
+[% ELSE %]
+  [% accept_deletion = 1 %]
+
+  [% IF attachments || reporter || bugs_activity || flags.setter || longdescs || profiles_activity %]
+    <div class="criticalmessages">
+      <p>Выполнение перечисленных ниже операций <b>не рекомендуется</b> , так как приведет к нарушению целостности базы данных!</p>
+
+      <ul>
+        [% IF attachments %]
+          <li>
+            [% otheruser.login FILTER html %]
+            <a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=attachments.submitter&type0-0-0=equals&value0-0-0=
+               [%- otheruser.login FILTER uri %]">представленный
+            [% IF attachments == 1 %]
+              одна привязанность
+            [% ELSE %]
+              [%+ attachments %] крепления
+            [% END %]</a>. Если вы удалите учетную запись пользователя, записи базы данных будут непоследовательными.
+            [% IF attachments == 1 %]
+              Эта привязанность
+            [% ELSE %]
+              Эти привязанности
+            [% END %]
+            Не появляясь в [% terms.bugs %] больше не будет.
+          </li>
+        [% END %]
+        [% IF reporter %]
+          <li>
+            [% otheruser.login FILTER html %]
+            <a href="[% basepath FILTER none %]buglist.cgi?emailreporter1=1&amp;emailtype1=exact&amp;email1=
+               [%- otheruser.login FILTER uri %]">Сообщение
+            [% IF reporter == 1 %]
+              один [% terms.bug %]
+            [% ELSE %]
+              [%+ reporter %] [%+ terms.bugs %]
+            [% END %]</a>. Если вы удалите учетную запись пользователя, записи базы данных будут непоследовательными.
+            [% IF reporter == 1 %]
+              это [% terms.bug %]
+            [% ELSE %]
+              эти [% terms.bugs %]
+            [% END %]
+            Не появляясь в [% terms.bug %] Списки больше.
+          </li>
+        [% END %]
+        [% IF bugs_activity %]
+          <li>
+            [% otheruser.login FILTER html %] сделанный
+            [% IF bugs_activity == 1 %]
+              перемены на [% terms.abug %]
+            [% ELSE %]
+              изменения в [% terms.bugs %]
+            [% END %]. Если вы удалите учетную запись пользователя, [% terms.bugs %] таблица активности в базе данных будет непоследовательной, что приведет к
+            [% IF bugs_activity == 1 %]
+              Это изменение
+            [% ELSE %]
+              Эти изменения
+            [% END %]
+            Не появляясь в [% terms.bug %] Больше никаких записей о деятельности.
+          </li>
+        [% END %]
+        [% IF flags.setter %]
+          <li>
+            [% otheruser.login FILTER html %] имеет
+            <a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=setters.login_name&amp;type0-0-0=equals&amp;value0-0-0=
+               [%- otheruser.login FILTER uri %]">установленный или запрошенный
+            [% IF flags.setter == 1 %]
+              флаг
+            [% ELSE %]
+              [%+ flags.setter %] флаги
+            [% END %]</a>. Если вы удалите учетную запись пользователя, таблица флагов в базе данных будет непоследовательной, что приведет к
+            [% IF flags.setter == 1 %]
+              Этот флаг
+            [% ELSE %]
+              Эти флаги
+            [% END %]
+            Больше не отображается правильно.
+          </li>
+        [% END %]
+        [% IF longdescs %]
+          <li>
+            [% otheruser.login FILTER html %] имеет
+            <a href="[% basepath FILTER none %]buglist.cgi?emaillongdesc1=1&amp;emailtype1=exact&amp;email1=
+               [%- otheruser.login FILTER uri %]">комментировать
+            [% IF longdescs == 1 %]
+              один раз [% terms.abug %]
+            [% ELSE %]
+              [%+ longdescs %] временами [% terms.bugs %]
+            [% END %]</a>. Если вы удалите учетную запись пользователя, таблица комментариев в базе данных будет непоследовательной, что приведет к
+            [% IF longdescs == 1 %]
+              Этот комментарий
+            [% ELSE %]
+              Эти комментарии
+            [% END %]
+            больше не видны.
+          </li>
+        [% END %]
+        [% IF profiles_activity %]
+          <li>
+            [% otheruser.login FILTER html %] сделанный
+            [% IF bugs_activity == 1 %]
+              изменение профиля другого пользователя
+            [% ELSE %]
+              Изменения в профилях других пользователей
+            [% END %]. Если вы удалите учетную запись пользователя, таблица активности профиля пользователя в базе данных будет непоследовательной.
+          </li>
+        [% END %]
+      </ul>
+    </div>
+    [% accept_deletion = 0 %]
+  [% END %]
+
+  [% IF assignee_or_qa || cc || component_cc || email_setting || flags.requestee ||
+        namedqueries || profile_setting || quips || series || watch.watched ||
+        watch.watcher || whine_events || whine_schedules || otheruser.has_audit_entries ||
+        other_safe %]
+    <div class="warningmessages">
+      <p>Выполнение перечисленных ниже операций <b>безопасно</b> , и не приведет к нарушению целостности базы данных.</p>
+
+      <ul>
+        [% IF assignee_or_qa %]
+          <li>
+            [% otheruser.login FILTER html %]
+            <a href="[% basepath FILTER none %]buglist.cgi?emailassigned_to1=1&amp;emailqa_contact1=1&amp;emailtype1=exact&amp;email1=
+               [%- otheruser.login FILTER uri %]">является правопреемником или контактом QA
+            [% IF assignee_or_qa == 1 %]
+              один [% terms.bug %]
+            [% ELSE %]
+              [%+ assignee_or_qa %] [%+ terms.bugs %]
+            [% END %]</a>. Если вы удалите учетную запись пользователя, эти роли вернутся к назначенцу по умолчанию или контакту QA по умолчанию.
+          </li>
+        [% END %]
+        [% IF cc %]
+          <li>
+            [% otheruser.login FILTER html %]
+            <a href="[% basepath FILTER none %]buglist.cgi?emailcc1=1&amp;emailtype1=exact&amp;email1=
+               [%- otheruser.login FILTER uri %]">входит в список CC
+            [% IF cc == 1 %]
+              [%+ terms.abug %]
+            [% ELSE %]
+              [%+ cc %] [%+ terms.bugs %]
+            [% END %]</a>. Если вы удалите учетную запись пользователя, она будет удалена из этих списков CC.
+          </li>
+        [% END %]
+        [% IF component_cc %]
+          <li>
+            [% otheruser.login FILTER html %] находится в списке CC по умолчанию
+            [% IF component_cc == 1 %]
+              один компонент
+            [% ELSE %]
+              [%+ component_cc %] компоненты
+            [% END %]. Если вы удалите учетную запись пользователя, она будет удалена из этих списков CC.
+          </li>
+        [% END %]
+        [% IF email_setting %]
+          <li>
+            Вместе с пользователем будут удалены его настройки электронной почты.
+          </li>
+        [% END %]
+        [% IF flags.requestee %]
+          <li>
+            [% otheruser.login FILTER html %] Это было
+            <a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=requestees.login_name&amp;type0-0-0=equals&amp;value0-0-0=
+               [%- otheruser.login FILTER uri %]">Попросить установить
+            [% IF flags.requestee == 1 %]
+              флаг
+            [% ELSE %]
+              [% flags.requestee %] флаги
+            [% END %]</a>. Если вы удалите учетную запись пользователя,
+            [% IF flags.requestee == 1 %]
+              Этот флаг
+            [% ELSE %]
+              Эти флаги
+            [% END %]
+            Изменится, если будет запрошено неконкретно.
+          </li>
+        [% END %]
+        [% IF namedqueries %]
+          <li>
+            [% otheruser.login FILTER html %] имеет
+            [% IF namedqueries == 1 %]
+              a [% 'делиться' IF namedquery_group_map %] Поиск по имени
+            [% ELSE %]
+              [%+ namedqueries FILTER html %] Названы поиски
+            [% END %].
+            [% IF namedqueries == 1 %]
+              Это так называемый поиск
+            [% ELSE %]
+              Эти названные поиски
+            [% END %]
+            Они будут удалены вместе с учетной записью пользователя.
+            [% IF namedquery_group_map %]
+              [% IF namedqueries > 1 %]
+                Из них,
+                [% IF namedquery_group_map > 1 %]
+                  [%+ namedquery_group_map FILTER html %] 
+                [% ELSE %]
+                  Один из них
+                [% END %]
+                shared.
+              [% END %]
+              Другие пользователи не смогут использовать
+              [% IF namedquery_group_map > 1 %]
+                Эти общие именованные поиски
+              [% ELSE %]
+                Общий именованный поиск
+              [% END %]
+              больше не будет.
+            [% END %]
+          </li>
+        [% END %]
+        [% IF profile_setting %]
+          <li>
+            Вместе с пользователем будут удалены его настройки параметров.
+          </li>
+        [% END %]
+        [% IF series %]
+          <li>
+            [% otheruser.login FILTER html %] Творец, создавший
+            [% IF series == 1 %]
+              Серия
+            [% ELSE %]
+              [%+ series %] серия
+            [% END %].
+            [% IF series == 1 %]
+              Эта серия
+            [% ELSE %]
+              Эти серии
+            [% END %]
+            Они будут удалены вместе с учетной записью пользователя.
+          </li>
+        [% END %]
+        [% IF quips %]
+          <li>
+            [% otheruser.login FILTER html %] представленный
+            [% IF quips == 1 %]
+              остроумие
+            [% ELSE %]
+              [%+ quips %] щипцы
+            [% END %]. Если вы удалите учетную запись пользователя,
+            [% IF quips == 1 %]
+              этот quip
+            [% ELSE %]
+              эти пятнышки
+            [% END %]
+            Автора больше не будет, но он останется доступным.
+          </li>
+        [% END %]
+        [% IF watch.watched || watch.watcher %]
+          <li>
+            [% otheruser.login FILTER html %]
+            [% IF watch.watched %]
+              За ним наблюдают
+              [% IF watch.watched == 1 %]
+                пользователь
+              [% ELSE %]
+                [%+ watch.watched %] пользователи
+              [% END %]
+            [% END %]
+            [% IF watch.watcher %]
+              [%+ 'и' IF watch.watched %]
+              смотреть
+              [% IF watch.watcher == 1 %]
+                пользователь
+              [% ELSE %]
+                [%+ watch.watcher %] пользователи
+              [% END %]
+            [% END %].
+            [% IF watch.watched + watch.watcher == 1 %]
+              Это наблюдение
+            [% ELSE %]
+              Эти наблюдения
+            [% END %]
+            . При удалении пользователя дублирование будет прекращено.
+          </li>
+        [% END %]
+        [% IF whine_events %]
+          <li>
+            [% otheruser.login FILTER html %] запланированный
+            [% IF whine_events == 1 %]
+              нытье
+            [% ELSE %]
+              [%+ whine_events %] нытье
+            [% END %].
+            [% IF whine_events == 1 %]
+              Этот нытик
+            [% ELSE %]
+              Эти нытья
+            [% END %]
+            Они будут удалены вместе с учетной записью пользователя.
+          </li>
+        [% END %]
+        [% IF whine_schedules %]
+          <li>
+            [% otheruser.login FILTER html %] находится на приемном конце
+            [% IF whine_schedules == 1 %]
+              нытье
+            [% ELSE %]
+              [%+ whine_schedules %] нытье
+            [% END %]. Соответствующие расписания будут удалены вместе с учетной записью пользователя, но сами нытики останутся неизменными.
+          </li>
+        [% END %]
+        [% IF otheruser.has_audit_entries %]
+          <li>
+            Пользователь выполнил проверенные административные задачи, которые занесены в базу данных. Если вы удалите эту учетную запись пользователя, записи журнала аудита больше не будут идентифицироваться.
+          </li>
+        [% END %]
+        [% Hook.process('warn_safe') %]
+      </ul>
+    </div>
+
+    [% IF accept_deletion %]
+      <p class="areyoureallyreallysure">
+        Пожалуйста примите к сведению перечисленные последствия удаления пользователя.
+      </p>
+      <p>Подтвердите удаление пользователя:</p>
+
+      <form method="post" action="[% basepath FILTER none %]editusers.cgi">
+        <p>
+          <input type="submit" id="delete" value="Да, удалить">
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="userid" value="[% otheruser.id %]">
+          <input type="hidden" name="token" value="[% token FILTER html %]">
+          [% INCLUDE listselectionhiddenfields %]
+        </p>
+      </form>
+      <p>Если вы не хотите удалять пользователя, вы можете
+    [% ELSE %]
+      <p><b>Удаление пользователя невозможно</b> из-за описанных выше зависимостей. Вы можете
+    [% END %]
+
+  [% END %]
+[% END %]
+
+  <a href="[% basepath FILTER none %]editusers.cgi?action=edit&amp;userid=[% otheruser.id %]
+           [% INCLUDE listselectionurlparams %]">Редактировать пользователя</a>, Иди.
+ <a href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">вернуться к списку пользователей</a>,
+  [% IF editusers %]
+    <a href="[% basepath FILTER none %]editusers.cgi?action=add[% INCLUDE listselectionurlparams %]">создать пользователя</a>,
+  [% END %]
+  или <a href="[% basepath FILTER none %]editusers.cgi">Найти других пользователей</a>.
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

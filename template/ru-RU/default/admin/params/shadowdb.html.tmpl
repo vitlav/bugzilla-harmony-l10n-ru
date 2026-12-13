@@ -1,0 +1,49 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "Теневая база данных"
+   desc = "Необязательная функция для повышения производительности базы данных"
+%]
+
+[% param_descs = {
+  shadowdbhost => "На хосте находится теневая база данных.",
+
+  shadowdbport => "Порт, в котором находится теневая база данных. Игнорировать, если " _
+                  "<tt>Теневой призрак</tt> пустой. Примечание: если хозяин - местный " _
+                  "Машина, тогда MySQL проигнорирует эту настройку, и вы должны " _
+                  "Укажите розетку ниже.",
+
+  shadowdbsock => "Разъем, используемый для подключения к теневой базе данных, если хост " _
+                  "Это местная машина. Это необходимо, потому что MySQL " _
+                  "игнорирует порт, указанный клиентом и подключается с помощью " _
+                  "его скомпилированный путь сокетов (на машинах Unix) при подключении " _
+                  "От клиента к локальному серверу. Если вы оставите это пустым, и " _
+                  "иметь базу данных на localhost, а затем <tt>теневой порт</tt> " _
+                  "будут проигнорированы.",
+
+  shadowdb => "Если он не пуст, то это название другой базы данных. " _
+              "который $terms.Bugzilla Он будет использоваться только для чтения копии всего. " _
+              "Это делается для того, чтобы можно было использовать длинные медленные операции только для чтения. " _
+              "против этого ДБ, и не запирать вещи для всех остальных. Это " _
+              "База данных находится на <tt>Теневой призрак</tt>, и должны существовать. " _
+              "$terms.Bugzilla не обновляет его, если использовать данный параметр " _
+              "Вам нужно настроить репликацию для вашей базы данных." }
+%]

@@ -1,0 +1,51 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Terry Weissman <terry@mozilla.org>
+  #                 Gervase Markham <gerv@gerv.net>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+[% INCLUDE global/header.html.tmpl title = "Голосование" %]
+
+<p>[% terms.Bugzilla %] Имеет функцию «голосования». Каждый продукт позволяет пользователям иметь определенное количество голосов. (Некоторые продукты могут не разрешать, что означает, что вы не можете голосовать за вещи в этих продуктах вообще.) [% terms.bugs %] Вы думаете, что они являются наиболее важными и хотели бы видеть фиксированными. Обратите внимание, что голосование далеко не так эффективно, как предоставление исправления самостоятельно.</p>
+
+<p>В зависимости от того, как администратор настроил соответствующий продукт, вы можете проголосовать за него. [% terms.bug %] более одного раза. Помните, что у вас ограниченное количество голосов. Когда вам разрешено взвешенное голосование и доступно ограниченное количество голосов, вы должны решить, хотите ли вы распределить свои голоса между большим количеством голосов. [% terms.bugs %] Укажите свой минимальный интерес или сосредоточьтесь на нескольких [% terms.bugs %] Это свидетельствует о вашей сильной поддержке.
+</p>
+
+<p>Чтобы посмотреть голоса:</p>
+
+<ul>
+  <li>Перейдите на страницу запроса. Сделайте обычный запрос, но введите 1 в поле «По крайней мере ___ голосов». Это покажет вам элементы, которые соответствуют вашему запросу, у которых есть по крайней мере один голос.</li>
+</ul>
+
+<p>Голосовать за [% terms.abug %]:</p>
+
+<ul>
+  <li>Поднимите [% terms.bug %] Под вопросом.</li>
+
+  <li>Нажмите на ссылку «(голосовать)», которая появляется справа от полей «Важность» (если такая ссылка не отображается, то голосование в этом случае может быть запрещено). [% terms.bug %]Продукт.</li>
+
+  <li>Укажите, сколько голосов вы хотите отдать [% terms.bug %]. Эта страница также показывает, сколько голосов вы отдали другим. [% terms.bugs %], Вы можете сбалансировать свои голоса по мере необходимости.</li>
+</ul>
+
+<p>Вы автоматически получите электронное письмо, уведомляющее вас о любых изменениях, которые происходят на вашем сайте. [% terms.bugs %] Вы голосуете за.</p>
+
+<p>Вы можете пересмотреть свои голоса в любое время, нажав на кнопку "<a href=
+"[% basepath FILTER none %]page.cgi?id=voting/user.html">Мои голоса</a>"ссылка в нижнем колонтитуле.</p>
+
+[% INCLUDE global/footer.html.tmpl %]

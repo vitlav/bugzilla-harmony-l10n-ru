@@ -1,0 +1,157 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@syndicomm.com>
+  #                 Joel Peshkin <bugreport@peshkin.net>
+  #                 Jacob Steenhagen <jake@bugzilla.org>
+  #                 Vlad Dascalu <jocuri@softhome.net>
+  #%]
+
+[%# INTERFACE:
+  # groups: array with group objects having the properties:
+  #   - id: number. The ID of the group.
+  #   - name: string. The name of the group.
+  #   - description: string. The description of the group.
+  #   - userregexp: string. The user regexp for the given group.
+  #   - isactive: boolean int. Specifies if the group is active or not.
+  #   - isbuggroup: boolean int. Specifies if it can be used for bugs.
+  #%]
+
+[% PROCESS global/header.html.tmpl
+  title = "Редактировать группы"
+  subheader = "Позволяет настраивать группы для включения пользователей."
+  doc_section = "groups.html"
+%]
+
+[% edit_contentlink = "editgroups.cgi?action=changeform&amp;group=%%id%%" %]
+[% del_contentlink = "editgroups.cgi?action=del&amp;group=%%id%%" %]
+
+[% columns =
+  [{name               => 'name'
+    heading            => 'Имя'
+    contentlink        => edit_contentlink
+   }
+   {name               => 'description'
+    heading            => 'Описание'
+    allow_html_content => 1
+   }
+   {name               => 'userregexp'
+    heading            => 'Шаблон пользователя'
+   }
+   {name               => 'is_active_bug_group'
+    heading            => "Использовать для $terms.Bugs"
+    align              => 'center'
+   }
+   {name               => 'type'
+    heading            => 'Тип'
+    align              => 'center'
+   }
+   {name               => 'action'
+    heading            => 'Действие'
+   }
+  ]
+%]
+
+[% overrides.is_active_bug_group = {
+     'is_active_bug_group' => {
+       "0" => {
+          override_content => 1
+          content => "&nbsp;"
+       }
+       "1" => {
+          override_content => 1
+          content => "X"
+       }
+     }
+   }
+
+   overrides.userregexp = {
+     'userregexp' => {
+       "" => {
+         override_content => 1
+         content => "&nbsp;"
+       }
+     }
+   }
+%]
+
+[% FOREACH group IN ["chartgroup", "insidergroup", "timetrackinggroup", "querysharegroup"] %]
+  [% special_group = Param(group) %]
+
+  [% IF special_group %]
+    [% overrides.action.name.$special_group = {
+         override_content => 1
+         content => "(used as the '$group')"
+       }
+    %]
+  [% END %]
+[% END %]
+
+[% overrides.action.isbuggroup = {
+     "1" => {
+         override_content => 1
+         content => "Delete"
+         override_contentlink => 1
+         contentlink => del_contentlink
+     }
+   }
+
+   overrides.type.isbuggroup = {
+     "0" => {
+         override_content => 1
+         content => "system"
+     }
+     "1" => {
+         override_content => 1
+         content => "user"
+     }
+   }
+%]
+
+[% PROCESS admin/table.html.tmpl
+  columns = columns
+  data    = groups
+  overrides = overrides
+%]
+
+<p><a href="[% basepath FILTER none %]editgroups.cgi?action=add">Создать группу</a></p>
+
+<p>
+  <b>Имя</b> — это то, что использует функция B<!-- blah -->ugzilla->user->in_group()
+function in any customized cgi files you write that use a given group.
+It can also be used by people submitting [% terms.bugs %] по электронной почте, чтобы ограничить доступ к [% terms.abug %] Для определенного набора групп.
+</p>
+
+<p>
+  <b>Описание</b> Это то, что будет показано в [% terms.bug %] Сообщает членам группы, где они могут выбрать: [% terms.bug %]
+Они будут ограничены другими членами той же группы.
+</p>
+
+<p>
+  <b>Шаблон пользователя</b> является необязательным, и при заполнении автоматически предоставляет членство в этой группе любому лицу с адресом электронной почты, который соответствует этому обычному выражению Perl. Не забывайте о «недорогих» долларах. Пример:@mycompany\.com$'
+</p>
+
+<p>
+   <b>Использовать для [% terms.Bugs %]</b> определяет, может ли группа использоваться для управления доступом к [% terms.bugs %]. Если его снять, пользователи впредь не смогут добавить [% terms.bugs %]
+Для этой группы, хотя [% terms.bugs %] Уже в группе останется в группе. Это гораздо менее радикальный способ остановить рост группы, чем удаление группы, а также способ поддерживать списки пользователей без загромождения списков групп, используемых для создания новых списков. [% terms.bug %] restrictions.
+</p>
+
+<p>
+  Поле <b>Тип</b> указывает на системные группы, их нельзя удалить.
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

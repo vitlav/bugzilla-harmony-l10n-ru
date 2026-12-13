@@ -238,7 +238,7 @@ TUI_hide_default('expert_fields');
   <tr>
     <td colspan="2">
       <input type="button" id="expert_fields_controller"
-             value="Hide Advanced Fields" onClick="toggleAdvancedFields()">
+             value="Скрыть передовые поля" onClick="toggleAdvancedFields()">
       [%# Show the link if the browser supports JS %]
       <script [% script_nonce FILTER none %]>
         YAHOO.util.Dom.removeClass('expert_fields_controller',
@@ -254,7 +254,7 @@ TUI_hide_default('expert_fields');
       value = product.name %]
     <td colspan="2" id="required_marker">
       (<span class="required_star">*</span> =
-      <span class="required_explanation">Required Field</span>)
+      <span class="required_explanation">Обязательное поле</span>)
     </td>
   </tr>
 
@@ -313,8 +313,8 @@ TUI_hide_default('expert_fields');
         <tr>
           <td>
             <fieldset>
-              <legend>Component Description</legend>
-              <div id="comp_desc" class="comment">Select a component to read its description.</div>
+              <legend>Описание компонента</legend>
+              <div id="comp_desc" class="comment">Выберите компонент, чтобы прочитать его описание.</div>
             </fieldset>
           </td>
         </tr>
@@ -346,16 +346,16 @@ TUI_hide_default('expert_fields');
   [% needs_extra_tr = 1 %]
   <tr>
     <th>
-      Platform:
+      Платформа:
     </th>
     <td>
       <div>
-        <span title="Hardware">
+        <span title="Аппаратное оборудование">
           [% INCLUDE bug/field.html.tmpl
             no_tds = 1, bug = default, field = bug_fields.rep_platform, editable = 1,
             value = default.rep_platform, aria_label = field_descs.rep_platform %]
         </span>
-        <span title="Operating System">
+        <span title="Операционная система">
           [% INCLUDE bug/field.html.tmpl
             no_tds = 1, bug = default, field = bug_fields.op_sys, editable = 1,
             value = default.op_sys, aria_label = field_descs.op_sys %]
@@ -363,14 +363,14 @@ TUI_hide_default('expert_fields');
       </div>
       [% IF !cloned_bug_id %]
         <div class="comment">
-          Update the <i>platform</i> field if this [% terms.bug %] is applicable to specific platforms.<br>
+          Обновить <i>платформа</i> поле если это [% terms.bug %] Это применимо к конкретным платформам.<br>
           <span id="rep_hw_os">
             (<a href="javascript:void(0)" role="button" aria-controls="rep_platform op_sys"
                 onclick="$('#rep_platform').val('[% rep_platform FILTER js FILTER html %]');
-                         $('#op_sys').val('[% rep_op_sys FILTER js FILTER html %]')">use my platform</a>)
+                         $('#op_sys').val('[% rep_op_sys FILTER js FILTER html %]')">Используйте мою платформу</a>)
             (<a href="javascript:void(0)" role="button" aria-controls="rep_platform op_sys"
                 onclick="$('#rep_platform').val('All');
-                         $('#op_sys').val('All')">applies to all platforms</a>)
+                         $('#op_sys').val('All')">распространяется на все платформы</a>)
           </span>
         </div>
         [% needs_extra_tr = 0 %]
@@ -430,12 +430,12 @@ TUI_hide_default('expert_fields');
       %]
       [% UNLESS assigned_to_disabled %]
         <span id="take_bug">
-          <button title="Assign to yourself"
+          <button title="Назначьте себе"
                   type="button" class="minor" aria-controls="assigned_to"
-                  onclick="return take_bug('[% user.login FILTER js %]')">Take</button>
+                  onclick="return take_bug('[% user.login FILTER js %]')">Бери.</button>
         </span>
       [% END %]
-      <noscript>(Leave blank to assign to component's default assignee)</noscript>
+      <noscript>(Оставить пустой для присвоения компоненту по умолчанию цессионария)</noscript>
     </td>
 
 [% IF Param("useqacontact") %]
@@ -454,7 +454,7 @@ TUI_hide_default('expert_fields');
        custom_userlist => qa_contacts_list
        aria_description => qa_contact_desc
      %]
-      <noscript>(Leave blank to assign to default qa contact)</noscript>
+      <noscript>(Оставьте пустой, чтобы назначить контакт qa по умолчанию)</noscript>
     </td>
   </tr>
 [% END %]
@@ -477,7 +477,7 @@ TUI_hide_default('expert_fields');
      </td>
      <th>
       <span id="initial_cc_label" class="bz_default_hidden">
-        Default [% field_descs.cc FILTER html %]:
+        По умолчанию [% field_descs.cc FILTER html %]:
       </span>
     </th>
     <td>
@@ -518,7 +518,7 @@ TUI_hide_default('expert_fields');
   [% IF feature_enabled('jsonrpc') AND !cloned_bug_id
         AND user.settings.possible_duplicates.value == 'on' %]
     <tr id="possible_duplicates_container" class="bz_default_hidden">
-      <th>Possible<br>Duplicates:</th>
+      <th>возможный<br>Дубликаты:</th>
       <td colspan="3">
         <div id="possible_duplicates"></div>
         <script [% script_nonce FILTER none %]>
@@ -557,7 +557,7 @@ TUI_hide_default('expert_fields');
 
       [% defaultcontent = BLOCK %]
         [% IF cloned_bug_id %]
-+++ This [% terms.bug %] was initially created as a clone of [% terms.Bug %] #[% cloned_bug_id %] +++
++++ Это [% terms.bug %] Изначально он был создан как клон [% terms.Bug %] #[% cloned_bug_id %] +++
 
 
         [% END %]
@@ -596,7 +596,7 @@ TUI_hide_default('expert_fields');
       </div>
 
       <div id="attachment_true">
-        <input type="button" id="btn_no_attachment" value="Don't add an attachment"
+        <input type="button" id="btn_no_attachment" value="Не добавляйте вложения"
                class="bz_default_hidden"  onClick="handleWantsAttachment(false)">
         <fieldset>
           <legend>Добавить вложение</legend>
@@ -612,8 +612,7 @@ TUI_hide_default('expert_fields');
                    [% ' checked="checked"' IF comment_is_private %]
                    onClick="updateCommentTagControl(this, 'comment')">
             <label for="comment_is_private">
-              Make this attachment and [% terms.bug %] description private (visible only
-              to members of the <strong>[% Param('insidergroup') FILTER html %]</strong> group)
+              Сделайте эту привязанность и [% terms.bug %] Частное описание (видимое только для членов группы) <strong>[% Param('insidergroup') FILTER html %]</strong> группа
             </label>
           [% END %]
         </fieldset>
@@ -668,7 +667,7 @@ TUI_hide_default('expert_fields');
     [% END %]
 
     <tr>
-      <th><label for="status_whiteboard">Whiteboard</label>:</th>
+      <th><label for="status_whiteboard">Заметки</label>:</th>
       <td colspan="3" class="field_value">
         <input id="status_whiteboard" name="status_whiteboard" size="70"
                value="[% status_whiteboard FILTER html %]" class="text_input">
@@ -733,18 +732,18 @@ TUI_hide_default('expert_fields');
 [% IF tracking_flags.size || display_flags %]
   <tbody class="expert_fields">
     <tr>
-      <th>Flags:</th>
+      <th>Флаги:</th>
       <td colspan="3">
         <div id="bug_flags_false" class="bz_default_hidden">
-          <input type="button" value="Set [% terms.bug FILTER html %] flags" onClick="handleWantsBugFlags(true)">
+          <input type="button" value="Настройка [% terms.bug FILTER html %] флаги" onClick="handleWantsBugFlags(true)">
         </div>
 
         <div id="bug_flags_true">
-          <input type="button" id="btn_no_bug_flags" value="Don't set [% terms.bug %] flags"
+          <input type="button" id="btn_no_bug_flags" value="Не устанавливай [% terms.bug %] флаги"
                  class="bz_default_hidden"  onClick="handleWantsBugFlags(false)">
 
           <fieldset>
-            <legend>Set [% terms.bug %] flags</legend>
+            <legend>Настройка [% terms.bug %] флаги</legend>
             <table>
               <tr>
                 [% Hook.process('bug_flags') %]
@@ -778,12 +777,12 @@ TUI_hide_default('expert_fields');
     <th>&nbsp;</th>
     <td colspan="3">
         <strong>
-          Only users in all of the selected groups can view this
+          Только пользователи во всех выбранных группах могут просмотреть это.
           [%+ terms.bug %]:
         </strong>
       <br>
       <font size="-1">
-        (Leave all boxes unchecked to make this a public [% terms.bug %].)
+        (Оставьте все коробки без проверки, чтобы сделать это достоянием общественности) [% terms.bug %].)
       </font>
       <br>
 
@@ -812,7 +811,7 @@ TUI_hide_default('expert_fields');
       <input type="submit" id="commit" value="Создать задачу">
       &nbsp;&nbsp;&nbsp;&nbsp;
       <input type="submit" name="maketemplate" id="maketemplate" class="secondary"
-             value="Remember values as bookmarkable template"
+             value="Запомните ценности как закладочный шаблон"
              onclick="bz_no_validate_enter_bug=true" class="expert_fields">
     </td>
   </tr>
@@ -820,9 +819,9 @@ TUI_hide_default('expert_fields');
   [%# "whiteboard" and "qa contact" are the longest labels
     # add them here to avoid shifting the page when toggling advanced fields %]
   <tr>
-    <th class="hidden_text">Whiteboard:</th>
+    <th class="hidden_text">Заметки:</th>
     <td>&nbsp;</td>
-    <th class="hidden_text">QA Contact:</th>
+    <th class="hidden_text">Ответственный за проверку:</th>
   </tr>
   </table>
   <input type="hidden" name="form_name" value="enter_bug">
@@ -834,9 +833,9 @@ TUI_hide_default('expert_fields');
 <div id="guided">
   <a id="guided_img" href="[% basepath FILTER none %]enter_bug.cgi?format=guided&amp;product=[% product.name FILTER uri %]">
     <img src="[% basepath FILTER none %]extensions/BMO/web/images/guided.png" width="16" height="16" alt="">
-    Switch to the [% terms.Bugzilla %] Helper
+    Переключайтесь на [% terms.Bugzilla %] Помощник
   </a>
-  | <a href="[% basepath FILTER none %]page.cgi?id=custom_forms.html">Custom [% terms.bug %] entry forms</a>
+  | <a href="[% basepath FILTER none %]page.cgi?id=custom_forms.html">обычай [% terms.bug %] формы въезда</a>
 </div>
 
 [% PROCESS global/footer.html.tmpl %]

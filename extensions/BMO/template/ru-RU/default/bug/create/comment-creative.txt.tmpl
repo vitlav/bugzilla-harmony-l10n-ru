@@ -1,0 +1,39 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi +%]
+>>Проект/запрос Название:
+[%+ cgi.param('short_desc') %]
+
+>>Обзор проекта:
+[%+ cgi.param('overview') %]
+
+Творческая помощь нужна:
+Копия:   [% IF cgi.param('type_copy')   %] Да [% ELSE %] Нет [% END %]
+Дизайн: [% IF cgi.param('type_design') %] Да [% ELSE %] Нет [% END %]
+Видео:  [% IF cgi.param('type_video')  %] Да [% ELSE %] Нет [% END %]
+Другое:  [% IF cgi.param('type_other')  %][% cgi.param('type_other_text') %][% ELSE %]Нет[% END %]
+
+Творческие виды:
+[%+ cgi.param("specs") %]
+
+>> CTA и дизайн:
+[%+ cgi.param('cta_design') %]
+
+>> Ожидаемая дата запуска:
+[%+ cgi.param("launch_date") || 'Not provided' %]
+
+>Мозильная цель:
+[%+ IF cgi.param("goal_other") %][% cgi.param("goal_other") %][% ELSE %][% cgi.param("goal") %][% END %]
+
+Творческий коллектив Mozilla:
+[%+ cgi.param("collective") ? "Yes" : "No" %]
+
+>> Контактные данные:
+[%+ cgi.param('poc').join(', ') || 'Not provided' %]

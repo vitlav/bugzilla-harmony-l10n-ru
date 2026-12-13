@@ -1,0 +1,263 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+#creative_form {
+  padding: 10px;
+}
+#creative_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#creative_form .field_label {
+  font-weight: bold;
+}
+#creative_form .field_desc {
+  padding-bottom: 3px;
+}
+#creative_form .field_desc,
+#creative_form .head_desc {
+  width: 600px;
+  word-wrap: normal;
+}
+#creative_form .head_desc {
+  padding-top: 5px;
+  padding-bottom: 12px;
+}
+#creative_form .form_section {
+  margin-bottom: 10px;
+}
+#creative_form input[disabled] {
+  background: transparent;
+}
+.yui-calcontainer {
+  z-index: 2;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+function validateAndSubmit() {
+  var alert_text = '';
+  if (!isFilledOut('overview')) alert_text += 'Please enter a value for Project Overview.\n';
+  if (!isFilledOut('short_desc')) alert_text += 'Please enter a value for Request Title.\n';
+  if (!isFilledOut('specs')) alert_text += 'Please enter a value for Creative Specs.\n';
+  if (!isFilledOut('cta_design')) alert_text += 'Please enter a value for CTA Design.\n';
+  if (!isFilledOut('launch_date')) alert_text += 'Please enter a value for the expected launch date.\n';
+  if (!isFilledOut('goal')) alert_text += 'Please select a value for Mozilla Goal.\n';
+  if (YAHOO.util.Dom.get('goal').value == 'Other') {
+    if (!isFilledOut('goal_other')) alert_text += 'Please select a value for Mozilla Goal Other.\n';
+  }
+  if (YAHOO.util.Dom.get('type_copy').checked == false
+      && YAHOO.util.Dom.get('type_design').checked == false
+      && YAHOO.util.Dom.get('type_video').checked == false
+      && YAHOO.util.Dom.get('type_other').checked == false)
+  {
+     alert_text += 'Please select at least one type of help needed.\n';
+  }
+  if (YAHOO.util.Dom.get('type_other').checked == true) {
+    if (!isFilledOut('type_other_text')) alert_text += 'Please enter a value for other type of help needed.\n';
+  }
+  if (alert_text != '') {
+    alert(alert_text);
+    return false;
+  }
+
+  document.getElementById('cc').value = document.getElementById('poc').value;
+  if (document.getElementById('collective').checked) {
+    document.getElementById('cc').value = document.getElementById('cc').value + ', smartell@mozilla.com, enoonan@mozilla.com';
+    document.getElementById('status_whiteboard').value = 'Creative Collective Project';
+  } else {
+    document.getElementById('status_whiteboard').value = '';
+  }
+
+  return true;
+}
+function toggleGoalOther() {
+  var goal_select = YAHOO.util.Dom.get('goal');
+  if (goal_select.options[goal_select.selectedIndex].value == 'Other') {
+    YAHOO.util.Dom.removeClass('goal_other','bz_default_hidden');
+  }
+  else {
+    YAHOO.util.Dom.addClass('goal_other','bz_default_hidden');
+  }
+}
+function toggleTypeOther(element) {
+  var other_text = YAHOO.util.Dom.get('type_other_text');
+  if (element.checked == true) {
+    other_text.disabled = false;
+    other_text.focus();
+  }
+  else {
+    other_text.disabled = true;
+  }
+}
+
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Творческая форма инициации"
+   generate_api_token = 1
+   style = inline_style
+   javascript = inline_javascript
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js',
+                       'js/field.js' ]
+%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+<form id="creative_form" method="post" action="[% basepath FILTER none %]post_bug.cgi" enctype="multipart/form-data"
+      onSubmit="return validateAndSubmit();">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="format" value="creative">
+  <input type="hidden" name="product" value="Marketing">
+  <input type="hidden" name="component" value="Design">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="cc" id="cc" value="">
+  <input type="hidden" name="status_whiteboard" id="status_whiteboard" value="">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+<img title="Творческая форма инициации" src="[% basepath FILTER none %]extensions/BMO/web/images/creative.png">
+
+<div class="head_desc">
+  У вас есть новый проект или кампания, которая требует копирования, дизайна, видео или другой удивительности от вашей дружной команды бренда? Пожалуйста, используйте эту форму, чтобы рассказать нам об этом, и мы вернемся к вам с следующими шагами как можно скорее.
+</div>
+
+<div class="form_section">
+  <label for="short_desc" class="field_label required">Название проекта / Запрос</label>
+  <div class="field_desc">
+    Опишите свой проект или запрос в нескольких словах или короткой фразе.
+  </div>
+  <input type="text" name="short_desc" id="short_desc" size="80">
+</div>
+
+<div class="form_section">
+  <label for="overview" class="field_label required">Обзор проекта</label>
+  <div class="field_desc">
+    Кратко опишите предысторию, цели и задачи данного проекта.
+  </div>
+  <textarea id="overview" name="overview" cols="80" rows="5"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="specs" class="field_label required">Креативные спецификации и конечные результаты</label>
+  <div class="field_desc">
+    Выберите, какая помощь вам нужна (проверьте хотя бы одну или несколько).
+  </div>
+  <input type="checkbox" name="type_copy" id="type_copy" value="1">
+  <label for="type_copy">Копия</label>
+  <br>
+  <input type="checkbox" name="type_design" id="type_design" value="1">
+  <label for="type_design">Дизайн</label>
+  <br>
+  <input type="checkbox" name="type_video" id="type_video" value="1">
+  <label for="type_video">Видео</label>
+  <br>
+  <input type="checkbox" name="type_other" id="type_other" value="1" onchange="toggleTypeOther(this);">
+  <label for="type_other">Другое</label>&nbsp;&nbsp;
+  <input type="text" name="type_other_text" id="type_other_text" disabled>
+  <br>
+  <br>
+  <div class="field_desc">
+    <strong class="required">Специфика</strong><br>
+    Что такое конечный результат и в каком формате он должен быть доставлен? Пожалуйста, включите информацию о формате, размере изображения / файла, количестве слов, длине видео и т. Д. Здесь нам нравятся детали.
+  </div>
+  <textarea id="specs" name="specs" cols="80" rows="5"></textarea>
+  <br>
+  <br>
+  <div class="field_desc">
+    <strong class="required">CTA и направления проектирования</strong><br>
+    Предоставьте как можно больше информации. Обязательно включите ссылки на документы с копией, макетами, каркасами или любой другой информацией или активами, которые могут помочь с направлением.
+  </div>
+  <textarea id="cta_design" name="cta_design" cols="80" rows="5"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="launch_date" class="field_label required">
+    Ожидаемая дата запуска
+  </label>
+  <div class="field_desc">
+    Когда вы ожидаете запуска своего проекта? Мы определим с вами творческую дату на основе этого, чтобы убедиться, что это работает для всех.
+  </div>
+  <input name="launch_date" size="20" id="launch_date" value=""
+         onchange="updateCalendarFromField(this)">
+  <button type="button" class="calendar_button"
+          id="button_calendar_launch_date"
+          onclick="showCalendar('launch_date')">
+    <span>Календарь</span>
+  </button>
+  <div id="con_calendar_launch_date"></div>
+  <script [% script_nonce FILTER none %]>
+    createCalendar('launch_date')
+  </script>
+</div>
+
+<div class="form_section">
+  <label for="goal" class="field_label required">Цель Mozilla</label>
+  <div class="field_desc">
+    Какая цель Mozilla высокого уровня поддерживает этот проект?
+  </div>
+  <select id="goal" name="goal"
+          onchange="toggleGoalOther();">
+    <option value="">Пожалуйста, выберите...</option>
+    <option value="Firefox Browser">Браузер Firefox</option>
+    <option value="Million Mozillians">Миллионы мозиллианцев</option>
+    <option value="Services">Услуги</option>
+    <option value="Org Support">Поддержка организаций</option>
+    <option value="Other">Другое</option>
+  </select>
+  <br>
+  <input type="text" name="goal_other" id="goal_other" size="40"
+         class="bz_default_hidden" value="">
+</div>
+
+<div class="form_section">
+  <label class="field_label">Творческий коллектив Mozilla</label>
+  <div>
+    <input type="checkbox" id="collective" name="collective">
+    <label for="collective">
+      Я хотел бы, чтобы
+      <a href="https://wiki.mozilla.org/Design/creativecollective"
+         target="_blank" rel="noopener noreferrer">Творческий коллектив Mozilla</a> Дизайнер для работы над этим проектом.
+    </label>
+  </div>
+</div>
+
+<div class="form_section">
+  <label for="poc" class="field_label">Точки соприкосновения</label>
+  <div class="field_desc">
+    Кто должен быть в курсе и проинформирован об обновлениях (и CC'd на сайте) [% terms.bug %])?
+  </div>
+  [% INCLUDE global/userselect.html.tmpl
+     id       => "poc"
+     name     => "poc"
+     value    => ""
+     size     => 80
+     classes  => ["bz_userfield"]
+     multiple => 5
+  %]
+</div>
+
+<div class="head_desc">
+  Спасибо! После того, как вы нажмете «подать», ваш запрос уйдет в вихрь творческой магии. [% terms.Bugzilla %], Мы свяжемся с вами в ближайшее время с помощью следующих шагов и сообщим вам, нужна ли нам дополнительная информация.
+</div>
+
+<input type="submit" id="commit" value="Отправить">
+
+<p>
+  [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+</p>
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

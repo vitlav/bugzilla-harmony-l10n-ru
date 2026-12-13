@@ -1,0 +1,153 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Eli Goldberg <eli@prometheus-music.com>
+  #                 Gervase Markham <gerv@gerv.net>
+  #                 Vera Horiuchi
+  #                 Claudius Gayle
+  #                 Peter Mock
+  #                 Chris Pratt
+  #                 Tom Schutter
+  #                 Chris Yeh
+  #%]
+
+[% PROCESS "global/field-descs.none.tmpl" %]
+
+[% INCLUDE global/header.html.tmpl title = "$terms.Bug Написание руководящих принципов" %]
+
+  <p>Эффективный [% terms.bug %] Отчеты, скорее всего, будут исправлены. В этих рекомендациях объясняется, как писать такие отчеты.
+
+<h3>Правила</h3>
+
+  <ul>
+    <li>Будьте точны</li>
+    <li>Будьте ясны - объясните это, чтобы другие могли воспроизвести [% terms.bug %]</li>
+    <li>Одна [% terms.bug %] в одном сообщении</li>
+    <li>Нет [% terms.bug %] Слишком банально, чтобы сообщать - мало [% terms.bugs %] Может прятать большие [% terms.bugs %]</li>
+    <li>Четко отделяйте факты от умозаключений</li>
+  </ul>
+
+<h3>Прежде чем писать сообщение</h3>
+
+<ol>
+  <li>Воспроизведи свой [% terms.bug %] Используя недавнюю сборку программного обеспечения, чтобы увидеть, было ли оно уже исправлено.
+  </li>
+
+  <li><a href="[% basepath FILTER none %]query.cgi?format=specific">Поиск</a>
+  [% terms.Bugzilla %], Чтобы увидеть, является ли ваш [% terms.bug %] Об этом уже сообщалось.</li>
+</ol>
+
+<h3>Сообщить о новом [% terms.Bug %]</h3>
+
+<p>Если [% terms.bug %] повторяется в свежей версии и никто не зарегистрировал ее ранее:</p>
+
+<ol>
+ <li>Выберите ""<a href="[% basepath FILTER none %]enter_bug.cgi">Введите новый [% terms.bug %]</a>"</li>
+ <li>Выберите продукт, в котором обнаружена [% terms.bug %]</li>
+ <li>Заполните форму. Необходимые пояснения для ее понимания:</li>
+</ol>
+
+  <blockquote>
+    <p><b>Компонент:</b> В какой части программного обеспечения он существует?<br>
+    Это поле необходимо. Нажмите на слово «компонент», чтобы увидеть описание каждого компонента. Если это не представляется целесообразным, ищите «общий» компонент.</p>
+
+    <p><b>ОС:</b> На какой операционной системе (ОС) вы ее нашли? Linux, Windows XP, macOS.<br>
+    Если ты знаешь, [% terms.bug %] происходит на более чем одном типе операционной системы, выбрать <em>[% display_value("op_sys", "All") FILTER html %]</em>. Если ваша ОС не указана, выберите <em>[% display_value("op_sys", "Other") FILTER html %]</em>.</p>
+
+    <p><b>Краткое описание:</b> Как бы вы описали [% terms.bug %], Примерно 60 или меньше символов?<br>
+     Хорошее резюме должно быть <b>быстро и однозначно идентифицировать [% terms.abug %]
+    доклад</b>. Это должно объяснить проблему, а не ваше предлагаемое решение.<br>
+    <ul>
+     <li>Правильно: "<tt>Отмена диалогового окна копирования файла вызывает аварию менеджера файлов</tt>"</li>
+     <li>Неудачно: "<tt>Сбой программы</tt>"</li>
+     <li>Неудачно: "<tt>Не отображается мой сайт</tt>"</li>
+    </ul>
+
+    <b>Описание:</b>
+    Подробности вашего отчета о проблеме, включая:</p>
+
+    <blockquote>
+      <p><b>Общее описание:</b> Более развернутая аннотация.</p>
+
+      <blockquote>
+<pre>
+Drag-selecting any page crashes Mac builds in the NSGetFactory function.
+</pre>
+      </blockquote>
+
+      <p><b>Последовательность воспроизведения:</b> Минимизированные, простые в выполнении шаги, которые вызовут [% terms.bug %]. Включите любые специальные шаги настройки.</p>
+
+      <blockquote>
+<pre>
+1) View any web page. (I used the default sample page,
+resource:/res/samples/test0.html)
+
+2) Drag-select the page. (Specifically, while holding down
+the mouse button, drag the mouse pointer downwards from any
+point in the browser's content region to the bottom of the
+browser's content region.)
+</pre>
+      </blockquote>
+
+      <p><b>Реальные результаты:</b> Что произошло после описанных шагов на самом деле.</p>
+
+      <blockquote>
+<pre>
+The application crashed.
+</pre>
+      </blockquote>
+
+      <p><b>Ожидаемый результат:</b> То, что должно было сделать приложение, это [% terms.bug %] Не присутствовать.</p>
+
+      <blockquote>
+<pre>
+The window should scroll downwards. Scrolled content should be selected.
+(Or, at least, the application should not crash.)
+</pre>
+      </blockquote>
+
+      <p><b>Дата постройки &amp; Платформа:</b> Дата и платформа сборки, в которой вы впервые столкнулись [% terms.bug %].</p>
+
+      <blockquote>
+<pre>
+Build 2006-08-10 on Mac OS 10.4.3
+</pre>
+      </blockquote>
+
+      <p><b>Другие версии и платформы:</b> Воспроизводится или нет [% terms.bug %] на других версиях или платформах (или других продуктах, если это уместно).</p>
+
+      <blockquote>
+<pre>
+Doesn't Occur On Build 2006-08-10 on Windows XP Home (Service Pack 2)
+</pre>
+      </blockquote>
+
+      <p><b>Дополнительная информация:</b> Любая другая полезная информация.
+      <br><br>За то, что разбился [% terms.bugs %]:</p>
+
+      <ul>
+        <li><b>Windows:</b> Обратите внимание на тип сбоя и модуль, в котором произошло сбой приложения (например, нарушение доступа в apprunner.exe).</li>
+
+        <li><b>macOS:</b> Прикрепите журнал «Репортёр по крушению», который появляется при аварии. Только включите раздел непосредственно под падающей нитью, обычно озаглавленный «Трид 0 разбит». Пожалуйста, не вставляйте весь бревно!</li>
+      </ul>
+    </blockquote>
+
+  <p>Дважды проверьте свой отчет на наличие ошибок и упущений, затем нажмите «Комитет». Твой [% terms.bug %] Теперь отчет будет в [% terms.Bugzilla %] database.<br>
+  </p>
+</blockquote>
+
+[% INCLUDE global/footer.html.tmpl %]

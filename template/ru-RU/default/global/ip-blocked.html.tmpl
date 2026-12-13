@@ -1,0 +1,16 @@
+[% PROCESS global/variables.none.tmpl %]
+
+[% title = "Слишком много запросов" %]
+
+[% PROCESS global/header.html.tmpl
+           use_login_page = 1
+           robots = 'noindex' %]
+
+<h1>[% title FILTER html %]</h1>
+
+<p>
+    За короткое время получено слишком много запросов.
+    Повторите попытку через [% block_timeout / 60 FILTER none %] мин.
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

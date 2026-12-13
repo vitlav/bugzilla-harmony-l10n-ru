@@ -1,0 +1,69 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Sebastin Santy <sebastinssanty@gmail.com>
+  #%]
+[%# INTERFACE:
+  # This template has no interface.
+  #
+  # Form variables from a bug submission (i.e. the fields on a template from
+  # enter_bug.cgi) can be access via Bugzilla.cgi.param. It can be used to
+  # pull out various custom fields and format an initial Description entry
+  # from them.
+  #%]
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Запрашивающая информация:
+
+Первое имя: [% cgi.param('firstname') %]
+Фамилия: [% cgi.param('lastname') %]
+Страница профиля: [% cgi.param('profilepage') %]
+Название мероприятия: [% cgi.param('eventname') %]
+Страница событий: [% cgi.param('eventpage') %]
+Предполагаемая посещаемость: [% cgi.param('attendance') %]
+
+Детали доставки:
+
+Корабль перед тем, как: [% cgi.param('cf_due_date') %]
+
+Первое имя: [% cgi.param("shiptofirstname") %]
+Фамилия: [% cgi.param("shiptolastname") %]
+Адресная линия 1: [% cgi.param("shiptoaddress1") %]
+Адресная линия 2: [% cgi.param("shiptoaddress2") %]
+Город: [% cgi.param("shiptocity") %]
+Государство/регион: [% cgi.param("shiptostate") %]
+Почтовый код: [% cgi.param("shiptopcode") %]
+Страна: [% cgi.param("shiptocountry") %]
+Телефон:  [% cgi.param("shiptophone") %]
+[%+ IF cgi.param("shiptoidrut") %]Пользовательская ссылка: [% cgi.param("shiptoidrut") %][% END %]
+
+Дополнительные сведения для лица, осуществляющего доставку:
+[%+ cgi.param('shipadditional') %]
+
+Сваг просил:
+
+Наклейки: [% IF cgi.param('stickers') %]Да[% ELSE %]Нет[% END %]
+Кнопки: [% IF cgi.param('buttons') %]Да[% ELSE %]Нет[% END %]
+Лэньярды: [% IF cgi.param('lanyards') %]Да[% ELSE %]Нет[% END %]
+Футболки: [% IF cgi.param('tshirts') %]Да[% ELSE %]Нет[% END %]
+Силиконовый браслет: [% IF cgi.param('wristband') %]Да[% ELSE %]Нет[% END %]
+Татуировки Firefox: [% IF cgi.param('tattoos') %]Да[% ELSE %]Нет[% END %]
+Другое: [% IF cgi.param('otherswag') %][% cgi.param('otherswag') %][% ELSE %]Нет[% END %]
+
+[%+ cgi.param("comment") IF cgi.param("comment") %]

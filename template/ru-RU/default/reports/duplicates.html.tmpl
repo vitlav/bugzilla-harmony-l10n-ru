@@ -1,0 +1,170 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #%]
+
+[%# INTERFACE:
+  # sortby: string. the column on which we are sorting the buglist.
+  # reverse: boolean. True if we are reversing the current sort.
+  # maxrows: integer. Max number of rows to display.
+  # changedsince: integer. The number of days ago for the changedsince column.
+  # openonly: boolean. True if we are only showing open bugs.
+  # product: array of strings. The set of products we check for dups.
+  #
+  # Additionally, you need to fulfill the interface to
+  # duplicates-table.html.tmpl.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% IF product.size %]
+  [% title = BLOCK %]
+    Наиболее частые [% terms.Bugs %] для
+    [%+ product.join(', ') FILTER html %]
+  [% END %]
+[% ELSE %]
+  [% title = "Наиболее частые $terms.Bugs" %]
+[% END%]
+
+[% PROCESS global/header.html.tmpl
+   title = title
+   style_urls = ['skins/standard/duplicates.css']
+%]
+
+<p>
+  <a href="#explanation">Пояснения к отчету</a>
+  <br>
+  <a href="#params">Изменить параметры</a>
+</p>
+
+[% PROCESS "reports/duplicates-table.html.tmpl" %]
+
+[%# *** Parameters *** %]
+
+[% bug_ids_string = bug_ids.join(',') %]
+
+<h3 id="params">Изменить параметры</h3>
+
+<form method="get" action="[% basepath FILTER none %]duplicates.cgi" data-no-csrf>
+  <input type="hidden" name="sortby" value="[% sortby FILTER html %]">
+  <input type="hidden" name="reverse" value="[% reverse FILTER html %]">
+  <input type="hidden" name="bug_id" value="[% bug_ids_string FILTER html %]">
+  <table>
+    <tr>
+      <td>Сортировка и фильтр применяются к:</td>
+      <td>
+        <input type="radio" name="sortvisible" id="entirelist" value="0"
+          [% ' checked="checked"' IF NOT sortvisible %]>
+        <label for="entirelist">
+          всему списку
+        </label>
+        <br>
+        <input type="radio" name="sortvisible" id="visiblelist" value="1"
+          [% ' checked="checked"' IF sortvisible %]>
+        <label for="visiblelist">
+          отображаемой части
+        </label>
+      </td>
+      <td rowspan="4" valign="top">Продукты:</td>
+      <td rowspan="4" valign="top">
+        <select name="product" size="5" multiple="multiple">
+          [% FOREACH p = user.get_selectable_products %]
+            <option name="[% p.name FILTER html %]"
+            [% ' selected="selected"' IF product.contains(p.name) %]
+            >[% p.name FILTER html %]</option>
+          [% END %]
+        </select>
+      </td>
+     </tr>
+
+    <tr>
+      <td><label for="maxrows">Ошибок не более:</label></td>
+      <td>
+        <input size="4" name="maxrows" id="maxrows"
+               value="[% maxrows FILTER html %]">
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <label for="changedsince">Изменения за последние:</label>
+      </td>
+      <td>
+        <input size="4" name="changedsince" id="changedsince"
+               value="[% changedsince FILTER html %]"> дней
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <label for="openonly">
+          Только незакрытые [% terms.bugs %] :
+        </label>
+      </td>
+      <td>
+        <input type="checkbox" name="openonly" id="openonly" value="1"
+          [% ' checked="checked"' IF openonly %]>
+      </td>
+    </tr>
+
+  </table>
+
+  <input type="submit" id="change" value="Применить">
+</form>
+
+<form method="post" action="[% basepath FILTER none %]buglist.cgi" data-no-csrf>
+  <input type="hidden" name="bug_id" value="[% bug_ids_string FILTER html %]">
+  Или сформировать как <input type="submit" id="list" class="secondary"
+                                      value="[% terms.bug %] список">. (Порядок сортировки может измениться.)
+</form>
+
+<hr>
+
+<h3 id="explanation">
+  Что такое "Самые частые сообщения [% terms.Bugs %]"?
+</h3>
+
+<p>
+  Самые частые [% terms.Bugs %] Страница списков известных открытых
+  [%+ terms.bugs %] которые чаще всего сообщаются, считая количество прямых и косвенных дубликатов [% terms.bugs %]. Эта информация предоставляется для того, чтобы помочь минимизировать количество дубликатов. [% terms.bugs %] вступивший в [% terms.Bugzilla %], Это экономит время для инженеров по обеспечению качества, которые должны сортировать [% terms.bugs %].
+</p>
+
+<b>Как пользоваться списком?</b>
+
+<ul>
+  <li>Отзывы о самых частых [% terms.bugs %] list.</li>
+  <li>Если проблема упомянута в нем:</li>
+
+  <ul>
+    <li>Кликните на [% terms.bug %] Номер, чтобы подтвердить, что вы нашли то же самое [% terms.bug %], и комментировать, если у вас есть дополнительная информация или продолжить тестирование продукта.
+    </li>
+  </ul>
+
+  <li>Если проблемы нет в списке:</li>
+
+  <ul>
+    <li><a href="[% basepath FILTER none %]query.cgi">Попробуйте найти похожий [% terms.bug %]</a>
+      Это уже было подано.</li>
+    <li>Если ты найдешь свою [% terms.bug %] в [% terms.Bugzilla %], Не стесняйтесь комментировать любые новые или дополнительные данные, которые у вас могут быть.</li>
+    <li>Если вы не можете найти свою проблему, уже задокументированную в
+      [%+ terms.Bugzilla %],
+      <a href="[% basepath FILTER none %]enter_bug.cgi">Файл новый [% terms.bug %]</a>.</li>
+  </ul>
+</ul>
+
+[% PROCESS global/footer.html.tmpl %]

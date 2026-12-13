@@ -1,0 +1,25 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+Это письмо содержало бы конфиденциальную информацию, но вы не установили
+ключ PGP/GPG или сертификат SMIME в разделе «Безопасная почта» пользователя;
+preferences.
+
+[% IF bug_id || email_type == 'whine' %]
+Для того, чтобы получить полный текст подобных писем в будущем, пожалуйста.
+перейти к:
+[%+ urlbase %]userprefs.cgi?tab=securemail
+Предоставить ключ или сертификат.
+
+[% IF bug_id %]
+Вы можете увидеть текущее состояние этой задачи в:
+[%+ urlbase %]show_bug.cgi?id=[% bug_id %]
+[% END %]
+[% ELSIF email_type == 'admin' %]
+Вам придется связаться servicedesk@mozilla.com Чтобы сбросить пароль.
+[% END %]

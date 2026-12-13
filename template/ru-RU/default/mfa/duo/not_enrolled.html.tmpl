@@ -1,0 +1,59 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% js = BLOCK %]
+
+  $(function() {
+    $('#return')
+      .click(function(event) {
+        event.preventDefault();
+        window.history.back();
+      });
+  });
+
+[% END %]
+
+[% css = BLOCK %]
+
+  #duo_container {
+    background: #fff;
+    padding: 10px;
+    margin-bottom: 1em;
+  }
+
+[% END %]
+
+[%
+  INCLUDE global/header.html.tmpl
+    title      = "Duo Security недоступна"
+    style      = css
+    javascript = js
+%]
+
+<h1>Вы не зарегистрированы в Duo Security</h1>
+
+<div id="duo_container">
+  <p>
+    Адрес электронной почты <b>[% email FILTER html %]</b> не зарегистрирован в Duo Security на сайте
+    <a href="https://login.mozilla.com/" target="_blank" rel="noopener noreferrer">login.mozilla.com</a>.
+  </p>
+
+  <p>
+    Убедитесь, что используете имя пользователя Mozilla LDAP и завершили <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">
+      регистрацию в Duo Security</a>.
+  </p>
+
+  <p>
+    Двухфакторная аутентификация Duo Security может быть пока недоступна для вашей учётной записи Mozilla.<br>
+    За дополнительной информацией обратитесь в службу поддержки End User Services / ServiceDesk.
+  </p>
+</div>
+
+<button type="button" id="return">Вернуться</button>
+
+[% INCLUDE global/footer.html.tmpl %]

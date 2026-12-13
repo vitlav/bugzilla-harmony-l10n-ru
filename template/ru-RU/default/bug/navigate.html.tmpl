@@ -1,0 +1,82 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
+  #%]
+
+[% RETURN IF !bug %]
+
+[% PROCESS global/variables.none.tmpl %]
+[% IF bottom_navigator == 1 %]
+  <ul class="related_actions">
+    <li><a href="[% basepath FILTER none %]show_bug.cgi?ctype=xml&amp;id=[% bug.bug_id FILTER uri %]">XML</a></li>
+    [% IF NOT bug.groups_in.size %]
+      <li>&nbsp;-&nbsp;<a href="[% basepath FILTER none %]rest/bug/[% bug.bug_id  FILTER uri %]">JSON</a></li>
+    [% END %]
+    <li>&nbsp;-&nbsp;
+      <a href="[% basepath FILTER none %]enter_bug.cgi?format=__default__&amp;cloned_bug_id=[% bug.bug_id  FILTER uri %]"
+         id="clone_bug"
+         onclick="return show_clone_menu(this, '[% bug.id FILTER js %]', '[% bug.product FILTER js %]', '[% bug.component FILTER js %]');">
+         Клонировать это [% terms.Bug %]</a>
+    </li>
+    [%# Links to more things users can do with this bug. %]
+    [% Hook.process("links") %]
+    <li>&nbsp;-&nbsp;<a href="#main-inner">В начало страницы </a></li>
+  </ul>
+  [% PROCESS "bug/tagging.html.tmpl" %]
+  <hr>
+[% END %]
+
+[% SET my_search = user.recent_search_for(bug) %]
+[% IF my_search %]
+  <div class="navigation">
+  [% SET last_bug_list = my_search.bug_list %]
+  [% SET this_bug_idx = lsearch(last_bug_list, bug.id) %]
+  <b>[% terms.Bug %] Список:</b>
+
+  ([% this_bug_idx + 1 %] из [% last_bug_list.size %])
+
+  <a href="[% basepath FILTER none %]show_bug.cgi?id=
+           [%- last_bug_list.first FILTER uri %]&amp;list_id=
+           [%- my_search.id FILTER uri %]">Первая</a>
+  <a href="[% basepath FILTER none %]show_bug.cgi?id=
+           [%- last_bug_list.last FILTER uri %]&amp;list_id=
+           [%- my_search.id FILTER uri %]">Последняя</a>
+
+  [% IF this_bug_idx > 0 %]
+    [% prev_bug = this_bug_idx - 1 %]
+    <a href="[% basepath FILTER none %]show_bug.cgi?id=
+             [%- last_bug_list.$prev_bug FILTER uri %]&amp;list_id=
+             [%- my_search.id FILTER uri %]">Прежний</a>
+  [% ELSE %]
+    <i><font color="#777777">Предыдущая</font></i>
+  [% END %]
+
+  [% IF this_bug_idx + 1 < last_bug_list.size %]
+    [% next_bug = this_bug_idx + 1 %]
+    <a href="[% basepath FILTER none %]show_bug.cgi?id=
+             [%- last_bug_list.$next_bug FILTER uri %]&amp;list_id=
+             [%- my_search.id FILTER uri %]">Далее</a>
+  [% ELSE %]
+    <i><font color="#777777">Следующая</font></i>
+  [% END %]
+
+  &nbsp;&nbsp;<a href="[% basepath FILTER none %]buglist.cgi?regetlastlist=
+              [%- my_search.id FILTER uri %]">Показать результат последнего поиска</a>
+  </div>
+[% END %]

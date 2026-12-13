@@ -1,0 +1,37 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/header.html.tmpl
+   title = "Аутентичная заявка делегации" %]
+
+<h1>[% title FILTER html %] </h1>
+
+<p>Сайт третьей стороны (<a href="[% callback_base FILTER html %]">[% callback_base FILTER html %]</a>) хотели бы иметь <strong>полный</strong> доступ к вашему [% terms.Bugzilla %] account.</p>
+
+<p>Описание сайта гласит:
+  <blockquote>
+    [% description FILTER html %]
+  </blockquote></p>
+
+<p>Новый [% terms.Bugzilla %] Ключ API[% IF description %], с описанием '[% description FILTER truncate(10) FILTER html %]'[% END %] Также будут созданы. Вы можете просмотреть или обновить ключ в <a href="[% basepath FILTER html %]userprefs.cgi?tab=apikey">
+  Ваши предпочтения</a>.</p>
+
+<p>Вы хотите, чтобы этот сайт имел <strong>полный</strong> доступ к вашему [% terms.Bugzilla %]
+  счет?</p>
+
+<div>
+  <form action="[% basepath FILTER none %]auth.cgi" method="post">
+    <input type="hidden" name="confirm"     value="1">
+    <input type="hidden" name="callback"    value="[% callback FILTER html %]">
+    <input type="hidden" name="description" value="[% description FILTER html %]">
+    <input type="hidden" name="token"       value="[% token FILTER html %]">
+    <input type="submit" name="submit"      value="Принять">
+  </form>
+</div>
+
+[% PROCESS global/footer.html.tmpl %]

@@ -1,0 +1,153 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Max Kanat-Alexander <mkanat@bugzilla.org>
+  #%]
+
+[%# INTERFACE:
+  # value: Bugzilla::Field::Choice; The field value being deleted.
+  # value_count: number; The number of values available for this field.
+  # field: object; the field the value is being deleted from.
+  #%]
+
+[% title = BLOCK %]
+  Удалить значение '[% value.name FILTER html %]"Из-за"[% field.description FILTER html %]' ([% field.name FILTER html %]) поле
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+  title = title
+  style_urls = ['skins/standard/admin.css']
+%]
+
+<table class="standard">
+<tr>
+  <th valign="top" align="left">Поле</th>
+  <th valign="top" align="left">Значение</th>
+</tr>
+<tr>
+  <td valign="top">Атрибут:</td>
+  <td valign="top">[% field.description FILTER html %]</td>
+</tr>
+<tr>
+  <td valign="top">Значение атрибута:</td>
+  <td valign="top">[% value.name FILTER html %]</td>
+</tr>
+<tr>
+  <td valign="top">[% terms.Bugs %]:</td>
+  <td valign="top">
+[% IF value.bug_count %]
+  <a title="Список [% terms.bugs %] где
+            [%- field.description FILTER html %]Это так.
+            [%- value.name FILTER html %]'"
+     href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=
+           [%- value.name FILTER uri %]">
+   [%- value.bug_count FILTER html %]</a>
+[% ELSE %]
+  Нет
+[% END %]
+  </td>
+</tr>
+</table>
+
+<h2>Подтверждение</h2>
+
+[% IF value.is_default || value.bug_count || (value_count == 1)
+      || value.controls_visibility_of_fields.size
+      || value.controlled_values_array.size
+%]
+
+  <p>Извините, но "[% value.name FILTER html %]"Значение не может быть исключено из"[% field.description FILTER html %]поле по следующей причине(ам):</p>
+
+  <ul class="warningmessages">
+    [% IF value.is_default %]
+      <li>'[% value.name FILTER html %]'является значением по умолчанию для '[% field.description FILTER html %]Поле.
+        [% IF user.in_group('tweakparams') %]
+          Сначала ты должен <a href="[% basepath FILTER none %]editparams.cgi?section=bugfields">Изменить значение по умолчанию</a> Для этого поля, прежде чем вы можете удалить это значение.
+        [% END %]
+      </li>
+    [% END %]
+
+    [% IF value.bug_count %]
+      <li>
+        [% IF value.bug_count > 1 %]
+          Существуют [% value.bug_count FILTER html %] [%+ terms.bugs %]
+          с этой полевой ценностью.
+        [% ELSE %]
+          Существует 1 [% terms.bug %] с этой полевой ценностью.
+        [% END %]
+        Вы должны изменить значение поля на
+          <a title="Список [% terms.bugs %] где
+                    [%- field.description FILTER html %]Это так.
+                    [%- value.name FILTER html %]'"
+             href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=
+                   [%- value.name FILTER uri %]">
+            [% IF value.bug_count > 1 %]
+              тех, [% terms.bugs %]
+            [% ELSE %]
+              это [% terms.bug %]
+            [% END %]
+          </a>
+          Выберите другое значение, прежде чем вы сможете удалить это значение.
+      </li>
+    [% END %]
+
+    [% IF value_count == 1 %]
+      <li>'[% value.name FILTER html %]Это последнее значение для[%- field.description FILTER html %]', and so it can not be deleted.
+      </li>
+    [% END %]
+
+    [% IF value.controls_visibility_of_fields.size %]
+      <li>От этого значения зависит видимость следующих атрибутов:<br>
+        [% FOREACH field = value.controls_visibility_of_fields %]
+          <a href="[% basepath FILTER none %]editfields.cgi?action=edit&name=
+                   [%- field.name FILTER uri %]">
+            [%- field.description FILTER html %]
+            ([% field.name FILTER html %])</a><br>
+        [% END %]
+      </li>
+    [% END %]
+
+    [% IF value.controlled_values_array.size %]
+      <li>От этого значения зависит видимость следующих значений других атрибутов:<br>
+       [% FOREACH field_name = value.controlled_values.keys %]
+         [% FOREACH controlled = value.controlled_values.${field_name} %]
+           <a href="[% basepath FILTER none %]editvalues.cgi?action=edit&field=
+                    [%- controlled.field.name FILTER uri %]&value=
+                    [%- controlled.name FILTER uri %]">
+             [% controlled.field.description FILTER html %]
+             ([% controlled.field.name FILTER html %]):
+             [%+ controlled.name FILTER html %]</a><br>
+         [% END %]
+       [% END %]
+      </li>
+    [% END %]
+  </ul>
+
+[% ELSE %]
+
+  <p>Удалить значение?</p>
+
+  <form method="post" action="[% basepath FILTER none %]editvalues.cgi">
+    <input type="submit" value="Да, удалить" id="delete">
+    <input type="hidden" name="action" value="delete">
+    <input type="hidden" name="field" value="[% field.name FILTER html %]">
+    <input type="hidden" name="value" value="[% value.name FILTER html %]">
+    <input type="hidden" name="token" value="[% token FILTER html %]">
+  </form>
+
+[% END %]
+
+[% PROCESS admin/fieldvalues/footer.html.tmpl
+  no_edit_link = 1
+ +%]
+
+[% PROCESS global/footer.html.tmpl %]

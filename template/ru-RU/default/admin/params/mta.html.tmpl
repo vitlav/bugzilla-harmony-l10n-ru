@@ -1,0 +1,75 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "Электронная почта"
+   desc = "Настройки отправки электронной почты"
+%]
+
+[% param_descs = {
+  mail_delivery_method => "Определяет, как отправляется электронная почта или она вообще отправляется.<br>
+                           <ul>
+                             <li>
+                               «Sendmail» и «SMTP» являются MTA. Вам необходимо установить замену стороннего почтового ящика, если вы хотите использовать sendmail в Windows.
+                             </li>
+                             <li>
+                               «Тест» полезен для отладки: вся электронная почта хранится в файле data/mailer.testfile вместо отправки.
+                             </li>
+                             <li>
+                               «Никто» полностью не отключит электронную почту. Bugzilla продолжает действовать так, как будто она отправляет почту, но ничего не отправляется и не хранится.
+                             </li>
+                           </ul>",
+
+  mailfrom => "Адрес электронной почты The $terms.Bugzilla Почтовый демон. Некоторые почтовые системы " _
+              "Требуйте, чтобы это был действительный адрес электронной почты.",
+
+  use_mailer_queue => "В большом $terms.Bugzilla Установка, обновление"
+    _ " $terms.bugs Это может быть очень медленно, потому что $terms.Bugzilla Отправляет все"
+    _ " Электронная почта сразу. Если включить этот параметр, $terms.Bugzilla будет"
+    _ " Очередив всю почту, отправьте ее в фоновом режиме. Это требует"
+    _ " Вы установили определенные модули Perl (как указано в описании)"
+    _ " <kbd>checksetup.pl</kbd> Для этой функции, и что вы"
+    _ " бегать <code>jobqueue.pl</code> Daemon (Ваша почта)"
+    _ " не будет отправлена. Это касается всей почты, отправленной $terms.Bugzilla,"
+    _ " не только $terms.bug updates.",
+
+  smtpserver => "Адрес SMTP-сервера (при использовании SMTP для доставки почты).",
+
+  smtp_username => "Имя пользователя для передачи на SMTP-сервер для аутентификации SMTP. " _
+                   "Оставьте это поле пустым, если ваш SMTP-сервер не требует аутентификации.",
+
+  smtp_password => "Пароль для передачи на SMTP-сервер для аутентификации SMTP. " _
+                   "Это поле не имеет эффекта, если параметр smtp_username оставлен пустым.",
+
+  smtp_debug => "Если включено, это распечатает подробную информацию для вас." _
+                " Журнал ошибок веб-сервера о связи между" _
+                " $terms.Bugzilla Ваш SMTP-сервер. Вы можете использовать это для" _
+                " Устранение проблем с электронной почтой.",
+
+  whinedays => "Количество дней, которое мы дадим $terms.bug Сидите нетронутыми в укрепленном " _
+               "Впереди наш кронджоб будет ныть на владельца.<br> " _
+               "Установите 0, чтобы отключить нытье.",
+
+  globalwatchers => "Отдельный список пользователей, которые должны получить " _
+                    "копия каждого отправленного системой уведомления.",
+
+  silent_users => "Список пользователей, которые никогда не запускают отправку электронной почты." }
+
+%]

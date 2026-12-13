@@ -1,0 +1,168 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Дискуссионный форум Mozilla"
+   generate_api_token = 1
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js',
+                       'js/field.js' ]
+   style = ".mandatory{color:var(--required-label-color);font-size:var(--font-size-small);}"
+%]
+
+<script [% script_nonce FILTER none %]>
+<!--
+    function trySubmit() {
+        var alert_text = "";
+
+        if (!isFilledOut('listName')) {
+            alert_text += "Please enter the list name\n";
+        }
+
+        if (!isValidEmail(document.getElementById('listAdmin').value)) {
+            alert_text += "Please enter a valid email address for the list administrator\n";
+        }
+
+        if (alert_text) {
+            alert(alert_text);
+            return false;
+        }
+
+        var listName = document.getElementById('listName').value;
+        document.getElementById('short_desc').value = "Discussion Forum: " + listName;
+
+        return true;
+    }
+// -->
+</script>
+
+<p>
+  <b>Создание форума Mozilla</b><br>
+  Эта опция дает вам Mozilla. <a
+  href="https://www.mozilla.org/about/forums/">Дискуссионный форум</a>. Это нормальный механизм для публичного обсуждения в проекте Mozilla. Они составлены из списка рассылки
+  <b>lists.mozilla.org</b>, Новостная группа на <b>news.mozilla.org</b> и а <b>Google Group</b> (Все они (в том числе и архивные) связаны между собой. Пользователи могут добавлять и удалять сами себя.
+</p>
+
+<div id="message">
+  <b>Примечание:</b>
+  Вы должны использовать <a href="https://mozilla.service-now.com/"><b>Обслуживание сейчас</b></a>
+  запросить список рассылки или стандартный список рассылки.
+</div>
+<br>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="mozListRequestForm"
+      enctype="multipart/form-data" onSubmit="return trySubmit();">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" id="format" name="format" value="mozlist">
+  <input type="hidden" id="product" name="product" value="mozilla.org">
+  <input type="hidden" id="rep_platform" name="rep_platform" value="All">
+  <input type="hidden" id="op_sys" name="op_sys" value="Other">
+  <input type="hidden" id="bug_type" name="bug_type" value="task">
+  <input type="hidden" id="version" name="version" value="other">
+  <input type="hidden" id="short_desc" name="short_desc" value="">
+  <input type="hidden" id="component" name="component" value="Discussion Forums">
+  <input type="hidden" id="token" name="token" value="[% token FILTER html %]">
+
+  <table>
+  <tr>
+    <th class="field_label">
+      <span class="mandatory" title="Обязательно">*</span> Имя в списке:
+    </th>
+    <td>
+      Желаемое название для группы новостей. Начать следует с «мозиллы» и вписаться где-то в описанную иерархию. <a href="https://www.mozilla.org/about/forums/">здесь</a>.<br>
+      <input name="listName" id="listName" size="60" value="[% listName FILTER html %]">
+    </td>
+  </tr>
+  <tr>
+    <th class="field_label">
+     <span class="mandatory" title="Обязательно">*</span> Список администратора:
+    </th>
+    <td>
+       <b>Примечание:</b>Администратор списка также изначально считается модератором списка и будет отвечать за модерацию, если он не делегируется кому-то другому. Для удобства, [% terms.Bugzilla %] Учетные записи пользователей будут автоматически заполнены, но они не должны быть [% terms.Bugzilla %] account.<br>
+      [% INCLUDE global/userselect.html.tmpl
+         id       => "listAdmin"
+         name     => "listAdmin"
+         value    => ""
+         size     => 60
+         multiple => 5
+       %]
+    </td>
+  </tr>
+  <tr>
+    <td class="field_label">Краткое описание:</th>
+    <td>
+      Это будет показано пользователям в индексе списков на сервере.<br>
+      <input name="listShortDesc" id="listShortDesc" size="60" value="[% listShortDesc FILTER html %]">
+    </td>
+  </tr>
+  <tr>
+    <td class="field_label">Длинное описание:</th>
+    <td>
+      Это будет показано в верхней части страницы Listinfo.<br>
+      [% INCLUDE global/textarea.html.tmpl
+         name           = 'listLongDesc'
+         id             = 'listLongDesc'
+         minrows        = 5
+         maxrows        = 15
+         cols           = constants.COMMENT_COLS
+         defaultcontent = listLongDesc
+       %]
+    </td>
+  </tr>
+  <tr>
+    <th class="field_label">Дополнительные комментарии:</th>
+    <td>
+      Обоснование перечня, специальных инструкций и т.д.<br>
+      [% INCLUDE global/textarea.html.tmpl
+         name           = 'comment'
+         id             = 'comment'
+         minrows        = 5
+         maxrows        = 15
+         cols           = constants.COMMENT_COLS
+         defaultcontent = comment
+       %]
+    </td>
+  </tr>
+  <tr>
+    <th class="field_label">Копия:</th>
+    <td>
+      [% INCLUDE global/userselect.html.tmpl
+         id => "cc"
+         name => "cc"
+         value => cc
+         size => 60
+         multiple => 5
+       %]
+    </td>
+  </tr>
+  <tr>
+    <th class="field_label">URL:</th>
+    <td colspan="3">
+      <input name="bug_file_loc" size="60"
+             value="[% bug_file_loc FILTER html %]" placeholder="https://">
+    </td>
+  </tr>
+  <tr>
+    <td align="right">
+      <input type="checkbox" name="groups" id="group_35" value="infra">
+    </td>
+    <td>
+      <label for="group_35"><b>Это внутренний вопрос, который не должен быть публично видимым.</b></label>
+    </td>
+  </tr>
+  </table>
+
+  <input type="submit" id="commit" value="Отправить запрос">
+
+  <p>
+    Спасибо, что связались с нами. Вы будете уведомлены по электронной почте о любом прогрессе, достигнутом в решении вашего запроса.
+  </p>
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

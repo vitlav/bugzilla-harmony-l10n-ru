@@ -1,0 +1,98 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Jack Nerad     <jnerad@bellsouth.net>
+  #                 Tiago R. Mello <tiago@async.com.br>
+  #                 Gabriel S. Oliveira <gabriel@async.com.br>
+  #%]
+
+[%# INTERFACE:
+  # product: Bugzilla::Product object; The product
+  #
+  # classification: Bugzilla::Classification object; classification product is in.
+  #%]
+
+[% PROCESS "global/field-descs.none.tmpl" %]
+
+[% IF Param('useclassification') %]
+  <tr>
+    <th align="right"><b>Классификация:</b></th>
+    <td><b>[% classification.name FILTER html %]</b></td>
+  </tr>
+[% END %]
+
+<tr>
+  <th align="right">Продукт:</th>
+  <td><input size="64" maxlength="64" name="product"
+             value="[% product.name FILTER html %]">
+  </td>
+</tr>
+<tr>
+  <th align="right">Описание:</th>
+  <td><textarea rows="4" cols="64" wrap="virtual" name="description">
+        [% product.description FILTER html %]</textarea>
+  </td>
+</tr>
+<tr>
+  <th align="right">Новый [% terms.bug %] Шаблон комментариев:</th>
+  <td><textarea rows="8" cols="64" wrap="virtual" name="bug_description_template">
+        [% product.bug_description_template FILTER html %]</textarea>
+  </td>
+</tr>
+<tr>
+  <th align="right">По умолчанию [% terms.Bug %] Тип:</th>
+  <td>
+    [% INCLUDE admin/default_select.html.tmpl
+        field_name   = 'default_bug_type'
+        field_value  = product.default_bug_type
+        field_values = bug_fields.bug_type.legal_values
+    %]
+  </td>
+</tr>
+
+[% IF Param('usetargetmilestone') -%]
+  <tr>
+    <th align="right">План по умолчанию:</th>
+    <td>
+      [% IF product.milestones.size %]
+        <select name="defaultmilestone">
+          [% FOREACH m = product.milestones %]
+            <option value="[% m.name FILTER html %]"
+                    [% " selected=\"selected\"" IF m.name == product.defaultmilestone %]>
+              [%- m.name FILTER html -%]</option>
+          [% END %]
+        </select>
+      [% ELSE %]
+        <input type="text" size="20" maxlength="20" name="defaultmilestone"
+               value="[% product.defaultmilestone FILTER html %]">
+      [% END %]
+    </td>
+  </tr>
+[% END %]
+
+<tr>
+  <th align="right">Открыт для регистрации [% terms.bug %] entry:</th>
+  <td><input type="checkbox" name="is_active" value="1"
+       [% ' checked="checked"' IF product.is_active %]>
+  </td>
+</tr>
+<tr>
+  <th align="right">
+    <label for="allows_unconfirmed">Включить статус
+      [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %] в этом продукте:</label>
+  </th>
+  <td><input type="checkbox" id="allows_unconfirmed" name="allows_unconfirmed"
+             [% ' checked="checked"' IF product.allows_unconfirmed %]>
+  </td>
+</tr>
+
+[% Hook.process('rows') %]

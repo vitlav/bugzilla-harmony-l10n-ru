@@ -1,0 +1,286 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% SET MFA_HOWTO = "https://wiki.mozilla.org/BMO/UserGuide/Two-Factor_Authentication" %]
+[% tab_footer = BLOCK %]
+  <form action="[% basepath FILTER none %]token.cgi" method="post" id="forgot-form">
+    <input type="hidden" name="loginname" value="[% user.login FILTER html %]">
+    <input type="hidden" name="a" value="reqpw">
+    <input type="hidden" name="token" value="[% issue_hash_token(['reqpw']) FILTER html %]">
+  </form>
+[% END %]
+
+[% IF NOT Bugzilla.feature('mfa') %]
+  <input type="hidden" name="mfa_action" id="mfa-action" value="">
+  <p>
+    Двухфакторная аутентификация недоступна.
+  </p>
+  [% RETURN %]
+[% END %]
+[% IF user.cryptpassword == '*' %]
+  <input type="hidden" name="mfa_action" id="mfa-action" value="" data-nopassword="true">
+  [% IF Bugzilla.request_cache.mfa_warning %]
+    <p>
+      Ваша учетная запись требует двухфакторной аутентификации для настройки перед использованием. [% terms.Bugzilla %]
+    </p>
+  [% END %]
+  <p>
+    Прежде чем включить двухфакторную аутентификацию, вы должны установить пароль в своей учетной записи. Чтобы сделать это в вашей учетной записи, нажмите «Сбросить пароль»; это отправит вам по электронной почте инструкции для запуска процесса сброса пароля.
+  </p>
+  <p>
+    В рамках этого перехода вы больше не сможете использовать GitHub для входа в систему. [% terms.Bugzilla %].
+  </p>
+  [% RETURN %]
+[% END %]
+
+<div id="mfa-container">
+  [% IF mfa_recovery_token %]
+    <input type="hidden" name="mfa_action" id="mfa-action" value="">
+
+    <p>
+      Вот ваши коды восстановления.
+    </p>
+
+    [% INCLUDE recovery_blurb %]
+    <iframe id="mfa-recovery-frame" tabindex="-1"
+            src="[% basepath FILTER none %]userprefs.cgi?tab=mfa&frame=recovery&t=[% mfa_recovery_token FILTER uri %]">
+    </iframe>
+
+  [% ELSIF user.mfa %]
+    <p>
+      Двухфакторная аутентификация уже <b>включенный</b> использовать
+      <b>[% SWITCH user.mfa %]
+        [% CASE "TOTP" %]TOTP
+        [% CASE "Duo" %]Duo Security
+      [% END %]</b>.
+    </p>
+    <input type="hidden" name="mfa_action" id="mfa-action" value="disable">
+
+    <div class="mfa-buttons">
+      <div>
+        <button type="button" id="mfa-disable">Отключение двухфакторной аутентификации</button>
+        [% INCLUDE "mfa/protected.html.tmpl" %]
+      </div>
+      <div>
+        <button type="button" id="mfa-recovery">Создавать печатные коды восстановления</button>
+        [% INCLUDE "mfa/protected.html.tmpl" %]
+      </div>
+    </div>
+
+    <p class="mfa-api-blurb">
+      [% IF user.settings.api_key_only.value == 'on' %]
+        Для обеспечения двухфакторной аутентификации также требуются системы, которые взаимодействуют с [% terms.Bugzilla %]API для использования <a href="[% basepath FILTER none %]userprefs.cgi?tab=apikey">Ключи API</a>
+        для аутентификации.<br>
+        <br>
+        Несмотря на то, что это ограничение не рекомендуется, оно может быть снято путем изменения
+        <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требуется аутентификация ключей API для запросов API</a>
+        preference.
+      [% ELSE %]
+        Системы, которые взаимодействуют с [% terms.Bugzilla %]API не требуется для использования ключей API.<br>
+        Изменить
+        <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требуется аутентификация ключей API для запросов API</a>
+        Предпочтение для обеспечения использования ключей API.
+      [% END %]
+    </p>
+
+    [% IF user.mfa  %]
+      <p class="mfa-disable-blurb">
+        Вам нужно будет отключить двухфакторную аутентификацию, чтобы перейти на другой метод. Будет небольшое количество времени, когда ваша учетная запись не будет такой безопасной, поэтому вы можете использовать ее.
+        <a href="[% basepath FILTER none %]userprefs.cgi?tab=sessions">сессии</a> Страница для входа во все другие сеансы, кроме текущего, после настройки нового метода.
+      </p>
+    [% END %]
+
+    <div id="mfa-recovery-container" style="display:none">
+      <p>
+        Ваш текущий пароль и код проверки необходимы для генерации кодов восстановления.
+      </p>
+      <ul>
+        <li><b>Создание кодов восстановления устаревших ранее созданных</b></li>
+      </ul>
+      [% INCLUDE recovery_blurb %]
+    </div>
+
+    <div id="mfa-disable-container" style="display:none">
+      <p>
+        Ваш текущий пароль и код проверки необходимы для отключения двухфакторной аутентификации.
+      </p>
+    </div>
+
+    <div id="mfa-auth-container" style="display:none">
+      <p>
+        <label for="mfa-password">Текущий пароль:</label>
+        <input type="password" name="password" id="mfa-password" required>
+      </p>
+
+      [%# disable/recovery - totp %]
+      [% IF user.mfa == "TOTP" %]
+
+        <label for="code">Код:</label>
+        <input type="text" name="code" id="code"
+               placeholder="123456" maxlength="9" pattern="\d{6,9}" size="10"
+               autocomplete="off" required>
+
+      [%# disable/recovery - duo %]
+      [% ELSIF user.mfa == "Duo" %]
+
+        <p>
+          <img src="[% basepath FILTER none %]images/duo.png" id="duo-logo" width="32" height="32">
+          Проверка с помощью Duo Security будет выполнена до обновления вашей учетной записи.
+        </p>
+
+      [% END %]
+    </div>
+
+  [% ELSE %]
+    [% IF Bugzilla.request_cache.mfa_warning %]
+      <p class="mfa-warning-msg">
+        Ты <b>должен быть</b> Возможность двухфакторной аутентификации
+        [% UNLESS Bugzilla.request_cache.mfa_grace_period_expired %]
+          перед <i>[% Bugzilla.user.mfa_required_date FILTER time %]</i>. После этой даты вы будете ограничены этой страницей до тех пор, пока не будет настроена 2FA.
+        [% ELSE %]
+          Прежде чем продолжать использовать [% terms.Bugzilla %].
+        [% END %]
+      </p>
+      <p>
+        <b>Нужна помощь в создании 2FA?</b>
+        Вы можете хотеть <a href="[% MFA_HOWTO FILTER html %]">Прочитайте эти исчерпывающие инструкции</a>.
+      </p>
+    [% ELSE %]
+      <p>
+        Двухфакторная аутентификация уже <b>disabled</b>.
+      </p>
+    [% END %]
+    <input type="hidden" name="mfa_action" id="mfa-action" value="enable">
+    <input type="hidden" name="mfa" id="mfa">
+
+    <div id="mfa-select" class="mfa-buttons">
+      <p>
+        Выберите двухфакторную систему, которую вы хотите использовать:
+      </p>
+
+      <button type="button" id="mfa-select-totp">Одноразовый пароль (TOTP)</button><br>
+      <blockquote>
+        Требуется смартфон и приложение TOTP (например,
+        <a href="https://support.google.com/accounts/answer/1066447" target="_blank" rel="noopener noreferrer">Google Authenticator</a>
+        или <a href="https://freeotp.github.io/" target="_blank" rel="noopener noreferrer">Red Hat FreeOTP</a>),
+      </blockquote>
+
+      [% IF Param("duo_host")  %]
+        <button type="button" id="mfa-select-duo">Duo Security</button><br>
+        <blockquote>
+          Требуется a <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">Duo Security</a>
+          Аккаунт (рекомендуется для сотрудников Mozilla).
+        </blockquote>
+      [% END %]
+    </div>
+
+    <div id="mfa-enable-shared" style="display:none">
+      <p>
+        Ваш текущий пароль необходим для двухфакторной аутентификации.
+      </p>
+      <p>
+        <label for="mfa-password">Текущий пароль:</label>
+        <input type="password" name="password" id="mfa-password" required>
+      </p>
+    </div>
+
+    [%# enable - TOTP %]
+    <div id="mfa-enable-totp" style="display:none">
+
+      <div id="mfa-totp-throbber">
+        Создание нового QR-кода. <img src="[% basepath FILTER none %]images/throbber.gif" width="16" height="11">
+      </div>
+
+      <div id="mfa-totp-issued" style="display:none">
+        <iframe id="mfa-enable-totp-frame" src="[% basepath FILTER none %]userprefs.cgi?tab=mfa&frame=totp" tabindex="-1"></iframe>
+        <div id="mfa-totp-blurb">
+          Сканируйте QR-код с помощью <a href="#" id="mfa-totp-apps">Приложение TOTP</a>, Затем введите шестизначный код, который генерирует приложение.<br>
+          <br>
+          <label id="mfa-totp-enable-code">Код:</label>
+          <input type="text" name="code" id="mfa-totp-enable-code"
+                  placeholder="123456" maxlength="6" pattern="\d{6}" size="10"
+                  autocomplete="off">
+        </div>
+      </div>
+
+      <p>
+        Если у вас есть проблемы с зачислением, это может быть связано с неточным временем на вашем устройстве.<br>
+        Пожалуйста, проверьте, что время на вашем устройстве точное. <b>http://time.is/</b>.
+      </p>
+
+      <div id="mfa-totp-apps-popup" class="mfa-totp-popup" style="display:none">
+        Примеры приложений TOTP:<br>
+        <ul>
+          <li>Android и iOS:
+            <a href="https://support.google.com/accounts/answer/1066447" target="_blank" rel="noopener noreferrer">Google Authenticator</a>,
+            <a href="https://freeotp.github.io/" target="_blank" rel="noopener noreferrer">Red Hat FreeOTP</a>
+          </li>
+          <li>Windows Phone:
+            <a href="http://www.windowsphone.com/en-us/store/app/authenticator/021dd79f-0598-e011-986b-78e7d1fa76f8"
+                target="_blank rel="noopener noreferrer"">аутентификатор</a>
+          </li>
+        </ul>
+        <a href="https://en.wikipedia.org/wiki/Time-based_One-time_Password_Algorithm#Client_implementations" target="_blank" rel="noopener noreferrer">
+          Другие клиенты
+        </a>
+        <button type="button" class="mfa-totp-popup-close">Закрыть</button>
+      </div>
+
+    </div>
+
+    [% IF Param("duo_host") %]
+      [%# enable - duo %]
+      <div id="mfa-enable-duo" style="display:none">
+
+        <p>
+          <label title="Как правило, это ваше имя пользователя Mozilla LDAP." id="mfa-duo-user-label" for="mfa-duo-user">Имя пользователя Duo:</label>
+          <input type="text" name="username" id="mfa-duo-user">
+        </p>
+
+        <p>
+          <img src="[% basepath FILTER none %]images/duo.png" id="duo-logo" width="32" height="32">
+          Проверка с помощью Duo Security будет выполнена до обновления вашей учетной записи.<br>
+
+          Ты должен быть <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">
+          Зарегистрированный в Duo Security через login.mozilla.com</a> Вы можете использовать Duo 2FA.
+        </p>
+
+      </div>
+    [% END %]
+
+  [% END %]
+
+  <div id="mfa-confirm" style="display:none">
+    <p>
+      Параметры двухфакторной аутентификации не будут обновляться до тех пор, пока вы не
+      <b>Сохранить изменения</b>.
+    </p>
+
+    <p class="mfa-api-blurb" style="display:none">
+      Для обеспечения двухфакторной аутентификации также потребуются системы, которые взаимодействуют с системой. [% terms.Bugzilla %]API для использования <a href="[% basepath FILTER none %]userprefs.cgi?tab=apikey">Ключи API</a>
+      для аутентификации. Несмотря на то, что это ограничение не рекомендуется, оно может быть снято путем изменения
+      <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требуется аутентификация ключей API для запросов API</a>
+      Предпочтение после 2FA включено.
+    </p>
+
+    <p>
+      <em>Предупреждение:</em> Изменение настроек двухфакторной аутентификации автоматически приведет к выходу из других сеансов входа, за исключением текущего.
+    </p>
+
+  </div>
+
+</div>
+
+[% BLOCK recovery_blurb %]
+  <ul>
+    <li>Эти коды могут быть использованы, если вы потеряете второй фактор.</li>
+    <li>Пожалуйста, храните их безопасно в закрытом шкафу дома.</li>
+    <li>Если есть сомнения, создайте и распечатайте новые коды восстановления.</li>
+    <li><b>Не храните эти коды в электронном виде.</b></li>
+  </ul>
+[% END %]

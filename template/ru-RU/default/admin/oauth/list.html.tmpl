@@ -1,0 +1,35 @@
+[% PROCESS global/header.html.tmpl
+  title = "Выберите клиента OAuth2"
+%]
+
+[% columns = [
+     {
+       name => "description"
+       heading => "Редактировать клиент..."
+       contentlink => "admin/oauth/edit?id=%%id%%"
+     },
+     {
+       name => "active"
+       heading => "Активно"
+       yesno_field => 1
+     }
+     {
+       name => "action"
+       heading => "Действие"
+       content => "Delete"
+       contentlink => "admin/oauth/delete?id=%%id%%"
+     }
+   ]
+%]
+
+[% Hook.process('before_table') %]
+
+[% PROCESS admin/table.html.tmpl
+     columns = columns
+     data = clients
+     overrides = overrides
+%]
+
+<a title="Добавить клиента" href="[% basepath FILTER none %]admin/oauth/create">Добавить</a> Клиент.
+
+[% PROCESS global/footer.html.tmpl %]

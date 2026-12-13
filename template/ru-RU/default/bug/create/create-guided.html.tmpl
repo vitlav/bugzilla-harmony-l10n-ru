@@ -1,0 +1,424 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Christine Begle <cbegle@mozilla.org>
+  #%]
+
+[%# INTERFACE:
+  # This template has the same interface as create.html.tmpl
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Введите $terms.ABug"
+   onload = "PutDescription()"
+   style_urls = [ "skins/standard/guided.css" ]
+ %]
+
+[% style = "" %]
+
+[% INCLUDE 'bug/create/user-message.html.tmpl' %]
+
+[% tablecolor = "#FFFFCC" %]
+
+[%# This script displays the descriptions for selected components. %]
+<script [% script_nonce FILTER none %]>
+var descriptions = [
+[% FOREACH comp = product.components %]
+  '[% comp.description FILTER js %]',
+[% END %]
+];
+
+function PutDescription() {
+    if ((document.getElementById) && (document.body.innerHTML)) {
+        var componentIndex = document.getElementById('component').selectedIndex;
+        if (componentIndex != -1) {
+            var description = document.getElementById('description');
+            description.innerHTML = descriptions[componentIndex];
+        }
+    }
+}
+</script>
+
+<h3 id="step1">Шаг 1 из 3 - есть ли у вас [% terms.bug %] Уже сообщили?</h3>
+
+<p>
+  <font color="red">Пожалуйста, не пропустите этот шаг - половина всего
+  [% terms.bugs %] О подаче заявления уже сообщается.</font>
+    Проверьте два списка часто сообщаемых [% terms.bugs %]:
+</p>
+
+<p>
+    <a href="[% basepath FILTER none %]duplicates.cgi?product=[% product.name FILTER uri %]&amp;format=simple" target="somebugs">Все время Top 20</a> (Первоначально загружено)
+    <a href="[% basepath FILTER none %]duplicates.cgi?product=[% product.name FILTER uri %]&amp;format=simple&amp;sortby=delta&amp;reverse=1&amp;maxrows=100&amp;changedsince=14" target="somebugs">Горячий в последние две недели</a>
+</p>
+
+<iframe name="somebugs" id="somebugs"
+  style="border: 2px black solid"
+  src="[% basepath FILTER none %]duplicates.cgi?[% productstring %]&amp;format=simple">
+</iframe>
+
+<p>
+    Если вы [% terms.bug %] Нет, нет, поиски [% terms.Bugzilla %] Введите несколько ключевых слов, имеющих отношение к вашему [% terms.bug %] в этой коробке. Например: <tt><b>почта pop3</b></tt> или <tt><b>копировать вставить</b></tt>. Результат будет представлен выше.
+  </p>
+
+[%# All bugs opened inside the past six months %]
+  <form action="[% basepath FILTER none %]buglist.cgi" method="get" target="somebugs">
+    <input type="hidden" name="format" value="simple">
+    <input type="hidden" name="order" value="relevance desc">
+    <input type="hidden" name="bug_status" value="__all__">
+    <input type="hidden" name="product" value="[% product.name FILTER html %]">
+    <input type="hidden" name="chfieldfrom" value="-6m">
+    <input type="hidden" name="chfieldto" value="Now">
+    <input type="hidden" name="chfield" value="[Bug creation]">
+    <input type="text" name="content" size="40">
+    <input type="submit" id="search" value="Найти">
+  </form>
+
+<p>
+  Изучите результаты поиска. Если получено сообщение
+  <tt><b>[% terms.zeroSearchResults %]</b></tt> сообщение, [% terms.Bugzilla %]
+  не найдено [% terms.bugs %] Этот матч. Проверьте ошибки ввода или попробуйте меньше или другие ключевые слова. Если вы найдете [% terms.abug %] Выглядит так же, как и ваш, пожалуйста, добавьте любую полезную дополнительную информацию, которая у вас есть, а не открывайте новую.
+</p>
+
+
+<h3 id="step2">Шаг 2 из 3 - сбор информации</h3>
+
+<p>
+  Если вы испробовали несколько поисков и [% terms.bug %] На самом деле его там нет, расскажи нам об этом.
+</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi">
+  <input type="hidden" name="format" value="guided">
+  <input type="hidden" name="assigned_to" value="">
+  <input type="hidden" name="priority"
+         value="[% default.priority FILTER html %]">
+  <input type="hidden" name="version"
+         value="[% default.version FILTER html %]">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+<table valign="top" cellpadding="5" cellspacing="5" border="0">
+
+  <tr bgcolor="[% tablecolor %]">
+    <td align="right" valign="top">
+      <b>Продукт</b>
+    </td>
+    <td valign="top">
+      <input type="hidden" name="product" value="[% product.name FILTER html %]">
+      [% product.name FILTER html %]
+    </td>
+  </tr>
+
+  <tr>
+    <td align="right" valign="top">
+      <b>Компонент</b>
+    </td>
+    <td valign="top">
+      <table border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td valign="top">
+            <select name="component" id="component"
+                    size="5" onchange="PutDescription()">
+              [% IF NOT default.component_ %]
+                [%# Various b.m.o. products have a "General" component,
+                    which is a useful default. %]
+                [% default.component_ = "General" %]
+              [% END %]
+              [% FOREACH comp = product.components %]
+                <option value="[% comp.name FILTER html %]"
+                  [% " selected=\"selected\"" IF comp.name == default.component_ %]>
+                  [% comp.name FILTER html %]
+                </option>
+              [% END %]
+            </select>
+          </td>
+          <td valign="top" width="100%">
+              <div id="description" style="color: green; margin-left: 10px;
+                                           height: 5em; overflow: auto;">
+                <script [% script_nonce FILTER none %]>
+                  if ((document.getElementById) && (document.body.innerHTML)) {
+                    document.write("\
+                    Select a component to see its description here.");
+                  }
+                </script>
+              </div>
+          </td>
+        </tr>
+      </table>
+
+      <p>
+        Область, в которой возникает проблема. Чтобы выбрать правильный компонент, вы можете использовать тот же самый, что и аналогичный. [% terms.bugs %] Вы нашли в поиске или прочитали полный список
+        <a target="_blank" href="[% basepath FILTER none %]describecomponents.cgi?product=
+            [% product.name FILTER uri %]">описания компонентов</a> (открывается в новом окне), если вам нужна помощь.
+      </p>
+    </td>
+  </tr>
+
+  [%# We override rep_platform and op_sys for simplicity. The values chosen
+      are based on which are most common in the b.m.o database %]
+  [% rep_platform = [ "x86", "x86_64", "PowerPC", "All", "Other" ] %]
+
+  <tr bgcolor="[% tablecolor %]">
+    <td align="right" valign="top">
+      <b>Аппаратная платформа</b>
+    </td>
+    <td valign="top">
+      [% PROCESS select sel = 'rep_platform' %]
+    </td>
+  </tr>
+
+  [% op_sys = [ "Windows 2000", "Windows XP", "Windows Vista", "Windows 7",
+                "macOS", "Linux", "All", "Other" ] %]
+
+  <tr>
+    <td align="right" valign="top">
+      <b>Операционная система</b>
+    </td>
+    <td valign="top">
+      [% PROCESS select sel = 'op_sys' %]
+    </td>
+  </tr>
+
+  <tr>
+    <td align="right" valign="top">
+      <b>URL</b>
+    </td>
+    <td valign="top">
+      <input type="text" size="80" name="bug_file_loc" placeholder="https://">
+      <p>
+        URL-адрес, который показывает проблему, которую вы видите (необязательно).
+      </p>
+   </td>
+  </tr>
+
+  <tr bgcolor="[% tablecolor %]">
+    <td align="right" valign="top">
+      <b>Аннотация</b>
+    </td>
+    <td valign="top">
+      <input type="text" size="80" name="short_desc" id="short_desc"
+             maxlength="255" spellcheck="true">
+      <p>
+        Предложение, в котором резюмируется проблема. Пожалуйста, опишите и используйте много ключевых слов.
+      </p>
+      <p>
+        <tt>
+          <font color="#990000">Неправильно</font>: почта сыпется
+        </tt>
+        <br>
+        <tt>
+          <font color="#009900">Правильно</font>: авария при закрытии окна во время проверки новых сообщений POP
+        </tt>
+      </p>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="right" valign="top">
+      <b>Подробности</b>
+    </td>
+    <td valign="top">
+      [% INCLUDE global/textarea.html.tmpl
+        name    = 'comment'
+        minrows = 6
+        cols    = constants.COMMENT_COLS
+      %]
+      <p>
+        Подробное описание этой проблемы. Пожалуйста подробно опишите, что именно не так.
+      </p>
+      <p>
+        <tt>
+          <font color="#990000">Неправильно</font>: Mozilla сыпется. Идиоты!
+        </tt>
+        <br>
+        <tt>
+          <font color="#009900">Правильно</font>: После аварии во время сортировки закладок,<br> исчезли все папки закладок первого уровня с именами, начинающимися с Q по Z.
+        </tt>
+      </p>
+    </td>
+  </tr>
+
+  <tr bgcolor="[% tablecolor %]">
+    <td align="right" valign="top">
+      <b>Воспроизводимость</b>
+    </td>
+    <td valign="top">
+      <select name="reproducible">
+        <option name="AlwaysReproducible" value="Always">
+          Происходит каждый раз.
+        </option>
+        <option name="Sometimes" value="Sometimes">
+          Происходит иногда, но не каждый раз.
+        </option>
+        <option name="DidntTry" value="Didn't try">
+          Не пытались повторить ситуацию.
+        </option>
+        <option name="NotReproducible" value="Couldn't Reproduce">
+          Пытались повторить, безуспешно.
+        </option>
+      </select>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="right" valign="top">
+      <b>Как повторить ситуацию</b>
+    </td>
+    <td valign="top">
+      [% INCLUDE global/textarea.html.tmpl
+        name           = 'reproduce_steps'
+        minrows        = 4
+        cols           = constants.COMMENT_COLS
+        defaultcontent = "1.\n2.\n3."
+      %]
+      <p>
+        Опишите, что необходимо сделать, чтобы возникла проблема. Подробности установки продукта тоже имеют значение.
+      </p>
+    </td>
+  </tr>
+
+  <tr bgcolor="[% tablecolor %]">
+    <td valign="top" align="right">
+      <b>Что происходит</b>
+    </td>
+    <td valign="top">
+      [% INCLUDE global/textarea.html.tmpl
+        name    = 'actual_results'
+        minrows = 4
+        cols    = constants.COMMENT_COLS
+      %]
+      <p>
+        Что именно происходит после выполнения описанных выше шагов?
+      </p>
+    </td>
+  </tr>
+
+  <tr>
+    <td valign="top" align="right">
+      <b>Ожидаемый результат</b>
+    </td>
+    <td valign="top">
+      [% INCLUDE global/textarea.html.tmpl
+        name    = 'expected_results'
+        minrows = 4
+        cols    = constants.COMMENT_COLS
+      %]
+      <p>
+        Что должно было произойти при правильной работе?
+      </p>
+    </td>
+  </tr>
+
+  <tr bgcolor="[% tablecolor %]">
+    <td valign="top" align="right">
+      <b>Дополнительные сведения</b>
+    </td>
+    <td valign="top">
+      [% INCLUDE global/textarea.html.tmpl
+        name    = 'additional_info'
+        minrows = 8
+        cols    = constants.COMMENT_COLS
+      %]
+      <p>
+        Добавьте любую дополнительную информацию, которая, по вашему мнению, может иметь отношение к этому. [% terms.bug %], Например, специальная информация о <b>Конфигурация вашего компьютера</b>. Любая информация длиннее нескольких строк, например: <b>след стека</b> или <b>HTML тест</b>, должны быть добавлены с помощью ссылки «Добавить приложение» на [% terms.bug %], После того, как он был подан. Если вы считаете, что это актуально, пожалуйста, также включите конфигурацию сборки, полученную путем набора текста. <tt>about:buildconfig</tt>
+        В строку URL.
+        <br>
+        <br>
+        Если вы сообщаете об аварии, пожалуйста <a href="https://developer.mozilla.org/docs/Mozilla/How_to_get_a_stacktrace_for_a_bug_report
+">Попробуй найти след стопки</a>, Это говорит нам, где именно все пошло не так.
+      </p>
+    </td>
+  </tr>
+
+  <tr>
+    <td valign="top" align="right">
+      <b>Серьёзность</b>
+    </td>
+    <td valign="top">
+      <select name="bug_severity">
+        <option name="critical" value="critical">
+          Критичная: Приводит к аварии, зависанию или потере данных.
+        </option>
+        <option name="major" value="major">
+          Серьезная: Нарушена работа важной функции.
+        </option>
+        <option name="normal" value="normal" selected="selected">
+          Нормальный: это [% terms.abug %] Это нужно исправить.
+        </option>
+        <option name="minor" value="minor">
+          Незначительная: Несущественная потеря функциональности или известно обходное решение.
+        </option>
+        <option name="trivial" value="trivial">
+          Тривиальная: Косметическая проблема: опечатка, размещение на экране, оформление.
+        </option>
+      </select>
+      <p>
+        Скажите, насколько серьезна эта проблема, или если она [% terms.bug %] Это запрос на новую функцию.
+      </p>
+    </td>
+  </tr>
+
+  [% Hook.process('form') %]
+</table>
+
+
+<h3 id="step3">Шаг 3 из 3 - Подать [% terms.bug %] доклад</h3>
+
+<p>
+  <input type="submit" id="report" value="    Отправить [% terms.Bug %] Доклад    "
+   onclick="if (this.form.comment.value == '')
+   { alert('Пожалуйста, введите некоторые подробности об этом [% terms.bug %].');
+     this.form.comment.focus();
+     return false; } return true;">
+</p>
+
+<p>
+  Вот так! Большое спасибо. Вы будете уведомлены по электронной почте о любом прогрессе, достигнутом в исправлении вашего [% terms.bug %].
+
+<p>
+  Будьте осторожны, мы получаем много [% terms.bug %] Отчеты поданы - это может занять довольно много времени, чтобы добраться до вашего. Вы можете помочь процессу, убедившись, что
+  [%+ terms.bug %] Он является полным и простым для понимания, а также быстро отвечает на любые вопросы, которые могут прийти по электронной почте.
+</p>
+
+    </form>
+
+[% PROCESS global/footer.html.tmpl %]
+
+[%############################################################################%]
+[%# Block for SELECT fields                                                  #%]
+[%############################################################################%]
+
+[% BLOCK select %]
+  <select name="[% sel %]">
+    [%- IF default.$sel %]
+      <option value="[% default.$sel FILTER html %]" selected="selected">
+        [% default.$sel FILTER html -%]
+      </option>
+    [% END %]
+    [%- FOREACH x = $sel %]
+      [% NEXT IF x == default.$sel %]
+      <option value="[% x FILTER html %]">
+        [% x FILTER html -%]
+      </option>
+    [%- END %]
+  </select>
+[% END %]

@@ -1,0 +1,58 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "Административные вопросы"
+   desc = "Настройка учетных записей"
+%]
+
+[% rate_limit_rules_desc = BLOCK %]
+Этот параметр является объектом JSON. Он имеет один или несколько действительных ключей, значения которых являются каждым из массива [MAX_RATE, SECONDS]. MAX_RATE - максимальное количество запросов, которые могут возникнуть в течение секунд. По умолчанию [75, 60] или 75 запросов в течение 60 секунд. Действительные ключи являются <code>get_b[%''%]ug</code> JSON-RPC, XML-RPC, REST и BzAPI Single
+[% terms.bug %] методы доступа и <code>show_b[%''%]ug</code> какие органы управления показывают [% terms.bug %]
+[% END %]
+
+[% param_descs = {
+  allowbugdeletion => "Страницы для редактирования продуктов и компонентов могут удалить все " _
+                      "связанный с $terms.bugs Когда вы удаляете продукт (или компонент). " _
+                      "Поскольку это довольно страшная идея, вы должны включить " _
+                      "Это возможно до того, как произойдет какое-либо удаление.",
+
+  allowemailchange => "Пользователи могут изменить свой собственный адрес электронной почты через настройки. " _
+                      "Обратите внимание, что изменение проверяется путем отправки по электронной почте обоих адресов. " _
+                      "Включение этой опции не позволит пользователям использовать недействительный адрес.",
+
+  allowuserdeletion => "Редактирующие страницы пользователя могут позволить вам удалить учетные записи пользователей. " _
+                       "$terms.Bugzilla Предупреждение на случай, если вы столкнетесь с несоответствиями " _
+                       "Когда вы собираетесь это сделать, но такие удаления остаются довольно страшными. " _
+                       "Итак, вы должны включить эту опцию перед любыми такими удалениями " _
+                       "Это когда-нибудь случится."
+
+  block_user_agent => "Этот вариант является реанимационным. Когда пользовательский агент клиента совпадает с ним, $terms.Bugzilla не будет обслуживать запросы к нему."
+
+  last_visit_keep_days => "Эта опция определяет, сколько дней $terms.Bugzilla будет " _
+                           "Помните, что пользователи посещают определенные ${terms.bugs}.",
+
+  rate_limit_active => "Разрешить некоторые типы запросов быть ограниченными."
+
+  rate_limit_rules => rate_limit_rules_desc
+
+  log_user_requests => "Эта опция управляет регистрацией аутентифицированных запросов в таблице user_request_log."}
+
+%]

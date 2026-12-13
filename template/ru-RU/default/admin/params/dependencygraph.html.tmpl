@@ -1,0 +1,43 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "Диаграммы зависимостей"
+   desc = "Настройки построителя диаграмм зависимостей"
+%]
+
+[% param_descs = {
+  webdotbase => "Можно показать графики зависимых ${terms.bugs}. Вы можете установить этот параметр на любой из следующих параметров:
+                 <ul>
+                   <li>
+                     Полный путь файла к «точкам» (часть
+                     <a href=\"https://www.graphviz.org/\">Граф Виз</a>) будет генерировать графы локально.
+                   </li>
+                   <li>
+                     Префикс URL, указывающий на установку
+                     <a href=\"http://www.research.att.com/~north/cgi-bin/webdot.cgi\">Пакет webdot</a> Они будут генерировать графики удаленно.
+                   </li>
+                   <li>
+                     Чистое значение отключит графирование зависимостей.
+                   </li>
+                 </ul>
+                 Значение по умолчанию является общедоступным веб-сервером. Если вы измените это значение, убедитесь, что сервер веб-дотов может читать файлы из каталога веб-дотов. На Apache вы делаете это путем редактирования файла .htaccess, для других систем необходимые меры могут варьироваться. Вы можете бегать <kbd>checksetup.pl</kbd>
+                 Воссоздать файл .htaccess, если он был утерян."}
+%]

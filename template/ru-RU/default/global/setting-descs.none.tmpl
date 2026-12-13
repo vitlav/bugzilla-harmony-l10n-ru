@@ -1,0 +1,65 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Shane H. W. Travis <travis@sedsystems.ca>
+  #
+  #%]
+
+[%# Remember to PROCESS rather than INCLUDE this template. %]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% setting_descs = {
+   "comment_sort_order"               => "Порядок показа комментариев к задаче",
+   "csv_colsepchar"                   => "Символ-разделитель полей в CSV-файлах",
+   "display_quips"                    => "Показывать случайную цитату над списком задач",
+   "zoom_textareas"                   => "Увеличивать текстовые поля при редактировании (требуется JavaScript)",
+   "newest_to_oldest"                 => "Новые вверху",
+   "newest_to_oldest_desc_first"      => "Сначала новые, описание всегда вверху",
+   "off"                              => "Выкл",
+   "oldest_to_newest"                 => "Новые внизу",
+   "on"                               => "Вкл",
+   "per_bug_queries"                  => "Включить метки задач",
+   "post_bug_submit_action"           => "После изменения задачи",
+   "next_bug"                         => "Показывать следующую задачу из списка",
+   "same_bug"                         => "Показывать изменённую задачу",
+   "standard"                         => "Классическая",
+   "skin"                             => "Общий вид $terms.Bugzilla (тема оформления)",
+   "nothing"                          => "Ничего",
+   "state_addselfcc"                  => "Добавлять меня в список CC задач, которые я изменяю",
+   "always"                           => "Всегда",
+   "never"                            => "Никогда",
+   "cc_unless_role"                   => "Только при отсутствии других ролей",
+   "lang"                             => "Язык сообщений электронной почты",
+   "quote_replies"                    => "Цитировать комментарий при ответе",
+   "quoted_reply"                     => "Цитировать комментарий полностью",
+   "simple_reply"                     => "Только ссылка на номер комментария",
+   "inline_attachments"               => "Показывать вложения прямо на странице",
+   "autosize_comments"                => "Автоматически увеличивать поле комментария",
+   "comment_box_position"             => "Позиция блока дополнительных комментариев",
+   "before_comments"                  => "До других комментариев",
+   "after_comments"                   => "После других комментариев",
+   "timezone"                         => "Часовой пояс отображения даты и времени",
+   "local"                            => "Совпадает с настройкой сервера",
+   "quicksearch_fulltext"             => "Включать комментарии при выполнении быстрого поиска (медленнее)",
+   "email_format"                     => "Предпочтительный формат почтовых сообщений",
+   "html"                             => "HTML",
+   "text_only"                        => "Только текст",
+   "bugmail_new_prefix"               => "Добавлять «Новая:» в тему письма о создании задачи",
+   "possible_duplicates"              => "Показывать возможные дубликаты при создании задачи",
+   "requestee_cc"                     => "Добавлять меня в список CC задач, которые меня попросили проверить",
+   "api_key_only"                     => "Требовать ключ API для аутентификации запросов API",
+   "use_elasticsearch"                => "По возможности использовать Elasticsearch для поиска задач",
+                   }
+%]
+
+[% Hook.process('settings') %]

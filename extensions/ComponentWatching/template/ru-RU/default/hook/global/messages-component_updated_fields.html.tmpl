@@ -1,0 +1,18 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF changes.watch_user.defined %]
+  [% IF comp.watch_user %]
+    <li>Пользователей обновили до '[% comp.watch_user.login FILTER html %]'</li>
+  [% ELSE %]
+    <li>Watch Пользователь удален</li>
+  [% END %]
+[% END %]
+[% IF changes.watch_user_login.defined %]
+  <li>Watch User переименовали в "[% comp.watch_user.login FILTER html %]'</li>
+[% END %]

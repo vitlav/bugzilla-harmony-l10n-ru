@@ -1,0 +1,88 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/header.html.tmpl
+  title = "Оригинальное название: Queues: Payload"
+  javascript_urls = [ 'extensions/Push/web/admin.js' ]
+  style_urls = [ 'extensions/Push/web/admin.css' ]
+%]
+
+[% IF !message_obj %]
+    <a href="?id=push_queues.html">Возвращение</a>
+    [% INCLUDE global/footer.html.tmpl %]
+    [% RETURN %]
+[% END %]
+
+<table id="report" class="standard">
+
+<tr>
+  <th class="report-header" nowrap>соединитель</th>
+  <td width="100%">[% message_obj.connector || '-' FILTER html %]</td>
+</tr>
+<tr>
+  <th class="report-header" nowrap>Сообщение</th>
+  <td width="100%">[% message_obj.message_id FILTER html %]</td>
+</tr>
+<tr>
+  <th class="report-header" nowrap>Нажимаем время</th>
+  <td width="100%">[% message_obj.push_ts FILTER time FILTER html %]</td>
+</tr>
+<tr>
+  <th class="report-header" nowrap>Настройка изменения</th>
+  <td width="100%">[% message_obj.change_set FILTER html %]</td>
+</tr>
+<tr>
+  <th class="report-header" nowrap>Ключ маршрутизации</th>
+  <td width="100%">[% message_obj.routing_key FILTER html %]</td>
+</tr>
+
+[% IF message_obj.attempts %]
+  <tr>
+    <th class="report-header" nowrap>Попытки</th>
+    <td width="100%">[% message_obj.attempts FILTER html %]</td>
+  </tr>
+  <tr>
+    <th class="report-header" nowrap>Последнее время попытки</th>
+    <td width="100%">[% message_obj.attempt_ts FILTER time FILTER html %]</td>
+  </tr>
+  <tr>
+    <th class="report-header" nowrap>Последняя ошибка</th>
+    <td width="100%"><b>[% message_obj.last_error FILTER html %]</b></td>
+  </tr>
+[% END %]
+
+<tr>
+  <th class="report-header">Меры</th>
+  <td>
+    <form class="action-button" method="post" action="[% basepath FILTER none %]page.cgi" id="deleteMessage" enctype="multipart/form-data">
+      <input type="hidden" name="token" value="[% issue_hash_token(['deleteMessage']) FILTER html %]">
+      <input type="hidden" name="id" value="push_queues_view.html">
+      <input type="hidden" name="delete" value="1">
+      <input type="hidden" name="message" value="[% message_obj.id FILTER html %]">
+      <input type="hidden" name="connector" value="[% message_obj.connector FILTER html %]">
+      <input type="submit" value="Удалить">
+    </form>
+    <form class="action-button" method="post" action="[% basepath FILTER none %]page.cgi" id="returnQueue" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="push_queues.html">
+      <input type="submit" value="Возвращение">
+    </form>
+  </td>
+</tr>
+
+<tr>
+  <td colspan="2">
+    [% IF json %]
+      <pre>[% json FILTER html %]</pre>
+    [% ELSE %]
+      <pre>[% message_obj.payload FILTER html %]</pre>
+    [% END %]
+  </td>
+</tr>
+</table>
+
+[% INCLUDE global/footer.html.tmpl %]

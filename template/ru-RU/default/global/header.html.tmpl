@@ -216,7 +216,7 @@
     [%# this puts the live bookmark up on Firefox for the Atom feed %]
     [% IF atomlink %]
        <link rel="alternate"
-             type="application/atom+xml" title="Atom feed"
+             type="application/atom+xml" title="Кормление атомами"
              href="[% atomlink FILTER html %]">
     [% END %]
 
@@ -259,7 +259,7 @@
   <noscript>
     <div class="noscript">
       <div class="inner">
-        <p>Please enable JavaScript in your browser to use all the features on this site.</p>
+        <p>Пожалуйста, включите JavaScript в вашем браузере, чтобы использовать все функции на этом сайте.</p>
       </div>
     </div>
   </noscript>
@@ -269,9 +269,9 @@
     <div class="warning">
       <div class="inner">
         <p>
-          Please <a href="[% basepath FILTER none %]userprefs.cgi?tab=mfa">enable two-factor authentication</a>
+          Пожалуйста. <a href="[% basepath FILTER none %]userprefs.cgi?tab=mfa">Возможность двухфакторной аутентификации</a>
           [% IF Param('mfa_group_grace_period') %]
-            before <i>[% user.mfa_required_date FILTER time %]</i>.
+            перед <i>[% user.mfa_required_date FILTER time %]</i>.
           [% ELSE %]
             now.
           [% END %]
@@ -292,15 +292,15 @@
 
 <header id="header" role="banner">
   <div class="inner">
-    <h1 id="header-title" class="title"><a href="[% c.url_for('/home').to_abs FILTER html %]" title="Go to home page">[% terms.Bugzilla %]</a></h1>
+    <h1 id="header-title" class="title"><a href="[% c.url_for('/home').to_abs FILTER html %]" title="Перейти на домашнюю страницу">[% terms.Bugzilla %]</a></h1>
     <form role="search" id="header-search" class="quicksearch" action="[% basepath FILTER none %]buglist.cgi" data-no-csrf>
       <section class="searchbox-outer dropdown" role="combobox" aria-expanded="false" aria-haspopup="listbox"
                aria-labelledby="header-search-label" aria-owns="header-search-dropdown">
         <h2 id="header-search-label">Быстрый поиск</h2>
         <span class="icon" aria-hidden="true"></span>
         <input role="searchbox" id="quicksearch_top" class="dropdown-button" name="quicksearch" autocomplete="off"
-               value="[% quicksearch FILTER html %]" placeholder="Search [% terms.Bugs %]"
-               title="Enter a [% terms.bug %] number or some search terms" aria-controls="header-search-dropdown"
+               value="[% quicksearch FILTER html %]" placeholder="Поиск [% terms.Bugs %]"
+               title="Войдите в [% terms.bug %] количество или некоторые поисковые термины" aria-controls="header-search-dropdown"
                aria-labelledby="header-search-label">
         [% PROCESS "global/header-search-dropdown.html.tmpl" %]
       </section>
@@ -308,9 +308,9 @@
     <nav id="header-nav">
       <ul class="links">
         <li class="link-browse">
-          <a href="[% basepath FILTER none %]describecomponents.cgi" title="Browse [% terms.bugs %] by component">
+          <a href="[% basepath FILTER none %]describecomponents.cgi" title="просматривать [% terms.bugs %] по компонентам">
             <span class="icon" aria-hidden="true"></span>
-            <span class="label">Browse</span>
+            <span class="label">просматривать</span>
           </a>
         </li>
         <li class="link-search">
@@ -321,7 +321,7 @@
         </li>
         [% IF user.id %]
           <li class="link-file">
-            <a href="[% basepath FILTER none %]enter_bug.cgi" title="File a new [% terms.bug %]">
+            <a href="[% basepath FILTER none %]enter_bug.cgi" title="Файл новый [% terms.bug %]">
               <span class="icon" aria-hidden="true"></span>
               <span class="label">Создать задачу</span>
             </a>
@@ -330,18 +330,18 @@
         [% Hook.process('action-links') %]
       </ul>
       <div class="dropdown">
-        <button type="button" id="header-tools-menu-button" class="dropdown-button minor" title="More tools…"
-                aria-label="More tools…" aria-expanded="false" aria-haspopup="true" aria-controls="header-tools-menu">
+        <button type="button" id="header-tools-menu-button" class="dropdown-button minor" title="Больше инструментов..."
+                aria-label="Больше инструментов..." aria-expanded="false" aria-haspopup="true" aria-controls="header-tools-menu">
           <span class="icon" aria-hidden="true"></span>
         </button>
         <ul class="dropdown-content left" id="header-tools-menu" role="menu" style="display:none;">
           [% IF user.id %]
             <li role="presentation">
-              <a href="[% basepath FILTER none %]request.cgi?requester=[% user.login FILTER uri %]&amp;requestee=[% user.login FILTER uri %]&amp;do_union=1&amp;group=type&amp;action=queue" role="menuitem" tabindex="-1">My Requests</a>
+              <a href="[% basepath FILTER none %]request.cgi?requester=[% user.login FILTER uri %]&amp;requestee=[% user.login FILTER uri %]&amp;do_union=1&amp;group=type&amp;action=queue" role="menuitem" tabindex="-1">Мои запросы</a>
             </li>
           [% END %]
           <li role="presentation">
-            <a href="[% basepath FILTER none %]report.cgi" role="menuitem" tabindex="-1">Reports</a>
+            <a href="[% basepath FILTER none %]report.cgi" role="menuitem" tabindex="-1">Доклады</a>
           </li>
           [% IF user.in_group('tweakparams') || user.in_group('editusers') || user.can_bless || user.in_group('disableusers')
                 || (Param('useclassification') && user.in_group('editclassifications'))
@@ -364,8 +364,8 @@
     [% Hook.process("badge") %]
     [% IF user.id %]
       <div id="header-account" class="dropdown">
-        <button type="button" id="header-account-menu-button" class="dropdown-button minor" title="Account"
-                aria-label="Account" aria-expanded="false" aria-haspopup="true" aria-controls="header-account-menu">
+        <button type="button" id="header-account-menu-button" class="dropdown-button minor" title="Учётная запись"
+                aria-label="Учётная запись" aria-expanded="false" aria-haspopup="true" aria-controls="header-account-menu">
           [% IF user.gravatar %]
             <img src="[% user.gravatar FILTER html %]" width="32" height="32" alt="">
           [% ELSE %]
@@ -381,11 +381,11 @@
           </li>
           <li role="separator"></li>
           <li role="presentation">
-            <a href="[% basepath FILTER none %]user_profile?user_id=[% user.id FILTER none %]" role="menuitem" tabindex="-1">My Profile</a>
+            <a href="[% basepath FILTER none %]user_profile?user_id=[% user.id FILTER none %]" role="menuitem" tabindex="-1">Мой профиль</a>
           </li>
           <li role="presentation">
             <a href="[% basepath FILTER none %]page.cgi?id=user_activity.html&amp;action=run&amp;who=[% user.login FILTER uri %]" role="menuitem"
-               tabindex="-1">My Activity</a>
+               tabindex="-1">Моя активность</a>
           </li>
           <li role="presentation">
             <a href="[% basepath FILTER none %]userprefs.cgi" role="menuitem" tabindex="-1">Настройки</a>
@@ -396,7 +396,7 @@
           </li>
           [% IF sudoer %]
             <li role="presentation">
-              <a href="[% basepath FILTER none %]relogin.cgi?action=end-sudo" role="menuitem" tabindex="-1">End sudo session impersonating [% user.login FILTER html %]</a>
+              <a href="[% basepath FILTER none %]relogin.cgi?action=end-sudo" role="menuitem" tabindex="-1">Завершите сеанс Sudo, выдавая себя за [% user.login FILTER html %]</a>
             </li>
           [% END %]
         </ul>
@@ -424,10 +424,10 @@
     <span class="icon" aria-hidden="true"></span>
     <strong>
       [% IF is_security_bug %]
-        Security Issue - <a href="https://firefox-source-docs.mozilla.org/bug-mgmt/processes/security-approval.html">
-        Approval Process</a>
+        Вопрос безопасности - <a href="https://firefox-source-docs.mozilla.org/bug-mgmt/processes/security-approval.html">
+        Процесс утверждения</a>
       [% ELSE %]
-        Confidential
+        Конфиденциальный
       [% END %]
     </strong>
   </div>
@@ -446,8 +446,8 @@
 [%# Show banner for users who have email disabled due to bounces %]
 [% IF user.bounce_count AND user.email_disabled %]
   <div id="message">
-    Change notification emails have been disabled for your account due to issues delivering to your address.
-    <a href="/bounced_emails/[% user.id FILTER uri %]" id="bounced_emails_link">View recent errors and reactivate email</a>.
+    Изменить уведомления электронной почты были отключены для вашей учетной записи из-за проблем с доставкой на ваш адрес.
+    <a href="/bounced_emails/[% user.id FILTER uri %]" id="bounced_emails_link">Просмотр недавних ошибок и реактивация электронной почты</a>.
   </div>
 [% END %]
 

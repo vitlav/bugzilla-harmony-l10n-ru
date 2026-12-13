@@ -1,0 +1,36 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi +%]
+>>Проект/запрос Название:
+[%+ cgi.param('short_desc') %]
+
+>> Цели проекта:
+[%+ cgi.param('goals') %]
+
+Кого вы пытаетесь достучаться?:
+[%+ cgi.param("audience") %]
+
+>>Локализация:
+[%+ cgi.param("localization") %]
+
+>> URL-адрес определения:
+[%+ cgi.param("bug_file_loc") %]
+
+>> Настройка:
+[%+ cgi.param("timing_date") %]
+
+>>Успех:
+[%+ cgi.param("success") %]
+
+>Мозильная цель:
+[%+ cgi.param("mozilla_goal") %]
+
+>> Контактные данные:
+[%+ cgi.param('cc') || 'Not provided' %]

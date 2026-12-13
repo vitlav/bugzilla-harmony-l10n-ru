@@ -1,0 +1,99 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the BMO Extension
+  #
+  # The Initial Developer of the Original Code is the Mozilla Foundation
+  # Portions created by the Initial Developers are Copyright (C) 2011 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #   Dave Lawrence <dkl@mozilla.com>
+  #%]
+
+[% USE Bugzilla %]
+[% IF Bugzilla.request_cache.bmo_fields_page %]
+  [%
+    vars.help_html.bug_type =
+      "Данное поле описывает тип ${terms.abug}.
+       <table>
+        <tr>
+          <th>дефект</th>
+          <td>регрессия, авария, повешение, уязвимость безопасности и любые другие общие проблемы</td>
+        </tr>
+        <tr>
+          <th>повышение</th>
+          <td>новая функция, улучшение пользовательского интерфейса, производительности и т. Д. И Любой другой запрос на улучшение</td>
+        </tr>
+        <tr>
+          <th>задача</th>
+          <td>рефакторинг, удаление, замена, включение или отключение функциональности и любая другая задача</td>
+        </tr>
+      </table>"
+
+    vars.help_html.priority =
+      "Эта область описывает важность и порядок, в котором $terms.abug
+       должны быть установлены по сравнению с другими ${terms.bugs}. Программисты/инженеры используют эту область для определения приоритетности своей работы там, где P1 считается самым высоким, а P5 - самым низким."
+
+    vars.help_html.bug_severity =
+      "Данное поле описывает влияние ${terms.abug}.
+       <table>
+        <tr>
+          <th>S1</th>
+          <td>Блоки разработки/тестирования могут повлиять более чем на 25% пользователей, вызвать потерю данных, потенциальную химическую разливку и отсутствие обходных путей.
+        </tr>
+        <tr>
+          <th>S2</th>
+          <td>Основная функциональность / продукт серьезно нарушена, и удовлетворительного обходного пути не существует.</td>
+        </tr>
+        <tr>
+          <th>S3</th>
+          <td>Блокирует некритическую функциональность, и работа вокруг существует.</td>
+        </tr>
+        <tr>
+          <th>S4</th>
+          <td>Незначительное значение, косметические проблемы, низкий или нулевой эффект для пользователей.</td>
+        </tr>
+        <tr>
+          <th>N/A</th>
+          <td>Приведенные выше определения не относятся к этой задаче; это значение зарезервировано для задач типа «Задание» или «Улучшение».</td>
+        </tr>
+        <tr>
+          <th>--</th>
+          <td>Никакой тяжести пока не установлено.</td>
+        </tr>
+      </table>"
+
+    vars.help_html.rep_platform =
+      "Это аппаратная платформа, против которой $terms.bug Сообщалось. Правовые платформы включают:
+       <ul>
+         <li>Все (происходит на всех платформах; кросс-платформенный) ${terms.bug})</li>
+         <li>x86_64</li>
+         <li>АРМ</li>
+       </ul>
+       <b>Примечание:</b> При поиске выберите опцию
+       <em>Все</em> Не выбирая $terms.bugs Назначены против любой платформы. Он просто выбирает
+       $terms.bugs которые обозначены как происходящие на всех платформах, т.е. <em>Все</em>.",
+
+    vars.help_html.op_sys =
+      "Это операционная система, против которой $terms.bug Сообщалось. Правовые операционные системы включают:
+       <ul>
+         <li>Все (происходит на всех операционных системах; кросс-платформенный) ${terms.bug})</li>
+         <li>Windows 7</li>
+         <li>macOS</li>
+         <li>Linux</li>
+       </ul>
+       Иногда операционная система подразумевает платформу, но не всегда. Например, Linux может работать на x86_64, ARM и других.",
+
+    vars.help_html.assigned_to =
+      "Это человек, который отвечает за решение ${terms.bug}. Каждый раз, когда это поле изменяется, статус меняется на
+       <b>НОВОСТИ</b> Чтобы было легко увидеть, какой новый $terms.bugs Появились в списке людей.</p>",
+  %]
+[% END %]

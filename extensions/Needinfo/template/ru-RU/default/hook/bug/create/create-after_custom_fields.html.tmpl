@@ -1,0 +1,24 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+<tr>
+  <th><label for="needinfo_from">Запросить информацию от</label>:</th>
+  <td colspan="3">
+    <span id="needinfo_from_container">
+      [% INCLUDE global/userselect.html.tmpl
+          id          => "needinfo_from"
+          name        => "needinfo_from"
+          value       => cgi.param('needinfo_from')
+          size        => 30
+          multiple    => 5
+          field_title => "Введите одну или несколько запятых, разделенных пользователями, чтобы запросить дополнительную информацию от"
+          request_type => "needinfo"
+      %]
+    </span>
+  </td>
+</tr>

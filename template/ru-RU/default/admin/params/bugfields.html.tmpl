@@ -1,0 +1,75 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "$terms.Bug Поля"
+   desc = "Настройка используемых системой полей"
+%]
+
+[% param_descs = {
+  useclassification => "Если это включено, $terms.Bugzilla Каждое изделие ассоциируется с " _
+                       "специфической классификации. Но вы должны иметь \"редактирование\" " _
+                       "разрешений, позволяющих редактировать классификации.",
+
+  usetargetmilestone => "Вы хотите использовать поле Target Milestone?",
+
+  useqacontact => "Вы хотите использовать поле QA Contact?",
+
+  usestatuswhiteboard => "Хотите использовать поле Ссылки? Оно позволяет ссылаться на",
+
+  usebugaliases => "Вы хотите использовать $terms.bug псевдонимы, которые позволяют назначать " _
+                   "$terms.bugs Легко запоминающееся имя, под которым вы можете обратиться к ним?",
+
+  use_regression_fields =>
+    "Вы хотите использовать поля «Регрессии» и «Регрессии»? Это позволяет вам"
+    _ " эффективно отслеживать программные регрессии, которые ранее могли управляться с помощью"
+    _ " Поля «Зависит от» и «Блокирует» вместе с ключевым словом «регрессия»."
+
+  use_see_also =>
+    "Вы хотите использовать поле See Also? Это позволяет вам ссылаться на"
+    _ " $terms.bugs в других установках. Даже если вы отключите это поле,"
+    _ " $terms.bug уже установленные связи $terms.bugs будет"
+    _ " Они появляются и могут быть удалены.",
+
+  defaultpriority => "Это тот приоритет, который был введен $terms.bugs Настроены.",
+
+  defaultseverity => "Это и есть та степень тяжести, которую вновь ввели. $terms.bugs Настроены.",
+
+  defaultplatform => "Это платформа, которая предварительно выбрана на $terms.bug " _
+                     "Форма входа.<br> " _
+                     "Вы можете оставить это пустым: " _
+                     "$terms.Bugzilla Затем будет использоваться платформа, которую браузер " _
+                     "Отчеты, которые будут работать по умолчанию.",
+
+  defaultopsys => "Это операционная система, которая предварительно выбрана на $terms.bug " _
+                  "Форма входа.<br> " _
+                  "Вы можете оставить это пустым: " _
+                  "$terms.Bugzilla После этого будет использоваться операционная система, которую браузер " _
+                  "Отчеты, которые будут работать по умолчанию.",
+
+  default_bug_type => "Это тот тип, который недавно был введен. $terms.bugs Настроены.",
+
+  require_bug_type =>
+    "Если это включено, пользователям предлагается выбрать тип при подаче нового файла. ${terms.bug}.",
+
+  collapsed_comment_tags => "Запятая разделила список меток, которые при нанесении " _
+                            "Комментарии, заставят их рухнуть по умолчанию",
+  }
+%]

@@ -1,0 +1,25 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Mozilla ответила на запрос о бюджете"
+%]
+
+<h1>Спасибо!</h1>
+
+<p>
+  Ваш бюджетный запрос был успешно представлен. Пожалуйста, убедитесь, что вы следите за своим наставником, чтобы они могли проверить ваш запрос. CC их на [% terms.bug %] если это необходимо.
+</p>
+
+<p style="font-size: var(--font-size-small);">
+  Ссылка: <a href="[% basepath FILTER none %]show_bug.cgi?id=[% id FILTER uri %]">#[% id FILTER html %]</a>
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

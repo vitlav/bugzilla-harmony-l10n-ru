@@ -1,0 +1,99 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Everything Solved, Inc.
+  # Portions created by the Initial Developer are Copyright (C) 2010
+  # the Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #   Max Kanat-Alexander <mkanat@bugzilla.org>
+  #%]
+
+[% SET checkvotes = 0 %]
+
+[% IF changes.votesperuser.defined %]
+  <p>
+  Обновленные голоса на одного пользователя
+  [%+ changes.votesperuser.0 FILTER html %] в
+  [%+ product.votesperuser FILTER html %].
+  </p>
+  [% checkvotes = 1 %]
+[% END %]
+
+[% IF changes.maxvotesperbug.defined %]
+  <p>
+  Обновленный максимум голосов за [% terms.bug %] из
+  [%+ changes.maxvotesperbug.0 FILTER html %] в
+  [%+ product.maxvotesperbug FILTER html %].
+  </p>
+  [% checkvotes = 1 %]
+[% END %]
+
+[% IF changes.votestoconfirm.defined %]
+  <p>
+  Обновленное количество голосов, необходимое для подтверждения [% terms.bug %] из
+  [%+ changes.votestoconfirm.0 FILTER html %] в
+  [%+ product.votestoconfirm FILTER html %].
+  </p>
+  [% checkvotes = 1 %]
+[% END %]
+
+[%# Note that this display of changed votes and/or confirmed bugs is
+    not very scalable. We could have a _lot_, and we just list them all.
+    One day we should limit this perhaps, or have a more scalable display %]
+
+[% IF checkvotes %]
+  <hr>
+
+  <p>Проверка существующих голосов в этом продукте для тех, у кого сейчас слишком много голосов [% terms.abug %]...<br>
+  [% IF changes._too_many_votes.size %]
+    [% FOREACH detail = changes._too_many_votes %]
+      &rarr;Изъятые голоса за [% terms.bug %] <a href="[% basepath FILTER none %]show_bug.cgi?id=
+     [%- detail.id FILTER uri %]">
+     [%- detail.id FILTER html %]</a> из [% detail.name FILTER html %]<br>
+    [% END %]
+  [% ELSE %]
+    &rarr;Их не было.
+  [% END %]
+  </p>
+
+  <p>Проверка существующих голосов в этом продукте для тех, у кого сейчас слишком много общих голосов.<br>
+  [% IF changes._too_many_total_votes.size %]
+    [% FOREACH detail = changes._too_many_total_votes %]
+      &rarr;Изъятые голоса за [% terms.bug %] <a href="[% basepath FILTER none %]show_bug.cgi?id=
+     [%- detail.id FILTER uri %]">
+     [%- detail.id FILTER html %]</a> из [% detail.name FILTER html %]<br>
+    [% END %]
+  [% ELSE %]
+    &rarr;Их не было.
+  [% END %]
+  </p>
+
+  <p>Проверка неподтвержденных [% terms.bugs %] В этом продукте для любого, у кого сейчас достаточно голосов...<br>
+  [% IF changes._confirmed_bugs.size %]
+    [% FOREACH id = changes._confirmed_bugs %]
+
+      [%# This is INCLUDED instead of PROCESSED to avoid variables getting
+          overwritten, which happens otherwise %]
+      [% INCLUDE bug/process/results.html.tmpl
+        type = 'votes'
+        header_done = 1
+        sent_bugmail = changes._confirmed_bugs_sent_bugmail.$id
+        id = id
+      %]
+    [% END %]
+  [% ELSE %]
+    &rarr;Их не было.
+  [% END %]
+  </p>
+
+[% END %]

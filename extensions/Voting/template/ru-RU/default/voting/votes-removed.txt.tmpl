@@ -1,0 +1,55 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Emmanuel Seyman <eseyman@linagora.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: [% to %]
+Subject: [% terms.Bug %] [%+ bugid %] Некоторые или все ваши голоса были удалены.
+X-Bugzilla-Type: voteremoved
+
+Некоторые или все ваши голоса были удалены. [% terms.bug %] [%+ bugid %].
+
+У тебя был [% votesold FILTER html %] [%+ IF votesold == 1 %]голосовать[% ELSE %]голоса[% END
+%] об этом [% terms.bug %], Но [% votesremoved FILTER html %] Они были удалены.
+
+[% IF votesnew %]
+У тебя все еще есть [% votesnew FILTER html %] [%+ IF votesnew == 1 %]голосовать[% ELSE %]голоса[% END %] об этом [% terms.bug %].
+[% ELSE %]
+У вас больше не осталось голосов по этому вопросу. [% terms.bug %].
+[% END %]
+
+Причина:
+[% IF reason == "votes_bug_moved" %]
+  Эта [% terms.bug %] Он был перемещен на другой продукт.
+
+[% ELSIF reason == "votes_too_many_per_bug" %]
+  Изменились правила голосования по данному товару;
+  У вас было слишком много голосов для одного человека. [% terms.bug %].
+
+[% ELSIF reason == "votes_too_many_per_user" %]
+  Правила голосования по данному товару изменились; у вас были
+  Слишком много голосов, поэтому все голоса были удалены.
+[% END %]
+
+
+
+[% urlbase %]show_bug.cgi?id=[% bugid %]
+

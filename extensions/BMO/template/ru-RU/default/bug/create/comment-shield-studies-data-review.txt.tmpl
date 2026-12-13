@@ -1,0 +1,28 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Если у вас есть расширенная телеметрия или пользовательские приборы, почему вы делаете эти дополнительные измерения?
+[%+ cgi.param('additional_measurements') %]
+
+• Требует ли ваше исследование сбора данных от третьих лиц?
+[%+ cgi.param('third_party_data') %]
+
+Пожалуйста, включите образец полезной нагрузки, который ваше исследование представит с помощью единой телеметрии.
+[%+ cgi.param('sample_payload') %]
+
+Кто является владельцем анализа данных для этого исследования?
+[%+ cgi.param('data_owner') %]
+
+У вашего аналитика данных есть план анализа?
+[%+ cgi.param('analysis_plan') %]
+
+Как долго будет продолжаться ваше исследование?
+[%+ cgi.param('study_length') %]

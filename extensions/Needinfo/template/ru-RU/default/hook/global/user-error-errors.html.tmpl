@@ -1,0 +1,15 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "needinfo_illegal_change" %]
+  [% title = 'Незаконные изменения Needinfo' %]
+  Только запрашивающий или пользователь с требуемыми разрешениями может очистить флаг Needinfo.
+[% ELSIF error == "needinfo_blocked" %]
+  [% title = "Запрос Needinfo заблокирован" %]
+  [% requestee.identity FILTER html %] В настоящее время не принимает запросы «needinfo».
+[% END %]

@@ -1,0 +1,34 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Действительно ли нам необходимо получать конфиденциальную информацию от другой стороны или
+Предоставить их нашим на этом этапе отношений?
+[%+ cgi.param("nda_needed") %]
+
+[% IF cgi.param("nda_needed") == "Yes" %]
+Если да, то объясните
+[%+ cgi.param("nda_needed_reason") %]
+
+[% END %]
+Какова цель обмена конфиденциальной информацией с другой стороной?
+[%+ cgi.param("nda_purpose") %]
+
+Какой конфиденциальной информацией будет делиться Mozilla?
+[%+ cgi.param("mozilla_sharing") %]
+
+Какую конфиденциальную информацию будет передавать другая сторона?
+[%+ cgi.param("other_sharing") %]
+
+>> Другая партийная информация
+Название партии:           [%+ cgi.param("party_name") %]
+Адрес участника:        [%+ cgi.param("party_address") %]
+Контактное лицо партии: [%+ cgi.param("party_contact_name") %]
+Контактное электронное письмо:  [%+ cgi.param("party_contact_email") %]

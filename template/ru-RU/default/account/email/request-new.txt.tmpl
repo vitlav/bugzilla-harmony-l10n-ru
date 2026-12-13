@@ -1,0 +1,54 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+
+[%# INTERFACE:
+  # token: random string used to authenticate the transaction.
+  # expiration_ts: expiration date of the token.
+  # email: email address of the new account.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: [% email %]
+Subject: [% terms.Bugzilla %]: Подтвердить создание аккаунта
+X-Bugzilla-Type: admin
+
+[%+ terms.Bugzilla %] Получил запрос на создание учетной записи пользователя
+Используя свой адрес электронной почты ()[% email %]).
+
+Чтобы продолжить создание учетной записи с использованием этого адреса электронной почты, посетите
+Следуя по ссылке, [% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %]:
+
+[%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=request_new_account
+
+Если Вы не посетили вышеуказанную ссылку [% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %] или
+Вы хотите создать учетную запись, используя другой адрес электронной почты, который вы можете начать
+Опять же, перейдя к:
+
+[%+ urlbase %]createaccount.cgi
+
+[% IF Param('createemailregexp') == '.*' && Param('emailsuffix') == '' %]
+УВЕДОМЛЕНИЕ ПРИВАЦИИ: [% terms.Bugzilla %] Это открытая [% terms.bug %] Система слежения. Деятельность на большинство
+[%+ terms.bugs %], В том числе адреса электронной почты, будут видны широкой публике. Мы рекомендуем
+использование вторичной учетной записи или бесплатного веб-сервиса электронной почты (например, Gmail, Yahoo,
+Hotmail или аналогичный, чтобы избежать получения спама на ваш основной адрес электронной почты.
+[% END %]
+
+Если вы не делали такой заявки или хотите её аннулировать, перейдите по ссылке:
+
+[%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=cancel_new_account
+
+Если упомянутые ссылки не работают или у Вас есть другие вопросы, связанные с Вашей учетной записью, обратитесь к администратору: [% Param('maintainer') %].

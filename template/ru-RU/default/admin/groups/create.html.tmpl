@@ -1,0 +1,105 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@syndicomm.com>
+  #                 Joel Peshkin <bugreport@peshkin.net>
+  #                 Jacob Steenhagen <jake@bugzilla.org>
+  #                 Vlad Dascalu <jocuri@softhome.net>
+  #%]
+
+[%# INTERFACE:
+  # none
+  #%]
+
+[% PROCESS global/header.html.tmpl
+  title = "Добавить группу"
+  subheader = "Эта страница позволяет определить новую группу пользователей."
+  doc_section = "groups.html#create-groups"
+  generate_api_token = 1
+  javascript_urls = [ "js/field.js" ]
+%]
+
+<form method="post" action="[% basepath FILTER none %]editgroups.cgi">
+  <table border="1" cellpadding="4" cellspacing="0"><tr>
+    <th>Новое имя</th>
+    <th>Новое описание</th>
+    <th>Новый шаблон пользователя</th>
+    <th>Использовать для [% terms.Bugs %]</th>
+  </tr><tr>
+    <td><input size="20" name="name"></td>
+    <td><input size="40" name="desc"></td>
+    <td><input size="30" name="regexp"></td>
+    <td><input type="checkbox" name="isactive" value="1" checked></td>
+  </tr>
+  <tr>
+    <th>Значок (URL):</th>
+    <td colspan="3"><input type="text" size="70" maxlength="255" id="icon_url" name="icon_url"></td>
+  </tr>
+  <tr>
+    <th>Владелец:</th>
+    <td colspan="3">
+      [% INCLUDE global/userselect.html.tmpl
+         name  => "owner"
+         id    => "owner"
+         size  => 30
+      %]
+    </td>
+  </tr>
+
+  <tr>
+    <th>Удаление неработающего члена:</th>
+    <td colspan="3">
+      <input type="text" size="5" maxlength="5" id="idle_member_removal" name="idle_member_removal" value="0">
+      дни (установка до 0 отключает эту функцию)
+    </td>
+  </tr>
+
+  [% Hook.process('field') %]
+  </table>
+
+  <hr>
+
+  <input type="checkbox" id="insertnew" name="insertnew" value="1"
+    [% IF Param("makeproductgroups") %] checked[% END %]>
+  <label for="insertnew">Добавить новую группу во все имеющиеся продукты.</label>
+  <p>
+  <input type="submit" id="create" value="Добавить">
+  <input type="hidden" name="action" value="new">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+</form>
+
+<p><b>Имя</b> это то, что использует функция B<!-- blah -->ugzilla->user->in_group()
+function in any customized cgi files you write that use a given group.
+It can also be used by people submitting [% terms.bugs %] по электронной почте, чтобы ограничить доступ к [% terms.abug %] Для определенного набора групп.</p>
+
+<p><b>Описание</b> Это то, что будет показано в [% terms.bug %] Сообщает членам группы, где они могут выбрать: [% terms.bug %] Они будут ограничены другими членами той же группы.</p>
+
+<p> <b>Использовать для [% terms.Bugs %]</b> определяет, может ли группа использоваться для управления доступом к [% terms.bugs %]. Если вы это проясните, пользователи больше не смогут добавлять [% terms.bugs %] Для этой группы, хотя [% terms.bugs %] Уже в группе останется в группе. Это гораздо менее радикальный способ остановить рост группы, чем ее удаление. <b>Примечание: Если вы создаете группу, вы, вероятно, хотите, чтобы она была пригодна для использования. [% terms.bugs %], В этом случае вы должны оставить это проверенным.</b></p>
+
+<p><b>Шаблон пользователя</b> необязателен, если он указан, членство в этой группе автоматически предоставлено любому, чей адрес электронной почты соответствует указанному шаблону.</p>
+
+<p>
+  <b>Иконка URL</b> является необязательным, и URL указывает на значок, используемый для идентификации группы. Это может быть либо относительный URL к базовому URL этой установки, либо абсолютный URL. Эта иконка будет отображаться в комментариях [% terms.bugs %] Кроме фамилии автора комментариев.
+</p>
+
+<p>По умолчанию новая группа ассоциируется с имеющимися продуктами. Отмена опции "Добавлять новую группу во все имеющиеся продукты" предотвратит это, и приведет к тому, что группа станет видимой только тогда, когда будет добавлена к продукту.</p>
+
+<p>Назад к черту <a href="[% basepath FILTER none %]">основной [% terms.bugs %] страница</a>
+
+или в том, <a href="[% basepath FILTER none %]editgroups.cgi">групповой список</a>.
+
+[% PROCESS global/footer.html.tmpl %]

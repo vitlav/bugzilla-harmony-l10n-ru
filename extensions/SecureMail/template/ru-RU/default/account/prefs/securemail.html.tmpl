@@ -1,0 +1,38 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is the Mozilla Corporation.
+  # Portions created by the Initial Developer are Copyright (C) 2008 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s): Max Kanat-Alexander <mkanat@bugzilla.org>
+  #%]
+
+[% IF test_email_sent %]
+  <div id="message">
+    На ваш адрес отправлено зашифрованное тестовое электронное письмо.
+  </div>
+[% END %]
+
+<p>Некоторые [% terms.bugs %] в этом [% terms.Bugzilla %] Они находятся в группах, которые администратор считает «безопасными». Это означает, что электронные письма содержат информацию о тех [% terms.bugs %]
+Они будут только зашифрованы. Введите свой публичный ключ PGP/GPG или сертификат SMIME здесь, чтобы получать полные обновления электронных писем для таких целей. [% terms.bugs %].</p>
+
+<p>Если вы являетесь членом защищенной группы, или если вы вводите ключ здесь, ваше электронное письмо с сбросом пароля также будет отправлено вам в зашифрованном виде. Если вы являетесь членом защищенной группы и не вводите ключ, вы не сможете сбросить пароль без помощи администратора.</p>
+
+<p><a href="[% basepath FILTER none %]page.cgi?id=securemail/help.html">Больше помощи доступно</a>.</p>
+
+[% Hook.process('moreinfo') %]
+
+<textarea id="public_key" name="public_key" cols="72" rows="12">
+  [%- public_key FILTER html %]</textarea>
+
+<p>Отправка действительных изменений автоматически отправит зашифрованное тестовое электронное письмо на ваш адрес.</p>

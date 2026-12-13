@@ -1,0 +1,54 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Ограничительные комментарии - Руководящие принципы"
+%]
+
+<h3>Ограничение комментариев</h3>
+
+<p>
+  Некоторые [% terms.bug %] Отчеты завалены комментариями, которые затрудняют для разработчиков проведение технических дискуссий. Ограничение комментариев обеспечивает возможность для пользователей
+  [%+ Param('restrict_comments_enable_group') FILTER html %] Для предотвращения пользователей, которые не находятся в [% Param('restrict_comments_group') FILTER html %]
+  от внесения дополнительных комментариев.
+</p>
+
+<h3>Руководящие принципы</h3>
+
+<ul>
+  <li>
+    Ограничения могут применяться к [% terms.bugs %] которые подвержены большим объемам вне тематических комментариев, или [% terms.bugs %] которые содержат большие объемы нарушений [% terms.Bugzilla %]
+    <a href="[% basepath FILTER none %]page.cgi?id=etiquette.html">Руководящие принципы этикета</a>.
+  </li>
+  <li>
+    Ограничения не должны использоваться в качестве упреждающей меры против комментариев, которые еще не были сделаны.
+  </li>
+  <li>
+    Ограничения не должны использоваться для привилегий.
+    [%+ Param('restrict_comments_group') FILTER html %] Пользователей над другими пользователями в спорах / обсуждениях.
+  </li>
+</ul>
+
+<h3>Воздействие</h3>
+
+<ul>
+  <li>
+    Пользователи, которые не находятся в [% Param('restrict_comments_group') FILTER html %]
+    Группа не сможет комментировать [% terms.bug %], Они также не смогут изменить значение любого поля.
+  </li>
+  <li>
+    Все пользователи смогут сами подключиться к [% terms.bug %].
+  </li>
+  <li>
+    Все пользователи смогут проголосовать за [% terms.bug %].
+  </li>
+</ul>
+
+[% PROCESS global/footer.html.tmpl %]

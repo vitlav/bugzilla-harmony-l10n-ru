@@ -1,0 +1,64 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "Просмотр патчей"
+   desc = "Настройки внешних приложений для работы с патчами"
+%]
+
+[% param_descs = {
+  cvsroot => " <a href=\"http://www.cvshome.org\">CVS</a> Корень, который больше всего " _
+             "Пользователи вашей системы будут использовать «cvs diff». Используется в " _
+             "Patch Viewer (вариант «Diff» на патчах), чтобы выяснить, где " _
+             "Пластыри укоренены, даже если пользователи сделали «cvs diff» от " _
+             "различные места в структуре каталога. (Примечание: если ваш " _
+             "Репозиторий CVS является удаленным и требует пароля. " _
+             "Обеспечить, чтобы $terms.Bugzilla пользователь сделал «cvs login» или " _
+             "Укажите пароль " _
+             "<a href=\"http://www.cvshome.org/docs/manual/cvs_2.html#SEC26\">как " _
+             "Часть корня CVS</a>Оставьте это пустым, если у вас нет " _
+             "Хранилище CVS.",
+
+  cvsroot_get => "Корень CVS $terms.Bugzilla будет использоваться для получения патчей. " _
+                 "Некоторые установки могут захотеть зеркально отразить свой репозиторий CVS на " _
+                 " $terms.Bugzilla сервера или даже на том же самом сервере, и " _
+                 "Таким образом, репозиторий может быть локальной файловой системой (и многое другое). " _
+                 "Быстрее. Сделайте это так же, как CVSroot, если вы этого не сделаете. " _
+                 "Поймите, что это такое (если cvsroot пустой, сделайте это тоже пустым).",
+
+  bonsai_url => "URL-адрес для a <a href=\"https://wiki.mozilla.org/Bonsai\">Бонсай</a> " _
+                "Сервер, содержащий информацию о вашем хранилище CVS. " _
+                "Patch Viewer будет использовать эту информацию для создания ссылок на " _
+                "Виноват бонсай в каждой части пластыря (он будет добавлен) " _
+                "'/cvsblame.cgi?...' на этот URL. Оставьте это пустое место, если вы " _
+                "Не понимаю, что это такое.",
+
+  lxr_url => "URL-адрес для одного <a href=\"https://sourceforge.net/projects/lxr/\">LXR</a> сервер " _
+             "Это индексирует ваш репозиторий CVS. Patch Viewer будет использовать " _
+             "Информация для создания ссылок на LXR для каждого файла в патче. " _
+             "Оставьте это пустым, если вы не понимаете, что это такое.",
+
+  lxr_root => "Некоторые установки LXR не индексируют хранилище CVS из корня. " _
+              "<a href=\"http://lxr.mozilla.org/mozilla\">Моцилла</a>, Для " _
+              "Например, начинается индексация под <code>mozilla/</code>. Это " _
+              "URL-адреса относятся к этому дополнительному пути под корнем. " _
+              "Введите это, если у вас аналогичная ситуация. Оставь его пустым. " _
+              "Если вы не знаете, что это такое." }
+%]

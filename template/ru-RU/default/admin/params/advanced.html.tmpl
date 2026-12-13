@@ -1,0 +1,65 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+
+[%
+   title = "Дополнительные"
+   desc = "Настройки для дополнительной конфигурации."
+%]
+
+[% sts_desc = BLOCK %]
+  Позволяет посылать
+  <a href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">Строго-транспортная безопасность</a>
+  Заголовок вместе с HTTP-ответами на SSL-соединениях. Это повышает безопасность ваших SSL-соединений, заставляя браузер всегда получать доступ к вашему домену через SSL и никогда не принимать недействительный сертификат. Однако его следует использовать только в том случае, если вы <code>ssl_redirect</code>
+  , [% terms.Bugzilla %] является единственной службой работающей в этом домене (т.е., ваш <code>urlbase</code> это что-то вроде
+  <code>http://bugzilla.example.com/</code>) и вы планируете никогда не отключать параметр <code>ssl_redirect</code> parameter.
+  <ul>
+    <li>
+      off - Не отправлять с запросами заголовок Strict-Transport-Security.
+    </li>
+    <li>
+      this_domain_only - Отправлять со всеми запросами заголовок Strict-Transport-Security, но поддерживать его только для текущего домена.
+    </li>
+    <li>
+      include_subdomains - Отправлять заголовок Strict-Transport-Security вместе с флагом <code>includeSubDomains</code> , что применяет политику безопасности к всем субдоменам. Это особенно полезно в комбинации с <code>attachment_base</code> который существует как субдомен в главном домене [% terms.Bugzilla %] .
+    </li>
+  </ul>
+[% END %]
+
+[% param_descs = {
+
+  proxy_url =>
+    "$terms.Bugzilla Возможно, вам придется получить доступ к Интернету, чтобы получать уведомления о"
+    _ " Новые выпуски (см. <tt>upgrade_notification</tt> параметр)."
+    _ " Если вы $terms.Bugzilla Сервер стоит за прокси, это может быть"
+    _ " необходимо ввести свой URL, если веб-сервер не может получить доступ к"
+    _ " Переменная среды HTTP_PROXY. Если вам нужно подтвердить подлинность,"
+    _ " использовать <code>http://user:pass@proxy_url/</code> syntax.",
+
+  strict_transport_security => sts_desc,
+
+  disable_bug_updates =>
+    "При включении все обновления для $terms.bugs будут заблокированы.",
+
+  use_markdown =>
+    "При включении существующие комментарии разметки будут отображаться как разметка."
+    _ " Новые комментарии будут рассматриваться как разметка. Если все комментарии отключены,"
+    _ " Они будут отображаться в виде простого текста, а новые комментарии будут представлять собой простой текст.",
+} %]

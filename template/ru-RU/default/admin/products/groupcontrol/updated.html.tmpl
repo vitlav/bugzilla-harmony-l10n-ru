@@ -1,0 +1,48 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # Contributor(s): André Batosti <batosti@async.com.br>
+  #
+  #%]
+
+[%# INTERFACE:
+  # product: Bugzilla::Product object; the product.
+  # changes: Hashref with changes made to the product group controls.
+  #%]
+
+[% title = BLOCK %]
+    Изменения доступа к продукту [% product.name FILTER html %]
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+  title = title
+%]
+<p>
+[% IF changes._group_controls.now_na.size %]
+  [% FOREACH g = changes._group_controls.now_na %]
+    Удаление [% terms.bugs %] из группы ''[% g.name FILTER html %]которые больше не применяются к данному продукту.<p>
+    [% g.bug_count FILTER html %] [%+ terms.bugs %] удалять<p>
+  [% END %]
+[% END %]
+
+[% IF changes._group_controls.now_mandatory.size %]
+  [% FOREACH g = changes._group_controls.now_mandatory %]
+    Добавить [% terms.bugs %] Группой ""[% g.name FILTER html %]Что является обязательным для данного продукта<p>
+    [% g.bug_count FILTER html %] [%+ terms.bugs %] добавленный<p>
+  [% END %]
+[% END %]
+
+Параметры управления доступом изменены<p>
+
+[% PROCESS admin/products/footer.html.tmpl %]
+
+[% PROCESS global/footer.html.tmpl %]

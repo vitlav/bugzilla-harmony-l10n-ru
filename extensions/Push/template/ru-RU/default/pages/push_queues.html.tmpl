@@ -1,0 +1,107 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/header.html.tmpl
+  title = "Оригинальное название: Queues"
+  javascript_urls = [ 'extensions/Push/web/admin.js' ]
+  style_urls = [ 'extensions/Push/web/admin.css' ]
+%]
+
+<table id="report" class="standard">
+
+[% PROCESS show_queue
+           queue = push.queue
+           title = 'В ожидании'
+         pending = 1
+%]
+
+[% FOREACH connector = push.connectors.list %]
+  [% NEXT UNLESS connector.enabled %]
+  [% NEXT IF !connector.backlog.count && connector.webhook_id %]
+  [% PROCESS show_queue
+             queue = connector.backlog
+             title = connector.name _ ' Backlog'
+           pending = 0
+  %]
+[% END %]
+
+</table>
+
+[% INCLUDE global/footer.html.tmpl %]
+
+[% BLOCK show_queue %]
+  <thead>
+  [% count = queue.count %]
+  <tr>
+    <th colspan="2">
+      [% title FILTER html %] Очередь.[% count FILTER html %])
+    </th>
+    [% IF queue.backoff && count %]
+      <th class="rhs" colspan="5">
+        Следующая попытка: [% queue.backoff.next_attempt_ts FILTER time %]
+      </th>
+    [% ELSE %]
+      <th colspan="5">&nbsp;</td>
+    [% END %]
+  </tr>
+  </thead>
+  <tbody>
+
+  [% IF count %]
+    <tr class="report-subheader">
+      <th nowrap>Таймс-тамп</th>
+      <th nowrap>Настройка изменения</th>
+      [% IF pending %]
+        <th nowrap colspan="4">Ключ маршрутизации</th>
+      [% ELSE %]
+        <th nowrap>Ключ маршрутизации</th>
+        <th nowrap>Последняя попытка</th>
+        <th nowrap>Попытки</th>
+        <th nowrap>Последняя ошибка</th>
+      [% END %]
+      <th>&nbsp;</th>
+    </tr>
+  [% END %]
+
+  [% FOREACH message = queue.list('limit', 10) %]
+    <tr class="row [% loop.count % 2 == 1 ? "report_row_odd" : "report_row_even" %]">
+      <td nowrap>[% message.push_ts FILTER html %]</td>
+      <td nowrap>[% message.change_set FILTER html %]</td>
+      [% IF pending %]
+        <td nowrap colspan="4">[% message.routing_key FILTER html %]</td>
+      [% ELSE %]
+        <td nowrap>[% message.routing_key FILTER html %]</td>
+        [% IF message.attempt_ts %]
+          <td nowrap>[% message.attempt_ts FILTER time %]</td>
+          <td nowrap>[% message.attempts FILTER html %]</td>
+          <td width="100%">
+            [% IF message.last_error.length > 40 %]
+              [% last_error = message.last_error.substr(0, 40) _ '...' %]
+            [% ELSE %]
+              [% last_error = message.last_error %]
+            [% END %]
+            [% last_error FILTER html %]</td>
+        [% ELSE %]
+          <td>-</td>
+          <td>-</td>
+          <td width="100%">-</td>
+        [% END %]
+      [% END %]
+      <td class="rhs">
+        <a href="?id=push_queues_view.html&amp;[% ~%]
+                  message=[% message.id FILTER uri %]&amp;[% ~%]
+                  connector=[% queue.connector FILTER uri %]">Просмотр</a>
+      </td>
+    </tr>
+  [% END %]
+
+  <tr>
+    <td colspan="7">&nbsp;</td>
+  </tr>
+  </tbody>
+[% END %]

@@ -1,0 +1,1897 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
+  #%]
+
+[%# INTERFACE:
+  # header_done: boolean. True if the Bugzilla header has already been printed.
+  # error: string. The tag of the error, or the error message to be displayed
+  # (deprecated). May contain HTML if it's an error message.
+  #%]
+
+[%# This is a list of all the possible user errors. Please keep them in
+  # alphabetical order by error tag, and leave a blank line between errors.
+  #
+  # Note that you must explicitly filter every single template variable
+  # in this file; if you do not wish to change it, use the "none" filter.
+  #
+  # Extension- or custom-specific error handling  can be easily added
+  # via hooks: just place additional code into
+  # template/en/hook/global/user-error-errors.html.tmpl
+  # Note: be aware of uniqueness of error string parameter value, since
+  # nobody can guarantee the hook files processing order in the future.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS "global/field-descs.none.tmpl" %]
+
+[% DEFAULT title = "ошибка" %]
+
+[% error_message = BLOCK %]
+  [% IF    error == "account_creation_disabled" %]
+    [% title = "Регистрация пользователя запрещена" %]
+    Самостоятельная регистрация пользователей запрещена.
+    <hr>
+    Учетные записи создаются администратором. Обратитесь к администратору: [% Param("maintainer") %].
+
+  [% ELSIF error == "account_creation_restricted" %]
+    [% title = "Регистрация пользователей ограничена" %]
+    Самостоятельная регистрация пользователей ограничена.
+    <hr>
+    Обратитесь к вашему администратору или администратору системы ([% Param("maintainer") %]) за разъяснениями о правилах регистрации.
+
+  [% ELSIF error == "account_disabled" %]
+    [% title = "Пользователь заблокирован" %]
+    [% disabled_reason FILTER none %]
+    <hr>
+    Для разблокирования пользователя обратитесь по адресу [% Param("maintainer") %] .
+
+  [% ELSIF error == "account_exists" %]
+    [% title = "Пользователь уже существует" %]
+    Уже существует учётная запись
+    [% IF email %]
+      с адресом [% email FILTER html %].
+    [% ELSE %]
+      с таким адресом.
+    [% END %]
+
+  [% ELSIF error == "account_locked" %]
+    [% title = "Учётная запись заблокирована" %]
+    Ваш IP-адрес ([% ip_addr FILTER html %]) для этой учётной записи был заблокирован и будет разблокирован в [% unlock_at FILTER time %], так как вы превысили максимальное число попыток входа.
+
+  [% ELSIF error == "alias_has_comma_or_space" %]
+    [% title = "Недействительные персонажи в Alias" %]
+    Фамилия, в которую ты вошел, <em>[% alias FILTER html %]</em>, содержит одну или несколько запятых или пробелов. Алиазы не могут содержать запятые или пробелы, потому что эти символы используются для отделения псевдонимов друг от друга в списках. Пожалуйста, выберите псевдоним, который не содержит запятых и пробелов.
+
+  [% ELSIF error == "alias_in_use" %]
+    [% title = "Имя уже используется" %]
+    [% terms.Bug %] [%+ bug_id FILTER bug_link(bug_id) FILTER none %]
+    уже взяла псевдоним <em>[% alias FILTER html %]</em>. Пожалуйста, выберите другой.
+
+  [% ELSIF error == "alias_is_numeric" %]
+    [% title = "Число вместо имени" %]
+    Вы пытались дать это [% terms.bug %] псевдоним <em>[% alias FILTER html %]</em>, Но псевдонимы не могут быть просто числами, так как их можно спутать с цифрами. [% terms.bug %] Идентификатор. Пожалуйста, выберите псевдоним, содержащий по крайней мере одну букву.
+
+  [% ELSIF error == "alias_too_long" %]
+    [% title = "Слишком длинное имя" %]
+    [% terms.Bug %] Фамилии не могут быть длиннее 20 символов. Пожалуйста, выберите более короткий псевдоним.
+
+  [% ELSIF error == "api_key_not_valid" %]
+    [% title = "Недействительный ключ API" %]
+    Ключ API, который вы указали, недействителен. Пожалуйста, проверьте, правильно ли вы его набрали.
+
+  [% ELSIF error == "api_key_revoked" %]
+    [% title = "Недействительный ключ API" %]
+    Ключ API, который вы указали, был отозван пользователем, который его создал.
+
+  [% ELSIF error == "attachment_bug_id_mismatch" %]
+    [% title = "Неверные приложения" %]
+    Вы пытались выполнить действие на вложения из разных [% terms.bugs %]. Эта операция требует, чтобы все вложения были из одного и того же [% terms.bug %].
+
+  [% ELSIF error == "auth_cant_create_account" %]
+    [% title = "Невозможно создать аккаунты" %]
+    Этот сайт использует схему аутентификации, которая не позволяет создавать учетную запись. Пожалуйста, свяжитесь с администратором, чтобы создать новую учетную запись.
+
+  [% ELSIF error == "auth_delegation_disabled" %]
+    [% title = "Не могу использовать делегацию AUTH" %]
+    На этом сайте не включена делегация auth. Пожалуйста, свяжитесь с администратором, если вам нужна эта функция.
+
+  [% ELSIF error == "auth_delegation_illegal_protocol" %]
+    [% title = "Недействительный протокол" %]
+    В обратном вызове URI используется незаконный протокол: <em>[% protocol FILTER html %]</em>. Только <em>http</em> и <em>https</em> Разрешено.
+
+  [% ELSIF error == "auth_delegation_missing_callback" %]
+    [% title = "Аутентичная делегация невозможна без обратного вызова URI" %]
+    Похоже, что была предпринята попытка делегации Auth, но URI не был принят. Вы были отправлены сюда другим сайтом; пожалуйста, свяжитесь с ними для поддержки.
+
+  [% ELSIF error == "auth_delegation_missing_description" %]
+    [% title = "Делегирование Аута невозможно без описания" %]
+    Похоже, что была предпринята попытка делегирования полномочий, но описание не было передано. Вы были отправлены сюда другим сайтом; пожалуйста, свяжитесь с ними для поддержки.
+
+  [% ELSIF error == "auth_delegation_missing_token" %]
+    [% title = "Аутентичная делегация не может быть подтверждена" %]
+    Делегирование Auth не может быть подтверждено из-за отсутствующего или недействительного токена.
+
+  [% ELSIF error == "auth_delegation_invalid_description" %]
+    [% title = "Подозрительное описание делегации Auth" %]
+    Похоже, что делегацию Аута пытались описать подозрительно! Описания Auth Delegation должны состоять только из слов, без каких-либо других пунктуаций. Вы были отправлены сюда другим сайтом; пожалуйста, свяжитесь с ними для поддержки.
+
+  [% ELSIF error == "auth_delegation_invalid_token" %]
+    [% title = "Аутентичная делегация не может быть подтверждена" %]
+    Делегирование Auth не может быть подтверждено из-за отсутствующего или недействительного токена.
+
+  [% ELSIF error == "auth_delegation_json_error" %]
+    [% title = "Делегация Аута получила недействительный JSON" %]
+    Делегация Auth получила недействительный ответ JSON от потребителя auth:
+    <pre>[% json_text FILTER html %]</pre>
+
+  [% ELSIF error == "auth_delegation_post_error" %]
+    [% title = "Делегация Аута получила код недействительного статуса" %]
+    Делегация Auth получила HTTP-ответ, отличный от 200 OK, от пользователя auth. Код: [% code FILTER html %]
+
+  [% ELSIF error == "auth_failure" %]
+    [% title = "Доступ запрещен" %]
+    [% admindocslinks = {'groups.html' => 'Права доступа групп'} %]
+    К сожалению,
+    [% IF group %]
+      Вы не включены в группу '[% group FILTER html %]',
+    [% END %]
+
+    [% IF reason %]
+      [% IF group %] и [% END %]
+      [% IF reason == "cant_bless" %]
+        Вам не разрешено управлять включением пользователей в группы,
+      [% ELSIF reason == "not_visible" %]
+        для некоторых групп пользователей установлены ограничения на видимость объектов,
+      [% END %]
+    [% END %]
+
+    [% IF group || reason %] и поэтому [% END %] Вы не можете
+    [% IF action == "access" %]
+      видеть
+    [% ELSIF action == "add" %]
+      создавать
+    [% ELSIF action == "begin" %]
+      запускать
+    [% ELSIF action == "modify" %]
+      изменять
+    [% ELSIF action == "delete" %]
+      удалять
+    [% ELSIF action == "edit" %]
+      создавать, изменять или удалять
+    [% ELSIF action == "run" %]
+      запускать
+    [% ELSIF action == "schedule" %]
+      назначать
+    [% ELSIF action == "search" %]
+      искать
+    [% ELSIF action == "use" %]
+      использовать
+    [% ELSIF action == "approve" %]
+      разрешать
+    [% ELSIF action == "admin_activity" %]
+      Посмотреть активность администратора для
+    [% ELSE %]
+      [%+ Hook.process('auth_failure_action') %]
+    [% END %]
+
+    [% IF object == "administrative_pages" %]
+      средства администратора
+    [% ELSIF object == "admin_group" %]
+      Административная группа
+    [% ELSIF object == "attachment" %]
+      [% IF attach_id %]
+        приложение #[% attach_id FILTER html %]
+      [% ELSE %]
+        это приложение
+      [% END %]
+    [% ELSIF object == "bugs" %]
+      [%+ terms.bugs %]
+    [% ELSIF object == "bug_fields" %]
+       [% field_descs.$field FILTER html %] поле
+    [% ELSIF object == "charts" %]
+      диаграммы
+    [% ELSIF object == "classifications" %]
+      разделы
+    [% ELSIF object == "components" %]
+      компоненты
+    [% ELSIF object == "comment_tags" %]
+      теги комментариев
+    [% ELSIF object == "custom_fields" %]
+      атрибуты
+    [% ELSIF object == "field_values" %]
+      значения атрибутов
+    [% ELSIF object == "flagtypes" %]
+      согласования
+    [% ELSIF object == "group_access" %]
+      доступ групп
+    [% ELSIF object == "groups" %]
+      группы
+    [% ELSIF object == "insider_group" %]
+      инсайдерская группа
+    [% ELSIF object == "job_queue" %]
+      Очередь за работой
+    [% ELSIF object == "keywords" %]
+      ключевые слова
+    [% ELSIF object == "milestones" %]
+      планы
+    [% ELSIF object == "multiple_bugs" %]
+      многократный [% terms.bugs %] сразу
+    [% ELSIF object == "parameters" %]
+      параметры системы
+    [% ELSIF object == "products" %]
+      продукты
+    [% ELSIF object == "quips" %]
+      цитаты
+    [% ELSIF object == "reports" %]
+      оповещения
+    [% ELSIF object == "sanity_check" %]
+      проверку целостности
+    [% ELSIF object == "settings" %]
+      настройки пользователей
+    [% ELSIF object == "sudo_session" %]
+      сеанс от имени пользователя
+    [% ELSIF object == "timetracking_summaries" %]
+      сводные отчеты по учету рабочего времени
+    [% ELSIF object == "user" %]
+      пользователь [% IF userid %] пользователя '[% userid FILTER html %]'
+      [% ELSE %]указанного пользователя [% END %]
+    [% ELSIF object == "users" %]
+      пользователей
+    [% ELSIF object == "versions" %]
+      версии
+    [% ELSIF object == "workflow" %]
+      настройки состояний
+    [% ELSE %]
+      [%+ Hook.process('auth_failure_object') %]
+    [% END %].
+
+    [% Hook.process("auth_failure") %]
+
+  [% ELSIF error == "auth_untrusted_request" %]
+    [% title = "Недоверенный запрос аутентификации" %]
+    Вы пытались войти в систему, используя <em>[% login FILTER html %]</em> счет, но [% terms.Bugzilla %] Вы не можете доверять своему запросу. Убедитесь, что ваш веб-браузер принимает файлы cookie и что вы не были перенаправлены сюда с внешнего сайта.
+    <a href="[% basepath FILTER none %]index.cgi?GoAheadAndLogIn=1">Нажмите здесь</a> Если вы действительно хотите войти.
+
+  [% ELSIF error == "auth_invalid_token" %]
+    [% title = 'Произошла ошибка токена' %]
+    Токен недействителен. Это может быть потому, что вы загрузили эту страницу больше, чем
+    [%= constants.MAX_TOKEN_AGE FILTER html %] Несколько дней назад.
+
+  [% ELSIF error == "attachment_deletion_disabled" %]
+    [% title = "Удаление приложений запрещено" %]
+    Удаление приложений запрещено администратором.
+
+  [% ELSIF error == "attachment_removed" %]
+    [% title = "Приложение удалено" %]
+    Указанное приложение удалено.
+
+  [% ELSIF error == "bug_access_denied" %]
+    [% title = "Доступ запрещен" %]
+    [% admindocslinks = {'groups.html' => 'Права доступа групп'} %]
+    Вы не имеете права доступа [% terms.bug %] [%= bug_id FILTER html %].
+
+  [% ELSIF error == "bug_access_query" %]
+    [% title = "Доступ запрещен" %]
+    [% docslinks = {'myaccount.html' => 'Создание аккаунта'} %]
+    Вы не имеете права доступа [% terms.bug %] [%= bug_id FILTER html %]. Чтобы увидеть это [% terms.bug %], Вы должны сначала <a href="[% basepath FILTER none %]show_bug.cgi?id=
+                   [% bug_id FILTER uri %]&amp;GoAheadAndLogIn=1">войти в аккаунт</a> с соответствующими разрешениями.
+
+  [% ELSIF error == "bug_type_required" %]
+    [% title = "Требуемый тип задачи" %]
+    Чтобы подать новый [% terms.bug %], Для начала необходимо выбрать тип:
+    [% FOREACH type = bug_fields.bug_type.legal_values.pluck('name') %]
+      [% IF loop.last %] или [% ELSIF !loop.first %], [% END %]
+      <strong>[% type FILTER html %]</strong>
+    [% END %].
+
+  [% ELSIF error == "bug_url_invalid" %]
+    [% title = "недействительный $terms.Bug URL" %]
+    <code>[% url FILTER html %]</code> не является действительным URL для [% terms.abug %].
+    [% IF reason == 'http' %]
+      URL должен начинаться с "http" или "https".
+    [% ELSIF reason == 'path_only' %]
+      Вы должны указать URL целиком.
+    [% ELSIF reason == 'show_bug' %]
+      [%+ field_descs.see_also FILTER html %] URLы могут ссылаться на:
+      <ul>
+        <li><code>show_bug.cgi</code> в экземпляре [% terms.Bugzilla %]
+          .</li>
+        <li>A b[% %]ug on launchpad.net.</li>
+        <li>Сообщение о проблеме на code.google.com.</li>
+        <li>An issue on b[% %]ugs.chromium.org.</li>
+        <li>Об этом сообщает developer.microsoft.com.</li>
+        <li>Вопрос на wpdev.uservoice.com/forums</li>
+        <li>A b[% %]ug на b[% %]ugs.debian.org.</li>
+        <li>Сообщение о проблеме в экземпляре JIRA.</li>
+        <li>Тикет в экземпляре Trac.</li>
+        <li>A b[% %]ug в экземпляре MantisBT.</li>
+        <li>A b[% %]ug на sourceforge.net.</li>
+        <li>Запрос на выпуск/вызов на github.com.</li>
+        <li>Запрос на слияние/выдачу в системе GitLab.</li>
+        <li>Вопрос на support.mozilla.org.</li>
+        <li>Скриншоты из игры Aha.io.</li>
+        <li>Проблема на webcompat.com.</li>
+        <li>Запрос на сервис сейчас.</li>
+        <li>Билет на Hellosplat.com.</li>
+        <li>Пересмотр, билет поддержки или задание в Phabricator.</li>
+        <li>Вопрос о Mozilla Sentry.</li>
+      </ul>
+    [% ELSIF reason == 'id' %]
+      Нет никаких действительных [% terms.bug %] Ид в этом URL.
+    [% END %]
+
+  [% ELSIF error == "bug_url_too_long" %]
+    [% title = "недействительный $terms.Bug URL" %]
+    [% terms.Bug %] URL не может быть длиннее
+    [%+ constants.MAX_BUG_URL_LENGTH FILTER none %] персонажи длинные.
+    <code>[% url FILTER html %]</code> слишком велико.
+
+  [% ELSIF error == "buglist_parameters_required" %]
+    [% title = "Не указаны критерии поиска" %]
+    [% docslinks = {'query.html' => "Искать в поисках $terms.bugs",
+                    'query.html#list' => "$terms.Bug список"} %]
+    Вы не можете искать или создавать сохраненные поисковые запросы без каких-либо условий поиска.
+
+  [% ELSIF error == "cc_remove_denied" %]
+    [% title = "В изменении отказано" %]
+    У вас нет прав удалять других людей из списка подписки.
+
+  [% ELSIF error == "chart_too_large" %]
+    [% title = "Превышен максимальный размер диаграммы" %]
+    Максимальный размер диаграммы — 2000 x 2000.
+
+  [% ELSIF error == "comment_id_invalid" %]
+    [% id FILTER html %] не является действительным id комментария.
+
+  [% ELSIF error == "comment_invalid_isprivate" %]
+    Вы пытались изменить конфиденциальность комментариев id [% id FILTER html %], но это не является правильным комментарием на этот [% terms.bug %].
+
+  [% ELSIF error == "comment_is_private" %]
+    Комментарий ' [% id FILTER html %] ' конфиденциален.
+
+  [% ELSIF error == "comment_required" %]
+    [% title = "Требуется комментарий" %]
+    Обязательно указание
+    [% IF old && new %]
+      <b>комментарий</b> при изменении статуса [% terms.abug %] из
+      [%+ old.name FILTER html %] в [% new.name FILTER html %].
+    [% ELSIF new %]
+      Описание для этого [% terms.bug %].
+    [% ELSE %]
+      <b>комментария</b> по существу изменений.
+    [% END %]
+
+  [% ELSIF error == "comment_too_long" %]
+    [% title = "Превышена максимальная длина комментария" %]
+    Максимальная длина комментария —
+    [%+ constants.MAX_COMMENT_LENGTH FILTER html %] символов.
+
+  [% ELSIF error == "comment_tag_disabled" %]
+    [% title = "Комментарий Tagging Disabled" %]
+    Комментарий не включен.
+
+  [% ELSIF error == "comment_tag_invalid" %]
+    [% title = "Недействительный комментарий Tag" %]
+    Тэг комментария "[% tag FILTER html %]"содержит недействительные символы или слова.
+
+  [% ELSIF error == "comment_tag_too_long" %]
+    [% title = "Комментарии к тегу Too Long" %]
+    Комментарии не могут быть длиннее
+    [%+ constants.MAX_COMMENT_TAG_LENGTH FILTER html %] characters.
+
+  [% ELSIF error == "comment_tag_too_short" %]
+    [% title = "Комментарии к тегу Слишком короткий" %]
+    Комментарии должны быть как минимум
+    [%+ constants.MIN_COMMENT_TAG_LENGTH FILTER html %] characters.
+
+  [% ELSIF error == "auth_classification_not_enabled" %]
+    [% title = "Разделы не настроены" %]
+    Возможность использования разделов отключена.
+
+  [% ELSIF error == "classification_name_too_long" %]
+    [% title = "Слишком длинное название раздела" %]
+    Наименование компонента не может быть длиннее [% constants.MAX_CLASSIFICATION_SIZE FILTER html %]
+    символов. '[% name FILTER html %]' имеет длину ([% name.length %] символов).
+
+[% ELSIF error == "classification_not_specified" %]
+    [% title = "Название раздела обязательно" %]
+    Указание названия раздела обязательно.
+
+  [% ELSIF error == "classification_already_exists" %]
+    [% title = "Раздел уже существует" %]
+    Раздел '[% name FILTER html %]' уже существует.
+
+  [% ELSIF error == "classification_invalid_sortkey" %]
+    [% title = "Недопустимый порядок сортировки для раздела" %]
+    Порядок сортировки '[% sortkey FILTER html %]' недопустим. Укажите целое число в интервале от 0 до [% constants.MAX_SMALLINT FILTER html %].
+
+  [% ELSIF error == "classification_not_deletable" %]
+    [% title = "Классификация по умолчанию не может быть удалена" %]
+    Вы не можете удалить классификацию по умолчанию
+
+  [% ELSIF error == "classification_has_products" %]
+     Этому разделу принадлежат один или несколько продуктов. Перед удалением раздела следует перенести эти продукты в другие разделы.
+
+  [% ELSIF error == "component_already_exists" %]
+    [% title = "Компонент существует" %]
+     <em>[% product.name FILTER html %]</em> Продукт уже имеет компонент, названный <em>[% name FILTER html %]</em>.
+
+  [% ELSIF error == "component_blank_description" %]
+    [% title = "Описание компонента обязательно" %]
+    Для компонента необходимо указать описание.
+
+  [% ELSIF error == "component_blank_name" %]
+    [% title = "Название компонента обязательно" %]
+    Указание названия создаваемого компонента обязательно.
+
+  [% ELSIF error == "component_has_bugs" %]
+    [% title = BLOCK %]Компонент имеет [% terms.Bugs %][% END %]
+    Существуют [% nb FILTER html %] [%+ terms.bugs %] Введено для этого компонента! Вы должны переназначить этих [% terms.bugs %] Выберите другой компонент, прежде чем вы сможете удалить его.
+
+  [% ELSIF error == "component_name_too_long" %]
+    [% title = "Слишком длинное название компонента" %]
+    Наименование компонента не может быть длиннее [% constants.MAX_COMPONENT_SIZE FILTER html %]
+    символов. '[% name FILTER html %]' имеет длину[% name.length %] .
+
+  [% ELSIF error == "component_need_initialowner" %]
+    [% title = "Требуется указание ответственного" %]
+    Для этого компонента требуется цессионарий по умолчанию.
+
+  [% ELSIF error == "customfield_nonexistent" %]
+    [% title = "Неизвестный атрибут" %]
+    Атрибут '[% name FILTER html %]' не существует.
+
+  [% ELSIF error == "customfield_not_obsolete" %]
+    [% title = "Атрибут активен" %]
+    Настраиваемый атрибут '[% name FILTER html %]' активен. Перед попыткой удаления следует сделать атрибут неактивным.
+
+  [% ELSIF error == "customfield_has_activity" %]
+    [% title = "Атрибут используется" %]
+    Настраиваемый атрибут '[% name FILTER html %]' не может быть удален, поскольку обнаружено его использование.
+
+  [% ELSIF error == "customfield_has_contents" %]
+    [% title = "Атрибут имеет значения" %]
+    Настраиваемый атрибут '[% name FILTER html %]' не может быть удален, поскольку как минимум одна [% terms.bug %] содержит его значение.
+
+  [% ELSIF error == "dependency_loop_multi" %]
+    [% title = "Обнаружена циклическая зависимость" %]
+    Следующие [% IF deps.size > 1; terms.bugs; ELSE; terms.bug; END %]
+    Появятся как на полях «Зависимость от» и «блоки», так и на полях «Регрессии» и «Регрессия через» дерева зависимостей, если эти изменения будут совершены:
+    [% FOREACH dep = deps %]
+      [%+ dep FILTER bug_link(dep) FILTER none %]
+    [% END %]. Сохранение изменений невозможно из-за появления циклической зависимости.
+
+  [% ELSIF error == "dependency_loop_single" %]
+    [% title = "Обнаружена циклическая зависимость" %]
+    Вы не можете сделать [% terms.abug %] Блокировать себя, зависеть от самого себя, регрессировать или регрессировать самостоятельно.
+
+  [% ELSIF error == "dupe_id_required" %]
+    [% title = "дублировать $terms.Bug Id требуется" %]
+    Вы должны указать [% terms.abug %] id чтобы отметить это [% terms.bug %]
+    как дубликат.
+
+  [% ELSIF error == "dupe_not_allowed" %]
+    [% title = "не может маркировать $terms.bugs как дубликаты" %]
+    Вы не можете маркировать [% terms.bugs %] как дубликаты при смене нескольких [% terms.bugs %] Сразу.
+
+  [% ELSIF error == "dupe_loop_detected" %]
+    [% title = "Обнаружена циклическая зависимость" %]
+    Вы не можете маркировать [% terms.bug %] [%+ bug_id FILTER html %] как дубликат
+    [% IF dupe_of == bug_id %]
+      себя
+    [% ELSE %]
+      [%+ terms.bug %] [%+ dupe_of FILTER html %], Потому что это создаст дубликатный цикл.
+    [% END %].
+
+  [% ELSIF error == "email_change_in_progress" %]
+    [% title = "Изменение адреса уже запрошено" %]
+    Изменение адреса уже запрошено, проверьте вашу электронную почту.
+
+  [% ELSIF error == "email_confirmation_failed" %]
+    [% title = "Подтверждение адреса электронной почты не удалось" %]
+    Подтверждение адреса электронной почты не удалось.
+
+  [% ELSIF error == "email_no_text_plain" %]
+    Ваше сообщение не содержало никакого текста.[% terms.Bugzilla %] не принимает электронную почту только HTML или электронную почту HTML с вложениями.
+
+  [% ELSIF error == "empty_group_description" %]
+    [% title = "Описание группы не может быть пустым" %]
+    Описание группы не может быть пустым.
+
+  [% ELSIF error == "empty_group_name" %]
+    [% title = "Название группы не может быть пустым." %]
+    Название группы не может быть пустым.
+
+  [% ELSIF error == "group_needs_owner" %]
+    [% title = "Несистемные группы требуют владельца по умолчанию" %]
+    Вы должны ввести логин владельца по умолчанию для несистемных групп.
+
+  [% ELSIF error == "entry_access_denied" %]
+    [% title = "Доступ запрещен" %]
+    [% admindocslinks = {'groups.html' => 'Права доступа групп'} %]
+    Извините, либо продукт <em>[% product FILTER html %]</em>
+    не существует или вы не имеете права входить [% terms.abug %] В него.
+
+  [% ELSIF error == "extension_create_no_name" %]
+    Вы должны указать имя вашего расширения в качестве параметра этого скрипта.
+
+  [% ELSIF error == "extension_first_letter_caps" %]
+    Имя вашего расширения должно начинаться с прописной буквы. (Вы указали '[% name FILTER html %]').
+
+  [% ELSIF error == "feature_disabled" %]
+    Функция [% install_string("feature_$feature") FILTER html %] не доступна в этой инсталляции [% terms.Bugzilla %].
+    [% IF user.in_group('admin') %]
+      Если вы хотите включить эту функцию, запустите
+      <kbd>checksetup.pl</kbd> , чтобы узнать, как установить компоненты, необходимые для работы этой функции.
+    [% END %]
+
+  [% ELSIF error == "field_already_exists" %]
+    [% title = "Атрибут уже существует" %]
+    Атрибут '[% field.name FILTER html %]'
+    ([% field.description FILTER html %]) уже существует. Выберите другое имя.
+
+  [% ELSIF error == "field_cant_control_self" %]
+    [% title = "Поле не может контролировать себя" %]
+    Атрибут [% field.description FILTER html %] не может быть запрограммирован на зависимость от собственного значения.
+
+  [% ELSIF error == "field_control_must_be_select" %]
+    [% title = "Недопустимый тип атрибута" %]
+    Для управления отображением других атрибутов пригодны только атрибуты со списком допустимых значений. [% field.description FILTER html %]
+    не относится к этому типу.
+
+  [% ELSIF error == "field_invalid_name" %]
+    [% title = "Недопустимое имя атрибута" %]
+    Имя атрибута '[% name FILTER html %]' недопустимо. Имя может содержать только буквы, цифры и символ подчеркивания.
+
+  [% ELSIF error == "field_invalid_sortkey" %]
+    [% title = "Недопустимый порядок сортировки" %]
+    Порядок сортировки [% sortkey FILTER html %] указанный для атрибута не является положительным числом.
+
+  [% ELSIF error == "field_missing_description" %]
+    [% title = "Описание атрибута не указано" %]
+    Указание описания атрибута обязательно.
+
+  [% ELSIF error == "field_missing_name" %]
+    [% title = "Имя атрибута не указано" %]
+    Указание имени атрибута обязательно.
+
+  [% ELSIF error == "field_value_control_select_only" %]
+    [% title = "Недопустимый тип атрибута управления значениями" %]
+    Для управления отображением значений атрибута пригодны только атрибуты со списком допустимых значений.
+
+  [% ELSIF error == "field_visibility_values_must_be_selected" %]
+    [% title = "Отсутствуют значения поля видимости" %]
+    Для поля видимости должно быть выбрано по меньшей мере одно значение '[% field.name FILTER html %]'.
+
+  [% ELSIF error == "fieldname_invalid" %]
+    [% title = "Атрибут не существует" %]
+    Атрибут '[% field.name FILTER html %]' не существует или не может быть настроен через этот интерфейс.
+
+  [% ELSIF error == "fieldvalue_already_exists" %]
+    [% title = "Значение атрибута уже существует" %]
+    Значение '[% value.name FILTER html %]' атрибута
+    [%+ field.description FILTER html %] уже существует.
+
+  [% ELSIF error == "fieldvalue_is_controller" %]
+    [% title = "Значение управляет видимостью атрибутов" %]
+    Вы не можете удалить [% value.field.description FILTER html %]
+    '[% value.name FILTER html %]Потому что
+    [% IF fields.size %]
+      Он контролирует видимость следующих полей:
+      [%+ fields.join(', ') FILTER html %].
+    [% END %]
+    [% ' Кроме того, ' IF fields.size AND vals.size %]
+    [% IF vals.size %]
+      он контролирует видимость следующих значений поля:
+      <ul>
+        [% FOREACH field_name = vals.keys %]
+          [% FOREACH val = vals.${field_name} %]
+            <li>[% val.field.name FILTER html %]:
+              '[% val.name FILTER html %]'</li>
+          [% END %]
+        [% END %]
+      </ul>
+    [% END %]
+
+  [% ELSIF error == "fieldvalue_is_default" %]
+    [% title = "Значение атрибута используется по умолчанию" %]
+    Значение '[% value.name FILTER html %]' является умолчанием для атрибута '[% field.description FILTER html %]' и не подлежит удалению или отключению.
+    [% IF user.in_group('tweakparams') %]
+      Ты должен <a href="[% basepath FILTER none %]editparams.cgi?section=bugfields#
+      [%- param_name FILTER uri %]">изменение</a> Сначала значение по умолчанию.
+    [% END %]
+
+  [% ELSIF error == "fieldvalue_name_too_long" %]
+    [% title = "Слишком длинное значение атрибута" %]
+    Значение поля ограничивается
+    [%+ constants.MAX_FIELD_VALUE_SIZE FILTER none %] персонажи.[% value FILTER html %]Слишком долго ()[% value.length %] персонажи).
+
+  [% ELSIF error == "fieldvalue_not_editable" %]
+    [% title = "Изменение значения атрибута невозможно" %]
+    Значение '[% old_value.name FILTER html %]' не может быть изменено, так как является служебным для атрибута '[% field.description FILTER html %]'.
+
+  [% ELSIF error == "fieldvalue_not_deletable" %]
+    [% title = "Удаление значения атрибута невозможно" %]
+    Значение '[% value.name FILTER html %]' не может быть удалено или отключено, так как является служебным для атрибута '[% field.description FILTER html %]'.
+
+  [% ELSIF error == "fieldvalue_reserved_word" %]
+    [% title = "Зарезервированное значение недопустимо" %]
+    Значение '[% value FILTER html %]' для атрибута '[% field.description FILTER html %]' недопустимо. Это значение зарезервировано. Укажите другое значение.
+
+  [% ELSIF error == "fieldvalue_sortkey_invalid" %]
+    [% title = "Недопустимый порядок сортировки" %]
+    Сортировка[% sortkey FILTER html %]Для этого
+    [%+ field.description FILTER html %] Поле не является действительным (положительным) числом.
+
+  [% ELSIF error == "fieldvalue_still_has_bugs" %]
+    [% title = "Удаление значения атрибута недопустимо" %]
+    Вы не можете удалить значение '[% value.name FILTER html %]"Из-за"
+    [%+ field.description FILTER html %] поле, так как оно все еще существует
+    [%+ value.bug_count FILTER html %] [%+ terms.bugs %] использовать его.
+
+  [% ELSIF error == "fieldvalue_undefined" %]
+    [% title = "Неопределенное значение недопустимо" %]
+    Указание значения атрибута обязательно.
+
+  [% ELSIF error == "file_not_specified" %]
+    [% title = "Файл не указан" %]
+    Не указан прилагаемый файл.
+
+  [% ELSIF error == "filename_not_specified" %]
+    [% title = "Имя файла не указано" %]
+    Необходимо указать имя файла приложения.
+
+  [% ELSIF error == "file_too_large" %]
+    [% title = "Файл слишком велик" %]
+    Файл, который вы пытаетесь прикрепить [% filesize FILTER html %]
+    Килобайты (КБ) в размере. Привязанности не могут быть больше, чем
+    [%+ Param('maxattachmentsize') FILTER html %] KB. <br>
+    Мы рекомендуем вам хранить вложения в другом месте, а затем вставить URL-адрес этого файла на странице создания вложений в соответствующем текстовом поле.
+    <br>В качестве альтернативы, если ваше вложение представляет собой изображение, вы можете преобразовать его в сжимаемый формат, такой как JPEG или PNG, и попробовать еще раз.
+
+  [% ELSIF error == "flag_requestee_disabled" %]
+    [% title = "Запрос на флаг инвалид" %]
+    Ты не можешь спросить <em>[% requestee.identity FILTER html %]</em> Потому что этот счет отключен.
+
+  [% ELSIF error == "flag_requestee_needs_privs" %]
+    [% title = "Недостаточно привилегий у адресата согласования" %]
+    [% requestee.identity FILTER html %] не имеет достаточных привилегий для согласования
+    <em>[% flagtype.name FILTER html %]</em> . Выберите пользователя, входящего в группу <em>[% flagtype.grant_group.name FILTER html %]</em> .
+
+  [% ELSIF error == "flag_requestee_unauthorized" %]
+    [% title = "Адресат согласования не имеет доступа" %]
+    [% admindocslinks = {'flags-overview.html#flags-admin'  => 'Управление флагами',
+                         'groups.html' => 'Права доступа групп'} %]
+    [% docslinks = {'flags-overview.html' => 'Обзор по флагам',
+                    'flags.html' => 'Использование флагов'} %]
+
+    Ты спрашивал [% requestee.identity FILTER html %]
+    для <code>[% flag_type.name FILTER html %]</code> on [% terms.bug %]
+    [%+ bug_id FILTER html -%]
+    [% IF attach_id && attach_id > 0 %], привязанность [% attach_id FILTER html %][% END %], Но это [% terms.bug %] был ограничен пользователями в определенных группах, и пользователь, которого вы спросили, не во всех группах, к которым вы обращались. [% terms.bug %] Был ограничен. Пожалуйста, выберите кого-то еще, чтобы спросить или сделать [% terms.bug %] Доступен для пользователей в его CC: список и добавить этого пользователя в список.
+
+  [% ELSIF error == "flag_requestee_unauthorized_attachment" %]
+    [% title = "Адресат согласования не имеет доступа" %]
+    [% admindocslinks = {'flags-overview.html#flags-admin'  => 'Управление флагами',
+                         'groups.html' => 'Права доступа групп'} %]
+    [% docslinks = {'flags-overview.html' => 'Обзор по флагам',
+                    'flags.html' => 'Использование флагов'} %]
+
+    Ты спрашивал [% requestee.identity FILTER html %]
+    для <code>[% flag_type.name FILTER html %]</code> on
+    [%+ terms.bug %] [%+ bug_id FILTER html %], привязанность [% attach_id FILTER html %], Но это вложение ограничено пользователями в [% Param("insidergroup") FILTER html %] И пользователь, которого вы попросили, не входит в эту группу. Пожалуйста, выберите кого-то еще, чтобы спросить или попросить администратора добавить пользователя в группу.
+
+  [% ELSIF error == "flag_status_invalid" %]
+    [% title = "Недопустимый статус согласования" %]
+    Статус согласования <em>[% status FILTER html %]</em>
+    [% IF id %]
+      для ID согласования #[% id FILTER html %]
+    [% END %]
+    является недопустимым.
+
+  [% ELSIF error == "flag_type_cannot_deactivate" %]
+    [% title = "Не удалось деактивировать вид согласования" %]
+    Извините, но вид согласования '[% flagtype.name FILTER html %]' также применяется к некоторым продуктам, которые вы не можете видеть, поэтому вам не разрешено его деактивировать.
+
+  [% ELSIF error == "flag_type_cannot_delete" %]
+    [% title = "Удаление вида согласования не разрешено" %]
+    Извините, но вид согласования '[% flagtype.name FILTER html %]' также применяется к некоторым продуктам, которые вы не можете видеть, поэтому вам не разрешено его удаление.
+
+  [% ELSIF error == "flag_type_cc_list_invalid" %]
+    [% title = "Недопустимый список оповещения вида согласования" %]
+    [% admindocslinks = {'flags-overview.html#flags-admin'  => 'Управление флагами'} %]
+    Список оповещения [% cc_list FILTER html %] не может быть длиннее 200 символов.
+
+  [% ELSIF error == "flag_type_component_without_product" %]
+    [% title = "Продукт не указан" %]
+    Выбор компонента без указания продукта недопустим.
+
+  [% ELSIF error == "flag_type_description_invalid" %]
+    [% title = "Недопустимое описание вида согласования" %]
+    [% admindocslinks = {'flags-overview.html#flags-admin'  => 'Управление флагами'} %]
+    Необходимо ввести описание вида согласования.
+
+  [% ELSIF error == "flag_type_name_invalid" %]
+    [% title = "Недопустимое название вида согласования" %]
+    [% admindocslinks = {'flags-overview.html#flags-admin'  => 'Управление флагами'} %]
+    Имя <em>[% name FILTER html %]</em> должно иметь длину 1-50 символов и не может содержать пробелов или запятых.
+
+  [% ELSIF error == "flag_type_not_editable" %]
+    [% title = "Вид согласования не редактируем" %]
+    Вам не разрешено редактировать свойства вида согласования '[% flagtype.name FILTER html %]', так как этот вид согласования недоступен для продуктов, которые вы можете администрировать.
+
+  [% ELSIF error == "flag_not_unique" %]
+    [% title = "Флаг не уникален" %]
+    Флаг '[% value FILTER html %]Он был установлен несколько раз. Вы должны указать значение идентификатора для обновления флага.
+
+  [% ELSIF error == "flag_type_not_unique" %]
+    [% title = "Тип флага не уникален" %]
+    Флаг типа '[% value FILTER html %]Соответствует нескольким типам флагов. Вы должны указать значение идентификатора типа для обновления или добавления флага.
+
+  [% ELSIF error == "flag_type_not_multiplicable" %]
+    [% docslinks = {'flags-overview.html' => 'Обзор по флагам',
+                    'flags.html' => 'Использование флагов'} %]
+    Недопустимо одновременное существование нескольких согласований вида <em>[% type.name FILTER html %]</em> для [% IF attachment %] вложение [% ELSE %] [%+ terms.bug %] [% END %].
+
+  [% ELSIF error == "flag_update_denied" %]
+    [% title = "Изменение согласования недоступно" %]
+    [% admindocslinks = {'flags-overview.html#flags-admin'  => 'Управление флагами',
+                         'groups.html' => 'Права доступа групп'} %]
+    [% docslinks = {'flags-overview.html' => 'Обзор по флагам',
+                    'flags.html' => 'Использование флагов'} %]
+    Вы пытались [% IF status == "+" %] утвердить [% ELSIF status == "-" %] отклонить
+    [% ELSIF status == "X" %] аннулировать [% ELSE %] запросить [% END %]
+    <code>[% name FILTER html %]
+          [% IF status == "X" %][% old_status FILTER html %][% END %]</code>. Доступ запрещен. Только пользователь с необходимыми разрешениями может выполнить операцию.
+
+  [% ELSIF error == "format_not_found" %]
+    [% title = "Формат не существует" %]
+    Запрошенный формат <em>[% format FILTER html %]</em> не определен для типа данных <em>[% ctype FILTER html %]</em>.
+
+  [% ELSIF error == "flag_type_sortkey_invalid" %]
+    [% title = "Недопустимый ключ сортировки вида согласования" %]
+    Ключ сортировки <em>[% sortkey FILTER html %]</em> должен быть целым числом от 0 до [% constants.MAX_SMALLINT FILTER none %].
+
+  [% ELSIF error == "freetext_too_long" %]
+    [% title = "Слишком длинный текст" %]
+    Длина текста введенного в поле [% field_descs.$field FILTER html %]
+    —[% text.length FILTER html %] символов, что превышает максимально допустимую длину в ([
+    [%+ constants.MAX_FREETEXT_LENGTH FILTER none %] символов).
+
+  [% ELSIF error == "group_cannot_delete" %]
+    [% title = "Удаление группы невозможно" %]
+     <em>[% group.name FILTER html %]</em> Группа не может быть удалена, потому что
+    <a href="[% basepath FILTER none %]editgroups.cgi?action=del&amp;group=
+             [%- group.id FILTER uri %]">рекорды</a>
+    в базе данных, которая ссылается на него. Все ссылки на эту группу должны быть удалены, прежде чем вы сможете удалить ее.
+
+  [% ELSIF error == "group_cannot_view" %]
+    [% title = "Невозможно просмотреть группы" %]
+    Для просмотра групп необходимо быть членом группы «редакторов» или «создавать группы», либо иметь привилегии, по крайней мере, для одной группы.
+
+  [% ELSIF error == "group_exists" %]
+    [% title = "Группа уже существует" %]
+    Группа [% name FILTER html %] уже существует.
+
+  [% ELSIF error == "group_has_special_role" %]
+    [% title = "Удаление группы запрещено" %]
+    [% IF groups.size == 1 %]
+      [% attr = "it" %]
+      [% param = "parameter" %]
+    [% ELSE %]
+      [% attr = "them" %]
+      [% param = "parameters" %]
+    [% END %]
+    Группа '[% name FILTER html %]Используется для '[% groups.join("' and '") FILTER html %]' [% param FILTER html %]. Чтобы удалить эту группу, сначала нужно изменить
+    [%+ param FILTER html %] делать [% attr FILTER html %] Укажите на другую группу.
+
+
+  [% ELSIF error == "group_invalid_removal" %]
+    Вы пытались удалить [% terms.bug %] [%+ bug_id FILTER html %]
+    от "[% name FILTER html %]группы, но либо этой группы не существует, либо вам не разрешается удалять [% terms.bugs %] из этой группы в '[% product FILTER html %]Продукт.
+
+  [% ELSIF error == "group_restriction_not_allowed" %]
+    [% title = "Групповое ограничение не допускается" %]
+    Попытка ограничить доступ к [% bug_id ? "$terms.bug $bug_id" : terms.abug FILTER html %]
+    группой '[% name FILTER html %]', но либо эта группа не существует, либо вам не разрешено ограничивать доступ к [% terms.bugs %] этой группой в продукте '[% product FILTER html %]'.
+
+  [% ELSIF error == "group_not_specified" %]
+    [% title = "Группа не указана" %]
+    Укажите группу.
+
+  [% ELSIF error == "group_not_visible" %]
+    [% title = "Просмотр группы не разрешен" %]
+    У вас нет прав на просмотр списка членов группы [% group.name FILTER html %]
+    .
+
+  [% ELSIF error == "system_group_not_deletable" %]
+    [% title = "Невозможно удаление системной группы" %]
+    <em>[% name FILTER html %]</em> Это системная группа. Эта группа не может быть удалена.
+
+  [% ELSIF error == "illegal_attachment_edit" %]
+    [% title = "Доступ запрещен" %]
+    Недостаточно прав для изменения приложения [% attach_id FILTER html %].
+
+  [% ELSIF error == "illegal_attachment_edit_bug" %]
+    [% title = "Доступ запрещен" %]
+    Вы не уполномочены редактировать вложения на [% terms.bug %]
+    [%+ bug_id FILTER html %].
+
+  [% ELSIF error == "illegal_bug_status_transition" %]
+    [% title = "незаконный $terms.Bug Изменение статуса" %]
+    [% IF old.defined %]
+      Вам не разрешается изменять [% terms.bug %] статус из
+      [%+ old.name FILTER html %] в [% new.name FILTER html %].
+    [% ELSE %]
+      Вам не разрешается подавать новые [% terms.bugs %] с помощью
+      [%+ new.name FILTER html %] status.
+    [% END %]
+
+  [% ELSIF error == "illegal_change" %]
+    [% title = "Не допускается" %]
+    Попытка изменения значения поля
+    <strong>[% field_descs.$field FILTER html %]</strong> .
+    [% IF oldvalue.defined %]
+      Старое значение: <em>[% oldvalue.join(', ') FILTER html %]</em>
+    [% END %]
+    [% IF newvalue.defined %]
+      в <em>[% newvalue.join(', ') FILTER html %]</em>
+    [% END %]
+    , но только
+    [% IF privs < constants.PRIVILEGES_REQUIRED_EMPOWERED %]
+      исполнитель
+      [% IF privs < constants.PRIVILEGES_REQUIRED_ASSIGNEE %] или инициатор [% END %]
+      из [% terms.bug %], или
+    [% END %]
+    пользователь с достаточными полномочиями.
+
+  [% ELSIF error == "illegal_change_deps" %]
+    [% title = "Не допускается" %]
+    Вы пытались изменить
+    <strong>[% field_descs.$field FILTER html %]</strong> поле, но только пользователю разрешено редактировать оба [% terms.bugs %] Это поле может измениться.
+
+  [% ELSIF error == "illegal_date" %]
+    [% title = "Недопустимое значение даты" %]
+    '<tt>[% date FILTER html %]</tt>' некорректно.
+    [% IF format %]
+      Используйте формат '<tt>[% format FILTER html %]</tt>'.
+    [% END %]
+
+  [% ELSIF error == "illegal_date_pronoun" %]
+    [% title = "Незаконное местоимение даты" %]
+    '<code>[% pronoun FILTER html %]</code>Это не местоимение даты.
+
+  [% ELSIF error == "illegal_email_address" %]
+    [% title = "Недопустимый адрес электронной почты" %]
+    Введенный вами адрес (<b>[% addr FILTER html %]</b>) не соответствует правилам указания адресов.
+    [% IF default %]
+      Правильный адрес содержит один символ '@', и как минимум одну '.' после '@'.
+    [% ELSE %]
+      [%+ Param('emailregexpdesc') FILTER html_light %]
+    [% END %]
+    Также адрес не должен содержать запрещённых символов.
+
+  [% ELSIF error == "illegal_frequency" %]
+    [% title = "Слишком часто" %]
+    Серии данных с интервалом сбора чаще чем раз в [% minimum FILTER html %] дней разрешается создавать только администратору.
+
+  [% ELSIF error == "illegal_group_control_combination" %]
+    [% title = "Недопустимая комбинация прав доступа" %]
+    [% admindocslinks = {'groups.html' => 'Назначение группового контроля продукции'} %]
+    Недопустимая комбинация прав доступа для группы &quot;
+    [% groupname FILTER html %]&quot;.
+
+  [% ELSIF error == "illegal_query_name" %]
+    [% title = "Недопустимое имя условия отбора" %]
+    Имя сохраняемого условия отбора не может содержать символы: &lt;, &gt;, &amp;.
+
+  [% ELSIF error == "illegal_series_creation" %]
+    [% admindocslinks = {'groups.html' => 'Безопасность группы'} %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+    Недостаточно прав для создания серии данных.
+
+  [% ELSIF error == "illegal_series_edit" %]
+    [% admindocslinks = {'groups.html' => 'Безопасность группы'} %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+    Недостаточно прав для изменения серии данных. Доступ разрешен только создателю серии или администратору.
+
+  [% ELSIF error == "illegal_time" %]
+    [% title = "Недопустимое время" %]
+    '<tt>[% time FILTER html %]</tt>' недопустимо.
+    [% IF format %]
+      Используйте формат '<tt>[% format FILTER html %]</tt>'.
+    [% END %]
+
+  [% ELSIF error == "illegal_regexp" %]
+    [% title = "Недопустимое регулярное выражение" %]
+    Указанное регулярное выражение [% value FILTER html %] недопустимо. Сообщение об ошибке: [% dberror FILTER html %].
+
+  [% ELSIF error == "insufficient_data_points" %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+    В данный момент данных недостаточно для построения диаграммы.
+
+  [% ELSIF error == "invalid_attach_id" %]
+    [% title = "Недопустимый номер приложения" %]
+    Номер приложения [% attach_id FILTER html %] недопустим.
+
+  [% ELSIF error == "invalid_auth_method" %]
+    [% title = "Неверный метод аутентификации" %]
+    Требуется аутентификация ключей API.
+
+  [% ELSIF error == "invalid_params" %]
+    [% title = "Недействительные парамы" %]
+    Метод API получил недействительные парамы: [% type_error FILTER html %]
+
+  [% ELSIF error == "bug_id_does_not_exist" %]
+    [% title = BLOCK %]недействительный [% terms.Bug %] ID[% END %]
+    [% terms.Bug %] [%= bug_id FILTER html %] не существует.
+
+  [% ELSIF error == "improper_bug_id_field_value" %]
+    [% title = BLOCK %]
+      [% IF bug_id %]Недопустимая [% ELSE %]Не указана [% END %] [% terms.Bug %] ID
+    [% END %]
+    [% UNLESS bug_id.match("^\\d+$") %]
+        [% bug_id = bug_id.truncate(40).upper().replace("\\W+", "", "g") %]
+    [% END %]
+    [% IF bug_id %]
+      Прости, я не могу найти "<em>[% bug_id FILTER html %]</em>". Не похоже, чтобы [% terms.bug %] номер
+      [% IF Param("usebugaliases") %]
+        Ни одного псевдонима для [% terms.abug %]
+      [% END %].
+    [% ELSE %]
+      [% IF field %]
+        Поле '[% field_descs.$field FILTER html %]' должно быть заполнено.
+      [% END %]
+      Вы должны ввести действительный [% terms.bug %] Номер!
+    [% END %]
+
+  [% ELSIF error == "invalid_changedsince" %]
+    [% title = "Недействительный «изменился с тех пор»" %]
+    «Измененная с тех пор» стоимость,[% changedsince FILTER html %]', must be an
+    integer >= 0.
+
+  [% ELSIF error == "invalid_content_type" %]
+    [% title = "Неправильный MIME тип приложения" %]
+    Неправильный тип <em>[% contenttype FILTER html %]</em> . MIME - тип должен быть в виде <em>foo/bar</em> , где <em>хулиган</em>
+    один из <em>[% constants.LEGAL_CONTENT_TYPES.join(', ') FILTER html %]</em>
+    , а <em>бар</em> не должен содержать никаких специальных символов (таких как "=", "?", ...).
+
+  [% ELSIF error == "invalid_context" %]
+    [% title = "Недопустимый контекст" %]
+    Контекст [% context FILTER html %] недопустим (ожидается число, "file" или "patch").
+
+  [% ELSIF error == "invalid_datasets" %]
+    [% title = "Недопустимые наборы данных" %]
+    Нарушен формат наборов данных <em>[% datasets.join(":") FILTER html %]</em>. Допустимыми символами являются цифры, буквы и двоеточия.
+
+  [% ELSIF error == "invalid_flag_id" %]
+    [% title = "Недействительный флаг ID" %]
+    Флаг Ид [% flag_id FILTER html %] Это недействительно.
+
+  [% ELSIF error == "invalid_format" %]
+    [% title = "Недопустимый формат" %]
+    Формат "[% format FILTER html %]" недопустим (разрешены:
+    [% FOREACH my_format = formats %]
+      "[% my_format FILTER html %]"
+    [% END %]
+    ).
+
+  [% ELSIF error == "invalid_group_ID" %]
+    [% title = "Недопустимая группа" %]
+    Указанная группа не существует.
+
+  [% ELSIF error == "invalid_group_name" %]
+    [% title = "Недопустимое имя группы" %]
+    Указанное имя группы [% name FILTER html %]в данном контексте неуместно.
+
+  [% ELSIF error == "invalid_maxrows" %]
+    [% title = "Недопустимое количество строк" %]
+    Максимальное количество строк, '[% maxrows FILTER html %]', должно быть целым положительным числом.
+
+  [% ELSIF error == "invalid_parameter" %]
+    [% title = "Недопустимое значение настройки" %]
+    Значение настройки [% name FILTER html %] недопустимо: [% err FILTER html %].
+
+  [% ELSIF error == "invalid_parameters" %]
+    [% title = "Недействительные параметры" %]
+    Недействительные параметры: [% err FILTER html %].
+
+  [% ELSIF error == "invalid_product_name" %]
+    [% title = "Недопустимое наименование продукта" %]
+    Наименование продукта '[% product FILTER html %]' недопустимо или не существует.
+
+  [% ELSIF error == "invalid_regexp" %]
+    [% title = "Недопустимое регулярное выражение" %]
+    Указанное регулярное выражение некорректно.
+
+  [% ELSIF error == "invalid_user_group" %]
+    [% title = "Недопустимый выбор пользователей" %]
+    [% IF users.size > 1 %] Пользователи [% ELSE %] Пользователь [% END %]
+    '[% users.join(', ') FILTER html %]'
+    [% IF users.size > 1 %] имеют [% ELSE %] имеет [% END %]
+    доступа к изменению продукта
+    [% IF product %]
+      '[% product FILTER html %]'
+    [% END %]
+    [%+ field_descs.product FILTER html %]
+    [% IF bug_id %]
+      для [% terms.bug %] '[% bug_id FILTER html %]'.
+    [% ELSIF new %]
+      не может быть включена в новый [% terms.bug %].
+    [% ELSE %]
+      По крайней мере, один [% terms.bug %] Меняться.
+    [% END %]
+
+  [% ELSIF error == "invalid_username" %]
+    [% title = "Недопустимое имя пользователя" %]
+    Имя пользователя <tt>[% name FILTER html %]</tt> недопустимо. Возможно, допущена опечатка или пользователь не имеет учетной записи [% terms.Bugzilla %] .
+
+  [% ELSIF error == "invalid_username_or_password" %]
+    [% title = "Недопустимое имя пользователя или пароль" %]
+    Указанные имя пользователя или пароль неверны.
+    [%# People get two login attempts before being warned about
+      # being locked out.
+      #%]
+    [% IF remaining <=  2 %]
+      Если вы не ввели правильный пароль после
+      [%+ remaining FILTER html %] Вы будете удалены из этой учетной записи (аккаунтов)
+      [%+ constants.LOGIN_LOCKOUT_INTERVAL FILTER html %] minutes.
+    [% END %]
+
+  [% ELSIF error == "invalid_cookies_or_token" %]
+    [% title = "Недействительные cookies или Token" %]
+    Файлы cookie или токены не были действительными или истекли. Вы можете снова войти в систему, чтобы получить новые куки или новый токен.
+
+  [% ELSIF error == "json_rpc_get_method_required" %]
+    При использовании JSON-RPC через GET, вы должны указать параметр 'method'. Обратитесь к документации
+    [%+ docs_urlbase FILTER html %]api/Bugzilla/WebService/Server/JSONRPC.html
+
+  [% ELSIF error == "json_rpc_illegal_content_type" %]
+    При использовании JSON-RPC через POST, вы не можете отправлять данные как
+    [%+ content_type FILTER html %]. Допустимы только application/json и application/json-rpc.
+
+  [% ELSIF error == "json_rpc_invalid_params" %]
+    Не удалось распарсить аргумент 'params' в виде корректного JSON. Ошибка: [% err_msg FILTER html %]
+    Значение: [% params FILTER html %]
+
+  [% ELSIF error == "json_rpc_invalid_callback" %]
+    Вы не можете использовать '[% callback FILTER html %]' в качестве параметра 'callback'. По соображениям безопасности в параметре 'callback' допустимо использовать только буквы, цифры и следующие символы: <code>[]._</code>
+
+  [% ELSIF error == "json_rpc_post_only" %]
+    По соображениям безопасности для вызова метода '[% method FILTER html %]' необходимо использовать HTTP POST.
+
+  [% ELSIF error == "rest_invalid_resource" %]
+    Ресурс REST API не был найден для[% method FILTER html +%] [%+ path FILTER html %]'.
+
+  [% ELSIF error == "get_products_invalid_type" %]
+    Тип продукта "[% type FILTER html %]Это недействительно. Действительные варианты являются «доступными», «избираемыми» и «вводимыми».
+
+  [% ELSIF error == "keyword_already_exists" %]
+    [% title = "Ключевое слово уже существует" %]
+    Ключевое слово [% name FILTER html %] уже существует.
+
+  [% ELSIF error == "keyword_blank_description" %]
+    [% title = "Укажите описание ключевого слова" %]
+    Указание описания ключевого слова обязательно.
+
+  [% ELSIF error == "keyword_blank_name" %]
+    [% title = "Укажите ключевое слово" %]
+    Указание названия ключевого слова обязательно.
+
+  [% ELSIF error == "keyword_invalid_name" %]
+    [% title = "Недопустимое имя ключевого слова" %]
+    Пробелы и запятые в ключевом слове не допускаются.
+
+  [% ELSIF error == "login_needed_for_password_change" %]
+    [% title = "Имя для входа необходимо" %]
+    При запросе смены пароля обязательно указание учетной записи.
+
+  [% ELSIF error == "login_required_for_pronoun" %]
+    [% title = "Имя для входа необходимо" %]
+    Запрещено использовать %user% до входа в систему, поскольку %user% ссылается на имя зарегистрированного пользователя.
+
+  [% ELSIF error == "login_required" %]
+    [%# Used for non-web-based LOGIN_REQUIRED situations. %]
+    Перед использованием этой части [% terms.Bugzilla %]вам необходимо в ней зарегистрироваться.
+
+  [% ELSIF error == "mfa_prevents_login" %]
+    Невозможность войти с [% provider FILTER html %] Двухфакторная аутентификация включена в вашей учетной записи.<br>
+    <br>
+    Пожалуйста, войдите в систему, используя свое имя пользователя и пароль.
+
+  [% ELSIF error == "mfa_bad_code" %]
+    Недействительный код проверки.
+
+  [% ELSIF error == "mfa_totp_bad_enrollment_code" %]
+    Недействительный код проверки.<br>
+    <br>
+    QR-код был удален - пожалуйста, создайте и сканируйте новый код.
+
+  [% ELSIF error == "mfa_disable_denied" %]
+    [% title = "В изменении отказано" %]
+    У вас нет разрешения на отключение MFA для других пользователей.
+
+  [% ELSIF error == "migrate_config_created" %]
+    Файл <kbd>[% file FILTER html %]</kbd> содержит параметры миграции. Настройте эти параметры перед продолжением операции.
+
+  [% ELSIF error == "migrate_from_invalid" %]
+    '[% from FILTER html %]не является действительным типом [% terms.bug %]- Трекер, чтобы мигрировать. Посмотреть содержимое The <kbd>B[% %]ugzilla/Migrate/</kbd>
+    каталог для списка действительных [% terms.bug %]-trackers.
+
+  [% ELSIF error == "milestone_already_exists" %]
+    [% title = "План уже существует" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами',
+                         'milestones.html' => 'О Milestones'} %]
+    План '[% name FILTER html %]' для продукта'
+    [%- product FILTER html %]' уже создан.
+
+  [% ELSIF error == "milestone_blank_name" %]
+    [% title = "Укажите название плана" %]
+    Указание названия плана обязательно.
+
+  [% ELSIF error == "milestone_is_default" %]
+    [% title = "Удаление плана по умолчанию запрещено" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами',
+                         'milestones.html' => 'О Milestones'} %]
+    План [% milestone.name FILTER html %] используется по умолчанию для продукта '[% milestone.product.name FILTER html %]' и не может быть удален.
+
+  [% ELSIF error == "milestone_name_too_long" %]
+    [% title = "Слишком длинное имя плана" %]
+    Имя плана не должно превышать [% constants.MAX_MILESTONE_SIZE FILTER html %]
+    символов. '[% name FILTER html %]' имеет длину[% name.length %] символов.
+
+  [% ELSIF error == "milestone_required" %]
+    [% title = "Указание плана обязательно" %]
+    Вы должны выбрать целевой этап для [% terms.bug %]
+    [%+ bug.id FILTER html %]
+    Если вы собираетесь принять его. Часть принятия
+    [%+ terms.abug %] Он дает оценку того, когда он будет установлен.
+
+  [% ELSIF error == "milestone_sortkey_invalid" %]
+    [% title = "Недопустимый порядок сортировки" %]
+    Ключ сортировки '[% sortkey FILTER html %]' должен быть в интервале:
+    [%+ constants.MIN_SMALLINT FILTER html %] &le; ключ &le;
+    [%+ constants.MAX_SMALLINT FILTER html %].
+
+  [% ELSIF error == "misarranged_dates" %]
+    [% title = "Несовместный интервал дат" %]
+    Указанная начальная дата ([% datefrom FILTER html %]) позже конечной ([% dateto FILTER html %]).
+
+  [% ELSIF error == "missing_attachment_description" %]
+    [% title = "Отсутствует описание для приложения" %]
+    Необходимо ввести описание для приложения.
+
+  [% ELSIF error == "missing_category" %]
+    [% title = "Категория не указана" %]
+    Не указана категория для серии данных.
+
+  [% ELSIF error == "missing_component" %]
+    [% title = "Компонент не указан" %]
+    [% admindocslinks = {'products.html'   => 'Управление продуктами',
+                         'components.html' => 'Создание компонента'} %]
+    Извините, продукт <em>[% product.name FILTER html %]</em>
+    должен иметь хотя бы один активный компонент для того, чтобы вы могли [% terms.abug %] В него.<br>
+    [% IF user.in_group("editcomponents", product.id) %]
+      <a href="[% basepath FILTER none %]editcomponents.cgi?action=add&amp;product=[% product.name FILTER uri %]">Создать новый компонент</a>.
+    [% ELSE %]
+      Для создания компонента обратитесь по адресу [% Param("maintainer") %] .
+    [% END %]
+
+  [% ELSIF error == "missing_content_type" %]
+    [% title = "Тип файла не указан" %]
+     Ты спрашивал [% terms.Bugzilla %] для автоматического обнаружения типа содержимого, но ваш браузер не указал тип содержимого при загрузке файла, поэтому вы должны ввести тип контента вручную.
+
+  [% ELSIF error == "missing_content_type_method" %]
+    [% title = "Отсутствующий метод определения типа контента" %]
+    Вы должны выбрать способ определения типа контента, либо <em>auto-detect</em>, <em>Выберите из списка</em>, или <em>вводить вручную</em>.
+
+  [% ELSIF error == "missing_cookie" %]
+    [% title = "Cookie отсутствует" %]
+    Извините, я потеряла файл cookie, который записывал результаты вашего последнего поиска. Боюсь, тебе придется начать все сначала. <a href="[% basepath FILTER none %]query.cgi">Страница поиска</a>.
+
+  [% ELSIF error == "missing_datasets" %]
+    [% title = "Не выбраны наборы данных" %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+    Укажите один или несколько наборов данных для построения диаграммы.
+
+  [% ELSIF error == "missing_frequency" %]
+    [% title = "Не указан интервал сбора" %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+    Не указан допустимый интервал сбора для серии данных.
+
+  [% ELSIF error == "missing_name" %]
+    [% title = "Не указано имя серии" %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+    Не указано имя серии данных.
+
+  [% ELSIF error == "missing_query" %]
+    [% title = "Условие отбора не найдено" %]
+    [% docslinks = {'query.html' => "Искать в поисках $terms.bugs",
+                    'query.html#list' => "$terms.Bug список"} %]
+    Хранимое условие отбора <em>[% name FILTER html %]</em>
+    [% IF sharer_id && sharer_id != user.id %]
+      не опубликовано для Вас.
+    [% ELSE %]
+      не существует.
+    [% END %]
+
+  [% ELSIF error == "missing_resolution" %]
+    [% title = "Не указано решение" %]
+    Требуется действительное разрешение для обозначения [% terms.bugs %] как
+    [%+ status FILTER upper FILTER html %].
+
+  [% ELSIF error == "missing_subcategory" %]
+    [% title = "Подкатегория не указана" %]
+    Не указана подкатегория для серии данных.
+
+  [% ELSIF error == "missing_version" %]
+    [% title = "Версия не указана" %]
+    [% admindocslinks = {'versions.html' => 'Определение версий'} %]
+    Извините, продукт <em>[% product.name FILTER html %]</em>
+    Для того, чтобы войти, вам необходимо иметь по крайней мере одну активную версию. [% terms.abug %] В него.<br>
+    [% IF user.in_group("editcomponents", product.id) %]
+      <a href="[% basepath FILTER none %]editversions.cgi?action=add&amp;product=[% product.name FILTER uri %]">Создать новую версию</a>.
+    [% ELSE %]
+      Для создания версии обратитесь по адресу [% Param("maintainer") %] .
+    [% END %]
+
+  [% ELSIF error == "multiple_alias_not_allowed" %]
+    При модификации сразу нескольких [% terms.bugs %]
+    вы не можете устанавливать имена.
+
+  [% ELSIF error == "need_quip" %]
+    [% title = "Укажите цитату" %]
+    [% docslinks = {'quips.html' => 'По поводу кипов'} %]
+    Пожалуйста, введите quip в текстовом поле.
+
+  [% ELSIF error == "new_password_missing" %]
+    [% title = "Нет нового пароля" %]
+    Вы должны ввести новый пароль.
+
+  [% ELSIF error == "new_password_same" %]
+    [% title = "Пароль без изменений" %]
+    Ваш новый пароль не может быть таким же, как старый.
+
+  [% ELSIF error == "reset_password_denied" %]
+    [% title = "Пароль сброса отказано" %]
+    Вы не можете сбросить пароль без административного разрешения.
+    [% IF prev_url_ok %]
+      Продолжать <a href="[% prev_url FILTER html %]">[% prev_url FILTER html %]</a>.
+    [% END %]
+
+  [% ELSIF error == "no_axes_defined" %]
+    [% title = "Не указаны оси" %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+    Вы не определили топор для заговора.
+
+  [% ELSIF error == "no_bugs_chosen" %]
+    [% title = BLOCK %]Нет [% terms.Bugs %] выбранный[% END %]
+    Вероятно, вы не выбрали ни одной [% terms.bugs %]
+    [% IF action == "modify" %]
+      для изменения.
+    [% ELSIF action == "view" %]
+      для просмотра.
+    [% END %]
+
+  [% ELSIF error == "no_tag_to_edit" %]
+    [% title = "Условие отбора не выбрано" %]
+    Вы попытались создать или удалить условие отбора без имени.
+
+  [% ELSIF error == "no_initial_bug_status" %]
+    [% title = "Никакого начального $terms.Bug Статус" %]
+    Нет [% terms.bug %] Статус доступен на [% terms.bug %] Творение. Просьба сообщить о проблеме в [% Param("maintainer") %].
+
+  [% ELSIF error == "no_new_quips" %]
+    [% title = "Добавление цитат запрещено" %]
+    [% admindocslinks = {'quips.html' => 'Контроль использования quip'} %]
+    Настройками системы запрещено добавление новых цитат.
+
+  [% ELSIF error == "no_page_specified" %]
+    [% title = "Страница не указана" %]
+    Не указана страница для отображения.
+
+  [% ELSIF error == "no_products" %]
+    [% title = "Нет доступных продуктов" %]
+    [% admindocslinks = {'products.html'   => 'Настройка продукта',
+                         'components.html' => 'Добавление компонентов в продукты',
+                         'groups.html'     => 'Безопасность групп'} %]
+    Ни один из продуктов не был определен для входа. [% terms.bugs %] против вас или вам не был предоставлен доступ к ним.
+
+  [% ELSIF error == "number_not_integer" %]
+    [% title = "Целая величина, необходимая" %]
+    Значение '[% num FILTER html %]В этом
+    <em>[% field_descs.$field FILTER html %]</em> Поле не является целым числом (то есть целым числом).
+
+  [% ELSIF error == "number_not_numeric" %]
+    [% title = "Требуется числовое значение" %]
+    Значение '[% num FILTER html %]' поля
+    <em>[% field_descs.$field FILTER html %]</em> не является числом.
+
+  [% ELSIF error == "number_too_large" %]
+    [% title = "Значение слишком велико" %]
+    Значение '[% num FILTER html %]' поля
+    <em>[% field_descs.$field FILTER html %]</em> превышает максимально допустимое: '[% max_num FILTER html %]'.
+
+  [% ELSIF error == "number_too_small" %]
+    [% title = "Значение слишком мало" %]
+    Значение '[% num FILTER html %]' поля <em>[% field_descs.$field FILTER html %]</em> меньше минимально допустимого: '[% min_num FILTER html %]'.
+
+  [% ELSIF error == "object_not_specified" %]
+    [% type = BLOCK %][% INCLUDE object_name class = class %][% END %]
+    [% title = BLOCK %][% type FILTER ucfirst FILTER html %] Не указан[% END %]
+    Необходимо выбрать или указать [% type FILTER html %].
+
+  [% ELSIF error == "object_does_not_exist" %]
+    [% type = BLOCK %][% INCLUDE object_name class = class %][% END %]
+    [% title = BLOCK %]Недопустимый [% type FILTER ucfirst FILTER html %][% END %]
+    Отсутствует [% type FILTER html %]
+    [% IF id.defined %]
+      с кодом '[% id FILTER html %]'
+    [% ELSE %]
+      с именем '[% name FILTER html %]'
+    [% END %]
+    [% IF product.defined %]
+      для продукта '[% product.name FILTER html %]'.
+    [% END %].
+    [% IF class == "Bugzilla::User" %]
+      Неправильно указано имя пользователя или пользователь не зарегистрирован в [% terms.Bugzilla %] .
+    [% ELSIF class == "Bugzilla::Keyword" %]
+      Юридические названия ключевых слов <a href="[% basepath FILTER none %]describekeywords.cgi?show_inactive_keywords=1">перечисленный здесь</a>.
+    [% END %]
+
+  [% ELSIF error == "old_password_incorrect" %]
+    [% title = "Неправильный старый пароль" %]
+    Вы неправильно ввели свой старый пароль.
+
+  [% ELSIF error == "old_password_required" %]
+    [% title = "Введите пароль" %]
+    Вы должны ввести свой текущий пароль, чтобы изменить адрес электронной почты.
+
+  [% ELSIF error == "password_change_requests_not_allowed" %]
+    [% title = "Смена пароля запрещена" %]
+    Запросы на смену пароля запрещены при настройке системы.
+
+  [% ELSIF error == "password_mismatch" %]
+    [% title = "Пароли не совпадают" %]
+    Введенные значения пароля не совпадают между собой.
+
+  [% ELSIF error == "password_incorrect" %]
+    [% title = "Неверный пароль" %]
+    Вы неправильно ввели свой пароль.
+
+  [% ELSIF error == "password_insecure" %]
+    [% title = "Пароль не отвечает требованиям" %]
+    Пароль не соответствует нашим требованиям безопасности.
+    [% IF reason %]
+      по следующей причине: [% reason FILTER html %]
+    [% END %]
+
+    [% IF locked_user %]
+      Вы должны <a href="[% basepath FILTER none %]token.cgi?a=reqpw&amp;loginname=[% locked_user.email FILTER uri %]&amp;token=[% issue_hash_token(['reqpw']) FILTER uri %]">
+      Запросить новый пароль</a> Для того, чтобы войти снова.
+    [% END %]
+
+  [% ELSIF error == "product_access_denied" %]
+    [% title = "Доступ к продукции отказано" %]
+    Продукт
+    [%+ IF id.defined %]
+      с id [% id FILTER html %]
+    [% ELSE %]
+      '[% name FILTER html %]'
+    [% END %]
+    не существует или доступ к нему ограничен.
+
+  [% ELSIF error == "product_illegal_group" %]
+    [% title = "Недопустимая группа" %]
+    [% group.name FILTER html %] не является активным [% terms.bug %] Вы не можете редактировать групповые элементы управления для него.
+
+  [% ELSIF error == "product_name_already_in_use" %]
+    [% title = "Название продукта уже используется" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами'} %]
+    Продукт с названием '[% product FILTER html %]' уже существует.
+
+  [% ELSIF error == "product_name_diff_in_case" %]
+    [% title = "Дублирование названия с точностью до регистра" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами'} %]
+    Название продукта '[% product FILTER html %]' отличается от существующего продукта '[% existing_product FILTER html %]' только регистром символов.
+
+  [% ELSIF error == "product_name_too_long" %]
+    [% title = "Слишком длинное название продукта" %]
+    Длина названия продукта не должна превышать [% constants.MAX_PRODUCT_SIZE FILTER html %]
+    символов. '[% name FILTER html %]' слишком велико ([% name.length %] символов).
+
+  [% ELSIF error == "product_must_define_defaultmilestone" %]
+    [% title = "Определение плана по умолчанию обязательно" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами',
+                         'milestones.html' => 'О Milestones'} %]
+    Вы должны <a href="[% basepath FILTER none %]editmilestones.cgi?action=add&amp;product=[% product FILTER uri %]">
+    Создайте веху.[% milestone FILTER html %]'</a> прежде чем он может быть сделан вехой по умолчанию для продукта[% product FILTER html %]'.
+
+  [% ELSIF error == "product_admin_denied" %]
+    [% title = "Доступ к продукции отказано" %]
+    Редактирование свойств продукта '[% product FILTER html %]' запрещено.
+
+  [% ELSIF error == "product_blank_name" %]
+    [% title = "Укажите название продукта" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами'} %]
+    Указание названия продукта обязательно.
+
+  [% ELSIF error == "product_disabled" %]
+    [% title = BLOCK %]Продукт закрыт для [% terms.Bug %] Вступление[% END %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами'} %]
+    Извините, вхожу. [% terms.abug %] Входить в продукт <em>[% product.name FILTER html %]</em> Он был инвалидом.
+
+  [% ELSIF error == "product_edit_denied" %]
+    [% title = "Отказ в доступе к продукту" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами',
+                         'groups.html'   => 'Безопасность группы'} %]
+    Вам не разрешается редактировать [% terms.bugs %] в продукте
+    [%+ product FILTER html %].
+
+  [% ELSIF error == "product_has_bugs" %]
+    [% title = BLOCK %]Продукт имеет [% terms.Bugs %][% END %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами'} %]
+    Существуют [% nb FILTER html %] [%+ terms.bugs %] Зарегистрируйтесь для этого продукта! Вы должны переместить эти [% terms.bugs %] Перед тем, как вы сможете удалить этот продукт.
+
+  [% ELSIF error == "product_must_have_description" %]
+    [% title = "Укажите описание продукта" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами'} %]
+    Указание описания продукта обязательно.
+
+  [% ELSIF error == "product_must_have_version" %]
+    [% title = "Укажите версию продукта" %]
+    [% admindocslinks = {'products.html' => 'Управление продуктами',
+                         'versions.html' => 'Администрирование версий'} %]
+    Указание версии при создании продукта обязательно.
+
+  [% ELSIF error == "product_unknown_component" %]
+    [% title = "Компонент неизвестен" %]
+    У продукта '[% product FILTER html %]' нет компонента
+    [% IF comp_id %]
+      с ID [% comp_id FILTER html %].
+    [% ELSE %]
+      с именем '[% comp FILTER html %]'.
+    [% END %]
+
+  [% ELSIF error == "query_name_missing" %]
+    [% title = "Условие отбора не указано" %]
+    [% docslinks = {'query.html#list' => "$terms.Bug список"} %]
+    Указание имени хранимого условия отбора обязательно.
+
+  [% ELSIF error == "query_name_too_long" %]
+    [% title = "Слишком длинное имя условия отбора" %]
+    Длина имени хранимого условия отбора не должна превышать [% constants.MAX_LEN_QUERY_NAME FILTER html %]
+    символов.
+
+  [% ELSIF error == "quicksearch_invalid_query" %]
+    [% title = "Некорректное условие отбора" %]
+    Ваше условие отбора некорректно.
+    [% IF operators %]
+      За оператором [% operators.shift FILTER html %] не может следовать оператор
+      [%+ operators.shift FILTER html %].
+    [% ELSE %]
+      Условие отбора не может начинаться с AND или OR, и не может заканчиваться на AND, OR или NOT. Это зарезервированные операторы, и если вы хотите производить отбор по этим строкам, их надо заключать в кавычки.
+    [% END %]
+
+  [% ELSIF error == "quicksearch_unbalanced_quotes" %]
+    [% title = "Неверный формат условия отбора" %]
+    [% terms.Bugzilla %] не может корректно распарсить ваше условие отбора:
+    <em>[% string FILTER html %]</em>.<br>
+    Если вы заключали строки в кавычки, убедитесь что присутствуют обе кавычки. Если вы на самом деле хотите искать в строке кавычку, наберите \" вместо ". Например, <em>"Я такой \"специальный\", Правда.</em> (с кавычками) будет интерпретировано как <em>Я такая "особенная", правда.</em>.
+
+  [% ELSIF error == "quicksearch_unknown_field" %]
+    [% title = "Ошибка поиска" %]
+    При поиске возникла проблема:
+    [% FOREACH field = unknown %]
+      <p><code>[% field FILTER html %]</code> недействителен.</p>
+    [% END %]
+    [% FOREACH field = ambiguous.keys %]
+      <p><code>[% field FILTER html %]</code> может соответствовать более чем одному атрибуту:
+        [%+ ambiguous.${field}.join(', ') FILTER html %]</p>
+    [% END %]
+
+    [% IF unknown.size %]
+      <p>Действительные названия полей являются
+        <a href="[% basepath FILTER none %]page.cgi?id=quicksearch.html#fields">перечисленный здесь</a>.</p>
+    [% END %]
+
+  [% ELSIF error == "reassign_to_empty" %]
+    [% title = "Недопустимое назначение" %]
+    Переназначить [% terms.abug %], Вы должны предоставить адрес для нового цессионария.
+
+  [% ELSIF error == "require_component" %]
+    [% title = "Укажите компонент" %]
+    Чтобы подать это [% terms.bug %], Для начала необходимо выбрать компонент. Если нужно, просто угадай.
+
+  [% ELSIF error == "relationship_loop_single" %]
+    [% title = "Обнаружена петля во зависимостях" %]
+    [% field_descs.$field_name FILTER html %]
+    для [% terms.bug %] [%+ bug_id FILTER html %]
+    имеет циркулярную зависимость от [% terms.bug %] [%+ dep_id FILTER html %].
+
+  [% ELSIF error == "request_queue_group_invalid" %]
+    Недопустимое поле группы <em>[% group FILTER html %]</em> .
+
+  [% ELSIF error == "require_new_password" %]
+    [% title = "Укажите новый пароль" %]
+    Для смены пароля указание нового пароля обязательно.
+
+  [% ELSIF error == "required_field" %]
+    [% title = "Требуется указать значение поля" %]
+    Для поля '[% field_descs.${field.name} FILTER html %]' должно быть установлено значение.
+
+  [% ELSIF error == "require_summary" %]
+    [% title = "Укажите аннотацию" %]
+    Вы должны ввести резюме для этого [% terms.bug %].
+
+  [% ELSIF error == "resolution_cant_clear" %]
+    [% terms.Bug %] [%+ bug_id FILTER bug_link(bug_id) FILTER none %] закрыта, очистка решения недопустима.
+
+  [% ELSIF error == "resolution_not_allowed" %]
+    [% title = "Резолюция не допускается" %]
+    Вы не можете принять решение открыто. [% terms.bugs %].
+
+  [% ELSIF error == "saved_search_used_by_whines" %]
+    [% title = "Условие отбора используется" %]
+    [% docslinks = {'whining.html' => 'О том, как хныкать'} %]
+    Сохраненный поиск <em>[% search_name FILTER html %]</em> Используется для <a href="[% basepath FILTER none %]editwhines.cgi">Покровные события</a> со следующими темами:
+    [%+ subjects FILTER html %]
+
+  [% ELSIF error == "search_content_without_matches" %]
+    [% title = "Недопустимый поиск" %]
+    Для поиска по характерным словам обязательно указание текста. Дополнительные условия поиска при этом недопустимы.
+
+  [% ELSIF error == "search_grouped_field_invalid" %]
+    [% terms.Bugzilla %] не поддерживает использование поля "[%+ field_descs.$field FILTER html %]" ([% field FILTER html %]) в сгруппированных условиях поиска.
+
+  [% ELSIF error == "search_grouped_invalid_nesting" %]
+    Вы не можете использовать вложенные операторы в сгруппированных условиях поиска.
+
+  [% ELSIF error == "search_grouped_field_mismatch" %]
+    Все условия при сгруппированном поиске должны использовать одно и то же поле.
+
+  [% ELSIF error == "search_field_operator_invalid" %]
+    [% terms.Bugzilla %] не поддерживает использование поля "[%+ field_descs.$field FILTER html %]" ([% field FILTER html %]) с типом поиска "[% search_descs.$operator FILTER html %]"
+    ([% operator FILTER html %]).
+
+  [% ELSIF error == "see_also_self_reference" %]
+    Вы не можете поставить это [% terms.bug %] в свою собственную
+    [%+ field_descs.see_also FILTER html %] field.
+
+  [% ELSIF error == "series_already_exists" %]
+    [% title = "Серия данных уже существует" %]
+    [% docslinks = {'reporting.html' => 'Отчёты'} %]
+      Серия данных <em>[% series.category FILTER html %] /
+      [%+ series.subcategory FILTER html %] /
+      [%+ series.name FILTER html %]</em>
+      уже существует.
+
+  [% ELSIF error == "still_unresolved_bugs" %]
+    [% title = "Нерешённые зависимости" %]
+    [% terms.Bug %] [%+ bug_id FILTER bug_link(bug_id) FILTER none %]
+    имеет [% dep_count FILTER none %] неразрешенный
+    [% IF dep_count == 1 %]
+      зависимость
+    [% ELSE %]
+      зависимостей
+    [% END %]. Они должны быть либо решены, либо удалены из поля "[% field_descs.dependson FILTER html %]" перед тем как вы сможете установить для этого [% terms.bug %] статус [% display_value("resolution", "FIXED") FILTER html %].
+
+  [% ELSIF error == "sudo_invalid_cookie" %]
+    [% title = "Некорректный Cookie для работы от имени другого пользователя" %]
+    Ваш cookie для работы от имени другого пользователя является некорректным. Либо он истёк, либо вы неверно начали сеанс работы от имени другого пользователя. Обновите страницу или загрузите другую страницу, чтобы продолжить то, что вы делаете, от своего имени.
+
+  [% ELSIF error == "sudo_illegal_action" %]
+    [% title = "Нет разрешения на работу от имени другого пользователя" %]
+    [% IF NOT sudoer.in_group("bz_sudoers") %]
+      Вам не разрешено работать от имени других пользователей.
+    [% ELSIF target_user AND target_user.in_group("bz_sudo_protect") %]
+      Вам не разрешено работать от имени [% target_user.identity FILTER html %].
+    [% ELSE %]
+      Пользователя, от имени которого вы пытаетесь работать, не существует.
+    [% END %]
+
+  [% ELSIF error == "sudo_in_progress" %]
+    [% title = "Работа от имени пользователя начата" %]
+    Сессия Судо (имперсонализация) [% target FILTER html %]) находится в стадии разработки. Завершите этот сеанс (используя ссылку в нижнем колонтитуле), прежде чем начинать новый.
+
+  [% ELSIF error == "sudo_password_required" %]
+    [% title = "Введите пароль" %]
+    Твой [% terms.Bugzilla %] Пароль необходим для начала сеанса sudo. Пожалуйста. <a href="[% basepath FILTER none %]relogin.cgi?action=prepare-sudo&amp;target_login=
+    [%- target_login FILTER uri %]&amp;reason=
+    [%- reason FILTER uri %]">назад</a> Введите свой пароль.
+
+  [% ELSIF error == "sudo_preparation_required" %]
+    [% title = "Требуется подготовка сеанса" %]
+    Вы не можете начать сеанс судо напрямую. Пожалуйста.
+    <a href="[% basepath FILTER none %]relogin.cgi?action=prepare-sudo&amp;target_login=
+    [%- target_login FILTER uri %]&amp;reason=
+    [%- reason FILTER uri %]">Начните сеанс нормально</a>.
+
+  [% ELSIF error == "sudo_protected" %]
+    [% title = "Работа от имени пользователя запрещена" %]
+    Работа от имени пользователя [% login FILTER html %] запрещена.
+
+  [% ELSIF error == "tag_name_too_long" %]
+    [% title = "Имя условия отбора слишком длинно" %]
+    Тэг должен быть меньше, чем [% constants.MAX_LEN_QUERY_NAME FILTER html %]
+    персонажи длинные.
+
+  [% ELSIF error == "token_does_not_exist" %]
+    [% title = "Жетон не существует" %]
+    Указанный жетон не существует, просрочен или аннулирован.
+
+  [% ELSIF error == "rate_limit" %]
+    [% title = "Превышенный лимит ставок" %]
+    Вы превысили лимит ставок.
+
+  [% ELSIF error == "too_soon_for_new_token" %]
+    [% title = "Запрошено слишком много жетонов" %]
+    Частота запросов на
+    [% IF type == "password" %]
+      сброс пароля
+    [% ELSIF type == "account" %]
+      создание учетной записи
+    [% END %]
+    Токен слишком недавно, чтобы запрашивать другой. Подождите немного и попробуйте еще раз.
+
+  [% ELSIF error == "unknown_action" %]
+    [% title = "Неизвестное действие" %]
+    [% IF action %]
+      Неизвестное действие"[% action.truncate(20, "...") FILTER html %]"!
+    [% ELSE %]
+      Действие не задано.
+    [% END %]
+
+  [% ELSIF error == "unknown_tab" %]
+    [% title = "Недопустимое имя вкладки" %]
+    <code>[% current_tab_name FILTER html %]</code> не существует.
+
+  [% ELSIF error == "validation" %]
+    <p>Некоторые поля не прошли проверку.</p>
+    <ul>
+        [% FOREACH f IN v.failed %]
+        <li>[% f FILTER html %]: [% v.error(f).join(", ") FILTER html %]</li>
+        [% END %]
+    </ul>
+
+  [% ELSIF error == "value_inactive" %]
+    [% title = "Значение неактивно" %]
+    [% type = BLOCK %][% INCLUDE object_name class = class %][% END %]
+     [% type FILTER html %] ценность[% value FILTER html %]Не является активным.
+
+  [% ELSIF error == "version_already_exists" %]
+    [% title = "Версия уже существует" %]
+    [% admindocslinks = {'versions.html' => 'Администрирование версий'} %]
+    Версия '[% name FILTER html %]' уже существует у продукта '
+    [%- product FILTER html %]'.
+
+  [% ELSIF error == "version_blank_name" %]
+    [% title = "Укажите название версии" %]
+    Указание названия версии обязательно.
+
+  [% ELSIF error == "version_has_bugs" %]
+    [% title = BLOCK %]Версия имеет [% terms.Bugs %][% END %]
+    Существуют [% nb FILTER html %] [%+ terms.bugs %] Связано с этой версией! Вы должны переназначить этих [% terms.bugs %] В другой версии, прежде чем вы сможете удалить эту.
+
+  [% ELSIF error == "users_deletion_disabled" %]
+    [% title = "Удаление запрещено" %]
+    [% admindocslinks = {'useradmin.html' => 'Администрирование пользователей'} %]
+    Удаление учетных записей пользователей запрещено при настройке системы.
+
+  [% ELSIF error == "user_has_responsibility" %]
+    [% title = "Невозможно удалить учетную запись пользователя" %]
+    [% admindocslinks = {'useradmin.html' => 'Администрирование пользователей'} %]
+    Пользователь, которого вы хотите удалить, настроен по умолчанию. [% terms.bug %]
+    цессионарий
+    [% IF Param('useqacontact') %]
+      или ответственным за приемку
+    [% END %]
+    как минимум для одного компонента. Удаление учетной записи невозможно.
+
+  [% ELSIF error == "user_access_by_id_denied" %]
+    [% title = "Доступ к данным пользователя запрещен" %]
+    Анонимным пользователям использование аргумента "ids" для доступа к данным о пользователе запрещено.
+
+  [% ELSIF error == "user_access_by_match_denied" %]
+    [% title = "Поиск пользователя запрещен" %]
+    Анонимным пользователям использование аргумента "match" для доступа к данным о пользователе запрещено.
+
+  [% ELSIF error == "user_login_required" %]
+    [% title = "Имя для входа необходимо" %]
+    [% admindocslinks = {'useradmin.html' => 'Администрирование пользователей'} %]
+    Указание имени создаваемого пользователя обязательно.
+
+  [% ELSIF error == "user_match_failed" %]
+    [% title = "Пользователь не найден" %]
+    <tt>[% name FILTER html %]</tt> не существует или доступ к учетной записи запрещен.
+
+  [% ELSIF error == "user_match_too_many" %]
+    [% title = "Нет однозначного соответствия" %]
+    [% terms.Bugzilla %] не может найти однозначное соответствие для одного или нескольких имён и/или адресов электронной почты, введённых вами в поля [% fields.join(', ') FILTER html %] .
+
+  [% ELSIF error == "user_not_insider" %]
+    [% title = "Пользователь не входит в группу внутренних пользователей" %]
+    Недостаточно прав для использования пометки "Конфиденциально" в комментариях и приложениях.
+
+  [% ELSIF error == "webdot_too_large" %]
+    [% title = "График зависимостей слишком большой" %]
+    График зависимости содержит слишком много [% terms.bugs %] для показа (больше, чем [% constants.MAX_WEBDOT_BUGS FILTER html %] [%+ terms.bugs %]).
+
+  [% ELSIF error == "wrong_token_for_cancelling_email_change" %]
+    [% title = "Недопустимый жетон" %]
+    Предъявленный жетон непригоден для аннулирования смены адреса электронной почты.
+
+  [% ELSIF error == "wrong_token_for_changing_passwd" %]
+    [% title = "Недопустимый жетон" %]
+    Предъявленный жетон непригоден для смены пароля.
+
+  [% ELSIF error == "wrong_token_for_confirming_email_change" %]
+    [% title = "Недопустимый жетон" %]
+    Предъявленный жетон непригоден для изменения адреса электронной почты.
+
+  [% ELSIF error == "wrong_token_for_creating_account" %]
+    [% title = "Недопустимый жетон" %]
+    Предъявленный жетон непригоден для создания учетной записи.
+
+  [% ELSIF error == "wrong_token_for_mfa" %]
+    [% title = "Недопустимый жетон" %]
+    Этот токен нельзя использовать для MFA.
+
+  [% ELSIF error == "xmlrpc_invalid_value" %]
+    Недопустимое значение "[% value FILTER html %]" поля &lt;[% type FILTER html %]&gt;. (Подробности в спецификации XML-RPC.)
+
+  [% ELSIF error == "xmlrpc_illegal_content_type" %]
+    При использовании XML-RPC вы не можете отправлять данные в виде
+    [%+ content_type FILTER html %]. Разрешены только текст/xml и приложение/xml.
+
+  [% ELSIF error == "zero_length_file" %]
+    [% title = "Файл нулевой длины" %]
+    Файл, указанный в качестве приложения, имеет нулевую длину, не существует или недоступен для чтения.
+
+  [% ELSIF error == "illegal_user_id" %]
+    [% title = "Незаконный идентификатор пользователя" %]
+    Идентификатор пользователя '[% userid FILTER html %]' не является целым числом.
+
+  [% ELSIF error == "extern_id_exists" %]
+    [% title = "Аккаунт уже существует" %]
+    Уже существует учётная запись
+    [% IF existing_login_name %]
+      ([% existing_login_name FILTER html %])
+    [% END %]
+    с идентификатором внешней учетной записи "[% extern_id FILTER html %]".
+
+  [% ELSE %]
+
+    [%# Try to find hooked error messages %]
+    [% error_message = Hook.process("errors") %]
+
+    [% IF not error_message %]
+      [% title = "Код внутренней ошибки не найден" %]
+      Код ошибки пользователя <code>[% error FILTER html %]</code> не найден в библиотеке сообщений. Свяжитесь с [% Param("maintainer") %] и опишите действия, которые привели к появлению этого сообщения.
+    [% ELSE %]
+      [% error_message FILTER none %]
+    [% END %]
+  [% END %]
+
+  [% Hook.process('error_message') %]
+[% END %]
+
+[%# We only want HTML error messages for ERROR_MODE_WEBPAGE %]
+[% USE Bugzilla %]
+[% IF Bugzilla.usage_mode != constants.USAGE_MODE_MOJO %]
+  [% IF Bugzilla.error_mode != constants.ERROR_MODE_WEBPAGE %]
+    [% IF Bugzilla.usage_mode == constants.USAGE_MODE_BROWSER %]
+      [% error_message FILTER none %]
+    [% ELSE %]
+      [% error_message FILTER txt %]
+    [% END %]
+    [% RETURN %]
+  [% END %]
+[% END %]
+
+[% UNLESS header_done %]
+  [% PROCESS global/header.html.tmpl robots = 'noindex' %]
+[% END %]
+
+[% PROCESS global/docslinks.html.tmpl
+   docslinks      = docslinks
+   admindocslinks = admindocslinks
+%]
+
+<h1>[% title FILTER html %]</h1>
+
+<table cellpadding="20">
+  <tr>
+    <td id="error_msg" class="throw_error">
+      [% error_message FILTER none %]
+      [% IF rate_limit_error %] (Превышенный лимит) [% END %]
+    </td>
+  </tr>
+</table>
+
+<p>
+  Нажмите <b>Назад</b> и попробуйте ещё раз.
+</p>
+
+[%# If a saved search fails, people want the ability to edit or delete it.
+  # This is the best way of getting information about that possible saved
+  # search from any error call location. %]
+
+[% namedcmd = Bugzilla.cgi.param("namedcmd") %]
+[% sharer_id = Bugzilla.cgi.param("sharer_id") %]
+[% IF namedcmd AND error != "missing_query"
+               AND error != "saved_search_used_by_whines"
+               AND !sharer_id %]
+  <p>
+    В качестве альтернативы вы можете
+    <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=forget&amp;namedcmd=
+                  [% namedcmd FILTER uri %]">забыть</a>
+
+    [% FOREACH q = Bugzilla.user.queries %]
+      [% IF q.name == namedcmd %]
+        или <a href="[% basepath FILTER none %]query.cgi?[% q.url FILTER html %]">изменить</a>
+      [% END %]
+    [% END %]
+
+    сохраненное условие отбора '[% namedcmd FILTER html %]'.
+  </p>
+[% END %]
+
+[% PROCESS global/footer.html.tmpl %]
+
+[% BLOCK object_name %]
+  [% IF class == "Bugzilla::Attachment" %]
+    вложение
+  [% ELSIF class == "Bugzilla::User" %]
+    пользователь
+  [% ELSIF class == "Bugzilla::Classification" %]
+    классификация
+  [% ELSIF class == "Bugzilla::Product" %]
+    продукт
+  [% ELSIF class == "Bugzilla::Component" %]
+    компонент
+  [% ELSIF class == "Bugzilla::Version" %]
+    версия
+  [% ELSIF class == "Bugzilla::Milestone" %]
+    план
+  [% ELSIF class == "Bugzilla::Status" %]
+    состояние
+  [% ELSIF class == "Bugzilla::Flag" %]
+    согласование
+  [% ELSIF class == "Bugzilla::FlagType" %]
+    вид согласования
+  [% ELSIF class == "Bugzilla::Field" %]
+    атрибут
+  [% ELSIF class == "Bugzilla::Group" %]
+    раздел
+  [% ELSIF class == "Bugzilla::Keyword" %]
+    ключевое слово
+  [% ELSIF class == "Bugzilla::Search::Recent" %]
+    недавний поиск
+  [% ELSIF class == "Bugzilla::Search::Saved" %]
+    условие отбора
+  [% ELSIF ( matches = class.match('^Bugzilla::Field::Choice::(.+)') ) %]
+    [% SET field_name = matches.0 %]
+    [% field_descs.$field_name FILTER html %]
+  [% END %]
+  [% Hook.process('end_object_name', 'global/user-error.html.tmpl') %]
+[% END %]

@@ -1,0 +1,85 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%+ USE Bugzilla %]
+[%+ cgi = Bugzilla.cgi +%]
+[%+ PROCESS global/variables.none.tmpl +%]
+:: Информация о запросе
+
+Название:
+[%+ cgi.param("requester_name") %]
+
+Электронная почта:
+[%+ cgi.param("requester_email") %]
+
+Моцилловский профиль:
+[%+ cgi.param("requester_profile") %]
+
+Ответственный за костюм:
+[%+ cgi.param("responsible") == "Yes" ? "Requester" : cgi.param("responsible_other") %]
+
+:: Информация о событиях
+
+Количество событий:
+[%+ cgi.param("event_count") %]
+
+Даты событий:
+[%+ cgi.param("event_dates") %]
+
+Тип мероприятия и предполагаемая посещаемость:
+[%+ cgi.param("event_type") %]
+
+Цель Mozilla:
+[%+ cgi.param("goal") %]
+
+Основная аудитория:
+[%+ cgi.param("event_audience") %]
+
+Название мероприятия:
+[%+ cgi.param("event_name") || "-" %]
+
+Сайт мероприятия/страница Вики:
+[%+ cgi.param("event_page") || "-" %]
+
+:: Информация о доставке
+
+Первое имя:
+[%+ cgi.param("ship_firstname") %]
+
+Фамилия:
+[%+ cgi.param("ship_lastname") %]
+
+Адрес 1:
+[%+ cgi.param("ship_address1") %]
+
+Адрес 2:
+[%+ cgi.param("ship_address2") %]
+
+Город:
+[%+ cgi.param("ship_city") %]
+
+Государство:
+[%+ cgi.param("ship_state") %]
+
+Страна:
+[%+ cgi.param("ship_country") %]
+
+Почтовый код:
+[%+ cgi.param("ship_postcode") %]
+
+Персональный налоговый идентификатор:
+[%+ cgi.param("ship_taxid") %]
+
+Номер телефона:
+[%+ cgi.param("ship_phone") %]
+
+Электронная почта:
+[%+ cgi.param("ship_email") %]
+
+Дополнительные примечания:
+[%+ cgi.param("notes") || "-" %]

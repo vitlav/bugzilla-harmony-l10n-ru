@@ -1,0 +1,57 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the BMO Extension
+  #
+  # The Initial Developer of the Original Code is the Mozilla Foundation
+  # Portions created by the Initial Developers are Copyright (C) 2011 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #   Byron Jones <bjones@mozilla.com>
+  #%]
+
+[% IF error == "user_activity_missing_username" %]
+    [% title = "Пропавшее имя пользователя" %]
+    Вы должны предоставить по крайней мере один адрес электронной почты, чтобы сообщить.
+
+[% ELSIF error == "report_invalid_date" %]
+    [% title = "Недействительная дата" %]
+    Дата '[% date FILTER html %]Это недействительно.
+
+[% ELSIF error == "report_invalid_parameter" %]
+    [% title = "Недопустимый параметр" %]
+    Значение для параметра [% name FILTER html %] Это недействительно.
+
+[% ELSIF error == "invalid_object" %]
+    недействительный [% object FILTER html %]: "[% value FILTER html %]"
+
+[% ELSIF error == "report_too_many_bugs" %]
+  [% title = "Слишком много задач" %]
+  Слишком много [% terms.bugs %] Соответствует вашим критериям отбора.
+
+[% ELSIF error == "bounty_attachment_missing_reporter" %]
+  [% title = "Пропавший репортер" %]
+  Вы должны предоставить адрес электронной почты для вложения щедрости.
+
+[% ELSIF error == "bug_status_unassigned" %]
+  [% title = "Недействительный статус задачи" %]
+  Вы не можете установить это [% terms.bug %]Назначены потому, что
+  [%+ terms.bug %] не присваивается человеку.
+
+[% ELSIF error == "product_version_pronouns_unavailable" %]
+  [% title = "Версия продукта Pronouns Unavailable" %]
+  Местоимения для флагов статуса и отслеживания в настоящее время не могут быть использованы. Пожалуйста, попробуйте позже или используйте номера версий.
+
+[% ELSIF error == "product_date_pronouns_unavailable" %]
+  [% title = "Дата продукта Местоимения недоступны" %]
+  Местоимение для даты слияния и даты выпуска в это время не может быть использовано. Пожалуйста, попробуйте позже или используйте реальные даты.
+
+[% END %]

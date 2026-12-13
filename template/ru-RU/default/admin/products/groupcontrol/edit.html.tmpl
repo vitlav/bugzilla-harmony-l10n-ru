@@ -1,0 +1,288 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Joel Peshkin <bugreport@peshkin.net>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% title = BLOCK %]
+    Управление доступом к продукту [% product.name FILTER html %]
+[% END %]
+[% PROCESS global/header.html.tmpl
+   title = title
+%]
+
+<form method="post" action="[% basepath FILTER none %]editproducts.cgi">
+  <input type="hidden" name="action" value="updategroupcontrols">
+  <input type="hidden" name="product" value="[% product.name FILTER html %]">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+  <table class="standard">
+    <tr>
+      <th>Группа</th>
+      <th>Создание</th>
+      <th>Для группы</th>
+      <th>Для остальных</th>
+      <th>Редакторы</th>
+      <th>Компоненты</th>
+      <th>Подтверждение</th>
+      <th>редактировать жучки</th>
+      <th>[% terms.Bugs %]</th>
+    </tr>
+    [% FOREACH group = product.group_controls(1).values.sort("name") %]
+      [% IF !group.group.isactive AND group.bug_count %]
+        <tr bgcolor="#bbbbbb">
+          <td>
+            [% group.group.name FILTER html %]
+          </td>
+          <td align="center" colspan=7>
+            Закрыта
+          </td>
+          <td>
+            [% group.bug_count FILTER html %]
+          </td>
+        <tr>
+      [% ELSIF group.group.is_active %]
+        <tr>
+          <td>
+            [% group.group.name FILTER html %]
+          </td>
+          <td>
+            <input type=checkbox value=1 name=entry_[% group.id %]
+            [% " checked=\"checked\"" IF group.entry %]>
+          </td>
+          <td>
+            <select name="membercontrol_[% group.id %]">
+              <option value=[% constants.CONTROLMAPNA %]
+                [% " selected=\"selected\""
+                  IF group.membercontrol == constants.CONTROLMAPNA %]
+                >NA
+              </option>
+              <option value=[% constants.CONTROLMAPSHOWN %]
+                [% " selected=\"selected\""
+                  IF group.membercontrol == constants.CONTROLMAPSHOWN %]
+                >Разрешено
+              </option>
+              <option value=[% constants.CONTROLMAPDEFAULT %]
+                [% " selected=\"selected\""
+                  IF group.membercontrol == constants.CONTROLMAPDEFAULT %]
+                >Включено
+              </option>
+              <option value=[% constants.CONTROLMAPMANDATORY %]
+                [% " selected=\"selected\""
+                  IF group.membercontrol == constants.CONTROLMAPMANDATORY %]
+                >Обязательно
+              </option>
+            </select>
+          </td>
+          <td>
+            <select name="othercontrol_[% group.id %]">
+              <option value=[% constants.CONTROLMAPNA %]
+                [% " selected=\"selected\""
+                  IF group.othercontrol == constants.CONTROLMAPNA %]
+                >NA
+              </option>
+              <option value=[% constants.CONTROLMAPSHOWN %]
+                [% " selected=\"selected\""
+                  IF group.othercontrol == constants.CONTROLMAPSHOWN %]
+                >Разрешено
+              </option>
+              <option value=[% constants.CONTROLMAPDEFAULT %]
+                [% " selected=\"selected\""
+                  IF group.othercontrol == constants.CONTROLMAPDEFAULT %]
+                >Включено
+              </option>
+              <option value=[% constants.CONTROLMAPMANDATORY %]
+                [% " selected=\"selected\""
+                  IF group.othercontrol == constants.CONTROLMAPMANDATORY %]
+                >Обязательно
+              </option>
+            </select>
+          </td>
+          <td>
+            <input type=checkbox value=1 name=canedit_[% group.id %]
+            [% " checked=\"checked\"" IF group.canedit %]>
+          </td>
+          <td>
+            <input type=checkbox value=1 name=editcomponents_[% group.id %]
+            [% " checked=\"checked\"" IF group.editcomponents %]>
+          </td>
+          <td>
+            <input type=checkbox value=1 name=canconfirm_[% group.id %]
+            [% " checked=\"checked\"" IF group.canconfirm %]>
+          </td>
+          <td>
+            <input type=checkbox value=1 name=editbugs_[% group.id %]
+            [% " checked=\"checked\"" IF group.editbugs %]>
+          </td>
+          <td>
+            [% group.bug_count || 0 FILTER html %]
+          </td>
+        </tr>
+      [% END %]
+    [% END %]
+
+  </table>
+  <br>
+  <input type=submit name="submit" value="Сохранить">
+  <br>
+</form>
+
+
+<p>
+Эти параметры регулируют отношение различных групп пользователей к данному продукту.
+</p>
+<p>
+Если какая-либо группа имеет <b>Вступление</b> Выбранный продукт ограничит [% terms.bug %] Вход только тем пользователям, которые являются членами всех групп с выбранным входом.
+</p>
+<p>
+Если какая-либо группа имеет <b>Канедит</b> Выбранный продукт будет доступен только для всех пользователей, которые не являются членами всех групп с выбранным Canedit. Редактировать смогут только те пользователи, которые являются членами всех групп Canedit. Это дополнительное ограничение, которое еще больше ограничивает то, что может быть отредактировано пользователем.
+</p>
+<p>
+Следующие настройки позволяют регулировать доступ <b>на уровне продукта</b>. Это удобный способ предоставления пользователю привилегий на отдельные продукты, без использования глобальных привилегий, действующих на все продукты:
+</p>
+<p>
+Установка флажка <b>Компоненты</b> позволит членам группы изменять все атрибуты продукта, включая компоненты, планы и версии.
+</p>
+<p>
+Установка флажка <b>Подтверждение</b> позволит членам группы подтверждать [% terms.bugs %] в этом продукте.
+</p>
+<p>
+Любая группа, имеющая <b>редактировать жучки</b> Выбранный позволяет пользователям, входящим в эту группу, редактировать все поля. [% terms.bugs %] в этом продукте.
+</p>
+<p>
+ <b>ЧленКонтроля</b> и <b>ПрочееУправление</b> Поля указывают на то, [% terms.bugs %] Они будут помещены в эту группу согласно следующим определениям.
+</p>
+
+<table border=1>
+  <tr>
+    <th>
+      Для группы
+    </th>
+    <th>
+      Для остальных
+    </th>
+    <th>
+      Результат
+    </th>
+  </tr>
+  <tr>
+    <td>
+      NA
+    </td>
+    <td>
+      NA
+    </td>
+    <td>
+      [% terms.Bugs %] этого продукта не могут быть связаны с этой группой.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Разрешено
+    </td>
+    <td>
+      NA
+    </td>
+    <td>
+      [% terms.Bugs %] этого продукта могут быть связаны с этой группой. Только участникам группы разрешено связывать [% terms.bugs %] с ней.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Разрешено
+    </td>
+    <td>
+      Разрешено
+    </td>
+    <td>
+      [% terms.Bugs %] в этом продукте может быть размещен в этой группе любым, кто имеет разрешение на редактирование [% terms.bug %] Даже если они не являются членами этой группы.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Разрешено
+    </td>
+    <td>
+      Включено
+    </td>
+    <td>
+      [% terms.Bugs %] в этом продукте может быть размещен в этой группе любым, кто имеет разрешение на редактирование [% terms.bug %] Даже если они не являются членами этой группы. Место нечленов [% terms.bugs %] в этой группе по умолчанию.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Разрешено
+    </td>
+    <td>
+      Обязательно
+    </td>
+    <td>
+      [% terms.Bugs %] В этом продукте разрешается ограничиваться этой группой. Пользователи, которые являются членами этой группы, смогут размещать [% terms.bugs %]
+       в этой группе. Нерезиденты будут вынуждены ограничить [% terms.bugs %] к этой группе, когда они изначально входят в [% terms.abug %] в этом продукте.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Включено
+    </td>
+    <td>
+      NA
+    </td>
+    <td>
+      [% terms.Bugs %] этого продукта могут быть связаны с этой группой и связаны по умолчанию при создании. Только участникам группы разрешено связывать [% terms.bugs %] с ней.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Включено
+    </td>
+    <td>
+      Включено
+    </td>
+    <td>
+      [% terms.Bugs %] В этом продукте разрешается ограничиваться этой группой и по умолчанию помещаются в эту группу. Пользователи, которые являются членами этой группы, смогут размещать [% terms.bugs %] в этой группе. Нерезиденты смогут ограничить [% terms.bugs %] Для этой группы вход и будет делать это по умолчанию.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Включено
+    </td>
+    <td>
+      Обязательно
+    </td>
+    <td>
+      [% terms.Bugs %] В этом продукте разрешается ограничиваться этой группой и по умолчанию помещаются в эту группу. Пользователи, которые являются членами этой группы, смогут размещать [% terms.bugs %] в этой группе. Нерезиденты будут вынуждены размещать [% terms.bugs %] в этой группе при входе.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Обязательно
+    </td>
+    <td>
+      Обязательно
+    </td>
+    <td>
+      [% terms.Bugs %] этого продукта всегда связаны с этой группой. Пользователи не могут это изменить.
+    </td>
+  </tr>
+</table>
+<p>
+Обратите внимание на допустимые комбинации значений полей <b>Для группы</b> и <b>Для остальных</b> . Попытка использовать другие варианты (например, Обязательно/Запрещено, Включено/Разрешено, etc.) приведет к ошибке.
+</p>
+[% PROCESS global/footer.html.tmpl %]

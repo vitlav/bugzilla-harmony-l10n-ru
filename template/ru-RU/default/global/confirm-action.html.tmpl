@@ -1,0 +1,54 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Frédéric Buclin.
+  # Portions created by Frédéric Buclin are Copyright (C) 2008
+  # Frédéric Buclin. All Rights Reserved.
+  #
+  # Contributor(s): Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+
+[%# INTERFACE:
+  # script_name: the script generating this warning.
+  # token: a valid token for the current action.
+  # reason: reason of the failure.
+  #%]
+
+[% PROCESS global/header.html.tmpl title = "Подозрительные действия"
+                                   style_urls = ['skins/standard/global.css'] %]
+
+<div class="throw_error">
+<!--reason=[%reason FILTER html %]-->
+  [% IF reason == "expired_token" %]
+    Ваши изменения были отклонены, потому что вы превысили срок. [% constants.MAX_TOKEN_AGE FILTER html %] за несколько дней до внесения изменений в [% script_name FILTER html %]. Ваша страница может отображаться слишком долго, или старые изменения были повторно представлены случайно.
+
+  [% ELSIF reason == "missing_token" %]
+    Попытка сохранения с нестандартной страницы. Возможно, адрес введен напрямую в поле адреса веб-обозревателя, это должно быть безопасно. Другой причиной может быть переход по ссылке, которая перенаправила сюда <b>без Вашего согласия</b>.
+
+  [% ELSIF reason == "invalid_token" %]
+    Вы внесли изменения [% script_name FILTER html %] с недействительным токеном, который может указывать на то, что кто-то пытался злоупотребить вами, например, заставив вас щелкнуть по URL, который перенаправил вас сюда. <b>без Вашего согласия</b>.
+  [% END %]
+  <p>
+    Вы уверены, что изменения следует сохранить?
+  </p>
+</div>
+
+<form name="check" id="check" method="post" action="[% script_name FILTER html %]">
+  [% PROCESS "global/hidden-fields.html.tmpl"
+             exclude="^(Bugzilla_login|Bugzilla_password|token)$" %]
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+  <input type="submit" id="confirm" value="Да, подтверждаю изменения">
+</form>
+
+<p><a href="[% basepath FILTER none %]index.cgi">Нет, отбросьте эти изменения</a> (Вы будете перенаправлены на главную страницу).</p>
+
+[% PROCESS global/footer.html.tmpl %]

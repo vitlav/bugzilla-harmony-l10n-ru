@@ -1,0 +1,46 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%# Input: github_emails, bugzilla_emails.
+  # This template will not be called when bugzilla_emails.size == 1
+  # or when both github_emails.size == 0 && bugzilla_emails.size == 0
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+  title = "Выберите аккаунт"
+%]
+
+[% IF bugzilla_users %]
+  <h1>Выберите аккаунт</h1>
+
+  <p>По-видимому, более чем один [% terms.Bugzilla %] Подключение к вашему аккаунту GitHub. Вы можете выбрать вход, нажав ссылку ниже.</p>
+
+  <ul class="bugzilla_emails">
+    [% FOREACH bz_user IN bugzilla_users %]
+      <li><a href="[% choose_email(bz_user.email) FILTER html %]">[% bz_user.email FILTER html %]</a></li>
+    [% END %]
+  </ul>
+[% ELSE %]
+  <h1>Учетная запись Not In [% terms.Bugzilla %]</h1>
+
+  [% IF github_emails.size == 1 %]
+    <p>Электронное письмо[% github_emails.0 FILTER html %]"Не найдено в [% terms.Bugzilla %] Для входа в него необходимо будет создать.</p>
+
+    <a href="[% choose_email(github_emails.0) FILTER html %]">Создать аккаунт</a>
+  [% ELSE %]
+  <p>У вас есть несколько адресов электронной почты, связанных с вашей учетной записью GitHub. Какой из них следует использовать для создания своего [% terms.Bugzilla %] счет?</p>
+
+    [% FOREACH email IN github_emails %]
+      <li><a href="[% choose_email(email) FILTER html %]">[% email FILTER html %]</a></li>
+    [% END %]
+  [% END %]
+[% END %]
+
+[% PROCESS global/footer.html.tmpl %]

@@ -1,0 +1,302 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the REMO Bugzilla Extension.
+  #
+  # The Initial Developer of the Original Code is the Mozilla Foundation
+  # Portions created by the Initial Developers are Copyright (C) 2011 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s): Byron Jones <glob@mozilla.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+   title              = "Mozilla Reps - Форма заявки"
+   generate_api_token = 1
+   style_urls         = [ "extensions/REMO/web/styles/moz_reps.css" ]
+   jquery             = []
+   javascript_urls    = [ "extensions/REMO/web/js/moz_reps.js", "js/field.js" ]
+%]
+
+<noscript>
+  <h1>JavaScript необходим для использования этой формы.</h1>
+</noscript>
+
+<h1>Mozilla Reps - Форма заявки</h1>
+
+<p>
+  Если у вас есть вопросы при заполнении этой формы, пожалуйста, свяжитесь с
+  <a href="mailto:reps-council@mozilla.com">Член Совета</a> За помощь.
+</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="tmRequestForm">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="product" value="Mozilla Reps">
+  <input type="hidden" name="component" value="Mentorship">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="groups" value="mozilla-reps">
+  <input type="hidden" name="format" value="[% format FILTER html %]">
+  <input type="hidden" name="created-format" value="[% format FILTER html %]">
+  <input type="hidden" name="comment" id="comment" value="">
+  <input type="hidden" name="short_desc" id="short_desc" value="">
+  <input type="hidden" name="groups" id="groups" value="mozilla-reps">
+  <input type="hidden" name="groups" id="groups" value="mozilla-reps-admins">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+  <table id="reps-form">
+    <tr>
+      <th><label for="first_time">Это первый раз, когда вы подаете заявку на участие?</label></th>
+      <td>
+        <select id="first_time">
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr id="prior_bug" style="display: none">
+      <th><label for="dependson">Пожалуйста, обратитесь к предыдущему [% terms.bug %] number: </label></th>
+      <td><input id="dependson" name="dependson" type="text" value=""></td>
+    </tr>
+
+    <tr>
+      <th><label class="required" for="first_name">Первое имя:</label></th>
+      <td><input id="first_name" name="first_name" size="40" placeholder="Джон"></td>
+    </tr>
+
+    <tr>
+      <th><label class="required" for="last_name">Фамилия:</label></th>
+      <td><input id="last_name" name="last_name" size="40" placeholder="Доу"></td>
+    </tr>
+
+    <tr>
+      <th><label for="age">Вам 18 лет или больше?</label></th>
+      <td>
+        <select id="age">
+          <option value="No">Нет</option>
+          <option value="Yes">Да</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr id="age_warning" style="display: none">
+      <td colspan="2">
+        В настоящее время программа Mozilla Reps не принимает людей в возрасте до 18 лет. Извините за неудобства. В то же время, пожалуйста, свяжитесь с вашей местной группой Mozilla для получения других возможностей.
+      </td>
+    </tr>
+
+    <tr>
+      <th><label class="required" for="city">Город:</label></th>
+      <td><input id="city" name="city" size="40" placeholder="Твой город"></td>
+    </tr>
+
+    <tr>
+      <th><label class="required" for="country">Страна:</label></th>
+      <td><input id="country" name="country" size="40" placeholder="Ваша страна"></td>
+    </tr>
+
+    <tr>
+      <th><label for="languages">Языки, на которых говорят:</label></th>
+      <td><input id="languages" name="languages" size="40"></td>
+    </tr>
+
+    <tr>
+      <th><label for="pmo_account" class="required">У вас есть аккаунт на people.mozilla.org?</label></th>
+      <td>
+        <select id="pmo_account">
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr id="pmo_warning" style="display: none">
+      <td colspan="2">
+        Для подачи заявки на участие в Программе Reps вам требуется учетная запись people.mozilla.org.
+      </td>
+    </tr>
+
+    <tr>
+      <th><label class="required" for="mozillian">people.mozilla.org Профиль URL:</label></th>
+      <td>
+        <input type="url" id="mozillian" name="mozillian" size="40" placeholder="https://people.mozilla.org/p/name">
+      </td>
+    </tr>
+
+    <tr>
+      <th>
+        <label for="information">
+          Ваш профиль people.mozilla.org заполнен <a href="https://wiki.mozilla.org/Reps/Application_Process/Selection_Criteria" target="_blank">требуемая информация</a>?
+        </label>
+      </th>
+      <td>
+        <select id="information">
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr id="information_warning" style="display: none">
+      <td colspan="2">
+        Пожалуйста, заполните свой профиль people.mozilla.org в соответствии с <a href="https://wiki.mozilla.org/Reps/Application_Process/Selection_Criteria" target="_blank">Критерии отбора</a>.
+      </td>
+    </tr>
+
+    <tr>
+      <th colspan="2">
+        <label class="required" for="cc">
+          Моциллы, которые ручаются за ваше заявление. Они должны добавить комментарий к вашему заявлению [% terms.bug %] Почему они одобряют вашу заявку.
+        </label>
+      </th>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        [% INCLUDE global/userselect.html.tmpl
+           id       => "cc"
+           name     => "cc"
+           value    => cc
+           size     => 60
+           classes  => ["bz_userfield"]
+           multiple => 5
+        %]
+      </td>
+    </tr>
+
+    <tr>
+      <th>
+        <label class="required" for="firstcontribute">
+          Когда вы впервые начали участвовать в Mozilla?
+        </label>
+      </th>
+      <td>
+        <input name="firstcontribute" size="20" id="firstcontribute" value=""
+              onchange="updateCalendarFromField(this)">
+        <button type="button" class="calendar_button"
+                id="button_calendar_firstcontribute"
+                onclick="showCalendar('firstcontribute')">
+          <span>Календарь</span>
+        </button>
+        <div id="con_calendar_firstcontribute"></div>
+        <script [% script_nonce FILTER none %]>
+          createCalendar('firstcontribute')
+        </script>
+      </td>
+    </tr>
+
+    <tr>
+      <th colspan="2">
+        <label class="required" for="involved">
+          В какой области вы работаете в Моцилле?
+        </label>
+      </th>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        <textarea id="involved" name="involved" rows="4" placeholder="Добавления, локализация, SUMO, QA и т.д."></textarea>
+      </td>
+    </tr>
+
+    <tr>
+      <th><label class="required" for="learn">Как вы узнали о Mozilla Reps?</label></th>
+      <td><input id="learn" name="learn" size="40"></td>
+    </tr>
+
+    <tr>
+      <th colspan="2">
+        <label class="required" for="motivation">
+          Что больше всего мотивирует вас присоединиться к Mozilla Reps?
+        </label>
+      </th>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        <textarea id="motivation" name="motivation" rows="4"
+                  placeholder="[% INCLUDE motivation_placeholder FILTER html %]"></textarea>
+      </td>
+    </tr>
+
+    [% BLOCK motivation_placeholder -%]
+      Расскажите нам о своих целях и о том, что вы могли бы сделать в качестве представителя, чего вы не можете сделать прямо сейчас.
+    [%- END %]
+
+    <tr>
+      <th colspan="2">
+        <label for="mdm">
+          Что такое Mission Driven Mozillans?
+        </label>
+      </th>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        <textarea id="mdm" name="mdm" rows="4"></textarea>
+      </td>
+    </tr>
+
+    <tr>
+      <th colspan="2">
+        <label class="required" for="activity">
+          Что вы сделали за последние 6 месяцев для Mozilla?
+        </label>
+      </th>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        <textarea id="activity" name="activity" rows="8"
+                  placeholder="[% INCLUDE activity_placeholder FILTER html %]"></textarea>
+      </td>
+    </tr>
+
+    [% BLOCK activity_placeholder -%]
+      Перечислите некоторые мероприятия, которые вы организовали или участвовали в них, и поддержите их ссылками на сообщения в блогах / статьи / события / и т. Д.
+    [%- END %]
+
+    <tr>
+      <th colspan="2">
+        <label for="comments">
+          Хотите добавить что-то, что нам нужно знать?
+        </label>
+      </th>
+    </tr>
+
+    <tr>
+      <td colspan="2"><textarea id="comments" name="comments" rows="4"></textarea></td>
+    </tr>
+
+    <tr>
+      <th>
+        <label class="required" for="privacy">
+          Я прочитала
+          <a href="https://www.mozilla.org/privacy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Mozilla</a>:
+        </label>
+      </th>
+      <td><input id="privacy" name="privacy" type="checkbox" value="1"></td>
+    </tr>
+
+    <tr>
+      <td>&nbsp;</td>
+      <td align="right">
+        <button id="submit">Отправить</button>
+      </td>
+    </tr>
+  </table>
+</form>
+
+[% PROCESS global/footer.html.tmpl %]
