@@ -23,32 +23,25 @@
 
 From: [% Param('mailfrom') %]
 To: [% email %]
-Subject: [% terms.Bugzilla %]: confirm account creation
+Subject: [% terms.Bugzilla %]: подтверждение регистрации
 X-Bugzilla-Type: admin
 
-[%+ terms.Bugzilla %] has received a request to create a user account
-using your email address ([% email %]).
+В [% terms.Bugzilla %] поступил запрос на регистрацию с вашим адресом электронной почты ([% email %]).
 
-To continue creating an account using this email address, visit the
-following link by [% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %]:
+Чтобы продолжить регистрацию, до [% expiration_ts FILTER time("%d.%m.%Y %H:%M %Z") %] перейдите по ссылке:
 
 [%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=request_new_account
 
-If you did not visit the above link by [% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %] or
-you wish to create an account using a different email address you can begin
-again by going to:
+Если срок действия ссылки истёк или вы хотите зарегистрироваться с другим адресом, начните регистрацию заново:
 
 [%+ urlbase %]createaccount.cgi
 
 [% IF Param('createemailregexp') == '.*' && Param('emailsuffix') == '' %]
-PRIVACY NOTICE: [% terms.Bugzilla %] is an open [% terms.bug %] tracking system. Activity on most
-[%+ terms.bugs %], including email addresses, will be visible to the public. We recommend
-using a secondary account or free web email service (such as Gmail, Yahoo,
-Hotmail, or similar) to avoid receiving spam at your primary email address.
+Конфиденциальность: [% terms.Bugzilla %] — открытая система отслеживания задач. Действия в большинстве задач видны всем, в том числе адреса участников. Чтобы защитить основной адрес от спама, можно использовать отдельный почтовый ящик.
 [% END %]
 
-Если вы не делали такой заявки или хотите её аннулировать, перейдите по ссылке:
+Если вы не хотите регистрироваться или получили письмо по ошибке, просто пропустите его. Чтобы явно отменить запрос, перейдите по ссылке:
 
 [%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=cancel_new_account
 
-Если упомянутые ссылки не работают или у Вас есть другие вопросы, связанные с Вашей учетной записью, обратитесь к администратору: [% Param('maintainer') %].
+Если ссылки не открываются или у вас возникли вопросы об учётной записи, напишите администратору: [% Param('maintainer') %].

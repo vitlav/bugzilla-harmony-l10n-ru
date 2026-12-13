@@ -27,19 +27,16 @@
 
 From: [% Param('mailfrom') %]
 To: [% emailaddress %]
-Subject: [% terms.Bugzilla %] Change Email Address Request
+Subject: [% terms.Bugzilla %]: запрос на изменение адреса электронной почты
 Importance: High
 X-MSMail-Priority: High
 X-Priority: 1
 X-Bugzilla-Type: admin
 
-[%+ terms.Bugzilla %] has received a request to change the email address
-for your account to [%+ newemailaddress %].
+В [% terms.Bugzilla %] поступил запрос на изменение адреса вашей учётной записи. Новый адрес: [% newemailaddress %].
 
-Если Вы не запрашивали этого изменения либо хотите его аннулировать, выберите ссылку:
+Если вы не запрашивали изменение или хотите его отменить, откройте ссылку:
 
 [%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=cxlem
 
-If you do nothing, and [%+ newemailaddress %] confirms this request,
-the change will be made permanent after [% constants.MAX_TOKEN_AGE %] days
-(on [% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %]).
+Если вы не отмените запрос и владелец адреса [% newemailaddress %] подтвердит его, изменение вступит в силу [% expiration_ts FILTER time("%d.%m.%Y %H:%M %Z") %]. Срок ожидания в днях: [% constants.MAX_TOKEN_AGE %].

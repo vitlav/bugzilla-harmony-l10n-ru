@@ -22,19 +22,17 @@
 
 From: [% Param('mailfrom') %]
 To: [% emailaddress %]
-Subject: [% terms.Bugzilla %] Change Email Address Request
+Subject: [% terms.Bugzilla %]: подтверждение нового адреса
 X-Bugzilla-Type: admin
 
-[%+ terms.Bugzilla %] has received a request to change the email address
-for the account [% oldemailaddress %] to your address.
+В [% terms.Bugzilla %] поступил запрос на изменение адреса учётной записи [% oldemailaddress %]. Новым указан ваш адрес.
 
-Для подтверждения изменения выберите ссылку:
+Чтобы подтвердить изменение, перейдите по ссылке:
 
 [%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=cfmem
 
-Если вы не запрашивали этого изменения либо хотите его аннулировать, выберите ссылку:
+Если вы не отправляли запрос или хотите отменить изменение, откройте ссылку:
 
 [%+ urlbase %]token.cgi?t=[% token FILTER uri %]&a=cxlem
 
-If you do nothing, the request will lapse after [% constants.MAX_TOKEN_AGE %] days
-(on [% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %]).
+Запрос действует до [% expiration_ts FILTER time("%d.%m.%Y %H:%M %Z") %]. Срок действия в днях: [% constants.MAX_TOKEN_AGE %].
