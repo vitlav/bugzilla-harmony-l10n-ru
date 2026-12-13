@@ -6,14 +6,21 @@ This review build contains 229 Russian locale templates: 11 from the original
 preview and 218 ports or adaptations for the current Harmony revision. Some
 templates contain English text where coverage is still incomplete.
 
+This revision also translates all 105 installation messages across core, Push and
+Example. Its four account-registration, password and address-change messages
+were rendered in Russian and English on a clean Harmony installation; recipient,
+subject, administrative headers and action links were checked.
+
 See [translation status](TRANSLATION-STATUS.md) for what was reused, checks
 performed, and the remaining work.
 
 ## Installation
 
-Download and extract the archive for the `harmony-ru-expanded-3da95cc44` tag.
+Download and extract the archive for the `harmony-ru-setup-mail-3da95cc44` tag.
 Copy `template/ru-RU` into the `template` directory of your Harmony installation,
-alongside `template/en`. If you installed the earlier preview under `template/ru`,
+alongside `template/en`. Copy the supplied `extensions/Push/template/ru-RU` and
+`extensions/Example/template/ru-RU` directories into the matching extensions
+to install their messages. If you installed the earlier preview under `template/ru`,
 back up and remove that copy before installing. The preview uses the same
 directory name as the historical 4.x packages and matches browser preferences
 for both `ru` and `ru-RU`.
