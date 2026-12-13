@@ -53,7 +53,7 @@
     <tr>
       <th>Заменяет:</th>
       <td>
-        <em>(Проверяйте каждое существующее вложение, устаревающее из-за вашего нового вложения.</em><br>
+        <em>Отметьте прежние вложения, которые заменяет новое.</em><br>
         [% IF attachments.size %]
           [% FOREACH attachment = attachments %]
             [% IF ((attachment.isprivate == 0) || user.is_insider) %]
@@ -63,7 +63,7 @@
             [% END %]
           [% END %]
         [% ELSE %]
-            [Никакие вложения не могут быть сделаны устаревшими]
+            Нет вложений, которые можно отметить как устаревшие.
         [% END %]
       </td>
     </tr>
@@ -72,12 +72,12 @@
       <tr>
         <th>Изменение исполнителя:</th>
         <td>
-          <em>Если вы хотите назначить это [% terms.bug %] Для себя, проверьте коробку ниже.</em><br>
+          <em>Чтобы стать исполнителем задачи, установите флажок.</em><br>
           [% IF bug.assigned_to.login == Bugzilla.localconfig.nobody_user || bug.assigned_to.login.search('@(?!invalid).+\.bugs$') %]
             [% take_if_patch = 1 %]
           [% END %]
           <input type="checkbox" id="takebug" name="takebug" value="1" [% IF take_if_patch %] data-take-if-patch="1" [% END %]>
-          <label for="takebug">брать [% terms.bug %]</label>
+          <label for="takebug">Назначить на себя</label>
           [% bug_statuses = [] %]
           [% FOREACH bug_status = bug.status.can_change_to %]
             [% NEXT IF bug_status.name == "UNCONFIRMED"
@@ -85,9 +85,9 @@
             [% bug_statuses.push(bug_status) IF bug_status.is_open %]
           [% END %]
           [% IF bug_statuses.size %]
-            <label for="takebug">и установить [% terms.bug %] статус</label>
+            <label for="takebug">и установить статус</label>
             <select id="bug_status" name="bug_status">
-              <option value="[% bug.status.name FILTER html %]">[% display_value("bug_status", bug.status.name) FILTER html %] (текущее)</option>
+              <option value="[% bug.status.name FILTER html %]">[% display_value("bug_status", bug.status.name) FILTER html %] (текущий)</option>
               [% FOREACH bug_status = bug_statuses %]
                 [% NEXT IF bug_status.id == bug.status.id %]
                 <option value="[% bug_status.name FILTER html %]">[% display_value("bug_status", bug_status.name) FILTER html %]</option>
@@ -100,7 +100,7 @@
     <tr>
       <th><label for="comment">Комментарий:</label></th>
       <td>
-        <em>(необязательно) Добавить комментарий об этом приложении к [% terms.bug %].</em><br>
+        <em>Здесь можно добавить к задаче комментарий о вложении.</em><br>
         [% INCLUDE bug/comment.html.tmpl
            minrows = 6
            maxrows = 15

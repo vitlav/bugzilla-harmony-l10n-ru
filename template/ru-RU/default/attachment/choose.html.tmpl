@@ -21,21 +21,21 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-   title = "Поиск приложения",
+   title = "Поиск вложения",
    onload = "document.forms['choose-id'].id.focus()"
  %]
 
 <form name="choose-id" method="get" action="[% basepath FILTER none %]attachment.cgi">
-  <p>Доступ к приложению по его номеру:</p>
-  <p>ID приложения: <input name="id" size="6">
+  <p>Открыть вложение по номеру:</p>
+  <p>Номер вложения: <input name="id" size="6">
   <button name="action" value="edit" id="edit">Изменить</button>
   <button name="action" value="view" id="view">Перейти</button>
   </p>
 </form>
 
 <form method="get" action="[% basepath FILTER none %]show_bug.cgi">
-  <p>Или же, включите его в список прикреплений, связанных с ним. [% terms.bug %] report:</p>
-  <p>[% terms.Bug %] Идентификация: <input name="id" size="6">
+  <p>Чтобы посмотреть все вложения задачи, укажите её номер:</p>
+  <p>Номер задачи: <input name="id" size="6">
   <input type="submit" name="action" value="Перейти" id="action">
   </p>
 </form>
