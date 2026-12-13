@@ -1,0 +1,209 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Max Kanat-Alexander <mkanat@bugzilla.org>
+  #%]
+
+[%# This file describes both bug fields and search fields.
+  # As calling this template once per label is very expensive,
+  # it is called only by Template.pm. %]
+
+[% RETURN UNLESS in_template_var %]
+
+[% vars.help_html = {
+
+# Note that all these keys here are in alphabetical order, though
+# search-specific fields are at the bottom.
+
+##############
+# Bug Fields #
+##############
+
+alias =>
+  "Короткое уникальное имя задачи. Его можно использовать для поиска и для ссылок в других местах ${terms.Bugzilla}.",
+
+assigned_to =>
+  "Человек, который отвечает за решение задачи.",
+
+blocked =>
+  "Эти задачи можно завершить только после решения текущей задачи.",
+
+bug_file_loc =>
+  "Ссылка на связанную с задачей страницу, например на сайт, где проявляется проблема.",
+
+bug_id =>
+  "Числовой номер задачи, уникальный в пределах этого экземпляра ${terms.Bugzilla}.",
+
+bug_severity =>
+  "Насколько серьёзны последствия проблемы.",
+
+bug_status =>
+  "Текущее состояние задачи.",
+
+bug_type =>
+  "Основная категория задачи.",
+
+cc =>
+  "Пользователи, которые следят за ходом работы, в том числе те, у кого нет другой роли в задаче.",
+
+classification =>
+  "Классификация объединяет продукты. Каждый продукт, в свою очередь, состоит из компонентов.",
+
+component =>
+  "Каждый компонент относится к определённому продукту. Выберите продукт, чтобы сократить список компонентов.",
+
+creation_ts =>
+  "Дата и время регистрации задачи.",
+
+deadline =>
+  "Дата, к которой задачу нужно решить. Формат: ГГГГ-ММ-ДД.",
+
+delta_ts =>
+  "Дата и время последнего изменения задачи.",
+
+dependson =>
+  "До завершения текущей задачи нужно решить все перечисленные здесь задачи.",
+
+estimated_time =>
+  "Предварительная оценка времени, необходимого для решения задачи.",
+
+importance =>
+  "Важность определяется сочетанием двух полей: «$vars.field_descs.priority» и «${vars.field_descs.bug_severity}».",
+
+keywords =>
+  "Ключевые слова из общего списка помогают находить и группировать задачи.",
+
+longdesc =>
+  "Текст, который нужно найти в комментариях пользователей к задаче.",
+
+op_sys =>
+  "Операционная система, в которой наблюдалась проблема.",
+
+percentage_complete =>
+  "Степень готовности в процентах. Для расчёта сравниваются поля «$vars.field_descs.work_time» и «${vars.field_descs.estimated_time}».",
+
+priority =>
+  "Очерёдность работы над задачами. P1 — наивысший приоритет.",
+
+# Note that this has extra text added below if useclassification is on.
+product =>
+  "Задачи распределяются по продуктам и компонентам.",
+
+qa_contact =>
+  "Этот пользователь подтверждает наличие проблемы и проверяет результат после её исправления.",
+
+regressed_by =>
+  "Эти задачи стали причиной появления текущей проблемы.",
+
+regresses =>
+  "Изменения по текущей задаче стали причиной перечисленных проблем.",
+
+remaining_time =>
+  "Оставшееся время в часах. Из оценки «${vars.field_descs.estimated_time}» вычитается затраченное время «$vars.field_descs.work_time».",
+
+rep_platform =>
+  "Аппаратная платформа, на которой наблюдалась проблема.",
+
+reporter =>
+  "Пользователь, зарегистрировавший задачу.",
+
+resolution =>
+  "Для завершённой задачи указывает причину завершения.",
+
+see_also =>
+  "Здесь указывают ссылки на связанные задачи в других системах. Можно вставить несколько URL через запятую. <p>Для зависимостей между задачами в этом экземпляре лучше использовать поля «$vars.field_descs.dependson» и «$vars.field_descs.blocked».</p>",
+
+short_desc =>
+  "Короткое предложение, описывающее суть задачи.",
+
+status_whiteboard =>
+  "Строка для произвольных меток и сведений о текущем состоянии работы.",
+
+target_milestone =>
+  "В поле «$vars.field_descs.target_milestone» исполнитель указывает, к какой вехе рассчитывает решить задачу.",
+
+version =>
+  "Версия программы, в которой обнаружена проблема.",
+
+votes =>
+  "Если включено голосование, здесь можно отобрать задачи, получившие больше заданного числа голосов.",
+
+work_time =>
+  "Суммарное время, уже затраченное на задачу.",
+
+##########################
+# Search-specific fields #
+##########################
+
+chfield =>
+  "Поле, историю изменений которого следует искать.",
+
+# Duplicated to chfieldto below, also.
+chfieldfrom =>
+  "Даты начала и конца можно указать в формате ГГГГ-ММ-ДД, при необходимости добавив время в 24-часовом формате ЧЧ:ММ. Можно также указать время относительно текущего момента: 1h — час назад, 2d — два дня назад, 3w — три недели назад, 4m — четыре месяца назад, 5y — пять лет назад. Значение 0d означает последнюю полночь, а 0h, 0w, 0m и 0y — начало текущего часа, недели, месяца или года.",
+
+chfieldvalue =>
+  "Значение, которое выбранное поле получило за указанный период.",
+
+content =>
+  "Полнотекстовый поиск по полям «$vars.field_descs.short_desc» и «$vars.field_descs.longdesc».",
+
+# Duplicated to email2 below, also.
+email1 =>
+  "Поиск пользователей, выполняющих выбранную роль в задаче.",
+
+} %]
+
+[% vars.help_html.email2 = vars.help_html.email1 %]
+[% vars.help_html.chfieldto = vars.help_html.chfieldfrom %]
+[% vars.help_html.deadlinefrom = vars.help_html.deadline %]
+[% vars.help_html.deadlineto = vars.help_html.deadline %]
+
+[% help_all_note = BLOCK %]
+  <strong>Примечание.</strong> При поиске выбор «All» находит только задачи, где в этом поле буквально записано значение «All».
+[% END %]
+[% FOREACH all_field = ['op_sys', 'rep_platform'] %]
+  [% vars.help_html.$all_field = vars.help_html.$all_field _ ' ' _ help_all_note %]
+[% END %]
+
+[% IF Param('useclassification') %]
+  [% vars.help_html.product = vars.help_html.product
+      _ " Выберите классификацию, чтобы сократить список." %]
+[% END %]
+
+[% FOREACH help_field = bug_fields.keys %]
+
+  [%# Add help for custom fields. %]
+  [% IF !vars.help_html.${help_field}.defined %]
+    [% SET field_type = bug_fields.${help_field}.type %]
+    [% field_type_desc = BLOCK -%]
+      [% field_types.$field_type FILTER html %]
+    [%- END %]
+    [% vars.help_html.${help_field} =
+      "Пользовательское поле типа «$field_type_desc» в этом экземпляре ${terms.Bugzilla}." %]
+  [% END %]
+
+  [%# Add help for the search types, for query.cgi. %]
+  [% type_desc = BLOCK %]
+    Способ поиска по полю «[% vars.field_descs.${help_field} FILTER html %]».
+  [% END %]
+  [% SET type_name = help_field _ '_type' %]
+  [% vars.help_html.$type_name = type_desc %]
+[% END %]
+
+[% Hook.process("end") %]
