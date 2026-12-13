@@ -27,7 +27,8 @@ branch were generated using the Argos Translate English-to-Russian 1.9 model
 and still require editorial review in context. The three setup catalogs were
 reviewed separately. File existence and compilation do not demonstrate that
 every visible string has been translated. Some JavaScript dialogs are still
-hard-coded in English.
+hard-coded in English. A first pass found [29 literal dialogs in 13 JavaScript
+files](HARDCODED-DIALOGS.tsv).
 
 For an isolated test of this branch, copy all of its `template/ru-RU` and
 `extensions/*/template/ru-RU` directories into the matching locations in
