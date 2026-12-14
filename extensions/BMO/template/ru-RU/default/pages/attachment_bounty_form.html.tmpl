@@ -67,7 +67,7 @@ function validateAndSubmit() {
         var desc = label.textContent || name;
         if (!isFilledOut(id)) {
           alert_text +=
-            "Please enter a value for " +
+            "Заполните поле: " +
             desc.replace(/[\r\n]+/, "").replace(/\s+/g, " ") +
             "\n";
           skip[id] = true;

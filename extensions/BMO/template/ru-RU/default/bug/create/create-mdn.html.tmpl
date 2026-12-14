@@ -41,22 +41,22 @@ strong.required:before {
     _current_type:  'bug',
     _required_fields: {
       'bug': {
-        'bug_actions': 'Please enter some text for "What did you do?"',
-        'bug_actual_results': 'Please enter some text for "What happened?"',
-        'bug_expected_results': 'Please enter some text for "What should have happened?"',
+        'bug_actions': "Опишите, что вы сделали.",
+        'bug_actual_results': "Опишите, что произошло.",
+        'bug_expected_results': "Опишите ожидаемый результат.",
       },
       'feature': {
-        'feature_problem': 'Please enter some text for "What problem would this solve?"',
-        'feature_identification': 'Please enter some text for "How do you know that the users identified above have this problem?"',
-        'feature_solution': 'Please enter some text for "How are the users identified above solving this problem now?"',
-        'feature_suggestions': 'Please enter some text for "Do you have any suggestions for solving the problem?"'
+        'feature_problem': "Укажите, какую проблему это решит.",
+        'feature_identification': "Ответьте на вопрос «Откуда вы знаете, что эти пользователи сталкиваются с проблемой?».",
+        'feature_solution': "Ответьте на вопрос «Как эти пользователи решают проблему сейчас?».",
+        'feature_suggestions': "Ответьте на вопрос «Как, по вашему мнению, можно решить проблему?»."
       },
       'change': {
-        'change_feature': 'Please enter some text for "What feature should be changed? Please provide the URL of the feature if possible"',
-        'change_problem_solving': 'Please enter some text for "What problems would this solve?"',
-        'change_audience': 'Please enter some text for "Who would use this?"',
-        'change_interface': 'Please enter some text for "What would users see?"',
-        'change_process': 'Please enter some text for "What would users do? What would happen as a result?"',
+        'change_feature': "Укажите, какую функцию нужно изменить. По возможности приведите ссылку.",
+        'change_problem_solving': "Укажите, какие проблемы это решит.",
+        'change_audience': "Укажите, кто будет этим пользоваться.",
+        'change_interface': "Опишите, что увидят пользователи.",
+        'change_process': "Опишите, что будут делать пользователи и что произойдёт в результате.",
       }
     },
     setState: function(state, request_type, no_set_history) {
@@ -95,8 +95,8 @@ strong.required:before {
     validateAndSubmit: function() {
       var alert_text = '';
       var request_type = this._current_type;
-      if (!isFilledOut('component')) alert_text += 'Please select a "Component".\n';
-      if (!isFilledOut('short_desc')) alert_text += 'Please enter a "Summary".\n';
+      if (!isFilledOut('component')) alert_text += "Выберите компонент.\n";
+      if (!isFilledOut('short_desc')) alert_text += "Введите краткое описание.\n";
       for (require_type in this._required_fields) {
         if (require_type == request_type) {
           for (field in this._required_fields[require_type]) {
@@ -116,12 +116,12 @@ strong.required:before {
               if (audience[i].id == 'feature_audience_other'
                   && document.getElementById('feature_audience_other_text').value == '')
               {
-                alert_text += 'Please enter a value for "Other" in "Who has this problem?"';
+                alert_text += "Заполните поле «Другое» в разделе «У кого возникает эта проблема?».";
               }
           }
         }
         if (!found) {
-          alert_text += 'Please select a value for "Who has this problem?"';
+          alert_text += "Ответьте на вопрос «У кого возникает эта проблема?».";
         }
       }
 

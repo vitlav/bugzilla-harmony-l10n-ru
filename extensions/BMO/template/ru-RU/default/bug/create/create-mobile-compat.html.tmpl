@@ -35,13 +35,13 @@
 [% inline_javascript = BLOCK %]
 function validateAndSubmit() {
   var field_errors = {
-    'op_sys':           "Please tell us which product you are using.",
-    'software_version': "Please tell us which version of the product you are using.",
-    'bug_file_loc':     "Please give the URL of the broken page.",
-    'short_desc':       "Please enter a summary of the problem.",
-    'desc':             "Please tell us how to reproduce the problem.",
-    'expected_result':  "Please tell us what you expected to happen.",
-    'actual_result':    "Please tell us what actually happened.",
+    'op_sys':           "Укажите, каким продуктом вы пользуетесь.",
+    'software_version': "Укажите версию продукта.",
+    'bug_file_loc':     "Укажите URL страницы, на которой возникает проблема.",
+    'short_desc':       "Кратко опишите проблему.",
+    'desc':             "Опишите, как воспроизвести проблему.",
+    'expected_result':  "Опишите ожидаемый результат.",
+    'actual_result':    "Опишите фактический результат.",
   };
 
   var alert_text = '';

@@ -34,13 +34,13 @@
 [% inline_javascript = BLOCK %]
 function validateAndSubmit() {
   var alert_text = '';
-  if (!isFilledOut('component')) alert_text += 'Please select the "Area".\n';
-  if (!isFilledOut('short_desc')) alert_text += 'Please enter a "Summary".\n';
-  if (!isFilledOut('region')) alert_text += 'Please enter the "Region/Country".\n';
-  if (!isFilledOut('desc')) alert_text += 'Please provide a "Description".\n';
-  if (!isFilledOut('relevance')) alert_text += 'Please provide some "Relevance".\n';
-  if (!isFilledOut('goal')) alert_text += 'Please enter the "Goal".\n';
-  if (!isFilledOut('when')) alert_text += 'Please enter data for the "When" field.\n';
+  if (!isFilledOut('component')) alert_text += "Выберите направление работы.\n";
+  if (!isFilledOut('short_desc')) alert_text += "Введите краткое описание.\n";
+  if (!isFilledOut('region')) alert_text += "Укажите регион или страну.\n";
+  if (!isFilledOut('desc')) alert_text += "Заполните поле «Описание».\n";
+  if (!isFilledOut('relevance')) alert_text += "Объясните, почему это важно.\n";
+  if (!isFilledOut('goal')) alert_text += "Заполните поле «Цель».\n";
+  if (!isFilledOut('when')) alert_text += "Заполните поле «Когда».\n";
   if (alert_text != '') {
     alert(alert_text);
     return false;

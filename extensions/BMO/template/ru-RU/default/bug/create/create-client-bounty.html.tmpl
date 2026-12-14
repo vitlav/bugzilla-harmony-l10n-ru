@@ -85,8 +85,8 @@
 [% inline_javascript = BLOCK %]
 function validateAndSubmit() {
   var alert_text = '';
-  if (!isFilledOut('short_desc')) alert_text += 'Please enter a value for summary.\n';
-  if (!isFilledOut('comment')) alert_text += 'Please enter a value for comment.\n';
+  if (!isFilledOut('short_desc')) alert_text += "Введите краткое описание.\n";
+  if (!isFilledOut('comment')) alert_text += "Введите комментарий.\n";
   if (alert_text != '') {
     alert(alert_text);
     return false;

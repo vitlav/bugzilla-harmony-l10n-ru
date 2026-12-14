@@ -56,7 +56,7 @@
       [%# buglists need to be displayed differently, as we shouldn't use strike-out %]
       [% IF change.buglist %]
         [% IF change.dupe %]
-          [% label = 'Duplicate of this ' _ terms.bug %]
+          [% label = 'Дубликат этой задачи' %]
         [% ELSE %]
           [% label = field_descs.${change.fieldname} %]
         [% END %]

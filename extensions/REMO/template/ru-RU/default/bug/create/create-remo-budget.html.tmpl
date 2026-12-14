@@ -33,19 +33,19 @@ function trySubmit() {
 
 function validateAndSubmit() {
   var alert_text = '';
-  if(!isFilledOut('firstname')) alert_text += "Please enter your first name\n";
-  if(!isFilledOut('lastname')) alert_text += "Please enter your last name\n";
-  if(!isFilledOut('profilepage')) alert_text += "Please enter a Mozilla Reps profile page.\n";
-  if(!isFilledOut('eventpage')) alert_text += "Please enter an event page address.\n";
-  if(!isFilledOut('cf_due_date')) alert_text += "Please enter an event date.\n";
-  if(!isFilledOut('functional_goals')) alert_text += "Please list functional goals the event will be supporting.\n";
-  if(!isFilledOut('event_goals')) alert_text += "Please list event goals and how it will be measured.\n";
-  if(!isFilledOut('budget_reason')) alert_text += "Please enter a reason the budget is needed.\n";
-  if(!isFilledOut('agenda_link')) alert_text += "Please enter a link to the agenda describing what you are doing.\n";
+  if(!isFilledOut('firstname')) alert_text += "Введите имя.\n";
+  if(!isFilledOut('lastname')) alert_text += "Введите фамилию.\n";
+  if(!isFilledOut('profilepage')) alert_text += "Укажите страницу профиля Mozilla Reps.\n";
+  if(!isFilledOut('eventpage')) alert_text += "Укажите адрес страницы мероприятия.\n";
+  if(!isFilledOut('cf_due_date')) alert_text += "Укажите дату мероприятия.\n";
+  if(!isFilledOut('functional_goals')) alert_text += "Перечислите рабочие цели, достижению которых поможет мероприятие.\n";
+  if(!isFilledOut('event_goals')) alert_text += "Перечислите цели мероприятия и укажите, как оцените их достижение.\n";
+  if(!isFilledOut('budget_reason')) alert_text += "Объясните, зачем нужно финансирование.\n";
+  if(!isFilledOut('agenda_link')) alert_text += "Укажите ссылку на программу мероприятия с описанием вашей роли.\n";
   if(!isFilledOut('mentoremail')) alert_text += "Please enter a valid [% terms.Bugzilla %] email for mentor.\n";
-  if(!isFilledOut('country')) alert_text += "Please enter a valid value for country.\n";
-  if(!isFilledOut('budgettotal')) alert_text += "Please enter the total budget for the event.\n";
-  if(!isFilledOut('service1') || !isFilledOut('cost1')) alert_text += "Please enter at least one service and cost value.\n";
+  if(!isFilledOut('country')) alert_text += "Укажите страну.\n";
+  if(!isFilledOut('budgettotal')) alert_text += "Укажите общий бюджет мероприятия.\n";
+  if(!isFilledOut('service1') || !isFilledOut('cost1')) alert_text += "Укажите хотя бы одну услугу и её стоимость.\n";
 
   //Everything required is filled out..try to submit the form!
   if(alert_text == '') {

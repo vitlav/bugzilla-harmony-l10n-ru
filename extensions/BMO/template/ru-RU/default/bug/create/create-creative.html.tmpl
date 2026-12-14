@@ -45,24 +45,24 @@
 [% inline_javascript = BLOCK %]
 function validateAndSubmit() {
   var alert_text = '';
-  if (!isFilledOut('overview')) alert_text += 'Please enter a value for Project Overview.\n';
-  if (!isFilledOut('short_desc')) alert_text += 'Please enter a value for Request Title.\n';
-  if (!isFilledOut('specs')) alert_text += 'Please enter a value for Creative Specs.\n';
-  if (!isFilledOut('cta_design')) alert_text += 'Please enter a value for CTA Design.\n';
-  if (!isFilledOut('launch_date')) alert_text += 'Please enter a value for the expected launch date.\n';
-  if (!isFilledOut('goal')) alert_text += 'Please select a value for Mozilla Goal.\n';
+  if (!isFilledOut('overview')) alert_text += "Кратко опишите проект.\n";
+  if (!isFilledOut('short_desc')) alert_text += "Укажите название запроса.\n";
+  if (!isFilledOut('specs')) alert_text += "Укажите требования к оформлению.\n";
+  if (!isFilledOut('cta_design')) alert_text += "Опишите оформление призыва к действию.\n";
+  if (!isFilledOut('launch_date')) alert_text += "Укажите предполагаемую дату запуска.\n";
+  if (!isFilledOut('goal')) alert_text += "Выберите цель Mozilla.\n";
   if (YAHOO.util.Dom.get('goal').value == 'Other') {
-    if (!isFilledOut('goal_other')) alert_text += 'Please select a value for Mozilla Goal Other.\n';
+    if (!isFilledOut('goal_other')) alert_text += "Укажите другую цель Mozilla.\n";
   }
   if (YAHOO.util.Dom.get('type_copy').checked == false
       && YAHOO.util.Dom.get('type_design').checked == false
       && YAHOO.util.Dom.get('type_video').checked == false
       && YAHOO.util.Dom.get('type_other').checked == false)
   {
-     alert_text += 'Please select at least one type of help needed.\n';
+     alert_text += "Выберите хотя бы один вид помощи.\n";
   }
   if (YAHOO.util.Dom.get('type_other').checked == true) {
-    if (!isFilledOut('type_other_text')) alert_text += 'Please enter a value for other type of help needed.\n';
+    if (!isFilledOut('type_other_text')) alert_text += "Укажите, какая ещё помощь нужна.\n";
   }
   if (alert_text != '') {
     alert(alert_text);

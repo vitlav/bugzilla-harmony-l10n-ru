@@ -35,19 +35,19 @@ function trySubmit() {
 
 function validateAndSubmit() {
   var alert_text = '';
-  if(!isFilledOut('firstname')) alert_text += "Please enter your first name\n";
-  if(!isFilledOut('lastname')) alert_text += "Please enter your last name\n";
-  if(!isFilledOut('profilepage')) alert_text += "Please enter your Mozilla Reps profile page\n";
-  if(!isFilledOut('eventname')) alert_text += "Please enter your event name\n";
-  if(!isFilledOut('eventpage')) alert_text += "Please enter the event page.\n";
-  if(!isFilledOut('attendance')) alert_text += "Please enter the estimated attendance.\n";
-  if(!isFilledOut('shiptofirstname')) alert_text += "Please enter the shipping first name\n";
-  if(!isFilledOut('shiptolastname')) alert_text += "Please enter the shipping last name\n";
-  if(!isFilledOut('shiptoaddress1')) alert_text += "Please enter the ship to address\n";
-  if(!isFilledOut('shiptocity')) alert_text += "Please enter the ship to city\n";
-  if(!isFilledOut('shiptocountry')) alert_text += "Please enter the ship to country\n";
-  if(!isFilledOut('shiptopcode')) alert_text += "Please enter the ship to postal code\n";
-  if(!isFilledOut('shiptophone')) alert_text += "Please enter the ship to contact number\n";
+  if(!isFilledOut('firstname')) alert_text += "Введите имя.\n";
+  if(!isFilledOut('lastname')) alert_text += "Введите фамилию.\n";
+  if(!isFilledOut('profilepage')) alert_text += "Укажите страницу своего профиля Mozilla Reps.\n";
+  if(!isFilledOut('eventname')) alert_text += "Введите название мероприятия.\n";
+  if(!isFilledOut('eventpage')) alert_text += "Укажите страницу мероприятия.\n";
+  if(!isFilledOut('attendance')) alert_text += "Укажите ожидаемое количество участников.\n";
+  if(!isFilledOut('shiptofirstname')) alert_text += "Введите имя получателя.\n";
+  if(!isFilledOut('shiptolastname')) alert_text += "Введите фамилию получателя.\n";
+  if(!isFilledOut('shiptoaddress1')) alert_text += "Введите адрес доставки.\n";
+  if(!isFilledOut('shiptocity')) alert_text += "Укажите город доставки.\n";
+  if(!isFilledOut('shiptocountry')) alert_text += "Укажите страну доставки.\n";
+  if(!isFilledOut('shiptopcode')) alert_text += "Укажите почтовый индекс доставки.\n";
+  if(!isFilledOut('shiptophone')) alert_text += "Укажите контактный телефон получателя.\n";
 
   //Everything required is filled out..try to submit the form!
   if(alert_text == '') {

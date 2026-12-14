@@ -42,14 +42,14 @@
 [% inline_javascript = BLOCK %]
 function validateAndSubmit() {
   var alert_text = '';
-  if (!isFilledOut('goals')) alert_text += 'Please enter a value for project goals.\n';
-  if (!isFilledOut('short_desc')) alert_text += 'Please enter a value for project title.\n';
-  if (!isFilledOut('audience')) alert_text += 'Please enter a value for who you are trying to reach.\n';
-  if (!isFilledOut('timing_date')) alert_text += 'Please enter a value for project timing.\n';
-  if (!isFilledOut('localization')) alert_text += 'Please enter a value for project localization.\n';
-  if (!isFilledOut('success')) alert_text += 'Please enter a value for project success\n';
-  if (!isFilledOut('bug_file_loc')) alert_text += 'Please enter a value for project destination URL.\n';
-  if (!isFilledOut('mozilla_goal')) alert_text += 'Please enter a value for Mozilla goal.\n';
+  if (!isFilledOut('goals')) alert_text += "Укажите цели проекта.\n";
+  if (!isFilledOut('short_desc')) alert_text += "Укажите название проекта.\n";
+  if (!isFilledOut('audience')) alert_text += "Укажите, на какую аудиторию рассчитан проект.\n";
+  if (!isFilledOut('timing_date')) alert_text += "Укажите сроки проекта.\n";
+  if (!isFilledOut('localization')) alert_text += "Опишите требования к локализации проекта.\n";
+  if (!isFilledOut('success')) alert_text += "Укажите критерии успеха проекта.\n";
+  if (!isFilledOut('bug_file_loc')) alert_text += "Укажите URL страницы проекта.\n";
+  if (!isFilledOut('mozilla_goal')) alert_text += "Укажите цель Mozilla.\n";
   if (alert_text != '') {
     alert(alert_text);
     return false;

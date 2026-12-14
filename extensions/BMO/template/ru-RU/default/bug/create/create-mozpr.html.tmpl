@@ -168,7 +168,7 @@ function validate_other(id, value, suffix) {
   if (!value) value = 'Other:';
   if (!suffix) suffix = '_other';
   if (!el) {
-    console.error('Failed to find element: ' + elem_id);
+    console.error("Не удалось найти элемент: " + elem_id);
     return false;
   }
   if (el.type == 'checkbox') {
@@ -252,7 +252,7 @@ function validate_form() {
       alert("The field '" + missing_text[0] + "' is required.");
     }
     else {
-      alert("The following fields are required:\n- " + missing_text.join("\n- "));
+      alert("Заполните обязательные поля:\n- " + missing_text.join("\n- "));
     }
     return false;
   }

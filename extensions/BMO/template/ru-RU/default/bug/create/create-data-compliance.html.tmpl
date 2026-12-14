@@ -46,7 +46,7 @@
         var id = label.getAttribute('for');
         if (id && !isFilledOut(id)) {
           var desc = label.textContent || id;
-          alert_text += "Please select or enter a value for" +
+          alert_text += "Выберите или введите значение поля:" +
                         desc.replace(/[\r\n]+/, "").replace(/\s+/g, " ") +
                         "\n";
         }

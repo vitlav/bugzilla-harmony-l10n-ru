@@ -22,11 +22,11 @@
         var alert_text = "";
 
         if (!isFilledOut('listName')) {
-            alert_text += "Please enter the list name\n";
+            alert_text += "Введите название списка.\n";
         }
 
         if (!isValidEmail(document.getElementById('listAdmin').value)) {
-            alert_text += "Please enter a valid email address for the list administrator\n";
+            alert_text += "Введите корректный адрес электронной почты администратора списка.\n";
         }
 
         if (alert_text) {

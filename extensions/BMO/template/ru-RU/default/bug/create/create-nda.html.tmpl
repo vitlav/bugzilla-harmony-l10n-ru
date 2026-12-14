@@ -39,7 +39,7 @@ $(function() {
   });
   $('#ndaForm').submit(function () {
     if ($('#nda_needed').val() == 'Yes' && $('#nda_needed_reason').val() == '') {
-      alert('Please explain why confidential information needs to be shared at this stage.');
+      alert("Объясните, почему на этом этапе нужно раскрыть конфиденциальную информацию.");
       return false;
     }
     return true;

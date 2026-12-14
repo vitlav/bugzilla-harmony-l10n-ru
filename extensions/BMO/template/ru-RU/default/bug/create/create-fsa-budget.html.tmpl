@@ -45,15 +45,15 @@ function trySubmit() {
 
 function validateAndSubmit() {
   var alert_text = '';
-  if (!isFilledOut('firstname')) alert_text += "Please enter your first name\n";
-  if (!isFilledOut('lastname')) alert_text += "Please enter your last name\n";
-  if (!isFilledOut('profilepage')) alert_text += "Please enter your profile page.\n";
-  if (!isFilledOut('eventpage')) alert_text += "Please enter an event page address.\n";
-  if (!isFilledOut('cf_due_date')) alert_text += "Please enter an event date.\n";
-  if (!isFilledOut('position')) alert_text += "Please enter a value for position.\n";
-  if (!isFilledOut('country')) alert_text += "Please enter a valid value for country.\n";
-  if (!isFilledOut('budgettotal')) alert_text += "Please enter the total budget for the event.\n";
-  if (!isFilledOut('service1') || !isFilledOut('cost1')) alert_text += "Please enter at least one service and cost value.\n";
+  if (!isFilledOut('firstname')) alert_text += "Введите имя.\n";
+  if (!isFilledOut('lastname')) alert_text += "Введите фамилию.\n";
+  if (!isFilledOut('profilepage')) alert_text += "Укажите страницу своего профиля.\n";
+  if (!isFilledOut('eventpage')) alert_text += "Укажите адрес страницы мероприятия.\n";
+  if (!isFilledOut('cf_due_date')) alert_text += "Укажите дату мероприятия.\n";
+  if (!isFilledOut('position')) alert_text += "Укажите должность.\n";
+  if (!isFilledOut('country')) alert_text += "Укажите страну.\n";
+  if (!isFilledOut('budgettotal')) alert_text += "Укажите общий бюджет мероприятия.\n";
+  if (!isFilledOut('service1') || !isFilledOut('cost1')) alert_text += "Укажите хотя бы одну услугу и её стоимость.\n";
 
   //Everything required is filled out..try to submit the form!
   if (alert_text == '') {

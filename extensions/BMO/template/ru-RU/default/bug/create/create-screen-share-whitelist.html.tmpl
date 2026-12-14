@@ -44,12 +44,12 @@
 function validateAndSubmit() {
   var alert_text = '';
   var required_fields = {
-    vendor: "Please enter a vendor name.",
-    contact: "Please enter a point of contact.",
-    site_urls: "Please enter site urls for adding to whitelist.",
-    notice: "Please enter a notice provided to users.",
-    compliance_agreement: "Please select whether you have read and agree with the policy.",
-    compliance_usage: "Please select whether the usage complies with guidelines.",
+    vendor: "Укажите название поставщика.",
+    contact: "Укажите контактное лицо.",
+    site_urls: "Перечислите URL сайтов, которые нужно добавить в список разрешённых.",
+    notice: "Приведите текст уведомления для пользователей.",
+    compliance_agreement: "Укажите, ознакомились ли вы с правилами и согласны ли с ними.",
+    compliance_usage: "Укажите, соответствует ли использование правилам.",
   };
   for (var field in required_fields) {
     if (!fieldValue(field))

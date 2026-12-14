@@ -42,15 +42,15 @@
 [% inline_javascript = BLOCK %]
 function validateAndSubmit() {
   var alert_text = '';
-  if (!isFilledOut('short_desc')) alert_text += 'Please enter a value for opportunity headline.\n';
-  if (!isFilledOut('description')) alert_text += 'Please enter a value for description.\n';
-  if (!isFilledOut('time_required')) alert_text += 'Please enter a value for time required.\n';
-  if (!isFilledOut('primary_contact')) alert_text += 'Please enter a value for contact email.\n';
-  if (!isFilledOut('timeframe')) alert_text += 'Please select a value for timeframe.\n';
+  if (!isFilledOut('short_desc')) alert_text += "Укажите название возможности для участия.\n";
+  if (!isFilledOut('description')) alert_text += "Введите описание.\n";
+  if (!isFilledOut('time_required')) alert_text += "Укажите, сколько времени потребуется.\n";
+  if (!isFilledOut('primary_contact')) alert_text += "Укажите контактный адрес электронной почты.\n";
+  if (!isFilledOut('timeframe')) alert_text += "Укажите сроки.\n";
   if (YAHOO.util.Dom.get('area_other').checked == true
       && !isFilledOut('area_other_text'))
   {
-    alert_text += 'Please enter a value for other type of functional area.\n';
+    alert_text += "Укажите другое направление работы.\n";
   }
   if (alert_text != '') {
     alert(alert_text);

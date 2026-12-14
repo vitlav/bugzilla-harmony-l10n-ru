@@ -47,49 +47,49 @@ function validateAndSubmit() {
   var alert_text = '';
 
   if (!isFilledOut('requester_name'))
-    alert_text += "Please enter your name\n";
+    alert_text += "Введите имя.\n";
   if (!isFilledOut('requester_email'))
-    alert_text += "Please enter your Email address\n";
+    alert_text += "Введите адрес электронной почты.\n";
   if (!isFilledOut('requester_profile'))
-    alert_text += "Please provide your Mozillian Profile\n";
+    alert_text += "Укажите страницу своего профиля Mozillians.\n";
   if (!isFilledOut('responsible')) {
-    alert_text += "Please provide your Mozillian Profile\n";
+    alert_text += "Укажите страницу своего профиля Mozillians.\n";
   } else {
     if (Dom.get('responsible').value == 'No' && !isFilledOut('responsible_other')) {
-      alert_text += "Please provide the person responsible for the costume\n";
+      alert_text += "Укажите, кто отвечает за костюм.\n";
     }
   }
 
   if (!isFilledOut('event_count'))
-    alert_text += "Please enter the number of events\n";
+    alert_text += "Укажите количество мероприятий.\n";
   if (!isFilledOut('event_dates'))
-    alert_text += "Please enter date(s) of the event\n";
+    alert_text += "Укажите даты проведения мероприятия.\n";
   if (!isFilledOut('event_type'))
-    alert_text += "Please enter the type of event and attendance\n";
+    alert_text += "Укажите тип мероприятия и ожидаемое число участников.\n";
   if (!isFilledOut('goal'))
-    alert_text += "Please select the Mozilla Goal\n";
+    alert_text += "Выберите цель Mozilla.\n";
   if (!isFilledOut('event_audience'))
-    alert_text += "Please enter event's main audience\n";
+    alert_text += "Укажите основную аудиторию мероприятия.\n";
 
   if (!isFilledOut('ship_firstname'))
-    alert_text += "Please enter the shipping First name\n";
+    alert_text += "Введите имя получателя.\n";
   if (!isFilledOut('ship_lastname'))
-    alert_text += "Please enter the shipping Last name\n";
+    alert_text += "Введите фамилию получателя.\n";
   if (!isFilledOut('ship_address1'))
-    alert_text += "Please enter the shipping Address 1\n";
+    alert_text += "Заполните первую строку адреса доставки.\n";
   if (!isFilledOut('ship_city'))
-    alert_text += "Please enter the shipping City\n";
+    alert_text += "Укажите город доставки.\n";
   if (!isFilledOut('ship_country'))
-    alert_text += "Please enter the shipping Country\n";
+    alert_text += "Укажите страну доставки.\n";
   if (!isFilledOut('ship_phone'))
-    alert_text += "Please enter the shipping Phone number\n";
+    alert_text += "Введите номер телефона получателя.\n";
   if (!isFilledOut('ship_email'))
-    alert_text += "Please enter the shipping Email address\n";
+    alert_text += "Введите адрес электронной почты получателя.\n";
 
   if (isFilledOut('requester_email') && !isValidEmail(Dom.get('requester_email').value))
-    alert_text += "Please enter a valid Email address.\n";
+    alert_text += "Введите корректный адрес электронной почты.\n";
   if (isFilledOut('ship_email') && !isValidEmail(Dom.get('ship_email').value))
-    alert_text += "Please enter a valid shipping Email address.\n";
+    alert_text += "Введите корректный адрес электронной почты получателя.\n";
 
   if (alert_text != '') {
     alert(alert_text);
