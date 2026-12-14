@@ -32,7 +32,7 @@
       <a href="[% basepath FILTER none %]enter_bug.cgi?format=__default__&amp;cloned_bug_id=[% bug.bug_id  FILTER uri %]"
          id="clone_bug"
          onclick="return show_clone_menu(this, '[% bug.id FILTER js %]', '[% bug.product FILTER js %]', '[% bug.component FILTER js %]');">
-         Клонировать это [% terms.Bug %]</a>
+         Клонировать задачу</a>
     </li>
     [%# Links to more things users can do with this bug. %]
     [% Hook.process("links") %]
