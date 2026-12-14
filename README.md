@@ -3,15 +3,15 @@
 This preview targets Bugzilla Harmony commit
 [3da95cc44](https://github.com/bugzilla/harmony/commit/3da95cc44f0c0c3bcef6be1f3d6a57d1db6ee267).
 This combined review package extends the published core translation at
-`4ff603c` with 353 extension templates. It contains 278 core templates,
-353 extension templates and all 105 installation messages. Template coverage
+`4ff603c` with 354 extension templates. It contains 278 core templates,
+354 extension templates and all 105 installation messages. Template coverage
 by extension and English fallback paths are listed in
 [EXTENSION-COVERAGE.tsv](EXTENSION-COVERAGE.tsv). Some conditional text is
 still English or machine-assisted. The user manual is a separate project.
 
 ## Installation
 
-Download the [combined review archive](https://github.com/vitlav/bugzilla-harmony-l10n-ru/archive/refs/tags/harmony-ru-extensions-review-3da95cc44.tar.gz)
+Download the [combined review archive](https://github.com/vitlav/bugzilla-harmony-l10n-ru/archive/refs/tags/harmony-ru-extensions-validation-3da95cc44.tar.gz)
 and extract it. Back up existing Russian locales. Copy `template/ru-RU` and
 the `extensions/<name>/template/ru-RU` directories into the matching locations
 in a checkout of the pinned Harmony source. Preserve existing configuration.
@@ -25,6 +25,8 @@ first and `patches/extensions-js-ru.patch` second. Run
 `git apply --check /path/to/pack/patches/<patch>` before applying each patch
 with `git apply /path/to/pack/patches/<patch>` in the Harmony checkout.
 The English interface keeps its original JavaScript messages.
+
+The validation review integrated from commit `04051fd` covers 179 source-list entries (168 distinct Russian messages). All 168 are present in the templates or extension JavaScript patch.
 
 The core and stock-extension pack was checked against an isolated Harmony
 installation with MariaDB and disabled outbound mail. Russian and English

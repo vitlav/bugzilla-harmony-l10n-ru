@@ -204,7 +204,7 @@ extensions/Example/template/en/default/hook/admin/sanitycheck/messages-statuses.
 extensions/Example/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/Example/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
 extensions/Example/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Example/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
 extensions/Example/template/en/default/pages/example.html.tmpl	extensions/Example/template/ru-RU/default/pages/example.html.tmpl	Russian overlay; review rare conditional text
-extensions/FlagDefaultRequestee/template/en/default/flag/default_requestees.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/FlagDefaultRequestee/template/en/default/flag/default_requestees.html.tmpl	extensions/FlagDefaultRequestee/template/ru-RU/default/flag/default_requestees.html.tmpl	Reviewed default requestee control
 extensions/FlagDefaultRequestee/template/en/default/hook/admin/flag-type/edit-rows.html.tmpl	extensions/FlagDefaultRequestee/template/ru-RU/default/hook/admin/flag-type/edit-rows.html.tmpl	Russian overlay; review rare conditional text
 extensions/FlagDefaultRequestee/template/en/default/hook/attachment/create-end.html.tmpl		English fallback; delegates rendering
 extensions/FlagDefaultRequestee/template/en/default/hook/attachment/edit-end.html.tmpl		English fallback; delegates rendering
