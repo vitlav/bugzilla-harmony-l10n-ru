@@ -29,7 +29,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-           title = "$terms.Bugzilla Quip System"
+           title = "$terms.Bugzilla Система Quip"
            header = "Добавьте своё изречение"
  %]
 
@@ -58,7 +58,7 @@
 
 
 <p>
-  [% terms.Bugzilla %] will pick a random quip for the headline on each
+  [% terms.Bugzilla %] выбирает случайную цитату из копилки для заголовка каждого список
   [% terms.bug %] list.
 </p>
 
@@ -98,7 +98,7 @@
   [% ELSE %]
     <h2>Редактировать существующие цитаты:</h2>
     <p>
-      <strong>Примечание:</strong> Только разрешенные цитаты будут показаны. Если в настройках системы параметр 'quip_list_entry_control' установлен в <q>open</q>, введённые цитаты будут автоматически разрешены.
+      <strong>Примечание:</strong> Только разрешенные цитаты будут показаны. Если в настройках системы параметр 'quip_list_entry_control' установлен в <q>открытый</q>, введённые цитаты будут автоматически разрешены.
     </p>
     <form name="editform" method="post" action="[% basepath FILTER none %]quips.cgi">
       <input type="hidden" name="action" value="approve">
@@ -117,12 +117,12 @@
             <td>
               [% userid = quips.$quipid.userid  %]
               [% users.$userid FILTER html      %]
-              [% "Unknown" IF NOT users.$userid %]
+              [% "Неизвестен" IF NOT users.$userid %]
             </td>
             <td>
               <a href="[% basepath FILTER none %]quips.cgi?action=delete&amp;quipid=[% quipid FILTER uri %]&amp;token=
                  [%- issue_hash_token(['quips', quipid]) FILTER uri %]">
-                Delete
+                Удалить
               </a>
             </td>
             <td>
@@ -147,9 +147,9 @@
           }
         }
         document.write(' <input type="button" name="uncheck_all" '
-                      +'value="Uncheck All" onclick="SetCheckboxes(false);">');
+                      +'value="Снять все отметки" onclick="SetCheckboxes(false);">');
         document.write(' <input type="button" name="check_all" '
-                      +'value="Check All" onclick="SetCheckboxes(true);">');
+                      +'value="Отметить все" onclick="SetCheckboxes(true);">');
         //--></script>
 
       <input type="submit" id="update" value="Сохранить изменения">
@@ -158,8 +158,8 @@
   [% END %]
 [% ELSE %]
   <p>
-    Those who like their wisdom in large doses can
-    <a href="[% basepath FILTER none %]quips.cgi?action=show">view
+    Те, кому нравится их мудрость в больших дозах, могут
+    <a href="[% basepath FILTER none %]quips.cgi?action=show">посмотреть
     [% IF user.in_group('bz_quip_moderators') %]
       и изменить
     [% END %]

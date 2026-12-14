@@ -29,7 +29,7 @@
 <!--
   /* Adds the reply text to the 'comment' textarea */
   function replyToComment(id, real_id, name) {
-      var prefix = "(In reply to " + name + " from comment #" + id + ")\n";
+      var prefix = "(Ответ на комментарий пользователя " + name + ", №" + id + ")\n";
       var replytext = "";
       [% IF user.settings.quote_replies.value == 'quoted_reply' %]
         /* pre id="comment_name_N" */
@@ -63,12 +63,12 @@
     var spans = document.getElementById('comment_text_' + id).getElementsByTagName('span');
     var old_class;
     var new_class;
-    if (a.innerHTML == 'wrap') {
-      a.innerHTML = 'unwrap';
+    if (a.innerHTML == 'переносить строки') {
+      a.innerHTML = 'отключить перенос строк';
       old_class = 'quote';
       new_class = 'quote_wrapped';
     } else {
-      a.innerHTML = 'wrap';
+      a.innerHTML = 'переносить строки';
       old_class = 'quote_wrapped';
       new_class = 'quote';
     }
@@ -175,12 +175,12 @@
             [% END %]
             [% IF comment_text.search("(?:^>|\n>)") %]
               [<a class="bz_wrap_link" href="#"
-                  onclick="return toggleCommentWrap(this, [% comment.count %])">wrap</a>]
+                  onclick="return toggleCommentWrap(this, [% comment.count %])">переносить строки</a>]
             [% END %]
             [% IF bug.check_can_change_field('longdesc', 1, 0) %]
               [% IF user.can_tag_comments %]
                 [<a href="#"
-                    onclick="YAHOO.bugzilla.commentTagging.toggle([% comment.id %], [% comment.count %]);return false">tag</a>]
+                    onclick="YAHOO.bugzilla.commentTagging.toggle([% comment.id %], [% comment.count %]);return false">тег</a>]
               [% END %]
               [<a class="bz_reply_link" href="#add_comment"
                 [% IF user.settings.quote_replies.value != 'off' %]
@@ -192,13 +192,13 @@
               </span>
             [% END %]
             <script [% script_nonce FILTER none %]>
-              addCollapseLink([% comment.count %], [% comment.collapsed FILTER js %], 'Toggle comment display');
+              addCollapseLink([% comment.count %], [% comment.collapsed FILTER js %], 'Переключить показ комментария');
             </script>
           </span>
         [% ELSIF comment.collapsed %]
           <span class="bz_comment_actions">
             <script [% script_nonce FILTER none %]>
-              addCollapseLink([% comment.count %], [% comment.collapsed FILTER js %], 'Toggle comment display');
+              addCollapseLink([% comment.count %], [% comment.collapsed FILTER js %], 'Переключить показ комментария');
             </script>
           </span>
         [% END %]
@@ -252,7 +252,7 @@
           <span id="cr[% comment.count %]" class="bz_comment_collapse_reason"
              title="[% comment.author.name || comment.author.login FILTER html %]
                     [%~ %] [[% comment.creation_ts FILTER time %]]">
-            Comment hidden ([% comment.tags.join(', ') FILTER html %])
+            Комментарий скрытый[% comment.tags.join(', ') FILTER html %])
           </span>
         [% END %]
       </div>

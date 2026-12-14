@@ -24,41 +24,41 @@
 %]
 
 [% param_descs = {
-  cvsroot => "The <a href=\"http://www.cvshome.org\">CVS</a> root that most " _
-             "users of your system will be using for 'cvs diff'. Used in " _
-             "Patch Viewer ('Diff' option on patches) to figure out where " _
-             "patches are rooted even if users did the 'cvs diff' from " _
-             "different places in the directory structure. (NOTE: if your " _
-             "CVS repository is remote and requires a password, you must " _
-             "either ensure the $terms.Bugzilla user has done a 'cvs login' or " _
-             "specify the password " _
-             "<a href=\"http://www.cvshome.org/docs/manual/cvs_2.html#SEC26\">as " _
-             "part of the CVS root</a>.) Leave this blank if you have no " _
-             "CVS repository.",
+  cvsroot => " <a href=\"http://www.cvshome.org\">CVS</a> Корень, который больше всего " _
+             "Пользователи вашей системы будут использовать «cvs diff». Используется в " _
+             "Patch Viewer (вариант «Diff» на патчах), чтобы выяснить, где " _
+             "Пластыри укоренены, даже если пользователи сделали «cvs diff» от " _
+             "различные места в структуре каталога. (Примечание: если ваш " _
+             "Репозиторий CVS является удаленным и требует пароля. " _
+             "Обеспечить, чтобы $terms.Bugzilla пользователь сделал «cvs login» или " _
+             "Укажите пароль " _
+             "<a href=\"http://www.cvshome.org/docs/manual/cvs_2.html#SEC26\">как " _
+             "Часть корня CVS</a>Оставьте это пустым, если у вас нет " _
+             "Хранилище CVS.",
 
-  cvsroot_get => "The CVS root $terms.Bugzilla will be using to get patches from. " _
-                 "Some installations may want to mirror their CVS repository on " _
-                 "the $terms.Bugzilla server or even have it on that same server, and " _
-                 "thus the repository can be the local file system (and much " _
-                 "faster). Make this the same as cvsroot if you don't " _
-                 "understand what this is (if cvsroot is blank, make this blank too).",
+  cvsroot_get => "Корень CVS $terms.Bugzilla будет использоваться для получения патчей. " _
+                 "Некоторые установки могут захотеть зеркально отразить свой репозиторий CVS на " _
+                 " $terms.Bugzilla сервера или даже на том же самом сервере, и " _
+                 "Таким образом, репозиторий может быть локальной файловой системой (и многое другое). " _
+                 "Быстрее. Сделайте это так же, как CVSroot, если вы этого не сделаете. " _
+                 "Поймите, что это такое (если cvsroot пустой, сделайте это тоже пустым).",
 
-  bonsai_url => "The URL to a <a href=\"https://wiki.mozilla.org/Bonsai\">Bonsai</a> " _
-                "server containing information about your CVS repository. " _
-                "Patch Viewer will use this information to create links to " _
-                "bonsai's blame for each section of a patch (it will append " _
-                "'/cvsblame.cgi?...' to this URL). Leave this blank if you " _
-                "don't understand what this is.",
+  bonsai_url => "URL-адрес для a <a href=\"https://wiki.mozilla.org/Bonsai\">Бонсай</a> " _
+                "Сервер, содержащий информацию о вашем хранилище CVS. " _
+                "Patch Viewer будет использовать эту информацию для создания ссылок на " _
+                "Виноват бонсай в каждой части пластыря (он будет добавлен) " _
+                "'/cvsblame.cgi?...' на этот URL. Оставьте это пустое место, если вы " _
+                "Не понимаю, что это такое.",
 
-  lxr_url => "The URL to an <a href=\"https://sourceforge.net/projects/lxr/\">LXR</a> server " _
-             "that indexes your CVS repository. Patch Viewer will use this " _
-             "information to create links to LXR for each file in a patch. " _
-             "Leave this blank if you don't understand what this is.",
+  lxr_url => "URL-адрес для одного <a href=\"https://sourceforge.net/projects/lxr/\">LXR</a> сервер " _
+             "Это индексирует ваш репозиторий CVS. Patch Viewer будет использовать " _
+             "Информация для создания ссылок на LXR для каждого файла в патче. " _
+             "Оставьте это пустым, если вы не понимаете, что это такое.",
 
-  lxr_root => "Some LXR installations do not index the CVS repository from the root -- " _
-              "<a href=\"http://lxr.mozilla.org/mozilla\">Mozilla's</a>, for " _
-              "example, starts indexing under <code>mozilla/</code>. This " _
-              "means URLs are relative to that extra path under the root. " _
-              "Enter this if you have a similar situation. Leave it blank " _
-              "if you don't know what this is." }
+  lxr_root => "Некоторые установки LXR не индексируют хранилище CVS из корня. " _
+              "<a href=\"http://lxr.mozilla.org/mozilla\">Моцилла</a>, Для " _
+              "Например, начинается индексация под <code>mozilla/</code>. Это " _
+              "URL-адреса относятся к этому дополнительному пути под корнем. " _
+              "Введите это, если у вас аналогичная ситуация. Оставь его пустым. " _
+              "Если вы не знаете, что это такое." }
 %]

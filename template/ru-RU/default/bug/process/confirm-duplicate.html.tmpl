@@ -33,21 +33,18 @@
      FILTER bug_link(original_bug_id) %]
 
 <p>
-  When marking [% terms.abug %] as a duplicate, the reporter of the duplicate
-  is normally added to the CC list of the original. The permissions
-  on [% orig_bug FILTER none %] (the original) are currently set
-  such that the reporter would not normally be able to see it.
+  При маркировке [% terms.abug %] Как дубликат, репортер дубликата обычно добавляется в список оригинала. Разрешения на [% orig_bug FILTER none %] (оригинал) в настоящее время установлен таким образом, что репортер обычно не может видеть его.
 </p>
 
 <p>
-  <b>Adding the reporter to the CC list of [% orig_bug FILTER none %]
+  <b>Добавление инициатора в список подписчиков [% orig_bug FILTER none %]
   [% IF cclist_accessible %]
     немедленно даст
   [% ELSE %]
     может в будущем дать
   [% END %]
-  allow them access to view this [% terms.bug %].</b>
-  Do you wish to do this?
+  предоставить им доступ к просмотру этого [% terms.bug %].</b>
+  Вы хотите это сделать?
 </p>
 
 <form method="post" action="[% basepath FILTER none %]process_bug.cgi">
@@ -56,14 +53,14 @@
 
 <p>
   <input type="radio" name="confirm_add_duplicate" value="1">
-    Yes, add the reporter to CC list on [% orig_bug FILTER none %]
+    Да, добавьте репортера в список CC [% orig_bug FILTER none %]
 </p>
 <p>
   <input type="radio" name="confirm_add_duplicate" value="0" checked="checked">
-    No, do not add the reporter to CC list on [% orig_bug FILTER none %]
+    Нет, не добавляйте репортера в список CC. [% orig_bug FILTER none %]
 </p>
 <p>
-  [% "Throw away my changes, and revisit $terms.bug $duplicate_bug_id"
+  [% "Отменить изменения и вернуться к $terms.bug $duplicate_bug_id"
      FILTER bug_link(duplicate_bug_id) FILTER none %]
 </p>
 <p>

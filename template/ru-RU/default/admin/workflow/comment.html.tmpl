@@ -65,7 +65,7 @@
         [% IF workflow.${status.id}.${new_status.id}.defined %]
           <td align="center" class="checkbox-cell
               [% " checked" IF workflow.${status.id}.${new_status.id} %]"
-              title="From [% status.name FILTER html %] to [% new_status.name FILTER html %]">
+              title="Из [% status.name FILTER html %] в [% new_status.name FILTER html %]">
             <input type="checkbox" name="c_[% status.id %]_[% new_status.id %]"
                    id="c_[% status.id %]_[% new_status.id %]" onclick="toggle_cell(this)"
               [% " checked='checked'" IF workflow.${status.id}.${new_status.id} %]>
@@ -82,8 +82,8 @@
   <input type="hidden" name="action" value="update_comment">
   <input type="hidden" name="token" value="[% token FILTER html %]">
   <input type="submit" id="update_comment" value="Сохранить изменения"> -
-  <a href="[% basepath FILTER none %]editworkflow.cgi?action=edit_comment">Cancel Changes</a> -
-  <a href="[% basepath FILTER none %]editworkflow.cgi">View Current Workflow</a>
+  <a href="[% basepath FILTER none %]editworkflow.cgi?action=edit_comment">Отменить изменения</a> -
+  <a href="[% basepath FILTER none %]editworkflow.cgi">Текущий рабочий процесс</a>
 </p>
 
 </form>

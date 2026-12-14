@@ -44,7 +44,7 @@
     [% IF changed_fields.size
           + groups_added_to.size + groups_removed_from.size
           + groups_granted_rights_to_bless.size + groups_denied_rights_to_bless.size %]
-      [% title = "User $loginold updated" %]
+      [% title = "Пользователь $loginold обновленный" %]
       Выполнены следующие изменения учетной записи
       [%+ loginold FILTER html %]:
       <ul>
@@ -55,87 +55,83 @@
             [% ELSIF field == 'realname' %]
               Изменено имя пользователя.
             [% ELSIF field == 'nickname' %]
-              The nickname is now [% otheruser.nick FILTER html %].
+              Прозвище теперь [% otheruser.nick FILTER html %].
             [% ELSIF field == 'cryptpassword' %]
               Установлен новый пароль.
             [% ELSIF field == 'disabledtext' %]
-              The disable text has been modified.
+              Отключенный текст был изменен.
             [% ELSIF field == 'mfa' %]
-              Two-factor authentication has been disabled.
+              Двухфакторная аутентификация отключена.
             [% ELSIF field == 'is_enabled' %]
-              The user has been [% otheruser.is_enabled ? 'enabled' : 'disabled' %].
+              Пользователь был [% otheruser.is_enabled ? 'enabled' : 'disabled' %].
             [% ELSIF field == 'extern_id' %]
               ID внешней учетной записи пользователя был изменён.
             [% ELSIF field == 'disable_mail' %]
               [% IF otheruser.email_disabled %]
-                [% terms.Bug %]mail has been disabled.
+                [% terms.Bug %]почта была отключена.
               [% ELSE %]
-                [% terms.Bug %]mail has been enabled.
+                [% terms.Bug %]Почта была включена.
               [% END %]
             [% ELSIF field == 'bounce_count' %]
-              Bounced email count has been reset.
+              Пересчитанное количество электронной почты было сброшено.
             [% ELSIF field == 'password_change_required' %]
-              The user [% otheruser.password_change_required ? "must" : "no longer needs to" %] update their password.
+              Пользователь [% otheruser.password_change_required ? "должен сменить пароль" : "больше не обязан менять пароль" %].
             [% ELSIF field == 'password_change_reason' %]
-              The password change reason has been modified.
+              Причина изменения пароля была изменена.
             [% END %]
           </li>
         [% END %]
         [% IF groups_added_to.size %]
           <li>
-            The account has been added to the
+            Аккаунт был добавлен в
             [%+ groups_added_to.join(', ') FILTER html %]
-            group[% 's' IF groups_added_to.size > 1 %].
+            группа[% 's' IF groups_added_to.size > 1 %].
           </li>
         [% END %]
         [% IF groups_removed_from.size %]
           <li>
-            The account has been removed from the
+            Аккаунт был удален из
             [%+ groups_removed_from.join(', ') FILTER html %]
-            group[% 's' IF groups_removed_from.size > 1 %].
+            группа[% 's' IF groups_removed_from.size > 1 %].
           </li>
         [% END %]
         [% IF groups_granted_rights_to_bless.size %]
           <li>
-            The account has been granted rights to bless the
+            Счет получил право благословлять
             [%+ groups_granted_rights_to_bless.join(', ') FILTER html %]
-            group[% 's' IF groups_granted_rights_to_bless.size > 1 %].
+            группа[% 's' IF groups_granted_rights_to_bless.size > 1 %].
           </li>
         [% END %]
         [% IF groups_denied_rights_to_bless.size %]
           <li>
-            The account has been denied rights to bless the
+            Учетной записи было отказано в праве благословлять
             [%+ groups_denied_rights_to_bless.join(', ') FILTER html %]
-            group[% 's' IF groups_denied_rights_to_bless.size > 1 %].
+            группа[% 's' IF groups_denied_rights_to_bless.size > 1 %].
           </li>
         [% END %]
       </ul>
     [% ELSE %]
-      [% title = "User $otheruser.login not changed" %]
+      [% title = "Пользователь $otheruser.login не меняться" %]
       Никаких изменений учетной записи
       [%+ otheruser.login FILTER html %]не указано.
     [% END %]
 
   [% ELSIF message_tag == "account_deleted" %]
-    [% title = "User $otheruser.login deleted" %]
+    [% title = "Пользователь $otheruser.login удалено" %]
     Учетная запись [% otheruser.login FILTER html %] успешно удалена.
 
   [% ELSIF message_tag == "account_disabled" %]
-    The user account [% account FILTER html %] is disabled, so you
-    cannot change its password.
+    Учетная запись пользователя [% account FILTER html %] Он отключен, поэтому вы не можете изменить его пароль.
 
   [% ELSIF message_tag == "attachment_creation_failed" %]
-    The [% terms.bug %] was created successfully, but attachment creation
-    failed.
-    Please add your attachment by clicking the "Add an Attachment" link
-    below.
+     Задача создана, но вложение добавить не удалось. Воспользуйтесь ссылкой «Добавить вложение» ниже.
 
   [% ELSIF message_tag == "bug_group_description" %]
-    Access to [% terms.bugs %] in the [% product.name FILTER html %] product
+    Доступ к [% terms.bugs %] в [% product.name FILTER html %] продукт
 
   [% ELSIF message_tag == "buglist_adding_field" %]
     [% title = "Добавляем поле в форму поиска..." %]
-    [% link  = "Click here if the page does not redisplay automatically." %]
+    [% link  = "Нажмите здесь, если страница не обновилась автоматически." %]
 
   [% ELSIF message_tag == "buglist_updated_named_query" %]
     [% title = "Условие отбора обновлено" %]
@@ -155,11 +151,10 @@
   [% ELSIF message_tag == "buglist_query_gone" %]
     [% title = "Условие отбора удалено" %]
     [% link  = "Un-forget the search" %]
-    OK, the <b>[% namedcmd FILTER html %]</b> search is gone.
+    Хорошо, <b>[% namedcmd FILTER html %]</b> Поиски пропали.
 
   [% ELSIF message_tag == "buglist_sorted_by_relevance" %]
-    [% terms.Bugs %] on this list are sorted by relevance, with the most
-    relevant [% terms.bugs %] at the top.
+    [% terms.Bugs %] в этом списке отсортированы по релевантности, с наиболее актуальными [% terms.bugs %] Наверху.
 
   [% ELSIF message_tag == "change_columns" %]
     [% title = "Изменение списка колонок" %]
@@ -221,7 +216,7 @@
         <li>Описание изменено на '[% comp.description FILTER html_light %]'</li>
       [% END %]
       [% IF changes.default_bug_type.defined %]
-        <li>Default [% terms.bug %] type updated to '[% comp.default_bug_type FILTER html %]'</li>
+        <li>По умолчанию [% terms.bug %] Тип обновлен до '[% comp.default_bug_type FILTER html %]'</li>
       [% END %]
       [% IF changes.initialowner.defined %]
         <li>Ответственный исполнитель заменен на '[% comp.default_assignee.login FILTER html %]'</li>
@@ -235,9 +230,9 @@
       [% END %]
       [% IF changes.triage_owner_id.defined %]
         [% IF comp.triage_owner.id %]
-          <li>Triage owner updated to '[% comp.triage_owner.login FILTER html %]'</li>
+          <li>Собственник обновлялся до '[% comp.triage_owner.login FILTER html %]'</li>
         [% ELSE %]
-          <li>Triage owner deleted</li>
+          <li>Собственник судимости удален</li>
         [% END %]
       [% END %]
       [% IF changes.cc_list.defined %]
@@ -252,7 +247,7 @@
         [% END %]
       [% END %]
       [% IF changes.isactive.defined %]
-        <li>[% comp.is_active ? "Enabled" : "Disabled" %] for [% terms.bugs %]</li>
+        <li>[% comp.is_active ? "Enabled" : "Disabled" %] для [% terms.bugs %]</li>
       [% END %]
       [% Hook.process('component_updated_fields') %]
       </ul>
@@ -276,7 +271,7 @@
     [% IF changes_saved %]
       Изменения стандартных настроек пользователей сохранены.
     [% ELSE %]
-      No changes made.
+      Никаких изменений.
     [% END %]
 
   [% ELSIF message_tag == "emailold_change_canceled" %]
@@ -295,32 +290,28 @@
     [%+ new_email FILTER html %] аннулирован. Восстановлены старые параметры пользователя.
 
   [% ELSIF message_tag == "extension_created" %]
-    An extension named [% name FILTER html %] has been created
-    in [% path FILTER html %]. Make sure you change "YOUR NAME" and
-    "YOUR EMAIL ADDRESS" in the code to your name and your email address.
+    Расширение под названием [% name FILTER html %] Он был создан в [% path FILTER html %]. Убедитесь, что вы изменили «Ваше имя» и «Наш адрес электронной почты» в коде на свое имя и адрес электронной почты.
 
   [% ELSIF message_tag == "field_value_created" %]
     [% title = "Значение атрибута создано" %]
-    The value <em>[% value.name FILTER html %]</em> has been added as a
-    valid choice for the <em>[% field.description FILTER html %]</em>
-    (<em>[% field.name FILTER html %]</em>) field.
+    Значение <em>[% value.name FILTER html %]</em> Он был добавлен в качестве правильного выбора для <em>[% field.description FILTER html %]</em>
+    (<em>[% field.name FILTER html %]</em>) поле.
     [% IF field.name == "bug_status" %]
-      You should now visit the <a href="[% basepath FILTER none %]editworkflow.cgi">status workflow
-      page</a> to include your new [% terms.bug %] status.
+      Теперь вы должны посетить <a href="[% basepath FILTER none %]editworkflow.cgi">Статус рабочего процесса</a> Чтобы включить ваш новый [% terms.bug %] status.
     [% END %]
 
   [% ELSIF message_tag == "field_value_deleted" %]
     [% title = "Значение атрибута удалено" %]
-    The value <em>[% value.name FILTER html %]</em> of the
+    Значение <em>[% value.name FILTER html %]</em> из
     <em>[% field.description FILTER html %]</em>
-    (<em>[% field.name FILTER html %]</em>) field has been deleted.
+    (<em>[% field.name FILTER html %]</em>) поле было удалено.
 
   [% ELSIF message_tag == "field_value_updated" %]
     [% title = "Значение атрибута изменено" %]
     [% IF changes.keys.size %]
-      The <em>[% value_old FILTER html %]</em> value of the
+       <em>[% value_old FILTER html %]</em> ценностью
       <em>[% field.description FILTER html %]</em>
-      (<em>[% field.name FILTER html %]</em>) field has been changed:
+      (<em>[% field.name FILTER html %]</em>) поле было изменено:
       <ul>
         [% IF changes.value %]
           <li>Значение изменено на
@@ -336,12 +327,11 @@
         [% END %]
         [% IF changes.visibility_value_id %]
           [% IF value.visibility_value.defined %]
-            <li>It only appears when
-              [%+ value.field.value_field.description FILTER html %] is set to
-              '[%+ value.visibility_value.name FILTER html %]'.</li>
+            <li>Появляется только тогда, когда
+              [%+ value.field.value_field.description FILTER html %] Настроен на '[%+ value.visibility_value.name FILTER html %]'.</li>
           [% ELSE %]
-            <li>It now always appears, no matter what
-              [%+ value.field.value_field.description FILTER html %] is set to.
+            <li>Теперь она всегда появляется, несмотря ни на что.
+              [%+ value.field.value_field.description FILTER html %] Настроено.
             </li>
           [% END %]
         [% END %]
@@ -355,7 +345,7 @@
 
   [% ELSIF message_tag == "flag_creation_failed" %]
     [% title = "Ошибка создания согласования" %]
-    An error occurred while validating flags:
+    Ошибка произошла при проверке флагов:
     [%+ flag_creation_error FILTER none %]
 
   [% ELSIF message_tag == "get_field_desc" %]
@@ -401,16 +391,16 @@
             <li>Изменено регулярное выражение.</li>
           [% CASE 'isactive' %]
             [% IF changes.isactive.1 %]
-              <li>The group will now be used for [% terms.bugs %].</li>
+              <li>Теперь группа будет использоваться для [% terms.bugs %].</li>
             [% ELSE %]
-              <li>The group will no longer be used for [% terms.bugs %].</li>
+              <li>Группа больше не будет использоваться для [% terms.bugs %].</li>
             [% END %]
           [% CASE 'icon_url' %]
             <li>Изменен значок группы.</li>
           [% CASE 'owner_user_id' %]
-            <li>The group owner was updated.</li>
+            <li>Владелец группы был обновлен.</li>
           [% CASE 'idle_member_removal' %]
-            <li>The idle member removal value has been updated.</li>
+            <li>Значение удаления неработающего члена было обновлено.</li>
           [% CASE 'members_add' %]
             <li>Следующие группы включены в данную:
               [%+ changes.members_add.join(', ') FILTER html %]</li>
@@ -458,7 +448,7 @@
     Указанный порядок сортировки содержал одно или несколько недопустимых имен колонок: <em>[% invalid_fragments.join(', ') FILTER html %]</em>. Все они были удалены.
 
   [% ELSIF message_tag == "job_queue_depth" %]
-    [% count FILTER html %] jobs in the queue.
+    [% count FILTER html %] Рабочие места в очереди.
 
   [% ELSIF message_tag == "keyword_created" %]
     [% title = "Ключевое слово создано" %]
@@ -481,19 +471,17 @@
         [% END %]
       </ul>
     [% ELSE %]
-      No changes made.
+      Никаких изменений.
     [% END %]
 
   [% ELSIF message_tag == "logged_out" %]
     [% title = "Выход из системы" %]
     [% url = "index.cgi?GoAheadAndLogIn=1" %]
-    [% link = "Log in again." %]
-    <b>Your login has been forgotten</b>.
-    The cookie that was remembering your login is now gone. You will be
-    prompted for a login the next time it is required.
+    [% link = "Войдите снова." %]
+    <b>Ваш логин был забыт</b>. Файл cookie, который запоминал ваш логин, теперь исчез. Вам будет предложено войти в систему в следующий раз, когда это потребуется.
 
   [% ELSIF message_tag == "login_changed" %]
-    [% title = "$terms.Bugzilla Login Changed" %]
+    [% title = "$terms.Bugzilla Логин изменился" %]
     Ваше имя пользователя [% terms.Bugzilla %] изменено.
 
   [% ELSIF message_tag == "migrate_component_created" %]
@@ -501,17 +489,17 @@
     (в продукте [% product.name FILTER html %])
 
   [% ELSIF message_tag == "migrate_creating_bugs" %]
-    Creating [% terms.bugs %]...
+    создавать [% terms.bugs %]...
 
   [% ELSIF message_tag == "migrate_field_created" %]
-    New custom field: [% field.description FILTER html %]
+    Новые пользовательские поля: [% field.description FILTER html %]
     ([% field.name FILTER html %])
 
   [% ELSIF message_tag == "migrate_product_created" %]
     Создан продукт: [% created.name FILTER html %]
 
   [% ELSIF message_tag == "migrate_reading_bugs" %]
-    Reading [% terms.bugs %]...
+    читать [% terms.bugs %]...
 
   [% ELSIF message_tag == "migrate_reading_products" %]
     Анализ продуктов...
@@ -520,7 +508,7 @@
     Анализ пользователей...
 
   [% ELSIF message_tag == "migrate_translating_bugs" %]
-    Converting [% terms.bug %] values to be appropriate for
+    преобразовывать [% terms.bug %] значения должны быть подходящими для
     [%+ terms.Bugzilla %]...
 
   [% ELSIF message_tag == "migrate_user_created" %]
@@ -531,8 +519,7 @@
     [% IF product.defined %]
       [% product.name FILTER html %]
     [% END %]
-    [%+ field_descs.${field.name} FILTER html %] value
-    created: [% value FILTER html %]
+    [%+ field_descs.${field.name} FILTER html %] Созданная ценность: [% value FILTER html %]
 
   [% ELSIF message_tag == "milestone_created" %]
     [% title = "План создан" %]
@@ -542,8 +529,7 @@
     [% title = "План удален" %]
     План <em>[% milestone.name FILTER html %]</em> удален.
     [% IF milestone.bug_count %]
-      [%+ terms.Bugs %] targeted to this milestone have been retargeted to
-      the default milestone <em>[% product.default_milestone FILTER html %]</em>.
+      [%+ terms.Bugs %] Целенаправленные на эту веху были перенацелены на этап по умолчанию <em>[% product.default_milestone FILTER html %]</em>.
     [% END %]
 
   [% ELSIF message_tag == "milestone_updated" %]
@@ -559,7 +545,7 @@
           <li>Порядок сортировки изменен на <em>[% milestone.sortkey FILTER html %]</em>
         [% END %]
         [% IF changes.isactive.defined %]
-          <li>[% milestone.is_active ? "Enabled" : "Disabled" %] for [% terms.bugs %]</li>
+          <li>[% milestone.is_active ? "Enabled" : "Disabled" %] для [% terms.bugs %]</li>
         [% END %]
       </ul>
     [% ELSE %]
@@ -576,7 +562,7 @@
         [% END %]
       [% END %]
     [% ELSE %]
-      No changes made.
+      Никаких изменений.
     [% END %]
 
   [% ELSIF message_tag == "password_change_canceled" %]
@@ -602,7 +588,7 @@
       были сохранены:
       <ul>
         [% IF changes.is_active.defined %]
-          <li>Flag type is now [% flagtype.is_active ? "active" : "inactive" %]</li>
+          <li>Флаг типа сейчас [% flagtype.is_active ? "active" : "inactive" %]</li>
         [% END %]
         [% IF changes.name.defined %]
           <li>Вид согласования переименован в <em>[% flagtype.name FILTER html %]</em></li>
@@ -621,16 +607,16 @@
           <li>Порядок сортировки обновлён на <em>[% flagtype.sortkey FILTER html %]</em></li>
         [% END %]
         [% IF changes.is_requestable.defined %]
-          <li>Flag type is [% "no longer" UNLESS flagtype.is_requestable %] requestable</li>
+          <li>Тип флага - это [% "больше не" UNLESS flagtype.is_requestable %] запрашиваемый</li>
         [% END %]
         [% IF changes.is_requesteeble.defined AND flagtype.is_requestable %]
           <li>
-            Flag type is [% "no longer" UNLESS flagtype.is_requesteeble %]
-            specifically requestable
+            Тип флага - это [% "больше не" UNLESS flagtype.is_requesteeble %]
+            специально запрашиваемый
           </li>
         [% END %]
         [% IF changes.is_multiplicable.defined %]
-          <li>Flag type is [% "no longer" UNLESS flagtype.is_multiplicable %] multiplicable</li>
+          <li>Тип флага - это [% "больше не" UNLESS flagtype.is_multiplicable %] умножаемый</li>
         [% END %]
         [% IF changes.grant_group_id.defined %]
           [% IF flagtype.grant_group_id %]
@@ -660,7 +646,7 @@
     Вид согласования <em>[% name FILTER html %]</em> удален.
 
   [% ELSIF message_tag == "flag_type_deactivated" %]
-    [% title = BLOCK %]Flag Type '[% flag_type.name FILTER html %]' Deactivated[% END %]
+    [% title = BLOCK %]Флаг типа '[% flag_type.name FILTER html %]"Обезвреженный"[% END %]
     Вид согласования <em>[% flag_type.name FILTER html %]</em> запрещен.
 
   [% ELSIF message_tag == "install_admin_get_email" %]
@@ -673,7 +659,7 @@
     Введите пароль учетной записи администратора:
 
   [% ELSIF message_tag == "install_admin_created" %]
-    [% user.login FILTER html %] is now set up as an administrator.
+    [% user.login FILTER html %] Теперь он настроен как администратор.
 
   [% ELSIF message_tag == "install_admin_setup" %]
     Не установлен пользователь с правами администратора. Или это первый вход в [% terms.Bugzilla %], или права существующего администратора были отозваны.
@@ -706,15 +692,13 @@
     Удаление ссылочного ключа: [% table FILTER html %].[% column FILTER html %] -&gt; [% fk.TABLE FILTER html %].[% fk.COLUMN FILTER html %]...
 
   [% ELSIF message_tag == "install_fk_invalid" %]
-    ERROR: There are invalid values for the [% column FILTER html %] column in the [% table FILTER html %]
-    table. (These values do not exist in the [% foreign_table FILTER html %] table, in the
-    [%+ foreign_column FILTER html %] column.)
+    Ошибка: есть недействительные значения для [% column FILTER html %] в колонке в [% table FILTER html %]
+    (Эти значения не существуют в таблице). [% foreign_table FILTER html %] Стол, в котором
+    [%+ foreign_column FILTER html %] столбец.
 
-    Before continuing with checksetup, you will need to fix these values,
-    either by deleting these rows from the database, or changing the values
-    of [% column FILTER html %] in [% table FILTER html %] to point to valid values in [% foreign_table FILTER html %].[% foreign_column FILTER html %].
+    Прежде чем продолжить проверку, вам нужно будет исправить эти значения, либо удалив эти строки из базы данных, либо изменив значения [% column FILTER html %] в [% table FILTER html %] Чтобы указать действительные значения в [% foreign_table FILTER html %].[% foreign_column FILTER html %].
 
-    The bad values from the [% table FILTER html %].[% column FILTER html %] column are:
+    Плохие ценности из [% table FILTER html %].[% column FILTER html %] столбцы:
     [%+ values.join(', ') FILTER html %]
 
   [% ELSIF message_tag == "install_fk_invalid_fixed" %]
@@ -771,19 +755,19 @@
     Настройка состояний по умолчанию...
 
   [% ELSIF message_tag == 'oauth_client_created' %]
-    The OAuth2 client <em>[% client.description FILTER html %]</em> has been created.
+    Клиент OAuth2 <em>[% client.description FILTER html %]</em> Он был создан.
 
   [% ELSIF message_tag == 'oauth_client_updated' %]
-    The OAuth2 client <em>[% client.description FILTER html %]</em> has been updated.
+    Клиент OAuth2 <em>[% client.description FILTER html %]</em> Обновлено.
 
   [% ELSIF message_tag == "oauth_client_deleted" %]
-    The OAuth2 client <em>[% client.description FILTER html %]</em> has been deleted.
+    Клиент OAuth2 <em>[% client.description FILTER html %]</em> была удалена.
 
   [% ELSIF message_tag == "product_created" %]
     [% title = "Продукт создан" %]
-    The product <em>[% product.name FILTER html %]</em> has been created. You will need to
+    Продукт <em>[% product.name FILTER html %]</em> Он был создан. Вам понадобится
     <a href="[% basepath FILTER none %]editcomponents.cgi?action=add&product=[% product.name FILTER uri %]">
-    add at least one component</a> before anyone can enter [% terms.bugs %] against this product.
+    добавить по меньшей мере один компонент</a> Прежде чем кто-либо сможет войти [% terms.bugs %] против этого продукта.
 
   [% ELSIF message_tag == "product_deleted" %]
     [% title = "Продукт удален" %]
@@ -793,13 +777,12 @@
     [% END %]
 
   [% ELSIF message_tag == "product_invalid" %]
-    [% title = "$terms.Bugzilla Component Descriptions" %]
+    [% title = "$terms.Bugzilla Описание компонентов" %]
     Продукт <em>[% product FILTER html %]</em> не существует либо отсутствуют права доступа к нему. Список доступных продуктов:
 
   [% ELSIF message_tag == "remaining_time_zeroed" %]
-    The [% field_descs.remaining_time FILTER html %] field has been
-    set to zero automatically as part of closing this [% terms.bug %]
-    or moving it from one closed state to another.
+     [% field_descs.remaining_time FILTER html %] Поле автоматически устанавливается на ноль в рамках закрытия этого поля. [% terms.bug %]
+    или перемещение его из одного закрытого состояния в другое.
 
   [% ELSIF message_tag == "sanitycheck" %]
     [%# We use this way to call sanitycheck-specific messages so that
@@ -821,8 +804,7 @@
 
   [% ELSIF message_tag == "sudo_ended" %]
     [% title = "Работа от имени другого пользователя завершена" %]
-      The sudo session has been ended.  From this point forward, everything you
-      do you do as yourself.
+      Заседание Судо завершилось. С этого момента все, что вы делаете, вы делаете как сами.
 
   [% ELSIF message_tag == "series_created" %]
     [% title = "Серия данных создана" %]
@@ -840,13 +822,12 @@
       удалена.
 
   [% ELSIF message_tag == "tag_updated" %]
-    [% title = "Tag Updated" %]
-    The '<a href="[% basepath FILTER none %]buglist.cgi?tag=[% tag FILTER uri %]">[% tag FILTER html %]</a>'
-    tag has been
+    [% title = "Tag Обновлено" %]
+    "Вокруг света"<a href="[% basepath FILTER none %]buglist.cgi?tag=[% tag FILTER uri %]">[% tag FILTER html %]</a>"Тэг" был
     [% IF action == "add" %]
-      added to
+      добавлено к
     [% ELSE %]
-      removed from
+      удаленный из
     [% END %]
     [%+ buglist.size > 1 ? terms.bugs : terms.bug %]
     [%+ buglist.join(", ") FILTER html %].
@@ -858,9 +839,8 @@
     Некоторые виды согласований не могут быть установлены. Проверьте Ваши изменения.
 
   [% ELSIF message_tag == "user_match_failed" %]
-    You entered a username that did not match any known
-    [% terms.Bugzilla %] users, so we have instead left
-    the [% match_field FILTER html %] field blank.
+    Вы ввели имя пользователя, которое не соответствует ни одному известному
+    [% terms.Bugzilla %] пользователей, поэтому мы оставили [% match_field FILTER html %] Поле пустое.
 
   [% ELSIF message_tag == "user_match_multiple" %]
     Введенное имя пользователя неоднозначно, поле [% match_field FILTER html %]
@@ -886,11 +866,11 @@
           <li>Версия переименована в <em>[% version.name FILTER html %]</em></li>
         [% END %]
         [% IF changes.isactive.defined %]
-          <li>[% version.is_active ? "Enabled" : "Disabled" %] for [% terms.bugs %]</li>
+          <li>[% version.is_active ? "Enabled" : "Disabled" %] для [% terms.bugs %]</li>
         [% END %]
       </ul>
     [% ELSE %]
-      No changes made to version <em>[% version.name FILTER html %]</em>.
+      Никаких изменений в версии <em>[% version.name FILTER html %]</em>.
     [% END %]
 
   [% ELSIF message_tag == "whine_query_failed" %]
@@ -909,11 +889,8 @@
 [%# Give sensible error if the message function is used incorrectly. #%]
 [% IF !message %]
   [% message = BLOCK %]
-    You are using [% terms.Bugzilla %]'s messaging functions incorrectly. You
-    passed in the string '[% message_tag FILTER html %]'. The correct use is to pass
-    in a tag, and define that tag in the file messages.html.tmpl.<br>
+    Вы используете [% terms.Bugzilla %]Обмен сообщениями работает неправильно. Ты прошел через струну.[% message_tag FILTER html %]'. Правильное использование - пройти в теге и определить этот тег в файле. messages.html.tmpl.<br>
     <br>
-    If you are a [% terms.Bugzilla %] end-user seeing this message, please
-    save this page and send it to [% Param('maintainer') %].
+    Если вы являетесь a [% terms.Bugzilla %] конечный пользователь, увидев это сообщение, пожалуйста, сохраните эту страницу и отправьте ее на [% Param('maintainer') %].
   [% END %]
 [% END %]

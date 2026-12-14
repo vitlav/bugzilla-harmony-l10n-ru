@@ -41,14 +41,14 @@
   </td>
 </tr>
 <tr>
-  <th class="field_label"><label for="bug_description_template">New [% terms.bug %] comment template:</label></th>
+  <th class="field_label"><label for="bug_description_template">Новый [% terms.bug %] Шаблон комментариев:</label></th>
   <td><textarea rows="8" cols="64" wrap="virtual" name="bug_description_template"
                 placeholder="[% product.bug_description_template FILTER html %]">
         [% comp.bug_description_template FILTER html %]</textarea>
   </td>
 </tr>
 <tr>
-  <th class="field_label"><label for="default_bug_type">Default [% terms.Bug %] Type:</label></th>
+  <th class="field_label"><label for="default_bug_type">По умолчанию [% terms.Bug %] Тип:</label></th>
   <td>
     [% INCLUDE admin/default_select.html.tmpl
         field_name   = 'default_bug_type'
@@ -83,7 +83,7 @@
   </tr>
 [% END %]
 <tr>
-  <td class="field_label"><label for="triage_owner">Triage Owner:</label></th>
+  <td class="field_label"><label for="triage_owner">Владелец триады:</label></th>
    <td>
       [% INCLUDE global/userselect.html.tmpl
          name    => "triage_owner"

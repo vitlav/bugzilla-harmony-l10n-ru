@@ -193,14 +193,14 @@ TUI_hide_default('custom_search_query');
 <div id="detailed_information" class="bz_section_title">
   <div id="information_query_controller" class="arrow">&#9660;</div>
   <a href="javascript:TUI_toggle_class('information_query')">
-    Detailed [% terms.Bug %] Information
+    Подробно [% terms.Bug %] Информация
   </a>
-  <span class="section_help">Narrow results by the following fields:
-    [%+ field_descs.longdesc FILTER html %]s, [%+ field_descs.bug_file_loc FILTER html %],
+  <span class="section_help">Узкие результаты по следующим полям:
+    [%+ field_descs.longdesc FILTER html %]с, [%+ field_descs.bug_file_loc FILTER html %],
     [% IF Param('usestatuswhiteboard') %] [%+ field_descs.status_whiteboard FILTER html %], [%+ END %]
     [% IF use_keywords %] [%+ field_descs.keywords FILTER html %], [%+ END %]
     [% IF user.is_timetracker %] [%+ field_descs.deadline FILTER html %], [%+ END %]
-    [% terms.Bug %] Numbers, [%+ field_descs.version FILTER html %],
+    [% terms.Bug %] Номера, [%+ field_descs.version FILTER html %],
     [% IF Param('usetargetmilestone') %] [%+ field_descs.target_milestone FILTER html %], [%+ END %]
     [%+ field_descs.bug_type FILTER html %], [% field_descs.bug_severity FILTER html %],
     [%+ field_descs.priority FILTER html %], [%+ field_descs.rep_platform FILTER html %],
@@ -237,7 +237,7 @@ TUI_hide_default('custom_search_query');
       %]
       [% IF field_container.field.name == 'longdesc' %]
         <label><input type="checkbox" name="longdesc_initial" value="1"
-          [%- " checked" IF default.longdesc_initial.0 == "1" %]> Description (initial comment) only</label>
+          [%- " checked" IF default.longdesc_initial.0 == "1" %]> Описание (первоначальный комментарий)</label>
       [% END %]
     </div>
   [% END %]
@@ -258,13 +258,13 @@ TUI_hide_default('custom_search_query');
     <div id="bug_id_container">
       <input type="text" name="bug_id" id="bug_id"
            value="[% default.bug_id.0 FILTER html %]" size="20">
-           <small class="field_help">(comma-separated list)</small>
+           <small class="field_help">(раздельный список)</small>
     </div>
     должны быть
     <select name="bug_id_type" id="bug_id_type">
       <option value="anyexact"[% " selected" IF default.bug_id_type.0 == "anyexact" %]>включены в результаты</option>
       <option value="nowords"[% " selected" IF default.bug_id_type.0 == "nowords" %]>исключены из результатов</option>
-    </select> the results
+    </select> результаты
   </div>
 
   [% Hook.process('after_freetext_fields') %]
@@ -317,10 +317,9 @@ TUI_hide_default('custom_search_query');
 [%# *** Email Numbering *** %]
   <div class="bz_section_title" id="people_filter">
     <div id="people_query_controller" class="arrow">&#9660;</div>
-    <a href="javascript:TUI_toggle_class('people_query')">Search By People</a>
-    <span>Narrow results to a role (i.e. [% field_descs.assigned_to FILTER html %],
-      [%+ field_descs.reporter FILTER html %], [% field_descs.commenter FILTER html %],
-      etc.) a person has on [% terms.abug %]
+    <a href="javascript:TUI_toggle_class('people_query')">Поиск людей</a>
+    <span>Узкие результаты для роли (т.е. [% field_descs.assigned_to FILTER html %],
+      [%+ field_descs.reporter FILTER html %], [% field_descs.commenter FILTER html %], и т.д., человек имеет на [% terms.abug %]
     </span>
   </div>
   <div id="people_filter_section" class="bz_search_section people_query">
@@ -328,27 +327,27 @@ TUI_hide_default('custom_search_query');
     <div class="search_email_fields">
       Любой из:
       [% PROCESS role_types field = { count => n, name => "emailassigned_to",
-                  label=> "the ${terms.Bug} ${field_descs.assigned_to}" } %]
+                  label=> " ${terms.Bug} ${field_descs.assigned_to}" } %]
       [% PROCESS role_types field = { count => n, name => "emailreporter",
-                  label=> "the ${field_descs.reporter}" } %]
+                  label=> " ${field_descs.reporter}" } %]
       [% IF Param('useqacontact') %]
           [% PROCESS role_types field = { count => n, name => "emailqa_contact",
-                  label=> "the ${field_descs.qa_contact}" } %]
+                  label=> " ${field_descs.qa_contact}" } %]
       [% END %]
       [% PROCESS role_types field = { count => n, name => "emailcc",
-                  label=> "a ${field_descs.cc} list member" } %]
+                  label=> "a ${field_descs.cc} член списка" } %]
       [% PROCESS role_types field = { count => n, name => "emaillongdesc",
                   label=> " a ${field_descs.commenter}" } %]
       [% PROCESS role_types field = { count => n, name => "emailbug_mentor",
                                       label => " a ${field_descs.bug_mentor}" } %]
       <select name="emailtype[% n %]">
       [% FOREACH qv = [
-        { name => "substring", description => "contains" },
-        { name => "notsubstring", description => "doesn't contain" },
-        { name => "exact", description => "is" },
-        { name => "notequals", description => "is not" },
-        { name => "regexp", description => "matches regexp" },
-        { name => "notregexp", description => "doesn't match regexp" } ] %]
+        { name => "substring", description => "содержит" },
+        { name => "notsubstring", description => "не содержит" },
+        { name => "exact", description => "" },
+        { name => "notequals", description => "не является" },
+        { name => "regexp", description => "матчи регэксп" },
+        { name => "notregexp", description => "не соответствует Regexp" } ] %]
         <option value="[% qv.name %]"
           [% " selected" IF default.emailtype.$n == qv.name %]>[% qv.description %]</option>
       [% END %]
@@ -365,8 +364,8 @@ TUI_hide_default('custom_search_query');
 [%# *** Bug Changes *** %]
 <div class="bz_section_title" id="history_filter">
   <div id="history_query_controller" class="arrow">&#9660;</div>
-  <a href="javascript:TUI_toggle_class('history_query')">Search By Change History</a>
-  <span>Narrow results to how fields have changed during a specific time period</span>
+  <a href="javascript:TUI_toggle_class('history_query')">Поиск по Изменить историю</a>
+  <span>Узкие результаты о том, как поля изменились в течение определенного периода времени</span>
 </div>
 <ul class="bug_changes bz_search_section history_query" id="history_filter_section">
   <li>
@@ -395,10 +394,10 @@ TUI_hide_default('custom_search_query');
     <button type="button" class="calendar_button" id="button_calendar_chfieldfrom"><span>Календарь</span></button>
     и
     <div id="con_calendar_chfieldfrom"></div>
-    <input name="chfieldto" size="10" id="chfieldto" value="[% default.chfieldto.0 FILTER html %]" placeholder="Now">
+    <input name="chfieldto" size="10" id="chfieldto" value="[% default.chfieldto.0 FILTER html %]" placeholder="Теперь">
     <button type="button" class="calendar_button" id="button_calendar_chfieldto"><span>Календарь</span></button>
     <div id="con_calendar_chfieldto"></div>
-    <small class="field_help">(YYYY-MM-DD or <a href="[% docs_urlbase FILTER html %]using/finding.html#relative-dates">relative dates</a>)</small>
+    <small class="field_help">(YYYY-MM-DD или <a href="[% docs_urlbase FILTER html %]using/finding.html#relative-dates">относительные даты</a>)</small>
   </li>
 </ul>
 

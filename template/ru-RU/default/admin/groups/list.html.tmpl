@@ -32,8 +32,8 @@
   #%]
 
 [% PROCESS global/header.html.tmpl
-  title = "Edit Groups"
-  subheader = "This lets you edit the groups available to put users in."
+  title = "Редактировать группы"
+  subheader = "Позволяет настраивать группы для включения пользователей."
   doc_section = "groups.html"
 %]
 
@@ -53,7 +53,7 @@
     heading            => 'Шаблон пользователя'
    }
    {name               => 'is_active_bug_group'
-    heading            => "Use For $terms.Bugs"
+    heading            => "Использовать для $terms.Bugs"
     align              => 'center'
    }
    {name               => 'type'
@@ -128,37 +128,26 @@
   overrides = overrides
 %]
 
-<p><a href="[% basepath FILTER none %]editgroups.cgi?action=add">Add Group</a></p>
+<p><a href="[% basepath FILTER none %]editgroups.cgi?action=add">Создать группу</a></p>
 
 <p>
   <b>Имя</b> — это то, что использует функция B<!-- blah -->ugzilla->user->in_group()
 function in any customized cgi files you write that use a given group.
-It can also be used by people submitting [% terms.bugs %] by email to
-limit [% terms.abug %] to a certain set of groups.
+It can also be used by people submitting [% terms.bugs %] по электронной почте, чтобы ограничить доступ к [% terms.abug %] Для определенного набора групп.
 </p>
 
 <p>
-  <b>Description</b> is what will be shown in the [% terms.bug %] reports
-to members of the group where they can choose whether the [% terms.bug %]
-will be restricted to others in the same group.
+  <b>Описание</b> Это то, что будет показано в [% terms.bug %] Сообщает членам группы, где они могут выбрать: [% terms.bug %]
+Они будут ограничены другими членами той же группы.
 </p>
 
 <p>
-  <b>User RegExp</b> is optional, and if filled in, will automatically
-grant membership to this group to anyone with an email address
-that matches this Perl regular expression. Do not forget
-the trailing '$'.  Example '@mycompany\.com$'
+  <b>Шаблон пользователя</b> является необязательным, и при заполнении автоматически предоставляет членство в этой группе любому лицу с адресом электронной почты, который соответствует этому обычному выражению Perl. Не забывайте о «недорогих» долларах. Пример:@mycompany\.com$'
 </p>
 
 <p>
-  The <b>Use For [% terms.Bugs %]</b> flag determines whether or not
-the group is eligible to be used for [% terms.bugs %]. If you remove
-this flag, it will no longer be possible for users to add [% terms.bugs %]
-to this group, although [% terms.bugs %] already in the group will remain
-in the group. Doing so is a much less drastic way to stop a group
-from growing than deleting the group as well as a way to maintain
-lists of users without cluttering the lists of groups used
-for [% terms.bug %] restrictions.
+   <b>Использовать для [% terms.Bugs %]</b> определяет, может ли группа использоваться для управления доступом к [% terms.bugs %]. Если его снять, пользователи впредь не смогут добавить [% terms.bugs %]
+Для этой группы, хотя [% terms.bugs %] Уже в группе останется в группе. Это гораздо менее радикальный способ остановить рост группы, чем удаление группы, а также способ поддерживать списки пользователей без загромождения списков групп, используемых для создания новых списков. [% terms.bug %] restrictions.
 </p>
 
 <p>

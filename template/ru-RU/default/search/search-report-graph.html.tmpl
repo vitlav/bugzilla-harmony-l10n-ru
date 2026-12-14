@@ -63,7 +63,7 @@ var queryform = "reportform"
 // -->
 </script>
 
-[% button_name = "Generate Report" %]
+[% button_name = "Генерировать отчет" %]
 
 <form method="get" action="[% basepath FILTER none %]report.cgi" name="reportform" id="reportform">
 
@@ -95,9 +95,9 @@ var queryform = "reportform"
     <td rowspan="2">
       <b>Вид:</b><br>
       [% chart_formats = [
-        { name => "line", description => "Line Graph" },
-        { name => "bar",  description => "Bar Chart" },
-        { name => "pie",  description => "Pie Chart" } ] %]
+        { name => "line", description => "Графический график" },
+        { name => "bar",  description => "Бар-чарт" },
+        { name => "pie",  description => "Пироговая карта" } ] %]
       [% default.chart_format.0 = default.chart_format.0 || "bar" %]
 
       [% FOREACH chart_format = chart_formats %]

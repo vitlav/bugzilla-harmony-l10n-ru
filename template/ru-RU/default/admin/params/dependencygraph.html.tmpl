@@ -24,26 +24,20 @@
 %]
 
 [% param_descs = {
-  webdotbase => "It is possible to show graphs of dependent ${terms.bugs}. You may set
-                 this parameter to any of the following:
+  webdotbase => "Можно показать графики зависимых ${terms.bugs}. Вы можете установить этот параметр на любой из следующих параметров:
                  <ul>
                    <li>
-                     A complete file path to 'dot' (part of
-                     <a href=\"https://www.graphviz.org/\">GraphViz</a>) will
-                     generate the graphs locally.
+                     Полный путь файла к «точкам» (часть
+                     <a href=\"https://www.graphviz.org/\">Граф Виз</a>) будет генерировать графы локально.
                    </li>
                    <li>
-                     A URL prefix pointing to an installation of the
-                     <a href=\"http://www.research.att.com/~north/cgi-bin/webdot.cgi\">webdot
-                     package</a> will generate the graphs remotely.
+                     Префикс URL, указывающий на установку
+                     <a href=\"http://www.research.att.com/~north/cgi-bin/webdot.cgi\">Пакет webdot</a> Они будут генерировать графики удаленно.
                    </li>
                    <li>
-                     A blank value will disable dependency graphing.
+                     Чистое значение отключит графирование зависимостей.
                    </li>
                  </ul>
-                 The default value is a publicly-accessible webdot server. If you change
-                 this value, make certain that the webdot server can read files from your
-                 webdot directory. On Apache you do this by editing the .htaccess file,
-                 for other systems the needed measures may vary. You can run <kbd>checksetup.pl</kbd>
-                 to recreate the .htaccess file if it has been lost."}
+                 Значение по умолчанию является общедоступным веб-сервером. Если вы измените это значение, убедитесь, что сервер веб-дотов может читать файлы из каталога веб-дотов. На Apache вы делаете это путем редактирования файла .htaccess, для других систем необходимые меры могут варьироваться. Вы можете бегать <kbd>checksetup.pl</kbd>
+                 Воссоздать файл .htaccess, если он был утерян."}
 %]

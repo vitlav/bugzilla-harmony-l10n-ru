@@ -36,12 +36,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
 </script>
 
 <p>
-  Adding custom fields can make the interface of [% terms.Bugzilla %] very
-  complicated. Many admins who are new to [% terms.Bugzilla %] start off
-  adding many custom fields, and then their users complain that the interface
-  is "too complex". Please think carefully before adding any custom fields.
-  It may be the case that [% terms.Bugzilla %] already does what you need,
-  and you just haven't enabled the correct feature yet.
+  Добавление пользовательских полей может сделать интерфейс [% terms.Bugzilla %] Очень сложно. Многие администраторы, которые являются новыми для [% terms.Bugzilla %] Начните с добавления множества пользовательских полей, а затем их пользователи жалуются на то, что интерфейс «слишком сложный». Пожалуйста, тщательно продумайте, прежде чем добавлять какие-либо пользовательские поля. Возможно, это тот случай, когда [% terms.Bugzilla %] Вы уже делаете то, что вам нужно, и вы просто еще не включили правильную функцию.
 </p>
 
 <ul>
@@ -58,7 +53,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
       </td>
 
       <th>
-        <label for="enter_bug">Can be set on [% terms.bug %] creation:</label>
+        <label for="enter_bug">Можно установить на [% terms.bug %] creation:</label>
       </th>
       <td>
         <input type="checkbox" id="enter_bug" name="enter_bug" value="1"
@@ -70,7 +65,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
       <td><input type="text" id="desc" name="desc" value="" size="40"></td>
 
       <th>
-        <label for="new_bugmail">Displayed in [% terms.bug %]mail for new [% terms.bugs %]:</label>
+        <label for="new_bugmail">показанный в [% terms.bug %]Почта для новых [% terms.bugs %]:</label>
       </th>
       <td><input type="checkbox" id="new_bugmail" name="new_bugmail" value="1"></td>
     </tr>
@@ -105,12 +100,10 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
       <td>
         <input type="text" id="reverse_desc" name="reverse_desc" value="" size="40" disabled="disabled">
         <br>
-        Use this label for the list of [% terms.bugs %] that link to
-        [%+ terms.abug %] with this
+        Используйте эту этикетку для списка [% terms.bugs %] Эта ссылка на
+        [%+ terms.abug %] с этим
         [%+ field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %]
-        field. For example, if the description is "Is a duplicate of",
-        the reverse description would be "Duplicates of this [% terms.bug %]".
-        Leave blank to disable the list for this field.
+        Поле. Например, если описание является «Является дубликатом», обратное описание будет «Дубликаты этого». [% terms.bug %]". Оставьте пустой, чтобы отключить список для этого поля.
       </td>
       <th>
         <label for="visibility_field_id">Условия отображения:</label>
@@ -166,7 +159,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
 </form>
 
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi">Back to the list of existing custom fields</a>
+  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться в список существующих пользовательских полей</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

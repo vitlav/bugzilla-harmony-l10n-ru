@@ -36,7 +36,7 @@
 [% END %]
 [% IF referenced_bugs.size %]
 
-Referenced [% terms.Bugs %]:
+Упомянуто [% terms.Bugs %]:
 
 [% FOREACH ref = referenced_bugs %]
 [%+ urlbase %]show_bug.cgi?id=[% ref.id %]
@@ -64,9 +64,9 @@ Referenced [% terms.Bugs %]:
     [% IF !isnew && changer.id != last_changer %]
       [% last_changer = changer.id %]
       [% IF change.blocker %]
-        [% terms.Bug %] [%+ bug.id %] depends on [% terms.bug %] [%+ change.blocker.id %], which changed state.
+        [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug %] [%+ change.blocker.id %], у которой изменился статус.
 
-[%+ terms.Bug %] [%+ change.blocker.id %] Summary: [% change.blocker.short_desc %]
+[%+ terms.Bug %] [%+ change.blocker.id %] Краткое описание: [% change.blocker.short_desc %]
 [%+ urlbase %]show_bug.cgi?id=[% change.blocker.id %]
       [% ELSE %]
         [%~ changer.identity %] changed:

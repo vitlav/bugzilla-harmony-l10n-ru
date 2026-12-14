@@ -27,71 +27,58 @@
 
 [% PROCESS "global/field-descs.none.tmpl" %]
 
-[% INCLUDE global/header.html.tmpl title = "$terms.Bug Writing Guidelines" %]
+[% INCLUDE global/header.html.tmpl title = "$terms.Bug Написание руководящих принципов" %]
 
-  <p>Effective [% terms.bug %] reports are the most likely to be fixed.
-  These guidelines explain how to write such reports.
+  <p>Эффективный [% terms.bug %] Отчеты, скорее всего, будут исправлены. В этих рекомендациях объясняется, как писать такие отчеты.
 
 <h3>Правила</h3>
 
   <ul>
     <li>Будьте точны</li>
-    <li>Be clear - explain it so others can reproduce the [% terms.bug %]</li>
+    <li>Будьте ясны - объясните это, чтобы другие могли воспроизвести [% terms.bug %]</li>
     <li>Одна [% terms.bug %] в одном сообщении</li>
-    <li>No [% terms.bug %] is too trivial to report -
-    small [% terms.bugs %] may hide big [% terms.bugs %]</li>
+    <li>Нет [% terms.bug %] Слишком банально, чтобы сообщать - мало [% terms.bugs %] Может прятать большие [% terms.bugs %]</li>
     <li>Четко отделяйте факты от умозаключений</li>
   </ul>
 
 <h3>Прежде чем писать сообщение</h3>
 
 <ol>
-  <li>Reproduce your [% terms.bug %] using a recent build of the
-  software, to see whether it has already been fixed.
+  <li>Воспроизведи свой [% terms.bug %] Используя недавнюю сборку программного обеспечения, чтобы увидеть, было ли оно уже исправлено.
   </li>
 
-  <li><a href="[% basepath FILTER none %]query.cgi?format=specific">Search</a>
-  [% terms.Bugzilla %], to see whether your [% terms.bug %] has
-  already been reported.</li>
+  <li><a href="[% basepath FILTER none %]query.cgi?format=specific">Поиск</a>
+  [% terms.Bugzilla %], Чтобы увидеть, является ли ваш [% terms.bug %] Об этом уже сообщалось.</li>
 </ol>
 
-<h3>Reporting a New [% terms.Bug %]</h3>
+<h3>Сообщить о новом [% terms.Bug %]</h3>
 
 <p>Если [% terms.bug %] повторяется в свежей версии и никто не зарегистрировал ее ранее:</p>
 
 <ol>
- <li>Choose
- "<a href="[% basepath FILTER none %]enter_bug.cgi">Enter a new [% terms.bug %]</a>"</li>
+ <li>Выберите ""<a href="[% basepath FILTER none %]enter_bug.cgi">Введите новый [% terms.bug %]</a>"</li>
  <li>Выберите продукт, в котором обнаружена [% terms.bug %]</li>
  <li>Заполните форму. Необходимые пояснения для ее понимания:</li>
 </ol>
 
   <blockquote>
-    <p><b>Component:</b> In which sub-part of the software does it
-          exist?<br>
-    This field is required.
-    Click the word "Component" to see a description of each
-    component. If none seems appropriate, look for a "General" component.</p>
+    <p><b>Компонент:</b> В какой части программного обеспечения он существует?<br>
+    Это поле необходимо. Нажмите на слово «компонент», чтобы увидеть описание каждого компонента. Если это не представляется целесообразным, ищите «общий» компонент.</p>
 
-    <p><b>OS:</b> On which operating system (OS) did you find
-          it?
-    (e.g. Linux, Windows XP, macOS.)<br>
-    If you know the [% terms.bug %] happens on more than one type of
-    operating system, choose <em>[% display_value("op_sys", "All") FILTER html %]</em>.
-    If your OS isn't listed, choose <em>[% display_value("op_sys", "Other") FILTER html %]</em>.</p>
+    <p><b>ОС:</b> На какой операционной системе (ОС) вы ее нашли? Linux, Windows XP, macOS.<br>
+    Если ты знаешь, [% terms.bug %] происходит на более чем одном типе операционной системы, выбрать <em>[% display_value("op_sys", "All") FILTER html %]</em>. Если ваша ОС не указана, выберите <em>[% display_value("op_sys", "Other") FILTER html %]</em>.</p>
 
-    <p><b>Summary:</b> How would you describe the [% terms.bug %], in
-    approximately 60 or fewer characters?<br>
-     A good summary should <b>quickly and uniquely identify [% terms.abug %]
-    report</b>. It should explain the problem, not your suggested solution.<br>
+    <p><b>Краткое описание:</b> Как бы вы описали [% terms.bug %], Примерно 60 или меньше символов?<br>
+     Хорошее резюме должно быть <b>быстро и однозначно идентифицировать [% terms.abug %]
+    доклад</b>. Это должно объяснить проблему, а не ваше предлагаемое решение.<br>
     <ul>
      <li>Правильно: "<tt>Отмена диалогового окна копирования файла вызывает аварию менеджера файлов</tt>"</li>
      <li>Неудачно: "<tt>Сбой программы</tt>"</li>
      <li>Неудачно: "<tt>Не отображается мой сайт</tt>"</li>
     </ul>
 
-    <b>Description:</b>
-    The details of your problem report, including:</p>
+    <b>Описание:</b>
+    Подробности вашего отчета о проблеме, включая:</p>
 
     <blockquote>
       <p><b>Общее описание:</b> Более развернутая аннотация.</p>
@@ -102,8 +89,7 @@ Drag-selecting any page crashes Mac builds in the NSGetFactory function.
 </pre>
       </blockquote>
 
-      <p><b>Steps to Reproduce:</b> Minimized, easy-to-follow steps that
-      will trigger the [% terms.bug %]. Include any special setup steps.</p>
+      <p><b>Последовательность воспроизведения:</b> Минимизированные, простые в выполнении шаги, которые вызовут [% terms.bug %]. Включите любые специальные шаги настройки.</p>
 
       <blockquote>
 <pre>
@@ -125,8 +111,7 @@ The application crashed.
 </pre>
       </blockquote>
 
-      <p><b>Expected Results:</b> What the application should have done,
-      were the [% terms.bug %] not present.</p>
+      <p><b>Ожидаемый результат:</b> То, что должно было сделать приложение, это [% terms.bug %] Не присутствовать.</p>
 
       <blockquote>
 <pre>
@@ -135,8 +120,7 @@ The window should scroll downwards. Scrolled content should be selected.
 </pre>
       </blockquote>
 
-      <p><b>Build Date &amp; Platform:</b> Date and platform of the build
-      in which you first encountered the [% terms.bug %].</p>
+      <p><b>Дата постройки &amp; Платформа:</b> Дата и платформа сборки, в которой вы впервые столкнулись [% terms.bug %].</p>
 
       <blockquote>
 <pre>
@@ -152,23 +136,17 @@ Doesn't Occur On Build 2006-08-10 on Windows XP Home (Service Pack 2)
 </pre>
       </blockquote>
 
-      <p><b>Additional Information:</b> Any other useful information.
-      <br><br>For crashing [% terms.bugs %]:</p>
+      <p><b>Дополнительная информация:</b> Любая другая полезная информация.
+      <br><br>За то, что разбился [% terms.bugs %]:</p>
 
       <ul>
-        <li><b>Windows:</b> Note the type of the crash, and the module that the
-        application crashed in (e.g. access violation in apprunner.exe).</li>
+        <li><b>Windows:</b> Обратите внимание на тип сбоя и модуль, в котором произошло сбой приложения (например, нарушение доступа в apprunner.exe).</li>
 
-        <li><b>macOS:</b> Attach the "Crash Reporter" log that appears
-        upon crash.
-        Only include the section directly below the crashing thread, usually
-        titled "Thread 0 Crashed". Please do not paste the entire log!</li>
+        <li><b>macOS:</b> Прикрепите журнал «Репортёр по крушению», который появляется при аварии. Только включите раздел непосредственно под падающей нитью, обычно озаглавленный «Трид 0 разбит». Пожалуйста, не вставляйте весь бревно!</li>
       </ul>
     </blockquote>
 
-  <p>Double-check your report for errors and omissions, then press "Commit".
-  Your [% terms.bug %] report will now be in
-  the [% terms.Bugzilla %] database.<br>
+  <p>Дважды проверьте свой отчет на наличие ошибок и упущений, затем нажмите «Комитет». Твой [% terms.bug %] Теперь отчет будет в [% terms.Bugzilla %] database.<br>
   </p>
 </blockquote>
 

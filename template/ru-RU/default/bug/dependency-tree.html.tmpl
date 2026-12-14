@@ -25,8 +25,8 @@
 
 [% filtered_desc = blocked_tree.$bugid.short_desc FILTER html %]
 [% PROCESS global/header.html.tmpl
-   title           = "Dependency tree for $terms.Bug $bugid"
-   header          = "Dependency tree for
+   title           = "Дерево зависимости для $terms.Bug $bugid"
+   header          = "Дерево зависимости для
                       <a href=\"${basepath}show_bug.cgi?id=$bugid\">$terms.Bug $bugid</a>"
    javascript_urls = ["js/dependency-tree.js"]
    style_urls      = ["skins/standard/dependency-tree.css"]
@@ -62,21 +62,21 @@
     [% IF type == 1 %]
         [% tree_name = "dependson_tree" %]
         [% IF ids.size %]
-            depends on
+            зависит от
         [% ELSE %]
-            does not depend on any [% 'open ' IF hide_resolved %][% terms.bugs %].
+            не зависит от какого-либо [% 'открытый ' IF hide_resolved %][% terms.bugs %].
         [% END %]
     [% ELSIF type == 2 %]
         [% tree_name = "blocked_tree" %]
         [% IF ids.size %]
-            blocks
+            блокировка
         [% ELSE %]
-            does not block any [% 'open ' IF hide_resolved %][% terms.bugs %].
+            не блокирует ни один [% 'открытый ' IF hide_resolved %][% terms.bugs %].
         [% END %]
     [% END %]
     [% IF ids.size %]
         [%+ (ids.size == 1) ? "one" : ids.size %]
-        [%+ IF hide_resolved %]open[% END %]
+        [%+ IF hide_resolved %]открытый[% END %]
         [%+ (ids.size == 1) ? terms.bug : terms.bugs %]:
     [% END %]
   </h3>
@@ -88,17 +88,17 @@
       <input type="hidden" name="bug_id" value="[% ids.join(",") %]">
     [% END %]
 
-    [% IF maxdepth -%]Up to [% maxdepth %] level[% "s" IF maxdepth > 1 %] deep | [% END -%]
+    [% IF maxdepth -%]Вплоть до [% maxdepth %] уровень[% "s" IF maxdepth > 1 %] Глубокий [% END -%]
     [% IF use_post %]
-      <button>view as [% terms.bug %] list</button>
+      <button>рассматривать как [% terms.bug %] список</button>
       [% IF user.in_group('editbugs') && ids.size > 1 %]
         | <button type="submit" name="tweak" value="1">Групповое редактирование</button>
       [% END %]
       </form>
     [% ELSE %]
-      <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]">view as [% terms.bug %] list</a>
+      <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]">рассматривать как [% terms.bug %] список</a>
       [% IF user.in_group('editbugs') && ids.size > 1 %]
-        | <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]&amp;tweak=1">change several</a>
+        | <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]&amp;tweak=1">изменить несколько</a>
       [% END %]
     [% END %]
 
@@ -119,7 +119,7 @@
       [% IF tree.dependencies.$bugid.size && !global.seen.$bugid %] aria-expanded="true"[% END %]>
     [% IF tree.dependencies.$bugid.size && ! global.seen.$bugid %]
       <button type="button" role="button" class="iconic expander"
-              title="Click to expand or collapse this portion of the tree. Hold down the Ctrl or Command key while clicking to expand or collapse all subtrees.">
+              title="Нажмите, чтобы расширить или разрушить эту часть дерева. Удерживайте клавишу Ctrl или Command во время нажатия, чтобы расширить или разрушить все поддеревья.">
         <span class="icon" aria-hidden="true"></span>
       </button>
     [% END %]
@@ -154,7 +154,7 @@
     <span class="summ_info">[[% INCLUDE buginfo %]]</span>
   </a>
   <a class="tree-link iconic" href="[% basepath FILTER none %]showdependencytree.cgi?id=[% bugid FILTER uri %]"
-      title="See dependency tree for [% terms.Bug %] [%+ bugid FILTER html %]">
+      title="См. дерево зависимости для [% terms.Bug %] [%+ bugid FILTER html %]">
     <span class="icon" aria-hidden="true"></span>
   </a>
 [% END %]
@@ -162,7 +162,7 @@
 [% BLOCK buginfo %]
   [% display_value("bug_status", bug.bug_status) FILTER html -%] [%+ display_value("resolution", bug.resolution) FILTER html %];
   [%-%] исполнитель [% bug.assigned_to.login FILTER email FILTER html %]
-  [%-%][% "; Target: " _ bug.target_milestone IF bug.target_milestone %]
+  [%-%][% "; Цель: " _ bug.target_milestone IF bug.target_milestone %]
 [% END %]
 
 [%###########################################################################%]
@@ -183,7 +183,7 @@
      [% END %]
      <input type="hidden" name="hide_resolved" value="[% hide_resolved ? 0 : 1 %]">
      <input type="submit" id="toggle_visibility"
-            value="[% IF hide_resolved %]Show[% ELSE %]Hide[% END %] Resolved">
+            value="[% IF hide_resolved %]Показать[% ELSE %]Скрыть[% END %] решенный">
    </form>
    </td>
 

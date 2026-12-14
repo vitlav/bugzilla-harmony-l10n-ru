@@ -27,179 +27,136 @@
 [%  desc_passwdqc_min = BLOCK %]
   [Int0, Int1, Int2, Int3, Int4]
   <p>
-  The minimum allowed password lengths for different kinds of passwords
-  and passphrases. "undef" can be used to disallow passwords of a given
-  kind regardless of their length. Each subsequent number is required to
-  be no larger than the preceding one.
+  Минимальная разрешенная длина пароля для различных типов паролей и паролей. «undef» может использоваться для запрета паролей данного типа независимо от их длины. Каждое последующее число должно быть не больше предыдущего.
 
   <p>
-  Int0 is used for passwords consisting of characters from one character
-  class only. The character classes are: digits, lower-case letters,
-  upper-case letters, and other characters. There is also a special
-  class for non-ASCII characters, which could not be classified, but are
-  assumed to be non-digits.
+  Int0 используется для паролей, состоящих из символов только одного класса символов. Классы персонажей: цифры, буквы нижнего регистра, буквы верхнего регистра и другие символы. Существует также специальный класс для не-ASCII символов, которые нельзя классифицировать, но предполагается, что это не цифры.
   <p>
-  Int1 is used for passwords consisting of characters from two character
-  classes that do not meet the requirements for a passphrase.
+  Int1 используется для паролей, состоящих из символов двух классов символов, которые не соответствуют требованиям к парольной фразе.
   <p>
-  Int2 is used for passphrases. Note that besides meeting this length
-  requirement, a passphrase must also consist of a sufficient number of
-  words (see the "passphrase_words" option below).
+  Int2 используется для паролей. Обратите внимание, что помимо выполнения этого требования к длине, парольная фраза также должна состоять из достаточного количества слов (см. опцию «passphrase_words» ниже).
   <p>
-  Int3 and Int4 are used for passwords consisting of characters from
-  three and four character classes, respectively.
+  Int3 и Int4 используются для паролей, состоящих из символов трех и четырех классов символов соответственно.
 
   <p>
-  When calculating the number of character classes, upper-case letters
-  used as the first character and digits used as the last character of a
-  password are not counted.
+  При расчете числа классов символов не учитываются буквы верхнего регистра, используемые в качестве первого символа, и цифры, используемые в качестве последнего символа пароля.
 
   <p>
-  In addition to being sufficiently long, passwords are required to
-  contain enough different characters for the character classes and the
-  minimum length they have been checked against.
+  В дополнение к достаточной длине пароли должны содержать достаточно различных символов для классов символов и минимальной длины, с которой они были проверены.
 [% END %]
 
 [%  desc_passwdqc_max = BLOCK %]
-  The maximum allowed password length. This can be used to prevent users
-  from setting passwords that may be too long for some system services.
-  It must be larger than 8.
+  Максимально допустимая длина пароля. Это может быть использовано для предотвращения установки пользователями паролей, которые могут быть слишком длинными для некоторых системных служб. Он должен быть больше 8.
 [% END %]
 
 [%  desc_passwdqc_passphrase_words = BLOCK %]
-  The number of words required for a passphrase, or 0 to disable the
-  support for user-chosen passphrases.
+  Количество слов, требуемое для пароля или 0, чтобы отключить поддержку выбранных пользователем фраз.
 [% END %]
 
 [%  desc_passwdqc_match_length = BLOCK %]
-  The length of common substring required to conclude that a password is
-  at least partially based on information found in a character string,
-  or 0 to disable the substring search. Note that the password will not
-  be rejected once a weak substring is found; it will instead be
-  subjected to the usual strength requirements with the weak substring
-  partially discounted.
+  Длина общей подстроки, требуемая для вывода о том, что пароль по меньшей мере частично основан на информации, найденной в строке символа, или 0 для отключения поиска подстроки. Обратите внимание, что пароль не будет отклонен после того, как будет найдена слабая подстрочная строка; вместо этого он будет подвергаться обычным требованиям к прочности со слабой подстрочной частично скидкой.
   <p>
-  The substring search is case-insensitive and is able to detect and
-  remove a common substring spelled backwards.
+  Поиск подструн нечувствителен к регистру и способен обнаруживать и удалять общую подстроку, написанную задом наперед.
 [% END %]
 
 [%  desc_random_bits = BLOCK %]
-  The size of randomly-generated passphrases in bits (24 to 85).
+  Размер случайно сгенерированных фраз в битах (от 24 до 85).
 [% END %]
 
 [% desc_passwdqc_desc = BLOCK %]
-  This should be a short paragraph describing the password requirements in plain English.
-  Limited HTML allowed.
+  Это должен быть короткий абзац, описывающий требования к паролю на простом английском языке. Разрешается ограниченный HTML.
 [% END %]
 
 [% param_descs = {
-  auth_env_id => "Environment variable used by external authentication system " _
-                 "to store a unique identifier for each user. Leave it blank " _
-                 "if there isn't one or if this method of authentication " _
-                 "is not being used.",
+  auth_env_id => "Переменная среды, используемая внешней системой аутентификации " _
+                 "Хранить уникальный идентификатор для каждого пользователя. Оставь его пустым. " _
+                 "Если нет, или если этот метод аутентификации " _
+                 "не используется.",
 
-  auth_env_email => "Environment variable used by external authentication system " _
-                    "to store each user's email address. This is a required " _
-                    "field for environmental authentication. Leave it blank " _
-                    "if you are not going to use this feature.",
+  auth_env_email => "Переменная среды, используемая внешней системой аутентификации " _
+                    "Для хранения адреса электронной почты каждого пользователя. Это является обязательным " _
+                    "Поле для экологической аутентификации. Оставь его пустым. " _
+                    "Если вы не собираетесь использовать эту функцию.",
 
-  auth_env_realname => "Environment variable used by external authentication system " _
-                       "to store the user's real name. Leave it blank if there " _
-                       "isn't one or if this method of authentication is not being " _
+  auth_env_realname => "Переменная среды, используемая внешней системой аутентификации " _
+                       "Чтобы сохранить настоящее имя пользователя. Оставьте его пустым, если он " _
+                       "не является таковым или если этот метод аутентификации не " _
                        "used.",
 
-  user_info_class => "Mechanism(s) to be used for gathering a user's login information.
-                      More than one may be selected. If the first one returns nothing,
-                      the second is tried, and so on.<br>
-                      The types are:
+  user_info_class => "Механизм(ы), используемый(ые) для сбора информации пользователя о входе в систему. Может быть выбрано более одного. Если первый ничего не возвращает, второй пробуют и так далее.<br>
+                      Типы таковы:
                       <dl>
                         <dt>CGI</dt>
                         <dd>
-                          Asks for username and password via CGI form interface.
+                          Запрашивает имя пользователя и пароль через интерфейс формы CGI.
                         </dd>
-                        <dt>Env</dt>
+                        <dt>Энв</dt>
                         <dd>
-                          Info for a pre-authenticated user is passed in system
-                          environment variables.
+                          Информация для предварительно аутентифицированного пользователя передается в переменных системной среды.
                         </dd>
                       </dl>",
 
-  user_verify_class => "Mechanism(s) to be used for verifying (authenticating) information
-                        gathered by user_info_class.
-                        More than one may be selected. If the first one cannot find the
-                        user, the second is tried, and so on.<br>
-                        The types are:
+  user_verify_class => "Механизм (механизмы) для проверки (аутентификации) информации, собранной user_info_class. Может быть выбрано более одного. Если первый не может найти пользователя, то второй испробован и так далее.<br>
+                        Типы таковы:
                         <dl>
-                          <dt>DB</dt>
+                          <dt>ДБ</dt>
                           <dd>
-                            ${terms.Bugzilla}'s built-in authentication. This is the most common
-                            choice.
+                            ${terms.Bugzilla}Встроенная аутентификация. Это самый распространенный выбор.
                           </dd>
                           <dt>RADIUS</dt>
                           <dd>
-                            RADIUS authentication using a RADIUS server.
-                            Please see the $terms.Bugzilla documentation for
-                            more information.
-                            Using this method requires
-                            <a href=\"?section=radius\">additional
-                            parameters</a> to be set.
+                            Аутентификация RADIUS с использованием сервера RADIUS. Пожалуйста, посмотрите $terms.Bugzilla Документация для получения дополнительной информации. Использование этого метода требует
+                            <a href=\"?section=radius\">дополнительные параметры</a> Подготовьтесь.
                           </dd>
                           <dt>LDAP</dt>
                           <dd>
-                            LDAP authentication using an LDAP server.
-                            Please see the $terms.Bugzilla documentation
-                            for more information. Using this method requires
-                            <a href=\"?section=ldap\">additional
-                            parameters</a> to be set.
+                            Аутентификация LDAP с использованием сервера LDAP. Пожалуйста, посмотрите $terms.Bugzilla Документация для получения дополнительной информации. Использование этого метода требует
+                            <a href=\"?section=ldap\">дополнительные параметры</a> Подготовьтесь.
                           </dd>
                         </dl>",
 
-  rememberlogin => "Controls management of session cookies
+  rememberlogin => "Контроль управления сеансовыми cookies
                     <ul>
                       <li>
-                        on - Session cookies never expire (the user has to login only
-                        once per browser).
+                        - Сессионные файлы cookie никогда не истекают (пользователь должен войти в систему только один раз в браузере).
                       </li>
                       <li>
-                        off - Session cookies last until the users session ends (the user
-                        will have to login in each new browser session).
+                        Off - Сеансовые файлы cookie продолжаются до окончания сеанса пользователя (пользователь должен будет войти в каждый новый сеанс браузера).
                       </li>
                       <li>
-                        defaulton/defaultoff - Default behavior as described
-                        above, but user can choose whether $terms.Bugzilla will remember their
-                        login or not.
+                        Дефолт / дефолт - Поведение по умолчанию, как описано выше, но пользователь может выбрать, следует ли использовать дефолт. $terms.Bugzilla Запомнит их логин или нет.
                       </li>
                     </ul>",
 
-  requirelogin => "If this option is set, all access to the system beyond the " _
-                  "front page will require a login. No anonymous users will " _
-                  "be permitted.",
+  requirelogin => "Если эта опция установлена, весь доступ к системе за пределами " _
+                  "Главная страница потребует входа. Анонимные пользователи не будут " _
+                  "Разрешается.",
 
-  webservice_email_filter => "Filter email addresses returned by the WebService API depending on " _
-                             "if the user is logged in or not. This works similarly to how the " _
-                             "web UI currently filters email addresses. If <tt>requirelogin</tt> " _
-                             "is enabled,  then this parameter has no effect as users must be logged " _
-                             "in to use Bugzilla.",
+  webservice_email_filter => "Фильтр адресов электронной почты, возвращаемых API WebService в зависимости от " _
+                             "Если пользователь вошел или нет. Это работает аналогично тому, как " _
+                             "Web UI фильтрует адреса электронной почты. Если <tt>требовать</tt> " _
+                             "включен, то этот параметр не имеет никакого эффекта, так как пользователи должны быть зарегистрированы. " _
+                             "Использовать Bugzilla.",
 
-  emailregexp => "This defines the regexp to use for legal email addresses. The " _
-                 "default tries to match fully qualified email addresses. Another " _
-                 "popular value to put here is <tt>^[^@]+$</tt>, which means " _
-                 "'local usernames, no @ allowed.'",
+  emailregexp => "Это определяет regexp для использования в законных адресах электронной почты. The " _
+                 "По умолчанию пытается соответствовать полностью квалифицированным адресам электронной почты. Еще один " _
+                 "Популярная ценность, которую стоит здесь <tt>^[^@]+$</tt>, Что означает " _
+                 "«Местные имена пользователей, не @ разрешены».",
 
-  emailregexpdesc => "This describes in English words what kinds of legal addresses " _
-                     "are allowed by the <tt>emailregexp</tt> param.",
+  emailregexpdesc => "В английском языке это описывает, какие юридические адреса " _
+                     "Допускается, что <tt>emailregexp</tt> param.",
 
-  emailsuffix => "This is a string to append to any email addresses when actually " _
-                 "sending mail to that address. It is useful if you have changed " _
-                 "the <tt>emailregexp</tt> param to only allow local usernames, " _
-                 "but you want the mail to be delivered to username@my.local.hostname.",
+  emailsuffix => "Это строка для добавления к любым адресам электронной почты, когда на самом деле " _
+                 "отправка почты на этот адрес. Полезно, если вы изменились " _
+                 " <tt>emailregexp</tt> парам разрешает только локальные имена пользователей, " _
+                 "Но вы хотите, чтобы почта была доставлена на адрес username@my.local.hostname.",
 
-  createemailregexp => "This defines the (case-insensitive) regexp to use for email addresses that are " _
-                       "permitted to self-register using a 'New Account' feature. The " _
-                       "default (.*) permits any account matching the emailregexp " _
-                       "to be created. If this parameter is left blank, no users " _
-                       "will be permitted to create their own accounts and all accounts " _
-                       "will have to be created by an administrator.",
+  createemailregexp => "Это определяет (бесчувствительный к регистру) regexp для использования для адресов электронной почты, которые являются " _
+                       "Разрешается саморегистрация с использованием функции «Новый аккаунт». The " _
+                       "по умолчанию (.*) позволяет любой счет, соответствующий emailregexp " _
+                       "быть созданным. Если этот параметр остается пустым, пользователи не могут " _
+                       "Разрешается создавать свои собственные счета и все учетные записи " _
+                       "Его должен будет создать администратор.",
 
   passwdqc_min              => desc_passwdqc_min,
   passwdqc_max              => desc_passwdqc_max
@@ -209,53 +166,53 @@
   passwdqc_desc             => desc_passwdqc_desc,
 
   password_complexity =>
-    "Set the complexity required for passwords. In all cases must the passwords " _
-    "be at least ${constants.USER_PASSWORD_MIN_LENGTH} characters long." _
-    "<ul><li>no_constraints - No complexity required.</li>" _
-    "<li>bmo - Passwords must meet at least three of the following conditions: " _
+    "Установите сложность, необходимую для паролей. Во всех случаях пароли должны быть " _
+    "быть хотя бы ${constants.USER_PASSWORD_MIN_LENGTH} персонажи длинные." _
+    "<ul><li>no_constraints - не требуется сложность.</li>" _
+    "<li>bmo - Пароли должны соответствовать по крайней мере трем из следующих условий: " _
     "<ul>" _
-    "<li>uppercase letters</li>" _
-    "<li>lowercase letters</li>" _
-    "<li>numbers</li>" _
-    "<li>symbols</li>" _
-    "<li>longer than 12 characters</li>" _
+    "<li>верхние буквы</li>" _
+    "<li>строчные буквы</li>" _
+    "<li>номера</li>" _
+    "<li>символы</li>" _
+    "<li>Более 12 символов</li>" _
     "</ul></li>" _
     "</ul>",
 
   password_check_on_login =>
-    "If set, $terms.Bugzilla will check that the password meets the current " _
-    "complexity rules and minimum length requirements  when the user logs " _
-    "into the $terms.Bugzilla web interface. If it doesn't, the user would " _
-    "not be able to log in, and receive a message to reset their password.",
+    "Если установлена, $terms.Bugzilla проверит, соответствует ли пароль текущему " _
+    "Правила сложности и минимальные требования к длине при входе пользователя в систему " _
+    "входить $terms.Bugzilla Веб-интерфейс. Если этого не произойдет, то пользователь " _
+    "не могут войти в систему и получить сообщение для сброса пароля.",
 
   auth_delegation =>
-    "If set, $terms.Bugzilla will allow third party applications " _
-    "to request API keys for users.",
+    "Если установлена, $terms.Bugzilla Разрешить сторонние заявки " _
+    "Запрос API-ключей для пользователей.",
 
   duo_host =>
-    "The 'API hostname' for Duo 2FA. This value is provided by your " _
-    "Duo Security administrator. Set this to a blank value to disable" _
-    "Duo 2FA.",
+    "Имя хоста API для Duo 2FA. Эта ценность обеспечивается вашим " _
+    "Администратор Duo Security. Установите это на пустое значение, чтобы отключить" _
+    "Дуэт 2ФА.",
 
   duo_akey =>
-    "The 'integration secret key' for Duo 2FA. This is automatically " _
-    "generated by checksetup.pl.",
+    "Секретный ключ интеграции для Duo 2FA. Это автоматически " _
+    "Производитель: Checksetup.pl.",
 
   duo_ikey =>
-    "The 'integration key' for Duo 2FA. This value is provided by your " _
-    "Duo Security administrator.",
+    "«Интеграционный ключ» для Duo 2FA Эта ценность обеспечивается вашим " _
+    "Администратор Duo Security.",
 
   duo_skey =>
-    "The 'secret key' for Duo 2FA. This value is provided by your " _
-    "Duo Security administrator.",
+    "Секретный ключ для Duo 2FA. Эта ценность обеспечивается вашим " _
+    "Администратор Duo Security.",
 
   mfa_group =>
-    "Members of this group must enable MFA. If the grace period is set, " _
-    "users will receive a warning on every page until end of the grace period. " _
-    "Users without MFA after the grace period (or when it is set to 0) will only " _
-    "be able to access the mfa tab of the user preferences page."
+    "Члены этой группы должны предоставить MFA. Если установлен льготный период, " _
+    "Пользователи будут получать предупреждения на каждой странице до конца льготного периода. " _
+    "Пользователи без MFA после льготного периода (или когда он установлен на 0) будут только " _
+    "Вы можете получить доступ к вкладке mfa страницы предпочтений пользователя."
 
   mfa_group_grace_period =>
-    "Number of days to warn user to turn on 2FA."
+    "Количество дней, чтобы предупредить пользователя включить 2FA."
   },
 %]

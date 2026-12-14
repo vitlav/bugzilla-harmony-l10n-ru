@@ -69,11 +69,9 @@
 
 [% IF editusers %]
   <p>
-    You can also <a href="[% basepath FILTER none %]editusers.cgi?action=add">add a new user</a>
-    [%- IF listselectionvalues %],
-      or
-      <a href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">show
-      the user list again</a>
+    Вы также можете <a href="[% basepath FILTER none %]editusers.cgi?action=add">создать пользователя</a>
+    [%- IF listselectionvalues %], или
+      <a href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">к списку пользователей</a>
     [%- END %].
   </p>
 [% END %]

@@ -42,33 +42,21 @@
 %]
 
 <p>
-  "Whining" is when [% terms.Bugzilla %] executes a saved query at a regular interval
-  and sends the resulting list of [% terms.bugs %] via email.
+  «Сияние» — это когда [% terms.Bugzilla %] выполняет сохраненный запрос с регулярным интервалом и отправляет полученный список [% terms.bugs %] по электронной почте.
 </p>
 
 <p>
-  To set up a new whine event, click "Add a new event."  Enter a subject line
-  for the message that will be sent, along with a block of text that will
-  accompany the [% terms.bug %] list in the body of the message.
+  Чтобы настроить новое событие нытья, нажмите «Добавить новое событие». Введите строку темы для сообщения, которое будет отправлено, а также блок текста, который будет сопровождать сообщение. [% terms.bug %] Список в теле сообщения.
 </p>
 
 <p>
-  Schedules are added to an event by clicking on "Add a new schedule."  A schedule
-  consists of a day, a time of day or interval of times
-  (e.g., every 15 minutes), and a target email address that may or may not be
-  alterable, depending on your privileges.  Events may have more than one schedule
-  in order to run at multiple times or for different users.
+  Расписание добавляется к событию, нажав «Добавить новое расписание».Расписание состоит из дня, времени суток или интервала времени (например, каждые 15 минут) и целевого адреса электронной почты, который может быть или не быть изменен в зависимости от ваших привилегий. Мероприятия могут иметь более одного расписания, чтобы выполняться несколько раз или для разных пользователей.
 </p>
 
 <p>
-  Searches come from saved searches, which are created by executing a <a
-  href="[% basepath FILTER none %]query.cgi">search</a>, then telling [% terms.Bugzilla %] to remember
-  the search under a particular name.  Add a query by clicking "Add a new
-  query", and select the desired saved search name under "Search" and add a
-  title for the [% terms.bug %] table.  The optional number entered under
-  "Sort" will determine the execution order (lowest to highest) if multiple
-  queries are listed.  If you check "One message per [% terms.bug %]," each [%
-  terms.bug %] that matches the search will be sent in its own email message.
+  Поиски поступают из сохраненных поисков, которые создаются путем выполнения <a
+  href="[% basepath FILTER none %]query.cgi">поиск</a>, А потом рассказывать [% terms.Bugzilla %] Запомните поиск под определенным именем. Добавьте запрос, нажав «Добавить новый запрос», и выберите желаемое сохраненное имя поиска в разделе «Поиск» и добавьте заголовок для [% terms.bug %] столик. Дополнительный номер, введенный в разделе «Сорт», определяет порядок выполнения (самый низкий или самый высокий), если перечислено несколько запросов. Если вы проверите "Одно сообщение за [% terms.bug %], "каждый" [%
+  terms.bug %] Поиск, который соответствует поиску, будет отправлен в своем собственном сообщении электронной почты.
 </p>
 
 <p>
@@ -126,7 +114,7 @@
 
   <tr>
     <td valign="top" align="right">
-      Send a message even if there are no [% terms.bugs %] in the search result:
+      Отправить сообщение, даже если нет [% terms.bugs %] В результатах поиска:
     </td>
     <td colspan="2">
       <input type="checkbox" name="event_[% event.key %]_mailifnobugs"
@@ -284,7 +272,7 @@
                 <input type="checkbox" [% IF query.onemailperbug == 1 %] checked [% END %]
                        id="query_onemailperbug_[% query.id %]"
                        name="query_onemailperbug_[% query.id %]">
-                <label for="query_onemailperbug_[% query.id %]">One message per [% terms.bug %]</label>
+                <label for="query_onemailperbug_[% query.id %]">Одно сообщение на каждый [% terms.bug %]</label>
               </td>
               <td align="right">
                 <input type="submit" value="Удалить"
@@ -337,7 +325,7 @@
     </select>
 
   [% ELSE %]
-    Please visit the <a href="[% basepath FILTER none %]query.cgi">Search</a> page and save a query
+    Пожалуйста, посетите <a href="[% basepath FILTER none %]query.cgi">Поиск</a> Страница и сохранение запроса
   [% END %]
 
 [%+ END %]
@@ -346,47 +334,47 @@
   <select name="day_[% schedule.id %]">
       [%
         options = [
-            ['All',  'Each day',                 ],
-            ['MF',   'Monday through Friday',    ],
-            ['Sun',  'Sunday',                   ],
-            ['Mon',  'Monday',                   ],
-            ['Tue',  'Tuesday',                  ],
-            ['Wed',  'Wednesday',                ],
-            ['Thu',  'Thursday',                 ],
-            ['Fri',  'Friday',                   ],
-            ['Sat',  'Saturday',                 ],
-            ['1',    'On the 1st of the month',  ],
-            ['2',    'On the 2nd of the month',  ],
-            ['3',    'On the 3rd of the month',  ],
-            ['4',    'On the 4th of the month',  ],
-            ['5',    'On the 5th of the month',  ],
-            ['6',    'On the 6th of the month',  ],
-            ['7',    'On the 7th of the month',  ],
-            ['8',    'On the 8th of the month',  ],
-            ['9',    'On the 9th of the month',  ],
-            ['10',   'On the 10th of the month', ],
-            ['11',   'On the 11th of the month', ],
-            ['12',   'On the 12th of the month', ],
-            ['13',   'On the 13th of the month', ],
-            ['14',   'On the 14th of the month', ],
-            ['15',   'On the 15th of the month', ],
-            ['16',   'On the 16th of the month', ],
-            ['17',   'On the 17th of the month', ],
-            ['18',   'On the 18th of the month', ],
-            ['19',   'On the 19th of the month', ],
-            ['20',   'On the 20th of the month', ],
-            ['21',   'On the 21st of the month', ],
-            ['22',   'On the 22nd of the month', ],
-            ['23',   'On the 23rd of the month', ],
-            ['24',   'On the 24th of the month', ],
-            ['25',   'On the 25th of the month', ],
-            ['26',   'On the 26th of the month', ],
-            ['27',   'On the 27th of the month', ],
-            ['28',   'On the 28th of the month', ],
-            ['29',   'On the 29th of the month', ],
-            ['30',   'On the 30th of the month', ],
-            ['31',   'On the 31st of the month', ],
-            ['last', 'Last day of the month',    ],
+            ['All',  'Каждый день',                 ],
+            ['MF',   'С понедельника по пятницу',    ],
+            ['Sun',  'Воскресенье',                   ],
+            ['Mon',  'Понедельник',                   ],
+            ['Tue',  'Вторник',                  ],
+            ['Wed',  'Среда',                ],
+            ['Thu',  'Четверг',                 ],
+            ['Fri',  'Пятница',                   ],
+            ['Sat',  'Суббота',                 ],
+            ['1',    '1-го числа месяца',  ],
+            ['2',    '2-го числа месяца',  ],
+            ['3',    '3-го числа месяца',  ],
+            ['4',    '4-го числа месяца',  ],
+            ['5',    '5-го числа месяца',  ],
+            ['6',    '6-го числа месяца',  ],
+            ['7',    '7-го числа месяца',  ],
+            ['8',    '8-го числа месяца',  ],
+            ['9',    '9-го числа месяца',  ],
+            ['10',   '10-го числа месяца', ],
+            ['11',   '11-го числа месяца', ],
+            ['12',   '12-го числа месяца', ],
+            ['13',   '13-го числа месяца', ],
+            ['14',   '14-го числа месяца', ],
+            ['15',   '15-го числа месяца', ],
+            ['16',   '16-го числа месяца', ],
+            ['17',   '17-го числа месяца', ],
+            ['18',   '18-го числа месяца', ],
+            ['19',   '19-го числа месяца', ],
+            ['20',   '20-го числа месяца', ],
+            ['21',   '21-го числа месяца', ],
+            ['22',   '22-го числа месяца', ],
+            ['23',   '23-го числа месяца', ],
+            ['24',   '24-го числа месяца', ],
+            ['25',   '25-го числа месяца', ],
+            ['26',   '26-го числа месяца', ],
+            ['27',   '27-го числа месяца', ],
+            ['28',   '28-го числа месяца', ],
+            ['29',   '29-го числа месяца', ],
+            ['30',   '30-го числа месяца', ],
+            ['31',   '31-го числа месяца', ],
+            ['last', 'Последний день месяца',    ],
         ]
       %]
 

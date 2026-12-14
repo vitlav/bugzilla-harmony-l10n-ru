@@ -20,7 +20,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% title = BLOCK %]
-  Edit the Custom Field '[% field.name FILTER html %]' ([% field.description FILTER html %])
+  Редактировать пользовательское поле[% field.name FILTER html %]' ([% field.description FILTER html %])
 [% END %]
 
 [% javascript = BLOCK %]
@@ -45,7 +45,7 @@
       <td>[% field.name FILTER html %]</td>
 
       <th>
-        <label for="enter_bug">Can be set on [% terms.bug %] creation:</label>
+        <label for="enter_bug">Можно установить на [% terms.bug %] creation:</label>
       </th>
       <td><input type="checkbox" id="enter_bug" name="enter_bug" value="1"
                  [%- " checked" IF field.enter_bug %]
@@ -57,7 +57,7 @@
                  value="[% field.description FILTER html %]"></td>
 
       <th>
-        <label for="new_bugmail">Displayed in [% terms.bug %]mail for new [% terms.bugs %]:</label>
+        <label for="new_bugmail">показанный в [% terms.bug %]Почта для новых [% terms.bugs %]:</label>
       </th>
       <td><input type="checkbox" id="new_bugmail" name="new_bugmail" value="1"
                  [%- " checked" IF field.mailhead %]></td>
@@ -89,12 +89,9 @@
           <input type="text" id="reverse_desc" name="reverse_desc" size="40"
                  value="[% field.reverse_desc FILTER html %]">
           <br>
-          Use this label for the list of [% terms.bugs %] that link to
-          [%+ terms.abug %] with this
-          [%+ field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %] field.
-          For example, if the description is "Is a duplicate of",
-          the reverse description would be "Duplicates of this [% terms.bug %]".
-          Leave blank to disable the list for this field.
+          Используйте эту этикетку для списка [% terms.bugs %] Эта ссылка на
+          [%+ terms.abug %] с этим
+          [%+ field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %] Поле. Например, если описание является «Является дубликатом», обратное описание будет «Дубликаты этого». [% terms.bug %]". Оставьте пустой, чтобы отключить список для этого поля.
         </td>
       [% ELSE %]
         <td colspan="2">&nbsp;</td>
@@ -137,8 +134,7 @@
       <tr>
         <th>&nbsp;</th>
         <td>
-          <a href="[% basepath FILTER none %]editvalues.cgi?field=[% field.name FILTER uri %]">Edit
-            legal values for this field</a>.
+          <a href="[% basepath FILTER none %]editvalues.cgi?field=[% field.name FILTER uri %]">Редактировать правовые ценности для этой области</a>.
         </td>
 
         <th>
@@ -174,15 +170,13 @@
 
 [% IF field.obsolete %]
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi?action=del&amp;name=[% field.name FILTER html %]">Remove
-    this custom field from the database.</a><br>
-  This action will only be successful if the custom field has never been used
-  in [% terms.abug %].<br>
+  <a href="[% basepath FILTER none %]editfields.cgi?action=del&amp;name=[% field.name FILTER html %]">Удалите это поле из базы данных.</a><br>
+  Это действие будет успешным только в том случае, если пользовательское поле никогда не было использовано в [% terms.abug %].<br>
 </p>
 [% END %]
 
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi">Back to the list of existing custom fields</a>
+  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться в список существующих пользовательских полей</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

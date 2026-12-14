@@ -20,8 +20,7 @@
   #%]
 
 [% title = BLOCK %]
-  Delete Value '[% value.name FILTER html %]' from the
-  '[% field.description FILTER html %]' ([% field.name FILTER html %]) field
+  Удалить значение '[% value.name FILTER html %]"Из-за"[% field.description FILTER html %]' ([% field.name FILTER html %]) поле
 [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -46,8 +45,8 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF value.bug_count %]
-  <a title="List of [% terms.bugs %] where '
-            [%- field.description FILTER html %]' is '
+  <a title="Список [% terms.bugs %] где
+            [%- field.description FILTER html %]Это так.
             [%- value.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=
            [%- value.name FILTER uri %]">
@@ -66,18 +65,13 @@
       || value.controlled_values_array.size
 %]
 
-  <p>Sorry, but the '[% value.name FILTER html %]' value cannot be deleted
-    from the '[% field.description FILTER html %]' field for the following
-    reason(s):</p>
+  <p>Извините, но "[% value.name FILTER html %]"Значение не может быть исключено из"[% field.description FILTER html %]поле по следующей причине(ам):</p>
 
   <ul class="warningmessages">
     [% IF value.is_default %]
-      <li>'[% value.name FILTER html %]' is the default value for
-        the '[% field.description FILTER html %]' field.
+      <li>'[% value.name FILTER html %]'является значением по умолчанию для '[% field.description FILTER html %]Поле.
         [% IF user.in_group('tweakparams') %]
-          You first have to <a href="[% basepath FILTER none %]editparams.cgi?section=bugfields">change
-          the default value</a> for this field before you can delete
-          this value.
+          Сначала ты должен <a href="[% basepath FILTER none %]editparams.cgi?section=bugfields">Изменить значение по умолчанию</a> Для этого поля, прежде чем вы можете удалить это значение.
         [% END %]
       </li>
     [% END %]
@@ -85,30 +79,29 @@
     [% IF value.bug_count %]
       <li>
         [% IF value.bug_count > 1 %]
-          There are [% value.bug_count FILTER html %] [%+ terms.bugs %]
-          with this field value.
+          Существуют [% value.bug_count FILTER html %] [%+ terms.bugs %]
+          с этой полевой ценностью.
         [% ELSE %]
-          There is 1 [% terms.bug %] with this field value.
+          Существует 1 [% terms.bug %] с этой полевой ценностью.
         [% END %]
-        You must change the field value on
-          <a title="List of [% terms.bugs %] where '
-                    [%- field.description FILTER html %]' is '
+        Вы должны изменить значение поля на
+          <a title="Список [% terms.bugs %] где
+                    [%- field.description FILTER html %]Это так.
                     [%- value.name FILTER html %]'"
              href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=
                    [%- value.name FILTER uri %]">
             [% IF value.bug_count > 1 %]
-              those [% terms.bugs %]
+              тех, [% terms.bugs %]
             [% ELSE %]
-              that [% terms.bug %]
+              это [% terms.bug %]
             [% END %]
           </a>
-          to another value before you can delete this value.
+          Выберите другое значение, прежде чем вы сможете удалить это значение.
       </li>
     [% END %]
 
     [% IF value_count == 1 %]
-      <li>'[% value.name FILTER html %]' is the last value for
-        '[%- field.description FILTER html %]', and so it can not be deleted.
+      <li>'[% value.name FILTER html %]Это последнее значение для[%- field.description FILTER html %]', and so it can not be deleted.
       </li>
     [% END %]
 

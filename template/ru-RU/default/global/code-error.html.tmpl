@@ -34,7 +34,7 @@
 
 [% PROCESS "global/field-descs.none.tmpl" %]
 
-[% DEFAULT title = "Internal Error" %]
+[% DEFAULT title = "Внутренняя ошибка" %]
 
 [% error_message = BLOCK %]
   [% IF error == "auth_invalid_email" %]
@@ -51,24 +51,22 @@
     Код возврата процедуры авторизации [% value FILTER html %] не обработан процедурой входа в систему.
 
   [% ELSIF error == "bad_page_cgi_id" %]
-    [% title = "Invalid Page ID" %]
-    The ID <code>[% page_id FILTER html %]</code> is not a
-    valid page identifier.
+    [% title = "Недействительный Page ID" %]
+    Идентификатор <code>[% page_id FILTER html %]</code> не является действительным идентификатором страницы.
 
   [% ELSIF error == "bad_arg" %]
     Недопустимый аргумент <code>[% argument FILTER html %]</code> при вызове функции
     <code>[% function FILTER html %]</code> function.
 
   [% ELSIF error == "bug_error" %]
-    Trying to retrieve [% terms.bug %] [%+ bug.bug_id FILTER html %] returned
-    the error [% bug.error FILTER html %].
+    Пытаясь восстановить [% terms.bug %] [%+ bug.bug_id FILTER html %] Вернул ошибку [% bug.error FILTER html %].
 
   [% ELSIF error == "chart_data_not_generated" %]
-    [% admindocslinks = {'extraconfig.html' => 'Setting up Charting'} %]
+    [% admindocslinks = {'extraconfig.html' => 'Настройка Charting'} %]
     [% IF product %]
       Диаграммы для продукта <em>[% product FILTER html %]</em> не могут быть построены, поскольку с момента создания продукта не собрано достаточно статистических данных.
     [% ELSE %]
-      No charting data has been collected yet.
+      Пока не собрано никаких данных по графикам.
     [% END %]
     Попробуйте еще раз через день. Если вы видите данное сообщение повторно через несколько дней, обратитесь к администратору системы
     <a href="mailto:[% Param('maintainer') %]">[% Param('maintainer') %]</a>
@@ -100,7 +98,7 @@
 
   [% ELSIF error == "comment_extra_data_required" %]
     Комментарии с типом [% type FILTER html %] требуют, чтобы был установлен параметр <code>extra_data</code>
-    argument to be set.
+    Аргументы должны быть установлены.
 
   [% ELSIF error == "comment_extra_data_not_numeric" %]
     Вы попытались присвоить полю <code>extra_data</code> значение '[% extra_data FILTER html %]', но комментарии с типом [% type FILTER html %]
@@ -110,7 +108,7 @@
     Тип комментария '[% type FILTER html %]' недействителен.
 
   [% ELSIF error == "db_error" %]
-    An error occurred while performing a database operation:<br>
+    Ошибка произошла при выполнении операции с базой данных:<br>
     <code>[% err_message FILTER html FILTER html_line_break %]</code>
 
   [% ELSIF error == "db_rename_conflict" %]
@@ -120,7 +118,7 @@
   [% ELSIF error == "cookies_need_value" %]
     Для cookie должно быть установлено значение.
   [% ELSIF error == "cpan_meta_missing" %]
-    MYMETA.json file is missing.
+    Файл MYMETA.json отсутствует.
   [% ELSIF error == "env_no_email" %]
     [% terms.Bugzilla %] не получает из окружения адрес электронной почты
     [% IF Param("auth_env_email") %]
@@ -130,9 +128,8 @@
     [% END %]
 
   [% ELSIF error == "extension_disabled" %]
-    [% title = "Extension Disabled" %]
-    You cannot access this page because the extension '[% name FILTER html %]'
-    is disabled.
+    [% title = "Расширение отключено" %]
+    Вы не можете получить доступ к этой странице, потому что расширение[% name FILTER html %]Он инвалид.
 
   [% ELSIF error == "extension_must_be_subclass" %]
     <code>[% package FILTER html %]</code> из
@@ -147,14 +144,14 @@
     .
 
   [% ELSIF error == "extension_no_name" %]
-    Мы не нашли метод <code>NAME</code> method in
+    Мы не нашли метод <code>NAME</code> метод в
     <code>[% package FILTER html %]</code> (загруженный из
     <code>[% filename FILTER html %]</code>). Это значит, что у расширения имеется одна или несколько следующих проблем:
 
     <ul>
-      <li><code>[% filename FILTER html %]</code> did not define a
+      <li><code>[% filename FILTER html %]</code> Не определяя a
         <code>[% package FILTER html %]</code> package.</li>
-      <li><code>[% package FILTER html %]</code> did not define a
+      <li><code>[% package FILTER html %]</code> Не определяя a
         <code>NAME</code> (или же метод <code>NAME</code> вернул пустую строку).</li>
     </ul>
 
@@ -173,35 +170,32 @@
     Указание типа при создании атрибута обязательно.
 
   [% ELSIF error == "illegal_content_type_method" %]
-    Your form submission got corrupted somehow.  The <em>content
-    method</em> field, which specifies how the content type gets determined,
-    should have been either <em>autodetect</em>, <em>list</em>,
-    or <em>manual</em>, but was instead
+    Ваша форма подачи была каким-то образом повреждена. The <em>контентный метод</em> Поле, которое определяет, как тип контента определяется, должно было быть либо <em>автодетект</em>, <em>список</em>, или <em>ручной</em>, Но вместо этого был
     <em>[% contenttypemethod FILTER html %]</em>.
 
   [% ELSIF error == "illegal_field" %]
     Недопустимое значение поля [% field FILTER html %] .
 
   [% ELSIF error == "invalid_app_id" %]
-    The app_id generated was invalid. [% app_id FILTER html %] is not a hexadecimal string.
+    Сгенерированный файл App_id был недействительным. [% app_id FILTER html %] Это не шестидесятническая струна.
 
   [% ELSIF error == "invalid_attach_id_to_obsolete" %]
-     The attachment number of one of the attachments you wanted to obsolete,
-     [%+ attach_id FILTER html %], is invalid.
+     Номер одного из прикреплений, которые вы хотели устареть,
+     [%+ attach_id FILTER html %], является недействительным.
 
   [% ELSIF error == "invalid_customfield_type" %]
     [% title = "Недопустимый тип атрибута" %]
     Тип <em>[% type FILTER html %]</em> не является допустимым.
 
   [% ELSIF error == "invalid_dimensions" %]
-    [% title = "Invalid Dimensions" %]
-    The width or height specified is not a positive integer.
+    [% title = "Недействительные измерения" %]
+    Указанная ширина или высота не является положительным целым числом.
 
   [% ELSIF error == "invalid_feature" %]
     [% title = "Недопустимое имя функционала" %]
-    [% feature FILTER html %] is not a valid feature name. See
-    <code>OPTIONAL_MODULES</code> in
-    <code>Bugzilla::Install::Requirements</code> for valid names.
+    [% feature FILTER html %] Это не действительное название функции. Видишь?
+    <code>OPTIONAL_MODULES</code> в
+    <code>Bugzilla::Install::Requirements</code> Для действительных имен.
 
   [% ELSIF error == "invalid_flag_association" %]
     [% title = "Недопустимый объект согласования" %]
@@ -223,27 +217,23 @@
     Группа [% group FILTER html %]не существует. Проверьте значение параметра $webservergroup в [% constants.bz_locations.localconfig FILTER html %].
 
   [% ELSIF error == "mismatched_bug_ids_on_obsolete" %]
-    Attachment [% attach_id FILTER html %] is attached to another [% terms.bug %],
-    but you tried to flag it as obsolete while creating a new attachment to
+    Вложение [% attach_id FILTER html %] прикрепляется к другому [% terms.bug %], Но вы пытались пометить его как устаревший, создавая новую привязанность к нему.
     [%+ terms.bug %] [%+ my_bug_id FILTER html %].
 
   [% ELSIF error == "feature_disabled" %]
-    The [% install_string("feature_$feature") FILTER html %] feature is not
-    available in this [% terms.Bugzilla %].
+     [% install_string("feature_$feature") FILTER html %] Функция недоступна в этом [% terms.Bugzilla %].
     [% IF user.in_group('admin') %]
-      If you would like to enable this feature, please run
-      <kbd>checksetup.pl</kbd> to see how to install the necessary
-      requirements for this feature.
+      Если вы хотите включить эту функцию, пожалуйста, запустите
+      <kbd>checksetup.pl</kbd> Чтобы увидеть, как установить необходимые требования к этой функции.
     [% END %]
 
   [% ELSIF error == "flag_unexpected_object" %]
     [% title = "Недопустимый объект согласования" %]
-    Flags cannot be set for objects of type [% caller FILTER html %].
-    They can only be set for [% terms.bugs %] and attachments.
+    Флаги не могут быть установлены для объектов типа [% caller FILTER html %]. Они могут быть установлены только для [% terms.bugs %] и прикреплений.
 
   [% ELSIF error == "flag_type_requestee_disabled" %]
-    [% title = "Flag not Requestable from Specific Person" %]
-    You can't ask a specific person for
+    [% title = "Флаг не запрашивается у конкретного лица" %]
+    Вы не можете попросить конкретного человека о
     <em>[% type.name FILTER html %]</em>.
 
   [% ELSIF error == "flag_type_inactive" %]
@@ -251,23 +241,22 @@
     Вид согласования [% type FILTER html %] запрещен, согласования этого вида не выполняются.
 
   [% ELSIF error == "flag_type_target_type_invalid" %]
-    The target type was neither <em>[% terms.bug %]</em> nor <em>attachment</em>
-    but rather <em>[% target_type FILTER html %]</em>.
+    Целевой тип не был <em>[% terms.bug %]</em> ни <em>вложение</em>
+    скорее, <em>[% target_type FILTER html %]</em>.
 
   [% ELSIF error == "invalid_field_name" %]
     Недопустимый формат имени поля [% field FILTER html %] .
 
   [% ELSIF error == "invalid_keyword_id" %]
-    The keyword ID <em>[% id FILTER html %]</em> couldn't be
-    found.
+    Идентификатор ключевых слов <em>[% id FILTER html %]</em> Его не смогли найти.
 
   [% ELSIF error == "invalid_user" %]
-    [% title = "Invalid User" %]
-    There is no user account
+    [% title = "Недействительный пользователь" %]
+    Нет учетной записи пользователя
     [% IF user_id %]
-      with ID <em>[% user_id FILTER html %]</em>.
+      с ID <em>[% user_id FILTER html %]</em>.
     [% ELSIF user_login %]
-      with login name <em>[% user_login FILTER html %]</em>.
+      с именем login <em>[% user_login FILTER html %]</em>.
     [% ELSE %]
       given.
     [% END %]
@@ -280,8 +269,7 @@
     <code>Bugzilla::JobQueue</code> для задания "[% job FILTER html %]". Необходимо добавить этот тип задания в константу <code>JOB_MAP</code> модуля <code>Bugzilla::JobQueue</code>, возможно путём использования хука 'job_map'.
 
   [% ELSIF error == "jobqueue_status_error" %]
-    An error occurred while checking the job queue status. Try again at a
-    later time.
+    Ошибка произошла при проверке статуса очереди на работу. Попробуй еще раз позже.
 
   [% ELSIF error == "ldap_bind_failed" %]
     Ошибка обращения к серверу LDAP:
@@ -312,7 +300,7 @@
     [%+ msg FILTER html %]
 
   [% ELSIF error == "missing_bug_id" %]
-    No [% terms.bug %] ID was given.
+    Нет [% terms.bug %] Идентификатор был выдан.
 
   [% ELSIF error == "missing_series_id" %]
     При попытке добавления серии данных не получен код серии. Серия: [% series.category FILTER html %] /
@@ -320,7 +308,7 @@
     [%+ series.name FILTER html %].
 
   [% ELSIF error == "need_quipid" %]
-    A valid quipid is needed.
+    Требуется действительный quipid.
 
   [% ELSIF error == "object_dep_sort_loop" %]
     В VALIDATOR_DEPENDENCIES имеется петля, включающая '[%+ field FILTER html %]'. Мы приняли во внимание следующие поля:
@@ -328,26 +316,25 @@
 
   [% ELSIF error == "param_invalid" %]
     [% title = "Недопустимый параметр" %]
-    <code>[% param FILTER html %]</code> is not a valid parameter
-    for the [% function FILTER html %] function.
+    <code>[% param FILTER html %]</code> не является действительным параметром для [% function FILTER html %] function.
 
   [% ELSIF error == "param_must_be_numeric" %]
     [% title = "Недопустимый параметр" %]
-    Invalid parameter <code>[% param FILTER html %]</code> passed to
+    Недействительный параметр <code>[% param FILTER html %]</code> передаваться
     <code>[% function FILTER html %]</code>. Требуется передать число.
 
   [% ELSIF error == "param_no_changes" %]
     [% title = "Недопустимый параметр" %]
-    Invalid parameter <code>[% param FILTER html %]</code> passed to
-    <code>[% function FILTER html %]</code>: It must be different from the current value.
+    Недействительный параметр <code>[% param FILTER html %]</code> передаваться
+    <code>[% function FILTER html %]</code>: Она должна отличаться от текущей стоимости.
 
   [% ELSIF error == "param_required" %]
     [% title = "Параметр не указан" %]
-    The function <code>[% function FILTER html %]</code> обязателен аргумент <code>[% param FILTER html %]</code> , аргумент не задан.
+    Функция <code>[% function FILTER html %]</code> обязателен аргумент <code>[% param FILTER html %]</code> , аргумент не задан.
 
   [% ELSIF error == "params_required" %]
     [% title = "Параметр не указан" %]
-    The function <code>[% function FILTER html %]</code> является обязательным указание одного из параметров:
+    Функция <code>[% function FILTER html %]</code> является обязательным указание одного из параметров:
     <code>[% params.join(', ') FILTER html %]</code>
 
   [% ELSIF error == "product_empty_group_controls" %]
@@ -359,7 +346,7 @@
     Значение '[% value FILTER html %]' недопустимо для поля '[% field FILTER html %]'.
 
   [% ELSIF error == "protection_violation" %]
-    The function <code>[% function FILTER html %]</code> вызвана
+    Функция <code>[% function FILTER html %]</code> вызвана
 
     [% IF argument %]
         с аргументом <code>[% argument FILTER html %]</code>
@@ -378,18 +365,18 @@
     <code>[% errstr FILTER html %]</code>.
 
   [% ELSIF error == "report_axis_invalid" %]
-    <em>[% val FILTER html %]</em> is not a valid value for
-    [%+ IF    fld == "x" %]the horizontal axis
-    [%+ ELSIF fld == "y" %]the vertical axis
-    [%+ ELSIF fld == "z" %]the multiple tables/images
-    [%+ ELSE %]a report axis[% END %] field.
+    <em>[% val FILTER html %]</em> не является действительным значением для
+    [%+ IF    fld == "x" %]горизонтальная ось
+    [%+ ELSIF fld == "y" %]вертикальная ось
+    [%+ ELSIF fld == "z" %]Несколько таблиц/изображений
+    [%+ ELSE %]ось отчета[% END %] field.
 
   [% ELSIF error == "s3_add_failed" %]
-    Failed to add attachment ID [% attach_id FILTER html %] to S3:
+    Не удалось добавить ID вложения [% attach_id FILTER html %] В S3:
     [%+ reason FILTER html %]
 
   [% ELSIF error == "s3_get_failed" %]
-    Failed to fetch attachment ID [% attach_id FILTER html %] from S3:
+    Не удалось получить ID вложения [% attach_id FILTER html %] Из S3:
     [%+ reason FILTER html %]
 
   [% ELSIF error == "search_cp_without_op" %]
@@ -415,10 +402,10 @@
     Серьезная ошибка генерации номера жетона.
 
   [% ELSIF error == "token_data_too_big" %]
-    The data is too large to store in a token.
+    Данные слишком велики, чтобы храниться в токене.
 
   [% ELSIF error == "cancel_token_does_not_exist" %]
-    The token to be canceled does not exist.
+    Токен, который должен быть отменен, не существует.
 
   [% ELSIF error == "template_error" %]
     [% template_error_msg FILTER html %]
@@ -456,8 +443,7 @@
     [% error_message = Hook.process("errors") %]
     [% IF NOT error_message %]
       [% title = "Внутренняя ошибка" %]
-      An internal error has occurred, but [% terms.Bugzilla %] doesn't know
-      what <code>[% error FILTER html %]</code> неизвестен. Если Вы пользователь [% terms.Bugzilla %] , пожалуйста, сохраните это сообщение и отправьте его по адресу [% Param('maintainer') %].
+      Внутренняя ошибка произошла, но... [% terms.Bugzilla %] не знает, что <code>[% error FILTER html %]</code> неизвестен. Если Вы пользователь [% terms.Bugzilla %] , пожалуйста, сохраните это сообщение и отправьте его по адресу [% Param('maintainer') %].
     [% ELSE %]
       [% error_message FILTER none %]
     [% END %]
@@ -487,12 +473,12 @@
 %]
 
 <p>
-  [% terms.Bugzilla %] has suffered an internal error:
+  [% terms.Bugzilla %] Потерпел внутреннюю ошибку:
 </p>
 
 <p class="throw_error">
   [% error_message FILTER none %]
-  [% IF rate_limit_error %] (rate limit exceeded) [% END %]
+  [% IF rate_limit_error %] (Превышенный лимит) [% END %]
 </p>
 
 [% IF variables %]

@@ -30,7 +30,7 @@
 
 [% PROCESS "global/field-descs.none.tmpl" %]
 
-[% DEFAULT title = "$terms.Bug List" %]
+[% DEFAULT title = "$terms.Bug Список" %]
 [% IF searchname || defaultsavename || quicksearch %]
   [% title = title _ ": " _ (searchname || defaultsavename || quicksearch) FILTER html %]
 [% ELSE %]
@@ -91,8 +91,7 @@
 
 [% IF toolong %]
   <h2 class="bz_smallminded">
-    This list is too long for [% terms.Bugzilla %]'s little mind; the
-    Next/Prev/First/Last buttons won't appear on individual [% terms.bugs %].
+    Этот список слишком длинный для [% terms.Bugzilla %]Маленький ум; Следующие / Прев / Первые / Последние кнопки не будут отображаться на отдельных [% terms.bugs %].
   </h2>
 [% END %]
 
@@ -151,16 +150,14 @@
 [% PROCESS num_results %]
 
 [% IF bugs.size == 0 %]
-  <p>We couldn't find any [% terms.bugs %] matching your search terms.
-  You could try searching with fewer or different terms.</p>
+  <p>Мы не смогли найти ни одного [% terms.bugs %] Соответствие вашим поисковым запросам. Вы можете попробовать поиск с меньшим количеством или другими терминами.</p>
   <ul class="zero_result_links">
     <li>[% PROCESS enter_bug_link %]</li>
     [% IF one_product.defined %]
-      <li><a href="[% basepath FILTER none %]enter_bug.cgi">File a new [% terms.bug %] in a
-        different product</a></li>
+      <li><a href="[% basepath FILTER none %]enter_bug.cgi">Файл новый [% terms.bug %] В другом продукте</a></li>
     [% END %]
     <li><a href="[% PROCESS edit_search_url %]">Изменить условия поиска</a></li>
-    <li><a href="[% basepath FILTER none %]query.cgi">Start a new search</a></li>
+    <li><a href="[% basepath FILTER none %]query.cgi">Начните новый поиск</a></li>
   </ul>
 [% END %]
 
@@ -207,11 +204,10 @@
           </form>
           [% IF time_summary_limited %]
             <small>
-              Time Summary will only include the [% terms.bugs %] shown above. In order to
-              to see a time summary for all [% terms.bugs %] found by the search, you can
+              Краткое описание времени включает только [% terms.bugs %] показано выше. Для того, чтобы увидеть резюме времени для всех [% terms.bugs %] Найденный в поиске, вы можете
               <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]
                        [%- "&order=$qorder" FILTER html IF order %]&limit=0">
-                Show all search results</a>.</small>
+                Показать все результаты поиска</a>.</small>
           [% END %]
         [% END %]
       </td>
@@ -228,7 +224,7 @@
         [%~ IF searchname %]&amp;namedcmd=[% searchname FILTER uri %][% END %]">CSV</a> |
       <a href="[% basepath FILTER none %]buglist.cgi?
       [% urlquerypart FILTER html %]&amp;title=
-      [%- title FILTER uri %]&amp;ctype=atom">Feed</a> |
+      [%- title FILTER uri %]&amp;ctype=atom">кормить</a> |
       <a href="[% basepath FILTER none %]buglist.cgi?
       [% urlquerypart FILTER html %]&amp;ctype=ics">iCalendar</a>
 
@@ -236,18 +232,18 @@
         <br>
         <a href="[% basepath FILTER none %]colchange.cgi?
         [% urlquerypart FILTER html %]&amp;query_based_on=
-          [% defaultsavename OR searchname FILTER uri %]">Change&nbsp;Columns</a>
+          [% defaultsavename OR searchname FILTER uri %]">Изменения&nbsp;колонны</a>
 
         [% IF bugs.size > 1 && caneditbugs && !dotweak %]
           | <a id="change-several" href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]
             [%- "&order=$qorder" FILTER html IF order %]&amp;tweak=1"
-            >Change&nbsp;Several&nbsp;[% terms.Bugs %]&nbsp;at&nbsp;Once</a>
+            >Изменения&nbsp;Несколько&nbsp;[% terms.Bugs %]&nbsp;по адресу&nbsp;Один раз</a>
         [% END %]
       [% END %]
     </td>
 
     <td valign="middle" class="bz_query_edit">
-      <a id="edit-search" href="[% PROCESS edit_search_url %]">Edit&nbsp;Search</a>
+      <a id="edit-search" href="[% PROCESS edit_search_url %]">Изменить&nbsp;Поиск</a>
     </td>
 
     [% IF searchtype == "saved" %]
@@ -256,7 +252,7 @@
         <a id="forget-search" href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=forget&amp;namedcmd=
                 [% searchname FILTER uri %]&amp;token=
                 [% issue_hash_token([search_id, searchname]) FILTER uri %]">
-          Forget&nbsp;Search&nbsp;'[% searchname FILTER html %]'</a>
+          Забудь.&nbsp;Поиск&nbsp;'[% searchname FILTER html %]'</a>
       </td>
     [% ELSE %]
       <td>&nbsp;</td>
@@ -304,8 +300,7 @@
 [% BLOCK enter_bug_link %]
   <a href="[% basepath FILTER none %]enter_bug.cgi
            [%- IF one_product.defined %]?product=
-             [%- one_product.name FILTER uri %][% END %]">File
-    a new [% terms.bug %]
+             [%- one_product.name FILTER uri %][% END %]">Файл новый [% terms.bug %]
    [% IF one_product.defined %]
      для продукта "[% one_product.name FILTER html %]"
    [% END %]</a>
@@ -316,11 +311,10 @@
     [% IF bugs.size == 0 %]
       <h2>[% terms.zeroSearchResults %].</h2>
     [% ELSIF default_limited AND bugs.size >= Param('default_search_limit') %]
-      This result was limited to [% Param('default_search_limit') FILTER html %]
+      Этот результат был ограничен [% Param('default_search_limit') FILTER html %]
       [%+ terms.bugs %].
       <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]
-              [%- "&order=$qorder" FILTER html IF order %]&limit=0">See
-        all search results for this query</a>.
+              [%- "&order=$qorder" FILTER html IF order %]&limit=0">Посмотреть все результаты поиска по этому запросу</a>.
       [% time_summary_limited = 1 %]
     [% ELSIF bugs.size == 1 %]
       Найдена одна [% terms.bug %] .
@@ -329,11 +323,11 @@
     [% END %]
     [% IF elastic %]
       <br>
-      ElasticSearch took [% elastic_query_time FILTER html %] seconds.
-      <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]&amp;elastic=0">Try without ElasticSearch</a>
+      ElasticSearch получил [% elastic_query_time FILTER html %] seconds.
+      <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]&amp;elastic=0">Попробуйте без ElasticSearch</a>
     [% ELSIF was_elastic %]
       <br>
-      Search took [% query_time FILTER html %] seconds.
+      Поиски прошли [% query_time FILTER html %] seconds.
     [% END %]
   </span>
 [% END %]

@@ -129,7 +129,7 @@
                   disabled="disabled"
                 [% END %]
                 title="[% type.description FILTER html %]"
-                aria-label="[% type.name FILTER html %] Flag Value"
+                aria-label="[% type.name FILTER html %] Значение флага"
                 onchange="toggleRequesteeField(this);"
                 class="flag_select flag_type-[% type.id %]"
                 data-id="[% type.id %]" data-name="[% type.name FILTER html %]"
@@ -141,18 +141,18 @@
         [% IF !flag
               || (can_edit_flag && user.can_unset_flag(type, flag.status) && user.can_request_flag(type))
               || flag.setter_id == user.id %]
-          <option value="X" aria-label="None"></option>
+          <option value="X" aria-label="Нет"></option>
         [% END %]
         [% IF type.is_active && can_edit_flag %]
           [% IF (!flag && type.is_requestable && user.can_request_flag(type))
                  || (flag && (user.can_unset_flag(type, flag.status) || flag.status == "?")) %]
-            <option value="?" [% "selected" IF flag && flag.status == "?" %] aria-label="Requested">?</option>
+            <option value="?" [% "selected" IF flag && flag.status == "?" %] aria-label="Запрошенный">?</option>
           [% END %]
           [% IF user.can_set_flag(type) || (flag && flag.status == "+") %]
-            <option value="+" [% "selected" IF flag && flag.status == "+" %] aria-label="Accepted">+</option>
+            <option value="+" [% "selected" IF flag && flag.status == "+" %] aria-label="принятый">+</option>
           [% END %]
           [% IF user.can_set_flag(type) || (flag && flag.status == "-") %]
-            <option value="-" [% "selected" IF flag && flag.status == "-" %] aria-label="Rejected">-</option>
+            <option value="-" [% "selected" IF flag && flag.status == "-" %] aria-label="отвергнутый">-</option>
           [% END %]
         [% ELSE %]
           <option value="[% flag.status %]" selected="selected">[% flag.status %]</option>

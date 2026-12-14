@@ -25,7 +25,7 @@
 
 [% IF Param('useclassification') %]
   <tr>
-    <th align="right"><b>Classification:</b></th>
+    <th align="right"><b>Классификация:</b></th>
     <td><b>[% classification.name FILTER html %]</b></td>
   </tr>
 [% END %]
@@ -43,13 +43,13 @@
   </td>
 </tr>
 <tr>
-  <th align="right">New [% terms.bug %] comment template:</th>
+  <th align="right">Новый [% terms.bug %] Шаблон комментариев:</th>
   <td><textarea rows="8" cols="64" wrap="virtual" name="bug_description_template">
         [% product.bug_description_template FILTER html %]</textarea>
   </td>
 </tr>
 <tr>
-  <th align="right">Default [% terms.Bug %] Type:</th>
+  <th align="right">По умолчанию [% terms.Bug %] Тип:</th>
   <td>
     [% INCLUDE admin/default_select.html.tmpl
         field_name   = 'default_bug_type'
@@ -80,7 +80,7 @@
 [% END %]
 
 <tr>
-  <th align="right">Open for [% terms.bug %] entry:</th>
+  <th align="right">Открыт для регистрации [% terms.bug %] entry:</th>
   <td><input type="checkbox" name="is_active" value="1"
        [% ' checked="checked"' IF product.is_active %]>
   </td>

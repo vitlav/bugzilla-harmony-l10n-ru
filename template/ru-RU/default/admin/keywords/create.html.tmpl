@@ -24,8 +24,8 @@
   #%]
 
 [% PROCESS global/header.html.tmpl
-  title = "Add keyword"
-  subheader = "This page allows you to add a new keyword."
+  title = "Добавьте ключевое слово"
+  subheader = "Эта страница позволит вам добавить новое ключевое слово."
 %]
 
 <form method="post" action="[% basepath FILTER none %]editkeywords.cgi">
@@ -53,6 +53,6 @@
   <input type="hidden" name="token" value="[% token FILTER html %]">
 </form>
 
-<p><a href="[% basepath FILTER none %]editkeywords.cgi">Edit other keywords</a>.</p>
+<p><a href="[% basepath FILTER none %]editkeywords.cgi">Редактировать другие ключевые слова</a>.</p>
 
 [% PROCESS global/footer.html.tmpl %]

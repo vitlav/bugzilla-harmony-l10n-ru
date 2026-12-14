@@ -1,0 +1,22 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+[%
+   title = "Эластика"
+   desc = "Интеграция Elasticsearch"
+%]
+
+[% param_descs = {
+    elasticsearch => "Включить или отключить функцию эластичного поиска."
+    elasticsearch_nodes =>
+      "Укажите один из нескольких серверов, разделенных пространствами, используя имя хоста[:port] " _
+      "Нотификация (например: localhost).",
+
+    elasticsearch_index =>
+      "Название индекса для поиска задач, комментариев и т.д.",
+  }
+%]

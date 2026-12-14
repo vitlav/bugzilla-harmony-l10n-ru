@@ -24,35 +24,35 @@
 %]
 
 [% param_descs = {
-  LDAPserver => "The name (and optionally port) of your LDAP server " _
-                "(e.g. ldap.company.com, or ldap.company.com:portnum). " _
-                "URI syntax can also be used, such as "_
+  LDAPserver => "Имя (и дополнительный порт) вашего сервера LDAP " _
+                "(например, ldap.company.com или ldap.company.com:portnum). " _
+                "Также можно использовать синтаксис URI, например "_
                 "ldaps://ldap.company.com (for a secure connection) or " _
-                "ldapi://%2fvar%2flib%2fldap_sock (for a socket-based " _
-                "local connection. Multiple hostnames or URIs can be comma " _
-                "separated; each will be tried in turn until a connection is " _
+                "ldapi://%2fвар%2fлиб%2fldap_sock (для сокетов) " _
+                "Местная связь. Несколько имен хостов или URI могут быть запятыми " _
+                "Каждый из них будет рассматриваться поочередно, пока не будет установлена связь. " _
                 "established.",
 
-  LDAPstarttls => "Whether to require encrypted communication once a normal " _
-                  "LDAP connection is achieved with the server.",
+  LDAPstarttls => "Требуется ли зашифрованная связь, как только нормальная " _
+                  "Подключение LDAP осуществляется с сервером.",
 
-  LDAPbinddn => "If your LDAP server requires that you use a bindDN and password " _
-                "instead of binding anonymously, enter it here " _
-                "(e.g. cn=default,cn=user:password). " _
-                "Leave this empty for the normal case of an anonymous bind.",
+  LDAPbinddn => "Если ваш LDAP-сервер требует, чтобы вы использовали bindDN и пароль " _
+                "Вместо того, чтобы связываться анонимно, введите его здесь. " _
+                "(например, cn=default,cn=user:password). " _
+                "Оставьте это пустым для обычного случая анонимной связи.",
 
-  LDAPBaseDN => "The BaseDN for authenticating users against " _
-                "(e.g. ou=People,o=Company).",
+  LDAPBaseDN => "BaseDN для аутентификации пользователей " _
+                "(например, ou=People,o=Company).",
 
-  LDAPuidattribute => "The name of the attribute containing the user's login name.",
+  LDAPuidattribute => "Имя атрибута, содержащего имя входа пользователя.",
 
-  LDAPmailattribute => "The name of the attribute of a user in your " _
-                       "directory that contains the email address, to be " _
-                       "used as $terms.Bugzilla username. If this parameter " _
-                       "is empty, $terms.Bugzilla will use the LDAP username"_
-                       " as the $terms.Bugzilla username. You may also want" _
-                       " to set the \"emailsuffix\" parameter, in this case.",
+  LDAPmailattribute => "Имя атрибута пользователя в вашем " _
+                       "Каталог, содержащий адрес электронной почты, должен быть " _
+                       "используемый как $terms.Bugzilla Имя пользователя. Если этот параметр " _
+                       "пустой, $terms.Bugzilla будет использовать имя пользователя LDAP"_
+                       " как $terms.Bugzilla Имя пользователя. Вы также можете хотеть" _
+                       " установить \"emailsuffix\" параметр, в данном случае.",
 
-  LDAPfilter => "LDAP filter to AND with the <tt>LDAPuidattribute</tt> for " _
-                "filtering the list of valid users." }
+  LDAPfilter => "Фильтр LDAP для и с <tt>LDAPuidattribute</tt> для " _
+                "фильтрация списка действительных пользователей." }
 %]

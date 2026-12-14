@@ -24,39 +24,39 @@
 %]
 
 [% param_descs = {
-  makeproductgroups => "If this is on, $terms.Bugzilla will associate $terms.abug group " _
-                       "with each product in the database, and use it for querying ${terms.bugs}.",
+  makeproductgroups => "Если это включено, $terms.Bugzilla ассоциировать $terms.abug группа " _
+                       "с каждым продуктом в базе данных и использовать его для запроса ${terms.bugs}.",
 
-  chartgroup => "The name of the group of users who can use the 'New Charts' " _
-                "feature. Administrators should ensure that the public categories " _
-                "and series definitions do not divulge confidential information " _
-                "before enabling this for an untrusted population. If left blank, " _
-                "no users will be able to use New Charts.",
+  chartgroup => "Название группы пользователей, которые могут использовать «Новые диаграммы» " _
+                "особенность. Администраторы должны обеспечивать, чтобы публичные категории " _
+                "и определения серий не разглашают конфиденциальную информацию " _
+                "Прежде чем сделать это для ненадежного населения. Если оставить пустым, " _
+                "Пользователи не смогут использовать новые карты.",
 
-  insidergroup => "The name of the group of users who can see/change private " _
-                  "comments and attachments.",
+  insidergroup => "Название группы пользователей, которые могут видеть/изменять приватные " _
+                  "Комментарии и вложения.",
 
-  timetrackinggroup => "The name of the group of users who can see/change time tracking " _
+  timetrackinggroup => "Название группы пользователей, которые могут видеть / изменять отслеживание времени " _
                        "information.",
 
-  querysharegroup => "The name of the group of users who can share their " _
-                     "saved searches with others.",
+  querysharegroup => "Название группы пользователей, которые могут поделиться своим " _
+                     "Сохраняйте поиски вместе с другими.",
 
-  comment_taggers_group => "The name of the group of users who can tag comment." _
-                           " Setting this to empty disables comment tagging.",
+  comment_taggers_group => "Название группы пользователей, которые могут пометить комментарий." _
+                           " Настройка этого на пустой отключает тег комментариев.",
 
-  debug_group => "The name of the group of users who can view the actual " _
-                 "SQL query generated when viewing $terms.bug lists and reports.",
+  debug_group => "Название группы пользователей, которые могут просматривать фактическое " _
+                 "SQL-запрос генерируется при просмотре $terms.bug Списки и отчеты.",
 
-  usevisibilitygroups => "Do you wish to restrict visibility of users to members of " _
-                         "specific groups?",
+  usevisibilitygroups => "Вы хотите ограничить видимость пользователей для членов " _
+                         "конкретных групп?",
 
-  strict_isolation => "Don't allow users to be assigned to, " _
-                      "be qa-contacts on, " _
-                      "be added to CC list, " _
-                      "or make or remove dependencies " _
-                      "involving any bug that is in a product on which that " _
-                      "user is forbidden to edit.",
+  strict_isolation => "Не позволяйте пользователям быть назначенными, " _
+                      "Будьте в контакте, " _
+                      "Добавить в список CC, " _
+                      "создавать или устранять зависимости " _
+                      "Включая любую задачу, которая находится в продукте, на котором " _
+                      "Пользователю запрещается редактировать.",
 
  }
 %]

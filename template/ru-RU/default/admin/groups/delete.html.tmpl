@@ -37,7 +37,7 @@
 
 <table border="1">
   <tr>
-    <th>Id</th>
+    <th>Ид</th>
     <th>Имя</th>
     <th>Описание</th>
   </tr>
@@ -50,13 +50,10 @@
 
 <form method="post" action="[% basepath FILTER none %]editgroups.cgi">
   [% IF group.members_non_inherited.size %]
-    <p><b>[% group.members_non_inherited.size FILTER html %] users belong
-      directly to this group. You cannot delete this group while there are
-      users in it.</b>
+    <p><b>[% group.members_non_inherited.size FILTER html %] Пользователи принадлежат непосредственно к этой группе. Вы не можете удалить эту группу, пока есть пользователи.</b>
 
     <br><a href="[% basepath FILTER none %]editusers.cgi?action=list&amp;groupid=
-                 [%- group.id FILTER uri %]&amp;grouprestrict=1">Show
-    me which users</a> - <label><input type="checkbox" name="removeusers">Исключить всех автоматически.</label></p>
+                 [%- group.id FILTER uri %]&amp;grouprestrict=1">Покажите, какие пользователи</a> - <label><input type="checkbox" name="removeusers">Исключить всех автоматически.</label></p>
   [% END %]
 
   [% IF group.granted_by_direct(constants.GROUP_MEMBERSHIP).size %]
@@ -69,20 +66,15 @@
   [% END %]
 
   [% IF group.bugs.size %]
-    <p><b>[% group.bugs.size FILTER html %] [%+ terms.bug %] reports are
-     visible only to this group. You cannot delete this group while any
-     [%+ terms.bugs %] are using it.</b>
+    <p><b>[% group.bugs.size FILTER html %] [%+ terms.bug %] Отчеты видны только этой группе. Вы не можете удалить эту группу, пока
+     [%+ terms.bugs %] используют его.</b>
 
     <br><a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=bug_group&amp;type0-0-0=equals&amp;value0-0-0=
-                 [%- group.name FILTER uri %]">Show me
-    which [% terms.bugs %]</a> -
-    <label><input type="checkbox" name="removebugs">Remove
-    all [% terms.bugs %] from this group restriction for me.</label></p>
+                 [%- group.name FILTER uri %]">Покажите мне, какой [% terms.bugs %]</a> -
+    <label><input type="checkbox" name="removebugs">Удалить все [% terms.bugs %] Для меня это групповое ограничение.</label></p>
 
-    <p><b>NOTE:</b> It's quite possible to make confidential [% terms.bugs %]
-    public by checking this box.  It is <B>strongly</B> suggested
-    that you review the [% terms.bugs %] in this group before checking
-    the box.</p>
+    <p><b>ПРИМЕЧАНИЕ:</b> Вполне возможно сделать конфиденциальным [% terms.bugs %]
+    Проверяем эту коробку. Это <B>сильно</B> Предлагаю вам пересмотреть [% terms.bugs %] В этой группе перед проверкой коробки.</p>
   [% END %]
 
   [% IF group.products.size %]
@@ -122,8 +114,7 @@
           [%- data.product.name FILTER html %]</a>
           ([% active.join(', ') FILTER html %])
           [% IF hidden %]
-            <strong>WARNING: This product is currently hidden.
-            Deleting this group will make this product publicly visible.
+            <strong>Предупреждение: В настоящее время этот продукт скрыт. Удаление этой группы сделает этот продукт общедоступным.
             </strong>
           [% END %]</li>
       [% END %]
@@ -133,31 +124,29 @@
   [% END %]
 
   [% IF group.flag_types.size %]
-    <p><b>This group restricts who can make changes to flags of certain types.
-    You cannot delete this group while there are flag types using it.</b>
+    <p><b>Эта группа ограничивает тех, кто может вносить изменения в флаги определенных типов. Вы не можете удалить эту группу, пока есть типы флагов.</b>
 
     <br><a href="[% basepath FILTER none %]editflagtypes.cgi?action=list&amp;group=
-                 [%- group.id FILTER uri %]">Show
-    me which types</a> -
+                 [%- group.id FILTER uri %]">Покажите, какие типы</a> -
     <label><input type="checkbox" name="removeflags">Удалить соответствующие ограничения для согласований.</label></p>
   [% END %]
 
   [% IF shared_queries %]
     <p>
-      <b>There
+      <b>Там
       [% IF shared_queries > 1 %]
-        are [% shared_queries %] saved searches
+         [% shared_queries %] Сохраненные поиски
       [% ELSE %]
-        is a saved search
+        Сохраненный поиск
       [% END %]
-      being shared with this group.</b>
-      If you delete this group,
+      делится с этой группой.</b>
+      Если вы удалите эту группу,
       [% IF shared_queries > 1 %]
-        these saved searches
+        Сохраненные поиски
       [% ELSE %]
-        this saved search
+        Сохраненный поиск
       [% END %]
-      will fall back to being private again.
+      Он снова станет частным.
     </p>
   [% END %]
 
@@ -178,6 +167,6 @@
   </p>
 </form>
 
-Go back to the <a href="[% basepath FILTER none %]editgroups.cgi">group list</a>.
+Возвращайся в <a href="[% basepath FILTER none %]editgroups.cgi">групповой список</a>.
 
 [% PROCESS global/footer.html.tmpl %]

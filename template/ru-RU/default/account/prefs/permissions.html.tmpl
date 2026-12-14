@@ -66,12 +66,11 @@
 
       [% IF user.in_group('admin') %]
         <br>
-        You have admin privileges.  You can turn on and off
-        all permissions for all users.
+        У вас есть привилегии администратора. Вы можете включать и выключать все разрешения для всех пользователей.
       [% ELSIF set_bits.size %]
         <br>
-        And you can turn on or off the following bits for
-        <a href="[% basepath FILTER none %]editusers.cgi">other users</a>:
+        Вы можете включить или выключить следующие биты для
+        <a href="[% basepath FILTER none %]editusers.cgi">других пользователей</a>:
           <table align="center">
           [% FOREACH bit_description = set_bits %]
             <tr>
@@ -84,8 +83,8 @@
 
       [% IF user.in_group('bz_sudoers') %]
         <br>
-        You are a member of the <b>bz_sudoers</b> group, so you can
-        <a href="[% basepath FILTER none %]relogin.cgi?action=prepare-sudo">impersonate someone else</a>.
+        Вы являетесь членом <b>bz_sudoers</b> Группа, так что вы можете
+        <a href="[% basepath FILTER none %]relogin.cgi?action=prepare-sudo">выдавать себя за кого-то другого</a>.
       [% END %]
     </td>
   </tr>

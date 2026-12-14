@@ -57,7 +57,7 @@
 [% END %]
  </tr>
 <tr>
-  <td valign="top">Triage Owner:</td>
+  <td valign="top">Владелец триады:</td>
   <td valign="top">[% comp.triage_owner.login FILTER html %]</td>
 </tr>
 <tr>
@@ -84,18 +84,18 @@
 
 </tr>
 <tr>
-  <TD VALIGN="top">Open for [% terms.bugs %]:</TD>
+  <TD VALIGN="top">Открыт для регистрации [% terms.bugs %]:</TD>
   <TD VALIGN="top">[% IF product.is_active && comp.isactive %]Да[% ELSE %]Нет[% END %]</td>
 </tr>
 <tr>
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF comp.bug_count %]
-  <a title="List of [% terms.bugs %] for component '[% comp.name FILTER html %]'"
+  <a title="Список [% terms.bugs %] для компонента &quot;[% comp.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?component=[% comp.name FILTER uri %]&amp;product=
           [%- product.name FILTER uri %]">[% comp.bug_count %]</a>
 [% ELSE %]
-  None
+  Нет
 [% END %]
   </td>
 </tr>
@@ -107,36 +107,34 @@
 
   [% IF !Param("allowbugdeletion") %]
   <p>
-    Sorry, there
+    Извините, там
 
     [% IF comp.bug_count > 1 %]
-      are [% comp.bug_count %] [%+ terms.bugs %]
+       [% comp.bug_count %]
     [% ELSE %]
-      is [% comp.bug_count %] [%+ terms.bug %]
+       [% comp.bug_count %] [%+ terms.bug %]
     [% END %]
 
-    outstanding for this component.  You must reassign
+    Выдающийся для этого компонента. Вы должны переназначить
 
     [% IF comp.bug_count > 1 %]
-       those [% terms.bugs %]
+       тех, [% terms.bugs %]
     [% ELSE %]
-       that [% terms.bug %]
+       это [% terms.bug %]
     [% END %]
 
-    to another component before you can delete this one.
+    Выберите другой компонент, прежде чем вы сможете удалить его.
   </p>
   [% ELSE %]
 
     <table border="0" cellpadding="20" width="70%" bgcolor="red"><tr><td>
 
-      There [% IF comp.bug_count > 1 %]
-        are [% comp.bug_count %] [%+ terms.bugs %]
+      Число задач компонента: [% IF comp.bug_count > 1 %]
+         [% comp.bug_count %]
       [% ELSE %]
-        is 1 [% terms.bug %]
+        1
       [% END %]
-      entered for this component!  When you delete this
-      component, <b><blink>ALL</blink></b> stored [% terms.bugs %] and
-      their history will be deleted too.
+      При удалении компонента <b><blink>все</blink></b> его задачи и их история также будут удалены.
       </td></tr></table>
 
   [% END %]

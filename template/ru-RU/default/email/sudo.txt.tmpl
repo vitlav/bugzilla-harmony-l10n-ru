@@ -23,8 +23,8 @@
 Content-Type: text/plain
 From: [% Param('mailfrom') %]
 To: [% user.email %]
-Subject: [[% terms.Bugzilla %]] Your account [% user.login -%]
- is being impersonated
+Subject: [[% terms.Bugzilla %]] Ваш счет [% user.login -%]
+ Олицетворяется
 X-Bugzilla-Type: admin
 
     [%+ sudoer.identity %] использовал доступ в
@@ -38,6 +38,6 @@ X-Bugzilla-Type: admin
     [%+ sudoer.identity %] не указал причины обращения.
 [% END %]
 
-    If you feel that this action was inappropriate, please contact
-[%+ Param("maintainer") %].  For more information on this feature,
-visit <[% urlbase %]page.cgi?id=sudo.html>.
+    Если вы считаете, что это действие было неуместным, пожалуйста, свяжитесь с нами.
+[%+ Param("maintainer") %]. Для получения дополнительной информации об этой функции,
+Посетить[% urlbase %]page.cgi?id=sudo.html>.

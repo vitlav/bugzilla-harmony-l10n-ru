@@ -35,13 +35,13 @@
   [% END %]
   [% IF file.plus_lines %]
     [% IF file.minus_lines %]
-      (-[% file.minus_lines %]&nbsp;/&nbsp;+[% file.plus_lines %]&nbsp;lines)
+      (-[% file.minus_lines %]&nbsp;/&nbsp;+[% file.plus_lines %]&nbsp;строки
     [% ELSE %]
-      (+[% file.plus_lines %]&nbsp;lines)
+      (+[% file.plus_lines %]&nbsp;строки
     [% END %]
   [% ELSE %]
     [% IF file.minus_lines %]
-      (-[% file.minus_lines %]&nbsp;lines)
+      (-[% file.minus_lines %]&nbsp;строки
     [% END %]
   [% END %]
 </td></tr></thead><tbody class="[% collapsed ? 'file_collapse' : 'file' %]">

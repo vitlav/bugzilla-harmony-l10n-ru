@@ -58,7 +58,7 @@
      },
      {
        name => "default_bug_type"
-       heading => "Default $terms.Bug Type"
+       heading => "По умолчанию $terms.Bug Тип"
      },
      {
        name => "initialowner"
@@ -66,7 +66,7 @@
      },
      {
        name => "triage_owner"
-       heading => "Triage Owner"
+       heading => "Владелец триады"
      },
    ]
 %]
@@ -75,7 +75,7 @@
 
   [% columns.push({
        name => 'initialqacontact'
-       heading => 'QA Contact'
+       heading => 'Ответственный за проверку'
      }) %]
 
 [% END %]
@@ -131,13 +131,13 @@
      overrides = overrides
 %]
 
-<p><a href="[% basepath FILTER none %]editcomponents.cgi?action=add&amp;product=[% product.name FILTER uri %]">Add</a>
-    a new component to product '[% product.name FILTER html %]'</p>
+<p><a href="[% basepath FILTER none %]editcomponents.cgi?action=add&amp;product=[% product.name FILTER uri %]">Добавить</a>
+    Новый компонент для продукта[% product.name FILTER html %]'</p>
 
 [% IF ! showbugcounts %]
 
   <p><a href="[% basepath FILTER none %]editcomponents.cgi?product=[% product.name FILTER uri %]&amp;showbugcounts=1">
-      Redisplay table with [% terms.bug %] counts (slower)</a></p>
+      Таблица отображения с [% terms.bug %] Счет (медленнее)</a></p>
 
 [% END %]
 

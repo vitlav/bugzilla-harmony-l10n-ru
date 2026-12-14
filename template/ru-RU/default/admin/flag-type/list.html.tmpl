@@ -37,9 +37,7 @@
 %]
 
 <p>
-  Flags are markers that identify whether [% terms.abug %] or attachment has been granted
-  or denied some status.  Flags appear in the UI as a name and a status symbol
-  ("+" for granted, "-" for denied, and "?" for statuses requested by users).
+  Флаги являются маркерами, которые определяют, является ли [% terms.abug %] или прикрепление было предоставлено или отказано в каком-либо статусе. Флаги отображаются в пользовательском интерфейсе как имя и символ статуса («+» для само собой разумеющегося, «-» для отрицаемого и «?» для запрашиваемых пользователями статусов).
 </p>
 
 <p>
@@ -85,12 +83,12 @@
   </table>
 </form>
 
-<h3>Flag Types for [% terms.Bugs %]</h3>
+<h3>Типы флагов для [% terms.Bugs %]</h3>
 
 [% PROCESS display_flag_types types=bug_types types_id='bugs' %]
 
 <p>
-  <a href="[% basepath FILTER none %]editflagtypes.cgi?action=enter&amp;target_type=bug">Create Flag Type for [% terms.Bugs %]</a>
+  <a href="[% basepath FILTER none %]editflagtypes.cgi?action=enter&amp;target_type=bug">Создать вид согласования для [% terms.Bugs %]</a>
 </p>
 
 <h3>Виды согласований для приложений</h3>
@@ -98,7 +96,7 @@
 [% PROCESS display_flag_types types=attachment_types types_id='attachments' %]
 
 <p>
-  <a href="[% basepath FILTER none %]editflagtypes.cgi?action=enter&amp;target_type=attachment">Create Flag Type For Attachments</a>
+  <a href="[% basepath FILTER none %]editflagtypes.cgi?action=enter&amp;target_type=attachment">Создайте тип флага для прикреплений</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]
@@ -158,8 +156,8 @@
           </td>
         [% END %]
         <td>
-          <a href="[% basepath FILTER none %]editflagtypes.cgi?action=copy&amp;id=[% type.id %]">Copy</a>
-          | <a href="[% basepath FILTER none %]editflagtypes.cgi?action=confirmdelete&amp;id=[% type.id %]">Delete</a>
+          <a href="[% basepath FILTER none %]editflagtypes.cgi?action=copy&amp;id=[% type.id %]">Копия</a>
+          | <a href="[% basepath FILTER none %]editflagtypes.cgi?action=confirmdelete&amp;id=[% type.id %]">Удалить</a>
         </td>
       </tr>
 

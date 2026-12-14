@@ -29,7 +29,7 @@
 [% cgi = Bugzilla.cgi %]
 
 [% PROCESS global/header.html.tmpl
-   title = "Enter $terms.ABug"
+   title = "Введите $terms.ABug"
    onload = "PutDescription()"
    style_urls = [ "skins/standard/guided.css" ]
  %]
@@ -59,18 +59,17 @@ function PutDescription() {
 }
 </script>
 
-<h3 id="step1">Step 1 of 3 - has your [% terms.bug %] already been reported?</h3>
+<h3 id="step1">Шаг 1 из 3 - есть ли у вас [% terms.bug %] Уже сообщили?</h3>
 
 <p>
-  <font color="red">Please don't skip this step - half of all
-  [% terms.bugs %] filed are
-  reported already.</font>
-    Check the two lists of frequently-reported [% terms.bugs %]:
+  <font color="red">Пожалуйста, не пропустите этот шаг - половина всего
+  [% terms.bugs %] О подаче заявления уже сообщается.</font>
+    Проверьте два списка часто сообщаемых [% terms.bugs %]:
 </p>
 
 <p>
-    <a href="[% basepath FILTER none %]duplicates.cgi?product=[% product.name FILTER uri %]&amp;format=simple" target="somebugs">All-time Top 20</a> (loaded initially) |
-    <a href="[% basepath FILTER none %]duplicates.cgi?product=[% product.name FILTER uri %]&amp;format=simple&amp;sortby=delta&amp;reverse=1&amp;maxrows=100&amp;changedsince=14" target="somebugs">Hot in the last two weeks</a>
+    <a href="[% basepath FILTER none %]duplicates.cgi?product=[% product.name FILTER uri %]&amp;format=simple" target="somebugs">Все время Top 20</a> (Первоначально загружено)
+    <a href="[% basepath FILTER none %]duplicates.cgi?product=[% product.name FILTER uri %]&amp;format=simple&amp;sortby=delta&amp;reverse=1&amp;maxrows=100&amp;changedsince=14" target="somebugs">Горячий в последние две недели</a>
 </p>
 
 <iframe name="somebugs" id="somebugs"
@@ -79,9 +78,7 @@ function PutDescription() {
 </iframe>
 
 <p>
-    If your [% terms.bug %] isn't there, search [% terms.Bugzilla %] by entering
-    a few key words having to do with your [% terms.bug %] in this box.
-    For example: <tt><b>почта pop3</b></tt> или <tt><b>копировать вставить</b></tt>. Результат будет представлен выше.
+    Если вы [% terms.bug %] Нет, нет, поиски [% terms.Bugzilla %] Введите несколько ключевых слов, имеющих отношение к вашему [% terms.bug %] в этой коробке. Например: <tt><b>почта pop3</b></tt> или <tt><b>копировать вставить</b></tt>. Результат будет представлен выше.
   </p>
 
 [%# All bugs opened inside the past six months %]
@@ -99,19 +96,15 @@ function PutDescription() {
 
 <p>
   Изучите результаты поиска. Если получено сообщение
-  <tt><b>[% terms.zeroSearchResults %]</b></tt> message, [% terms.Bugzilla %]
-  found no [% terms.bugs %] that
-  match. Check for typing mistakes, or try fewer or different keywords.
-  If you find [% terms.abug %] that looks the same as yours, please add
-  any useful extra information you have to it, rather than opening a new one.
+  <tt><b>[% terms.zeroSearchResults %]</b></tt> сообщение, [% terms.Bugzilla %]
+  не найдено [% terms.bugs %] Этот матч. Проверьте ошибки ввода или попробуйте меньше или другие ключевые слова. Если вы найдете [% terms.abug %] Выглядит так же, как и ваш, пожалуйста, добавьте любую полезную дополнительную информацию, которая у вас есть, а не открывайте новую.
 </p>
 
 
 <h3 id="step2">Шаг 2 из 3 - сбор информации</h3>
 
 <p>
-  If you've tried a few searches and your [% terms.bug %] really isn't in
-  there, tell us all about it.
+  Если вы испробовали несколько поисков и [% terms.bug %] На самом деле его там нет, расскажи нам об этом.
 </p>
 
 <form method="post" action="[% basepath FILTER none %]post_bug.cgi">
@@ -164,7 +157,7 @@ function PutDescription() {
                 <script [% script_nonce FILTER none %]>
                   if ((document.getElementById) && (document.body.innerHTML)) {
                     document.write("\
-                    Select a component to see its description here.");
+                    Выберите компонент, чтобы увидеть его описание.");
                   }
                 </script>
               </div>
@@ -173,12 +166,9 @@ function PutDescription() {
       </table>
 
       <p>
-        The area where the problem occurs.
-        To pick the right component, you could use the same one as
-        similar [% terms.bugs %] you found in your search, or read the full list of
+        Область, в которой возникает проблема. Чтобы выбрать правильный компонент, вы можете использовать тот же самый, что и аналогичный. [% terms.bugs %] Вы нашли в поиске или прочитали полный список
         <a target="_blank" href="[% basepath FILTER none %]describecomponents.cgi?product=
-            [% product.name FILTER uri %]">component
-        descriptions</a> (opens in new window) if you need more help.
+            [% product.name FILTER uri %]">описания компонентов</a> (открывается в новом окне), если вам нужна помощь.
       </p>
     </td>
   </tr>
@@ -189,7 +179,7 @@ function PutDescription() {
 
   <tr bgcolor="[% tablecolor %]">
     <td align="right" valign="top">
-      <b>Hardware Platform</b>
+      <b>Аппаратная платформа</b>
     </td>
     <td valign="top">
       [% PROCESS select sel = 'rep_platform' %]
@@ -215,7 +205,7 @@ function PutDescription() {
     <td valign="top">
       <input type="text" size="80" name="bug_file_loc" placeholder="https://">
       <p>
-        URL that demonstrates the problem you are seeing (optional).
+        URL-адрес, который показывает проблему, которую вы видите (необязательно).
       </p>
    </td>
   </tr>
@@ -228,8 +218,7 @@ function PutDescription() {
       <input type="text" size="80" name="short_desc" id="short_desc"
              maxlength="255" spellcheck="true">
       <p>
-        A sentence which summarizes the problem.
-        Please be descriptive and use lots of keywords.
+        Предложение, в котором резюмируется проблема. Пожалуйста, опишите и используйте много ключевых слов.
       </p>
       <p>
         <tt>
@@ -350,26 +339,19 @@ function PutDescription() {
         cols    = constants.COMMENT_COLS
       %]
       <p>
-        Add any additional information you feel may be
-        relevant to this [% terms.bug %], such as special
-        information about <b>your computer's configuration</b>. Any information
-        longer than a few lines, such as a <b>stack trace</b> or <b>HTML
-        testcase</b>, should be added
-        using the "Add an Attachment" link on the [% terms.bug %], after
-        it is filed. If you believe that it's relevant, please also include
-        your build configuration, obtained by typing <tt>about:buildconfig</tt>
-        into your URL bar.
+        Добавьте любую дополнительную информацию, которая, по вашему мнению, может иметь отношение к этому. [% terms.bug %], Например, специальная информация о <b>Конфигурация вашего компьютера</b>. Любая информация длиннее нескольких строк, например: <b>след стека</b> или <b>HTML тест</b>, должны быть добавлены с помощью ссылки «Добавить приложение» на [% terms.bug %], После того, как он был подан. Если вы считаете, что это актуально, пожалуйста, также включите конфигурацию сборки, полученную путем набора текста. <tt>about:buildconfig</tt>
+        В строку URL.
         <br>
         <br>
-        If you are reporting a crash, please <a href="https://developer.mozilla.org/docs/Mozilla/How_to_get_a_stacktrace_for_a_bug_report
-">try and get a stack trace</a>, which tells us exactly where things went wrong.
+        Если вы сообщаете об аварии, пожалуйста <a href="https://developer.mozilla.org/docs/Mozilla/How_to_get_a_stacktrace_for_a_bug_report
+">Попробуй найти след стопки</a>, Это говорит нам, где именно все пошло не так.
       </p>
     </td>
   </tr>
 
   <tr>
     <td valign="top" align="right">
-      <b>Severity</b>
+      <b>Серьёзность</b>
     </td>
     <td valign="top">
       <select name="bug_severity">
@@ -380,7 +362,7 @@ function PutDescription() {
           Серьезная: Нарушена работа важной функции.
         </option>
         <option name="normal" value="normal" selected="selected">
-          Normal: It's [% terms.abug %] that should be fixed.
+          Нормальный: это [% terms.abug %] Это нужно исправить.
         </option>
         <option name="minor" value="minor">
           Незначительная: Несущественная потеря функциональности или известно обходное решение.
@@ -390,8 +372,7 @@ function PutDescription() {
         </option>
       </select>
       <p>
-        Say how serious the problem is, or if your [% terms.bug %] is a
-        request for a new feature.
+        Скажите, насколько серьезна эта проблема, или если она [% terms.bug %] Это запрос на новую функцию.
       </p>
     </td>
   </tr>
@@ -400,27 +381,22 @@ function PutDescription() {
 </table>
 
 
-<h3 id="step3">Step 3 of 3 - submit the [% terms.bug %] report</h3>
+<h3 id="step3">Шаг 3 из 3 - Подать [% terms.bug %] доклад</h3>
 
 <p>
-  <input type="submit" id="report" value="    Submit [% terms.Bug %] Report    "
+  <input type="submit" id="report" value="    Отправить [% terms.Bug %] Доклад    "
    onclick="if (this.form.comment.value == '')
-   { alert('Please enter some details about this [% terms.bug %].');
+   { alert('Пожалуйста, введите некоторые подробности об этом [% terms.bug %].');
      this.form.comment.focus();
      return false; } return true;">
 </p>
 
 <p>
-  That's it! Thanks very much. You'll be notified by email about any
-  progress that is made on fixing your [% terms.bug %].
+  Вот так! Большое спасибо. Вы будете уведомлены по электронной почте о любом прогрессе, достигнутом в исправлении вашего [% terms.bug %].
 
 <p>
-  Please be warned
-  that we get a lot of [% terms.bug %] reports filed - it may take quite a
-  while to get around to yours. You can help the process by making sure your
-  [%+ terms.bug %] is
-  complete and easy to understand, and by quickly replying to any questions
-  which may arrive by email.
+  Будьте осторожны, мы получаем много [% terms.bug %] Отчеты поданы - это может занять довольно много времени, чтобы добраться до вашего. Вы можете помочь процессу, убедившись, что
+  [%+ terms.bug %] Он является полным и простым для понимания, а также быстро отвечает на любые вопросы, которые могут прийти по электронной почте.
 </p>
 
     </form>

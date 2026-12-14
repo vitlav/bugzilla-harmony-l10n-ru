@@ -48,7 +48,7 @@
     <div align="right">
       <h4 style="padding-right: 2em; margin: 0;">
         [% IF part.0 or part.1 %]
-          [% part.0 OR "Up" FILTER html %] to [% part.1 OR "now" FILTER html %]
+          [% part.0 OR "Up" FILTER html %] в [% part.1 OR "now" FILTER html %]
         [% ELSE %]
           Полный анализ (период не указан)
         [% END %]
@@ -63,8 +63,7 @@
 
   [% IF detailed %]
     <h4 style="margin: 0">
-      Total of [% global.remaining FILTER format("%.2f") %]h remains from
-      original estimate of [% global.estimated FILTER format("%.2f") %]h
+      Всего [% global.remaining FILTER format("%.2f") %]h остается от первоначальной оценки [% global.estimated FILTER format("%.2f") %]h
       [% IF global.deadline %]
         (срок [% global.deadline FILTER html %])
       [% END %]
@@ -78,7 +77,7 @@
 
   [% IF null.size > 0 %]
     [% INCLUDE inactive_report %]
-    <h4 style="margin: 0">Total of [% null.size %] inactive [% terms.bugs %]</h4>
+    <h4 style="margin: 0">Всего [% null.size %] неактивный [% terms.bugs %]</h4>
   [% END %]
 
 [% END %]
@@ -207,7 +206,7 @@
                 Осталось: [% bugs.$id.remaining_time FILTER format("%.2f") %]ч
               </td>
               <td width="33%">
-                Deadline: [% bugs.$id.deadline || "<b>Not set</b>" %]
+                Срок: [% bugs.$id.deadline || "<b>Not set</b>" %]
               </td>
             </tr>
           </table>
@@ -245,7 +244,7 @@
 [% BLOCK section_total %]
   [% IF global.total > 0 %]
     <tr class="section_total">
-      <td><b>Totals</b></td>
+      <td><b>Итого</b></td>
       <td colspan="[% colspan FILTER html %]" align="right"><b>[% additional FILTER html %]</b></td>
       <td align="right"><b>[% global.total FILTER format("%.2f") %]</b></td>
     </tr>
@@ -271,16 +270,14 @@
 <input type="hidden" name="do_report" value="1">
 
 [% IF warn_swap_dates %]
-    <h4 style="border: 1px solid red; margin: 1em; padding: 0.5em">The
-    end date specified occurs before the start date, which doesn't
-    make sense; the dates below have therefore been swapped.</h4>
+    <h4 style="border: 1px solid red; margin: 1em; padding: 0.5em">Указанная дата окончания происходит до даты начала, что не имеет смысла; поэтому приведенные ниже даты были заменены.</h4>
 [% END %]
 
 <table>
 <tr>
 <td align="right">
   <b><label accesskey="s"
-             for="start_date">Period <u>s</u>tarting</label></b>:
+             for="start_date">период <u>s</u>торможение</label></b>:
 </td><td colspan="3">
   <input type="text" id="start_date" name="start_date" size="11" autofocus
          align="right" value="[% start_date FILTER html %]" maxlength="10"
@@ -291,7 +288,7 @@
   </button>
   <div id="con_calendar_start_date"></div>
   &nbsp;
-  <b>and <label accesskey="e" for="end_date"><u>e</u>nding</label></b>:
+  <b>и <label accesskey="e" for="end_date"><u>e</u>динго</label></b>:
   <input type="text" name="end_date" size="11" id="end_date"
          align="right" value ="[% end_date FILTER html %]" maxlength="10"
          onchange="updateCalendarFromField(this)">
@@ -313,29 +310,29 @@
   <input type="radio" name="group_by" id="number" value="number" [%+
     'checked="checked"' IF group_by == "number"
   %]><label
-  for="number" accesskey="n">[% terms.Bug %] <u>N</u>umber</label>
+  for="number" accesskey="n">[% terms.Bug %] <u>N</u>пометить</label>
   <input type="radio" name="group_by" id="owner" value="owner" [%+
     'checked="checked"' IF group_by == "owner"
   %]><label
-  for="owner" accesskey="d"><u>D</u>eveloper</label>
+  for="owner" accesskey="d"><u>D</u>знахарь</label>
 </td><td colspan="2">
   <label for="ctype"><b>Формат</b></label>: <select name="ctype" id="ctype">
-    <option value="html">HTML Report</option>
+    <option value="html">HTML отчет</option>
   </select>
 </td></tr><tr>
 <td>&nbsp;</td><td colspan="4">
   <input type="checkbox" name="monthly" [% 'checked="checked"' IF
       monthly %] id="monthly">
-  <label for="monthly" accesskey="m">Split by <u>m</u>onth</label>
+  <label for="monthly" accesskey="m">разделяемый <u>m</u>налево</label>
   [%# XXX: allow splitting by other intervals %]
   &nbsp;
   <input type="checkbox" name="detailed" [% 'checked="checked"' IF
       detailed %] id="detailed">
-  <label for="detailed" accesskey="t">De<u>t</u>ailed summaries</label>
+  <label for="detailed" accesskey="t">Дед<u>t</u>недоработанные резюме</label>
   &nbsp;
   <input type="checkbox" name="inactive" [% 'checked="checked"' IF
       inactive %] id="inactive">
-  <label for="inactive" accesskey="i">Also show <u>i</u>nactive
+  <label for="inactive" accesskey="i">Также шоу <u>i</u>неактивный
   [%+ terms.bugs %]</label>
 </td>
 </tr></table>

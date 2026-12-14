@@ -24,37 +24,35 @@
 %]
 
 [% rate_limit_rules_desc = BLOCK %]
-This parameter is a JSON object. It has one or more valid keys, whose values are each of an array [MAX_RATE, SECONDS]. MAX_RATE is the maximum
-number of requests that can occur over SECONDS. The default is [75, 60] or 75 requests
-over 60 seconds. Valid keys are <code>get_b[%''%]ug</code> which covers JSON-RPC, XML-RPC, REST and BzAPI single
-[% terms.bug %] access methods, and <code>show_b[%''%]ug</code> which controls show [% terms.bug %]
+Этот параметр является объектом JSON. Он имеет один или несколько действительных ключей, значения которых являются каждым из массива [MAX_RATE, SECONDS]. MAX_RATE - максимальное количество запросов, которые могут возникнуть в течение секунд. По умолчанию [75, 60] или 75 запросов в течение 60 секунд. Действительные ключи являются <code>get_b[%''%]ug</code> JSON-RPC, XML-RPC, REST и BzAPI Single
+[% terms.bug %] методы доступа и <code>show_b[%''%]ug</code> какие органы управления показывают [% terms.bug %]
 [% END %]
 
 [% param_descs = {
-  allowbugdeletion => "The pages to edit products and components can delete all " _
-                      "associated $terms.bugs when you delete a product (or component). " _
-                      "Since that is a pretty scary idea, you have to turn on " _
-                      "this option before any such deletions will ever happen.",
+  allowbugdeletion => "Страницы для редактирования продуктов и компонентов могут удалить все " _
+                      "связанный с $terms.bugs Когда вы удаляете продукт (или компонент). " _
+                      "Поскольку это довольно страшная идея, вы должны включить " _
+                      "Это возможно до того, как произойдет какое-либо удаление.",
 
-  allowemailchange => "Users can change their own email address through the preferences. " _
-                      "Note that the change is validated by emailing both addresses, so " _
-                      "switching this option on will not let users use an invalid address.",
+  allowemailchange => "Пользователи могут изменить свой собственный адрес электронной почты через настройки. " _
+                      "Обратите внимание, что изменение проверяется путем отправки по электронной почте обоих адресов. " _
+                      "Включение этой опции не позволит пользователям использовать недействительный адрес.",
 
-  allowuserdeletion => "The user editing pages are capable of letting you delete user accounts. " _
-                       "$terms.Bugzilla will issue a warning in case you'd run into inconsistencies " _
-                       "when you're about to do so, but such deletions remain kinda scary. " _
-                       "So, you have to turn on this option before any such deletions " _
-                       "will ever happen."
+  allowuserdeletion => "Редактирующие страницы пользователя могут позволить вам удалить учетные записи пользователей. " _
+                       "$terms.Bugzilla Предупреждение на случай, если вы столкнетесь с несоответствиями " _
+                       "Когда вы собираетесь это сделать, но такие удаления остаются довольно страшными. " _
+                       "Итак, вы должны включить эту опцию перед любыми такими удалениями " _
+                       "Это когда-нибудь случится."
 
-  block_user_agent => "This option is a regexp. When a client's user agent matches it, $terms.Bugzilla will not serve requests to it."
+  block_user_agent => "Этот вариант является реанимационным. Когда пользовательский агент клиента совпадает с ним, $terms.Bugzilla не будет обслуживать запросы к нему."
 
-  last_visit_keep_days => "This option controls how many days $terms.Bugzilla will " _
-                           "remember when users visit specific ${terms.bugs}.",
+  last_visit_keep_days => "Эта опция определяет, сколько дней $terms.Bugzilla будет " _
+                           "Помните, что пользователи посещают определенные ${terms.bugs}.",
 
-  rate_limit_active => "Allow some types of requests to be rate limited."
+  rate_limit_active => "Разрешить некоторые типы запросов быть ограниченными."
 
   rate_limit_rules => rate_limit_rules_desc
 
-  log_user_requests => "This option controls logging of authenticated requests in the user_request_log table"}
+  log_user_requests => "Эта опция управляет регистрацией аутентифицированных запросов в таблице user_request_log."}
 
 %]

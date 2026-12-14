@@ -30,24 +30,23 @@
 Изменить
 
 [% IF comp && !no_edit_component_link %]
-  component <a
-  title="Edit Component '[% comp.name FILTER html %]'"
+  компонент <a
+  title="Изменить компонент &#x27;[% comp.name FILTER html %]'"
   href="[% basepath FILTER none %]editcomponents.cgi?action=edit&amp;product=
   [%- product.name FILTER uri %]&amp;component=[% comp.name FILTER uri %]">
    '[% comp.name FILTER html %]'</a>
-  or edit
+  или редактировать
 [% END %]
 
 [% IF !no_edit_other_components_link %]
-other components of product <a
-  title="Choose a component from product '[% product.name FILTER html %]' to edit"
+другие компоненты продукта <a
+  title="Выберите компонент продукта &#x27;[% product.name FILTER html %]&quot;Редактировать&quot;"
   href="[% basepath FILTER none %]editcomponents.cgi?product=
-  [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>,
-  or edit
+  [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>, или редактировать
 [% END %]
 
-product <a
-  title="Edit Product '[% product.name FILTER html %]'"
+продукт <a
+  title="Редактировать продукт[% product.name FILTER html %]'"
   href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=
   [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
 

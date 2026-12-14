@@ -30,14 +30,14 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% IF target == "enter_bug.cgi" %]
-  [% title = "Enter $terms.Bug" %]
+  [% title = "Введите $terms.Bug" %]
   [% h2 = BLOCK %]Прежде всего, выберите продукт, к которому относится [% terms.abug %]. [% END %]
 [% ELSIF target == "describecomponents.cgi" %]
   [% title = "Просмотр компонентов" %]
   [% h2 = "Выберите продукт для описания компонентов." %]
 [% END %]
 
-[% DEFAULT title = "Choose a Product" %]
+[% DEFAULT title = "Выберите продукт" %]
 [% PROCESS global/header.html.tmpl %]
 
 <h2>[% h2 FILTER html %]</h2>

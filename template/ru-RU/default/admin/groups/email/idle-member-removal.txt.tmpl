@@ -1,0 +1,26 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+Уведомление об удалении члена Idle Group
+
+Это электронное письмо должно уведомить вас, как владельца группы.
+'[% group.name %]Группа, что следующие счета не
+более длительные члены группы. Учетные записи, которые не вошли
+в [% terms.BugzillaTitle %] в[% group.idle_member_removal %]дни
+автоматически удаляются.
+
+[% FOREACH user = users %]
+* [% user.identity %]
+[% END %]
+
+--
+Вы получаете это письмо, потому что вы являетесь владельцем группы.
+
+@@body-headers@@

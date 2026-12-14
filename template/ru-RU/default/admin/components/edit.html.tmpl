@@ -43,7 +43,7 @@
     [% PROCESS "admin/components/edit-common.html.tmpl" %]
 
     <tr>
-      <th class="field_label"><label for="isactive">Enabled For [% terms.Bugs %]:</label></th>
+      <th class="field_label"><label for="isactive">Включено для [% terms.Bugs %]:</label></th>
       <td><input id="isactive" name="isactive" type="checkbox" value="1"
                  [% 'checked="checked"' IF comp.isactive %]></td>
     </tr>
@@ -51,7 +51,7 @@
       <th class="field_label">[% terms.Bugs %]:</th>
       <td>
 [% IF comp.bug_count > 0 %]
-        <a title="[% terms.Bugs %] in component '[% comp.name FILTER html %]'"
+        <a title="[% terms.Bugs %] в компоненте &quot;[% comp.name FILTER html %]'"
            href="[% basepath FILTER none %]buglist.cgi?component=
                 [%- comp.name FILTER uri %]&amp;product=
                 [%- product.name FILTER uri %]">[% comp.bug_count %]</a>
@@ -67,10 +67,10 @@
    <input type="hidden" name="componentold" value="[% comp.name FILTER html %]">
    <input type="hidden" name="product" value="[% product.name FILTER html %]">
    <input type="hidden" name="token" value="[% token FILTER html %]">
-   <input type="submit" value="Сохранить изменения" id="update"> or <a
+   <input type="submit" value="Сохранить изменения" id="update"> или <a
         href="[% basepath FILTER none %]editcomponents.cgi?action=del&amp;product=
         [%- product.name FILTER uri %]&amp;component=
-        [%- comp.name FILTER uri %]">Delete</a> this component.
+        [%- comp.name FILTER uri %]">Удалить</a> этого компонента.
 
 </form>
 

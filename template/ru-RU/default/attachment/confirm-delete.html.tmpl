@@ -21,7 +21,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% title = BLOCK %]
-  Delete Attachment [% a.id FILTER html %] of [% terms.Bug %] [%+ a.bug_id FILTER html %]
+  Исключить приложение [% a.id FILTER html %] из [% terms.Bug %] [%+ a.bug_id FILTER html %]
 [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -49,7 +49,7 @@
     <td valign="top">[% a.description FILTER html %]</td>
   </tr>
   <tr>
-    <td valign="top">Contained in [% terms.Bug %]:</td>
+    <td valign="top">Содержащийся в [% terms.Bug %]:</td>
     <td valign="top">[% a.bug_id FILTER bug_link(a.bug_id) FILTER none %]</td>
   </tr>
   <tr>
@@ -85,7 +85,7 @@
 </form>
 
 <p>
-  No, cancel this deletion and return to
+  Нет, отмените это удаление и вернитесь к
   [%+ "$terms.bug " _ a.bug_id FILTER bug_link(a.bug_id) FILTER none %].
 </p>
 

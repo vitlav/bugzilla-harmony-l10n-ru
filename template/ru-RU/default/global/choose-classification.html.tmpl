@@ -22,10 +22,10 @@
 
 [% IF target == "enter_bug.cgi" %]
   [% title = "Выбор раздела" %]
-  [% subheader = "Please select the classification." %]
+  [% subheader = "Пожалуйста, выберите классификацию." %]
 [% END %]
 
-[% DEFAULT title = "Choose the classification" %]
+[% DEFAULT title = "Выберите классификацию" %]
 [% PROCESS global/header.html.tmpl %]
 
 <table>
@@ -34,7 +34,7 @@
       <a href="[% target FILTER uri %]?classification=__all
             [% IF cloned_bug_id %]&amp;cloned_bug_id=[% cloned_bug_id FILTER uri %][% END -%]
             [%- IF format %]&amp;format=[% format FILTER uri %][% END %]">
-      All</a>:
+      Все</a>:
     </th>
 
     <td valign="top">&nbsp;Показать все продукты</td>

@@ -30,7 +30,7 @@
         [% IF !otheruser.in_group('bz_sudo_protect') %]
           <br>
           <a href="[% basepath FILTER none %]relogin.cgi?action=prepare-sudo&amp;target_login=
-          [%- otheruser.login FILTER uri %]">Impersonate this user</a>
+          [%- otheruser.login FILTER uri %]">Олицетворение этого пользователя</a>
         [% END %]
       [% END %]
     [% ELSE %]
@@ -71,7 +71,7 @@
         [% IF editform %]
           [% otheruser.cryptpassword == '*' ? "Set" : "Update" =%]
         [% END %]
-        Password:
+        Пароль:
       </label>
     </th>
     <td>
@@ -83,12 +83,12 @@
         <br>
         <input type="checkbox" name="password_change_required" id="password_change_required" maxlength="64"
           [% " checked" IF otheruser.password_change_required %]>
-        <label for="password_change_required">User must change their password immediately</label>
+        <label for="password_change_required">Пользователь должен немедленно изменить свой пароль</label>
         <div id="password_change_reason_container">
-          Password change reason (will be displayed to the user):<br>
+          Причина изменения пароля (будет отображаться пользователю):<br>
           <input type="text" size="64"
                  name="password_change_reason" id="password_change_reason"
-                 value="[% otheruser.password_change_reason || "You are required to change your password." FILTER html %]"
+                 value="[% otheruser.password_change_reason || "Вам необходимо сменить пароль." FILTER html %]"
           >
         </div>
       [% END %]
@@ -98,22 +98,21 @@
 
 [% IF editusers || disableusers %]
   <tr>
-    <th><label for="disable_mail">[% terms.Bug %]mail Disabled:</label></th>
+    <th><label for="disable_mail">[% terms.Bug %]Почта отключена:</label></th>
     <td>
       <input type="checkbox" name="disable_mail" id="disable_mail" value="1"
       [% IF otheruser.email_disabled %] checked="checked" [% END %]>
       <label for="disable_mail">
-        (This affects [% terms.bug %]mail and whinemail, not password-reset or other
-        non-[% terms.bug %]-related emails)
+        (Это влияет на [% terms.bug %]почтовая рассылка и хьюнимейл, а не сброс пароля или другие не-[% terms.bug %]- связанные электронные письма
       </label>
     </td>
   </tr>
   [% IF otheruser.bounce_count %]
   <tr>
-    <th><label for="reset_bounce">Reset Bounce Count</label></th>
+    <th><label for="reset_bounce">Скачать Bounce Count</label></th>
     <td>
       <input type="checkbox" name="reset_bounce" id="reset_bounce" value="1">
-      (<a href="/bounced_emails/[% otheruser.id FILTER uri %]" title="View bounce email history">
+      (<a href="/bounced_emails/[% otheruser.id FILTER uri %]" title="View Bounce История электронной почты">
         [% otheruser.bounce_count FILTER html %]</a>)
     </td>
   </tr>
@@ -130,29 +129,28 @@
          cols           = 60
          defaultcontent = otheruser.disabledtext
        %]<br>
-      (If non-empty, then the account will be disabled, and this text should
-      explain why.)
+      (Если не пустой, то аккаунт будет отключен, и этот текст должен объяснить почему.)
     </td>
   </tr>
 [% END %]
 
 [% IF editform && editusers %]
   <tr>
-    <th><label for="mfa">Two-factor Auth:</label></th>
+    <th><label for="mfa">Двухфакторный аут:</label></th>
     <td>
       [% IF user.in_group('bz_can_disable_mfa') %]
         [% IF otheruser.mfa %]
           <select name="mfa" value="mfa">
-            <option value="">Disable</option>
+            <option value="">инвалид</option>
             [% SWITCH otheruser.mfa %]
               [% CASE "TOTP" %]
-                <option value="TOTP" selected>Enabled - TOTP</option>
+                <option value="TOTP" selected>Включено - TOTP</option>
               [% CASE "Duo" %]
-                <option value="Duo" selected>Enabled - Duo Security</option>
+                <option value="Duo" selected>Обсуждение Duo Security</option>
             [% END %]
           </select>
         [% ELSE %]
-          Disabled
+          инвалид
         [% END %]
       [% ELSE %]
         [% otheruser.mfa ? "Enabled - " _ otheruser.mfa : "Disabled" FILTER html %]

@@ -181,15 +181,15 @@ document.addEventListener("DOMContentLoaded", function(event) {
             <td align="center">
               [% IF user.id == series.creator_id OR user.in_group("admin") %]
                <a href="[% basepath FILTER none %]chart.cgi?action=edit&amp;series_id=
-                       [% series.series_id %]">Edit</a> |
+                       [% series.series_id %]">Изменить</a> |
                <a href="[% basepath FILTER none %]chart.cgi?action=confirm-delete&amp;series_id=
-                       [%- series.series_id %]">Delete</a> |
+                       [%- series.series_id %]">Удалить</a> |
               [% END %]
               <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;namedcmd=
                 [% series.category FILTER uri %]%20/%20
                 [% series.subcategory FILTER uri %]%20/%20
                 [% series.name FILTER uri -%]&amp;series_id=
-                [% series.series_id %]&amp;remaction=runseries">Run Search</a>
+                [% series.series_id %]&amp;remaction=runseries">Запустить поиск</a>
             </td>
           </tr>
         [% END %]

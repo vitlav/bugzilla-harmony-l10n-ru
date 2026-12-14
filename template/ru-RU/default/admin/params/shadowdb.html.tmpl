@@ -24,26 +24,26 @@
 %]
 
 [% param_descs = {
-  shadowdbhost => "The host the shadow database is on.",
+  shadowdbhost => "На хосте находится теневая база данных.",
 
-  shadowdbport => "The port the shadow database is on. Ignored if " _
-                  "<tt>shadowdbhost</tt> is blank. Note: if the host is the local " _
-                  "machine, then MySQL will ignore this setting, and you must " _
-                  "specify a socket below.",
+  shadowdbport => "Порт, в котором находится теневая база данных. Игнорировать, если " _
+                  "<tt>Теневой призрак</tt> пустой. Примечание: если хозяин - местный " _
+                  "Машина, тогда MySQL проигнорирует эту настройку, и вы должны " _
+                  "Укажите розетку ниже.",
 
-  shadowdbsock => "The socket used to connect to the shadow database, if the host " _
-                  "is the local machine. This setting is required because MySQL " _
-                  "ignores the port specified by the client and connects using " _
-                  "its compiled-in socket path (on Unix machines) when connecting " _
-                  "from a client to a local server. If you leave this blank, and " _
-                  "have the database on localhost, then the <tt>shadowdbport</tt> " _
-                  "will be ignored.",
+  shadowdbsock => "Разъем, используемый для подключения к теневой базе данных, если хост " _
+                  "Это местная машина. Это необходимо, потому что MySQL " _
+                  "игнорирует порт, указанный клиентом и подключается с помощью " _
+                  "его скомпилированный путь сокетов (на машинах Unix) при подключении " _
+                  "От клиента к локальному серверу. Если вы оставите это пустым, и " _
+                  "иметь базу данных на localhost, а затем <tt>теневой порт</tt> " _
+                  "будут проигнорированы.",
 
-  shadowdb => "If non-empty, then this is the name of another database in " _
-              "which $terms.Bugzilla will use as a read-only copy of everything. " _
-              "This is done so that long slow read-only operations can be used " _
-              "against this db, and not lock up things for everyone else. This " _
-              "database is on the <tt>shadowdbhost</tt>, and must exist. " _
-              "$terms.Bugzilla does not update it, if you use this parameter, then " _
-              "you need to set up replication for your database." }
+  shadowdb => "Если он не пуст, то это название другой базы данных. " _
+              "который $terms.Bugzilla Он будет использоваться только для чтения копии всего. " _
+              "Это делается для того, чтобы можно было использовать длинные медленные операции только для чтения. " _
+              "против этого ДБ, и не запирать вещи для всех остальных. Это " _
+              "База данных находится на <tt>Теневой призрак</tt>, и должны существовать. " _
+              "$terms.Bugzilla не обновляет его, если использовать данный параметр " _
+              "Вам нужно настроить репликацию для вашей базы данных." }
 %]

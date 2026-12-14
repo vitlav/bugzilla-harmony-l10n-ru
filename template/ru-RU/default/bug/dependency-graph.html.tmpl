@@ -38,8 +38,8 @@
 
 [% IF NOT multiple_bugs %]
   [% filtered_desc = short_desc FILTER html %]
-  [% title = "$title for $terms.bug $bug_id"
-     header = "$header for $terms.bug <a href=\"${basepath}show_bug.cgi?id=$bug_id\">$bug_id</a>"
+  [% title = "$title для $terms.bug $bug_id"
+     header = "$header для $terms.bug <a href=\"${basepath}show_bug.cgi?id=$bug_id\">$bug_id</a>"
      subheader = filtered_desc
    %]
 [% END %]
@@ -65,11 +65,11 @@
 <form action="[% basepath FILTER none %]showdependencygraph.cgi" method="GET">
   <table>
     <tr>
-      <th align="left"><label for="id">[% terms.Bug %] numbers</label>:</th>
+      <th align="left"><label for="id">[% terms.Bug %] номера</label>:</th>
       <td><input id="id" name="id" value="[% bug_id %]"></td>
       <td>
         <input type="checkbox" id="showsummary" name="showsummary" [% " checked" IF showsummary %]>
-        <label for="showsummary">Show the summaries of all displayed [% terms.bugs %]</label>
+        <label for="showsummary">Показать резюме всех показанных [% terms.bugs %]</label>
       </td>
     </tr>
 
@@ -78,9 +78,9 @@
       <td colspan="2">
         <select id="display" name="display">
           <option value="tree"[% 'selected="selected"' IF (!display || display == "tree") %]>
-            Restrict to [% terms.bugs %] having a direct relationship with entered [% terms.bugs %]</option>
+            Ограничить до [% terms.bugs %] Иметь прямые отношения с вступившими [% terms.bugs %]</option>
           <option value="web" [% 'selected="selected"' IF display == "web" %]>
-            Show all [% terms.bugs %] having any relationship with entered [% terms.bugs %]</option>
+            Показать все [% terms.bugs %] Иметь какие-либо отношения с вступившими [% terms.bugs %]</option>
         </select>
       </td>
     </tr>

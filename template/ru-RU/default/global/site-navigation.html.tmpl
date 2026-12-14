@@ -46,7 +46,7 @@
             href="[% basepath FILTER none %]showdependencygraph.cgi?id=[% bug.bug_id %]">
     [% END %]
 
-      <link rel="Show" title="[% terms.Bug %] Activity"
+      <link rel="Show" title="[% terms.Bug %] Деятельность"
             href="[% basepath FILTER none %]show_activity.cgi?id=[% bug.bug_id %]">
   [% END %]
 
@@ -54,7 +54,7 @@
   [%# *** Saved Searches *** %]
   [% IF user.showmybugslink %]
     [% user_login = user.login FILTER uri %]
-    <link rel="Saved&nbsp;Searches" title="My [% terms.Bugs %]"
+    <link rel="Saved&nbsp;Searches" title="Мои [% terms.Bugs %]"
           href="[% basepath FILTER none %][% Param('mybugstemplate').replace('%userid%', user_login) %]">
   [% END %]
 

@@ -1,0 +1,40 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+<!doctype html>
+<html>
+
+<head>
+  <title>[[% terms.Bugzilla %]] Уведомление об удалении члена Idle Group</title>
+</head>
+
+<body bgcolor="#ffffff">
+
+<h3>Уведомление об удалении члена Idle Group</h3>
+
+<p> Это электронное письмо должно уведомить вас, как владельца группы. <strong>[% group.name FILTER html %]</strong>
+Группа, что следующие учетные записи больше не являются членами группы. Учетные записи, которые не вошли в [% terms.Bugzilla %] в <strong>[% group.idle_member_removal FILTER html %]</strong> Дни автоматически удаляются.</p>
+
+<ul>
+[% FOREACH user = users %]
+  <li>[% user.identity FILTER html %]</li>
+[% END %]
+</ul>
+
+<div style="font-size: 90%; color: #666666">
+  <hr style="border: 1px dashed #969696">
+  <b>Вы получили это сообщение, потому что:</b>
+  <ul>
+    <li>Вы являетесь владельцем группы.</li>
+  </ul>
+</div>
+@@body-headers@@
+</body>
+</html>

@@ -30,13 +30,12 @@
 
 <p>
   [% IF keyword.bug_count == 1 %]
-    There is one [% terms.bug %] with this keyword set.
+    Есть один [% terms.bug %] С помощью этого ключевого слова.
   [% ELSIF keyword.bug_count > 1 %]
-    There are [% keyword.bug_count FILTER html %] [%+ terms.bugs %] with
-    this keyword set.
+    Существуют [% keyword.bug_count FILTER html %] [%+ terms.bugs %] С помощью этого ключевого слова.
   [% END %]
 
-  Вы <b>уверены</b> , что хотите удалить ключевое слово <code>[% keyword.name FILTER html %]</code> keyword?
+  Вы <b>уверены</b> , что хотите удалить ключевое слово <code>[% keyword.name FILTER html %]</code> Ключевое слово?
 </p>
 
 <form method="post" action="[% basepath FILTER none %]editkeywords.cgi">
@@ -47,6 +46,6 @@
          value="Да, удалить это ключевое слово">
 </form>
 
-<p><a href="[% basepath FILTER none %]editkeywords.cgi">Edit other keywords</a>.</p>
+<p><a href="[% basepath FILTER none %]editkeywords.cgi">Редактировать другие ключевые слова</a>.</p>
 
 [% PROCESS global/footer.html.tmpl %]

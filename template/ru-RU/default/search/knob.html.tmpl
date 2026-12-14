@@ -33,11 +33,11 @@
 
 [%# This is not necessary for English templates, but useful for localizers. %]
 [% ordersdesc = {
-   "Reuse same sort as last time" => "Reuse same sort as last time",
-   "Bug Number"   => "$terms.Bug Number",
-   "Importance"   => "Importance",
-   "Assignee"     => "Assignee",
-   "Last Updated" => "Last Updated" } %]
+   "Reuse same sort as last time" => "Как в прошлый раз",
+   "Bug Number"   => "Номер задачи",
+   "Importance"   => "Важность",
+   "Assignee"     => "Исполнитель",
+   "Last Updated" => "Последнее обновление" } %]
 
 <input type="hidden" name="cmdtype" value="doit">
 [% IF user.id %]
@@ -86,6 +86,6 @@
   <p>
     <a href="[% basepath FILTER none %]query.cgi?nukedefaultquery=1&amp;token=
        [%- issue_hash_token(['nukedefaultquery']) FILTER uri %]">
-      Set my default search back to the system default</a>.
+      Настройте мой поиск по умолчанию обратно в систему по умолчанию</a>.
   </p>
 [% END %]

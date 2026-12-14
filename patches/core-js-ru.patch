@@ -1,0 +1,275 @@
+--- a/js/global.js
++++ b/js/global.js
+@@ -18,6 +18,10 @@
+
+ var BUGZILLA = $("#bugzilla-global").data("bugzilla");
+
++function bugzillaUiText(english, russian) {
++    return /^ru(?:-|$)/i.test(document.documentElement.lang) ? russian : english;
++}
++
+ $(function () {
+   $('body').addClass("platform-" + navigator.platform);
+   $('.show_mini_login_form').on("click", function (event) {
+@@ -43,7 +47,7 @@
+   });
+   $('.quicksearch_check_empty').on("submit", function (event) {
+       if (this.quicksearch.value == '') {
+-          alert('Please enter one or more search terms first.');
++          alert(bugzillaUiText('Please enter one or more search terms first.', "Введите хотя бы одно условие поиска."));
+           event.preventDefault();
+       }
+   });
+@@ -65,11 +69,11 @@
+     var new_query_text = document.getElementById('lob_new_query_text');
+
+     if (action == "add") {
+-        text.innerHTML = "to";
++        text.innerHTML = bugzillaUiText("to", "в");
+         new_query_text.style.display = 'inline';
+     }
+     else {
+-        text.innerHTML = "from";
++        text.innerHTML = bugzillaUiText("from", "из");
+         new_query_text.style.display = 'none';
+     }
+ }
+@@ -150,7 +154,7 @@
+     if (mini_login.value != "" && mini_password.value != "") {
+         return true;
+     } else {
+-        window.alert("You must provide the email address and password before logging in.");
++        window.alert(bugzillaUiText("You must provide the email address and password before logging in.", "Для входа укажите адрес электронной почты и пароль."));
+         return false;
+     }
+ }
+--- a/js/account.js
++++ b/js/account.js
+@@ -10,7 +10,7 @@
+     function make_password_confirm($password1, $password2) {
+         return function (event) {
+             if ($password1.val() != $password2.val()) {
+-                $password2.get(0).setCustomValidity("Does not match previous password");
++                $password2.get(0).setCustomValidity(bugzillaUiText("Does not match previous password", "Пароли не совпадают"));
+             }
+             else {
+                 $password2.get(0).setCustomValidity("");
+@@ -150,7 +150,7 @@
+             $('.mfa-api-blurb, .mfa-buttons').hide();
+             $('#mfa-recovery-container, #mfa-auth-container').show();
+             $('#mfa-password').focus();
+-            $('#update').attr('disabled', false).val('Generate Printable Recovery Codes');
++            $('#update').attr('disabled', false).val(bugzillaUiText('Generate Printable Recovery Codes', "Создать коды восстановления для печати"));
+             $('#mfa-action').val('recovery');
+             $(this).hide();
+         });
+@@ -175,7 +175,7 @@
+         if ($("#mfa-action").data('nopassword')) {
+             $('#update')
+                 .attr('disabled', false)
+-                .val("Reset Password")
++                .val(bugzillaUiText("Reset Password", "Сбросить пароль"))
+                 .click(function(event) {
+                     event.preventDefault();
+                     $('#forgot-form').submit();
+@@ -194,11 +194,11 @@
+             $('.apikey_revoked.bz_tui_hidden').removeClass('bz_tui_hidden');
+             if ($('.apikey_revoked').is(':visible')) {
+                 $('.apikey_revoked').hide();
+-                $(this).text('Show Revoked Keys');
++                $(this).text(bugzillaUiText('Show Revoked Keys', "Показать отозванные ключи"));
+             }
+             else {
+                 $('.apikey_revoked').show();
+-                $(this).text('Hide Revoked Keys');
++                $(this).text(bugzillaUiText('Hide Revoked Keys', "Скрыть отозванные ключи"));
+             }
+         });
+
+--- a/js/signup.js
++++ b/js/signup.js
+@@ -15,8 +15,8 @@
+       password.setCustomValidity("");
+       password_confirm.setCustomValidity("");
+     } else {
+-      password.setCustomValidity("This password doesn't match");
+-      password_confirm.setCustomValidity("This password doesn't match");
++      password.setCustomValidity(bugzillaUiText("This password doesn't match", "Пароли не совпадают"));
++      password_confirm.setCustomValidity(bugzillaUiText("This password doesn't match", "Пароли не совпадают"));
+     }
+   };
+   if (password && password_confirm) {
+--- a/js/instant-search.js
++++ b/js/instant-search.js
+@@ -49,8 +49,8 @@
+       new YAHOO.util.LocalDataSource([]), // Dummy data source
+       {
+         initialLoad: false,
+-        MSG_EMPTY: 'No matching bugs found.',
+-        MSG_ERROR: 'An error occurred while searching for bugs, please try again.'
++        MSG_EMPTY: bugzillaUiText('No matching bugs found.', "Подходящих задач не найдено."),
++        MSG_ERROR: bugzillaUiText('An error occurred while searching for bugs, please try again.', "Ошибка поиска задач. Повторите попытку.")
+       }
+     );
+   },
+--- a/js/attachment.js
++++ b/js/attachment.js
+@@ -169,7 +169,7 @@
+ function switchToMode(mode, patchviewerinstalled)
+ {
+     if (mode == current_mode) {
+-      alert('switched to same mode!  This should not happen.');
++      alert(bugzillaUiText('switched to same mode!  This should not happen.', "Не удалось переключить режим: этот режим уже активен."));
+       return;
+     }
+
+@@ -401,7 +401,7 @@
+    * Update the custom validation message on the Base64 data field depending on the requirement and value.
+    */
+   update_validation() {
+-    this.$data.setCustomValidity(this.$data.required && !this.$data.value ? 'Please select a file or enter text.' : '');
++    this.$data.setCustomValidity(this.$data.required && !this.$data.value ? bugzillaUiText('Please select a file or enter text.', "Выберите файл или введите текст.") : '');
+
+     // In Firefox, the message won't be displayed once the field becomes valid then becomes invalid again. This is a
+     // workaround for the issue.
+@@ -467,11 +467,15 @@
+     const file_size = size / 1024; // Convert to KB
+     const max_size = BUGZILLA.param.maxattachmentsize; // Defined in KB
+     const invalid = file_size > max_size;
+-    const message = invalid ?
++    const message = invalid ? bugzillaUiText(
+       `This file (<strong>${(file_size / 1024).toFixed(1)} MB</strong>) is larger than the maximum allowed size ` +
+       `(<strong>${(max_size / 1024).toFixed(1)} MB</strong>). Please consider uploading it to an online file storage ` +
+-      'and sharing the link in a bug comment instead.' : '';
+-    const message_short = invalid ? 'File too large' : '';
++      'and sharing the link in a bug comment instead.',
++      `Размер файла (<strong>${(file_size / 1024).toFixed(1)} МБ</strong>) превышает допустимый предел ` +
++      `(<strong>${(max_size / 1024).toFixed(1)} МБ</strong>). Загрузите файл в файловое хранилище ` +
++      'и добавьте ссылку в комментарий к задаче.'
++    ) : '';
++    const message_short = invalid ? bugzillaUiText('File too large', "Слишком большой файл") : '';
+
+     this.$error_message.innerHTML = message;
+     this.$textarea.setCustomValidity(message_short);
+@@ -573,7 +577,7 @@
+    */
+   capture_onclick() {
+     if (typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+-      alert('This function requires the most recent browser version such as Firefox 66 or Chrome 72.');
++      alert(bugzillaUiText('This function requires the most recent browser version such as Firefox 66 or Chrome 72.', "Для этой функции нужен современный браузер, например Firefox 66, Chrome 72 или новее."));
+       return;
+     }
+
+@@ -601,12 +605,12 @@
+       return new Promise(resolve => $canvas.toBlob(blob => resolve(blob)));
+     }).then(blob => {
+       const [date, time] = (new Date()).toISOString().match(/^(.+)T(.+)\./).splice(1);
+-      const file = new File([blob], `Screenshot on ${date} at ${time}.png`, { type: 'image/png' });
++      const file = new File([blob], bugzillaUiText(`Screenshot on ${date} at ${time}.png`, `Снимок экрана ${date} в ${time}.png`), { type: 'image/png' });
+
+       this.process_file(file);
+       this.update_ispatch(false, true);
+     }).catch(() => {
+-      alert('Unable to capture a screenshot.');
++      alert(bugzillaUiText('Unable to capture a screenshot.', "Не удалось сделать снимок экрана."));
+     });
+   }
+
+@@ -625,7 +629,7 @@
+     }
+
+     if (!this.description_override) {
+-      this.$description.value = is_patch ? 'patch' : is_ghpr ? 'GitHub Pull Request' : '';
++      this.$description.value = is_patch ? bugzillaUiText('patch', "патч") : is_ghpr ? bugzillaUiText('GitHub Pull Request', "Запрос на слияние GitHub") : '';
+     }
+
+     this.$data.required = !has_text && !this.$file.value;
+--- a/js/util.js
++++ b/js/util.js
+@@ -355,6 +355,21 @@
+         dd = Math.round(hh / 24),
+         mo = Math.round(dd / 30),
+         yy = Math.round(mo / 12);
++    if (/^ru(?:-|$)/i.test(document.documentElement.lang)) {
++        if (ss < 10) return 'Только что';
++        const format = new Intl.RelativeTimeFormat('ru', { numeric: 'always' });
++        if (ss < 45) return format.format(-ss, 'second');
++        if (ss < 90) return format.format(-1, 'minute');
++        if (mm < 45) return format.format(-mm, 'minute');
++        if (mm < 90) return format.format(-1, 'hour');
++        if (hh < 24) return format.format(-hh, 'hour');
++        if (hh < 36) return format.format(-1, 'day');
++        if (dd < 30) return format.format(-dd, 'day');
++        if (dd < 45) return format.format(-1, 'month');
++        if (mo < 12) return format.format(-mo, 'month');
++        if (mo < 18) return format.format(-1, 'year');
++        return format.format(-yy, 'year');
++    }
+     if (ss < 10) return 'Just now';
+     if (ss < 45) return ss + ' seconds ago';
+     if (ss < 90) return '1 minute ago';
+@@ -442,12 +457,12 @@
+     const request = this._init(endpoint, method, params);
+
+     if (!navigator.onLine) {
+-      return Promise.reject(new Bugzilla.Error({ name: 'OfflineError', message: 'You are currently offline.' }));
++      return Promise.reject(new Bugzilla.Error({ name: 'OfflineError', message: bugzillaUiText('You are currently offline.', "Нет подключения к сети.") }));
+     }
+
+     return new Promise((resolve, reject) => {
+       const timer = window.setTimeout(() => {
+-        reject(new Bugzilla.Error({ name: 'TimeoutError', message: 'Request Timeout' }));
++        reject(new Bugzilla.Error({ name: 'TimeoutError', message: bugzillaUiText('Request Timeout', "Время ожидания запроса истекло") }));
+       }, 30000);
+
+       fetch(request, init)
+@@ -560,7 +575,7 @@
+     reject = typeof reject === 'function' ? reject : () => {};
+
+     if (!navigator.onLine) {
+-      reject(new Bugzilla.Error({ name: 'OfflineError', message: 'You are currently offline.' }));
++      reject(new Bugzilla.Error({ name: 'OfflineError', message: bugzillaUiText('You are currently offline.', "Нет подключения к сети.") }));
+
+       return xhr;
+     }
+@@ -590,7 +605,7 @@
+     });
+
+     xhr.addEventListener('timeout', () => {
+-      reject(new Bugzilla.Error({ name: 'TimeoutError', message: 'Request Timeout' }));
++      reject(new Bugzilla.Error({ name: 'TimeoutError', message: bugzillaUiText('Request Timeout', "Время ожидания запроса истекло") }));
+     });
+
+     for (const [type, handler] of Object.entries(download || {})) {
+@@ -626,12 +641,12 @@
+    * @param {Object} [options] Error options.
+    * @param {String} [options.name='Error'] Distinguishable error name that can be taken from an original `DOMException`
+    * object if any, e.g. `AbortError` or `SyntaxError`.
+-   * @param {String} [options.message='Unexpected Error'] Localizable, user-friendly message probably from the REST API.
++   * @param {String} [options.message=bugzillaUiText('Unexpected Error', "Непредвиденная ошибка")] Localizable, user-friendly message probably from the REST API.
+    * @param {Number} [options.code=0] Custom error code from the REST API or `DOMException` code.
+    * @param {String} [options.detail] Detailed, technical message probably from an original `DOMException` that end
+    * users don't have to see.
+    */
+-  constructor({ name = 'Error', message = 'Unexpected Error', code = 0, detail } = {}) {
++  constructor({ name = 'Error', message = bugzillaUiText('Unexpected Error', "Непредвиденная ошибка"), code = 0, detail } = {}) {
+     super(message);
+     this.name = name;
+     this.code = code;
+--- a/js/field.js
++++ b/js/field.js
+@@ -652,8 +652,12 @@
+             const { blocked } = requests ? (requests[request_type] || {}) : {};
+
+             if (blocked) {
+-                window.alert(`${real_name} is not accepting ${request_type} requests at this time. ` +
+-                    'If you’re in a hurry, ask someone else for help.');
++                window.alert(bugzillaUiText(
++                    `${real_name} is not accepting ${request_type} requests at this time. ` +
++                    'If you’re in a hurry, ask someone else for help.',
++                    `${real_name} сейчас не принимает запросы типа «${request_type}». ` +
++                    'Если вопрос срочный, обратитесь к другому участнику.'
++                ));
+             } else if (is_multiple) {
+                 const _values = $input.value.split(',').map(value => value.trim());
+

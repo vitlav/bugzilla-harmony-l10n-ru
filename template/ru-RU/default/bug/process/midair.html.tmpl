@@ -44,10 +44,9 @@
 <h1>Обнаружен конфликт доступа!</h1>
 
 <p>
-  Someone else has made changes to
+  Кто-то внес изменения в
   [%+ "$terms.bug $bug.id" FILTER bug_link(bug) FILTER none %]
-  at the same time you were trying to.
-  The changes made were:
+  В то же время вы пытались. Внесены следующие изменения:
 </p>
 
 <p>
@@ -84,8 +83,8 @@
       [% PROCESS "global/hidden-fields.html.tmpl"
           exclude="^Bugzilla_login|Bugzilla_password|delta_ts$" %]
       <input type="submit" id="process" value="Сохранить изменения">
-        This will cause all of the above changes to be overwritten
-        [% ", except for the added comment(s)" IF comments.size > start_at %].
+        Все перечисленные изменения будут потеряны
+        [% ", кроме добавленных комментариев" IF comments.size > start_at %].
     </form>
   </li>
   [% IF cgi.param("comment") %]
@@ -103,8 +102,8 @@
     </li>
   [% END %]
   <li>
-    Throw away my changes, and
-    [%+ "revisit $terms.bug $bug.id" FILTER bug_link(bug) FILTER none %]
+    Отменить мои изменения,
+    [%+ "пересматривать $terms.bug $bug.id" FILTER bug_link(bug) FILTER none %]
   </li>
 </ul>
 

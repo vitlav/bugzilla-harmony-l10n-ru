@@ -51,16 +51,15 @@
 <h2>Подтверждение</h2>
 
 <p>
-  Are you sure you want to remove this field from the database?<br>
-  <em>This action will only be successful if the field is obsolete,
-  and has never been used in [% terms.abug FILTER html %].</em>
+  Вы уверены, что хотите удалить это поле из базы данных?<br>
+  <em>Это действие будет успешным только в том случае, если поле устарело и никогда не использовалось в других областях. [% terms.abug FILTER html %].</em>
 </p>
 
 <a href="[% basepath FILTER none %]editfields.cgi?action=delete&amp;name=[% field.name FILTER html %]&amp;token=[% token FILTER html %]">
-  Delete field '[% field.description FILTER html %]'</a>
+  Удалить поле[% field.description FILTER html %]'</a>
 
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi">Back to the list of existing custom fields</a>
+  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться в список существующих пользовательских полей</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

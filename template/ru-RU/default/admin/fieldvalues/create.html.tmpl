@@ -19,15 +19,14 @@
   #%]
 
 [% title = BLOCK %]
-  Add Value for the '[% field.description FILTER html %]' ([% field.name FILTER html %]) field
+  Добавить ценность для '[% field.description FILTER html %]' ([% field.name FILTER html %]) поле
 [% END %]
 [% PROCESS global/header.html.tmpl
   title = title
 %]
 
 <p>
-  This page allows you to add a new value for the
-  '[% field.description FILTER html %]' field.
+  Эта страница позволяет добавить новое значение для '[% field.description FILTER html %]Поле.
 </p>
 
 <form method="post" action="[% basepath FILTER none %]editvalues.cgi">
@@ -64,8 +63,8 @@
     [% IF field.value_field %]
       <tr>
         <th align="right">
-          <label for="visibility_value_id">Only appears when
-           [%+ field.value_field.description FILTER html %] is set to:
+          <label for="visibility_value_id">Появляется только тогда, когда
+           [%+ field.value_field.description FILTER html %] Назначено для:
           </label>
         </th>
         <td>

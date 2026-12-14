@@ -26,10 +26,7 @@
 %]
 
 <div>
-  This page is only accessible to empowered users. You can access administrative pages
-  from here (based on your privileges), letting you configure different aspects of
-  this installation. Note: some sections may not be accessible to you and are marked
-  using a lighter color.
+  Эта страница доступна только для уполномоченных пользователей. Здесь вы можете получить доступ к административным страницам (в зависимости от ваших привилегий), позволяя настраивать различные аспекты этой установки. Примечание: некоторые разделы могут быть недоступны для вас и помечены более светлым цветом.
 </div>
 
 <table>
@@ -37,48 +34,36 @@
     <td class="admin_links">
       <dl>
         [% class = user.in_group('tweakparams') ? "" : "forbidden" %]
-        <dt id="parameters" class="[% class %]"><a href="[% basepath FILTER none %]editparams.cgi">Parameters</a></dt>
-        <dd class="[% class %]">Set core parameters of the installation. That's the
-        place where you specify the URL to access this installation, determine how
-        users authenticate, choose which [% terms.bug %] fields to display, select
-        the mail transfer agent to send email notifications, choose which group of
-        users can use charts and share queries, and much more.</dd>
+        <dt id="parameters" class="[% class %]"><a href="[% basepath FILTER none %]editparams.cgi">Параметры</a></dt>
+        <dd class="[% class %]">Установите основные параметры установки. Это место, где вы указываете URL-адрес для доступа к этой установке, определяете, как пользователи аутентифицируются, выбираете, какой из них выбрать. [% terms.bug %] поля для отображения, выберите агента передачи почты для отправки уведомлений по электронной почте, выберите, какая группа пользователей может использовать диаграммы и обмениваться запросами, и многое другое.</dd>
 
-        <dt id="preferences" class="[% class %]"><a href="[% basepath FILTER none %]editsettings.cgi">Default Preferences</a></dt>
-        <dd class="[% class %]">Set the default user preferences. These are the values
-        which will be used by default for all users. Users will be able to edit their
-        own preferences from the <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings">Preferences</a>.</dd>
+        <dt id="preferences" class="[% class %]"><a href="[% basepath FILTER none %]editsettings.cgi">Предпочтения по умолчанию</a></dt>
+        <dd class="[% class %]">Установите пользовательские предпочтения по умолчанию. Это значения, которые будут использоваться по умолчанию для всех пользователей. Пользователи смогут редактировать свои предпочтения из <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings">Предпочтения</a>.</dd>
 
         [% class = user.in_group('editcomponents') ? "" : "forbidden" %]
-        <dt id="sanitycheck" class="[% class %]"><a href="[% basepath FILTER none %]sanitycheck.cgi">Sanity Check</a></dt>
+        <dt id="sanitycheck" class="[% class %]"><a href="[% basepath FILTER none %]sanitycheck.cgi">Проверка целостности</a></dt>
         <dd class="[% class %]">Запуск проверки целостности для поиска проблем в базе данных. Это может занять несколько десятков минут, в зависимости от размера базы данных. Проверку можно автоматизировать, настроив запуск <tt>sanitycheck.pl</tt> по расписанию. В случае обнаружения ошибок оповещение будет отправлено указанному пользователю по электронной почте.</dd>
 
         [% class = (user.in_group('editusers') || user.in_group('disableusers') || user.can_bless) ? "" : "forbidden" %]
-        <dt id="users" class="[% class %]"><a href="[% basepath FILTER none %]editusers.cgi">Users</a></dt>
+        <dt id="users" class="[% class %]"><a href="[% basepath FILTER none %]editusers.cgi">Пользователи</a></dt>
         <dd class="[% class %]">Создание новых учетных записей и изменение существующих. Управление членством пользователей в группах.</dd>
 
         [% class = (Param('useclassification') && user.in_group('editclassifications')) ? "" : "forbidden" %]
-        <dt id="classifications" class="[% class %]"><a href="[% basepath FILTER none %]editclassifications.cgi">Classifications</a></dt>
-        <dd class="[% class %]">If your installation has to manage many products at once,
-        it's a good idea to group these products into distinct categories. This lets users
-        find information more easily when doing searches or when filing new [% terms.bugs %].</dd>
+        <dt id="classifications" class="[% class %]"><a href="[% basepath FILTER none %]editclassifications.cgi">Классификация</a></dt>
+        <dd class="[% class %]">Если ваша установка должна управлять многими продуктами одновременно, рекомендуется сгруппировать эти продукты в разные категории. Это позволяет пользователям легче находить информацию при поиске или при подаче новой информации. [% terms.bugs %].</dd>
 
         [% class = (user.in_group('editcomponents')
                     || user.get_products_by_permission("editcomponents").size) ? "" : "forbidden" %]
-        <dt id="products" class="[% class %]"><a href="[% basepath FILTER none %]editproducts.cgi">Products</a></dt>
-        <dd class="[% class %]">Edit all aspects of products, including group restrictions
-        which let you define who can access [% terms.bugs %] being in these products. You
-        can also edit some specific attributes of products such as
-        <a href="[% basepath FILTER none %]editcomponents.cgi">components</a>, <a href="[% basepath FILTER none %]editversions.cgi">versions</a>
-        and <a href="[% basepath FILTER none %]editmilestones.cgi">milestones</a> directly.</dd>
+        <dt id="products" class="[% class %]"><a href="[% basepath FILTER none %]editproducts.cgi">Продукты</a></dt>
+        <dd class="[% class %]">Редактировать все аспекты продуктов, включая групповые ограничения, которые позволяют определить, кто может получить доступ к продуктам. [% terms.bugs %] быть в этих продуктах. Вы также можете редактировать некоторые специфические атрибуты продуктов, такие как:
+        <a href="[% basepath FILTER none %]editcomponents.cgi">компоненты</a>, <a href="[% basepath FILTER none %]editversions.cgi">версии</a>
+        и <a href="[% basepath FILTER none %]editmilestones.cgi">вехи</a> directly.</dd>
 
         [% class = (user.in_group('editcomponents')
                    || user.get_products_by_permission('editcomponents').size) ? "" : "forbidden" %]
-        <dt id="flags" class="[% class %]"><a href="[% basepath FILTER none %]editflagtypes.cgi">Flags</a></dt>
-        <dd class="[% class %]">A flag is a custom 4-states attribute of [% terms.bugs %]
-        and/or attachments. These states are: granted, denied, requested and undefined.
-        You can set as many flags as desired per [% terms.bug %], and define which users
-        are allowed to edit them.</dd>
+        <dt id="flags" class="[% class %]"><a href="[% basepath FILTER none %]editflagtypes.cgi">Флаги</a></dt>
+        <dd class="[% class %]">Флаг является обычным атрибутом 4-х государств. [% terms.bugs %]
+        и/или прикреплений. Эти государства: предоставляются, отказывают, запрашиваются и не определены. Вы можете установить столько флагов, сколько пожелаете. [% terms.bug %], Определите, какие пользователи могут их редактировать.</dd>
 
         [% Hook.process('end_links_left') %]
       </dl>
@@ -87,50 +72,39 @@
     <td class="admin_links">
       <dl>
         [% class = user.in_group('admin') ? "" : "forbidden" %]
-        <dt id="custom_fields" class="[% class %]"><a href="[% basepath FILTER none %]editfields.cgi">Custom Fields</a></dt>
-        <dd class="[% class %]">[% terms.Bugzilla %] lets you define fields which are
-        not implemented by default, based on your local and specific requirements.
-        These fields can then be used as any other field, meaning that you can set
-        them in [% terms.bugs %] and run any search involving them.<br>
-        Before creating new fields, keep in mind that too many fields may make the user
-        interface more complex and harder to use. Be sure you have investigated other ways
-        to satisfy your needs before doing this.</dd>
+        <dt id="custom_fields" class="[% class %]"><a href="[% basepath FILTER none %]editfields.cgi">Обычные поля</a></dt>
+        <dd class="[% class %]">[% terms.Bugzilla %] Позволяет определить поля, которые не реализуются по умолчанию, на основе ваших локальных и конкретных требований. Эти поля могут быть использованы в качестве любого другого поля, что означает, что вы можете установить их в другом поле. [% terms.bugs %] И проведите любой поиск с их участием.<br>
+        Прежде чем создавать новые поля, имейте в виду, что слишком много полей может сделать пользовательский интерфейс более сложным и трудным в использовании. Убедитесь, что вы исследовали другие способы удовлетворения ваших потребностей, прежде чем делать это.</dd>
 
-        <dt id="field_values" class="[% class %]"><a href="[% basepath FILTER none %]editvalues.cgi">Field Values</a></dt>
+        <dt id="field_values" class="[% class %]"><a href="[% basepath FILTER none %]editvalues.cgi">Полевые значения</a></dt>
         <dd class="[% class %]">Определение допустимых значений для атрибутов, выбор в которых ограничен некоторым списком. Здесь же определяются значения настраиваемых атрибутов некоторых типов.</dd>
 
-        <dt id="status_workflow" class="[% class %]"><a href="[% basepath FILTER none %]editworkflow.cgi">[%terms.Bug %] Status Workflow</a></dt>
-        <dd class="[% class %]">Customize your workflow and choose initial [% terms.bug %]
-        statuses available on [% terms.bug %] creation and allowed [% terms.bug %] status
-        transitions when editing existing [% terms.bugs %].</dd>
+        <dt id="status_workflow" class="[% class %]"><a href="[% basepath FILTER none %]editworkflow.cgi">[%terms.Bug %] Статус рабочего процесса</a></dt>
+        <dd class="[% class %]">Настройте свой рабочий процесс и выберите начальный [% terms.bug %]
+        Статусы доступны на [% terms.bug %] Создавать и разрешать [% terms.bug %] Переходы состояния при редактировании существующих [% terms.bugs %].</dd>
 
         [% class = user.in_group('creategroups') ? "" : "forbidden" %]
-        <dt id="groups" class="[% class %]"><a href="[% basepath FILTER none %]editgroups.cgi">Groups</a></dt>
-        <dd class="[% class %]">Define groups which will be used in the installation.
-        They can either be used to define new user privileges or to restrict the access
-        to some [% terms.bugs %].</dd>
+        <dt id="groups" class="[% class %]"><a href="[% basepath FILTER none %]editgroups.cgi">Группы</a></dt>
+        <dd class="[% class %]">Определите группы, которые будут использоваться в установке. Они могут быть использованы для определения новых привилегий пользователей или для ограничения доступа к некоторым из них. [% terms.bugs %].</dd>
 
         [% class = user.in_group('editkeywords') ? "" : "forbidden" %]
-        <dt id="keywords" class="[% class %]"><a href="[% basepath FILTER none %]editkeywords.cgi">Keywords</a></dt>
-        <dd class="[% class %]">Set keywords to be used with [% terms.bugs %]. Keywords
-        are an easy way to "tag" [% terms.bugs %] to let you find them more easily later.</dd>
+        <dt id="keywords" class="[% class %]"><a href="[% basepath FILTER none %]editkeywords.cgi">Ключевые слова</a></dt>
+        <dd class="[% class %]">Установите ключевые слова для использования с [% terms.bugs %]. Ключевые слова — это простой способ «метки» [% terms.bugs %] Чтобы потом их легче было найти.</dd>
 
         [% class = user.in_group('bz_canusewhines') ? "" : "forbidden" %]
-        <dt id="whining" class="[% class %]"><a href="[% basepath FILTER none %]editwhines.cgi">Whining</a></dt>
-        <dd class="[% class %]">Set queries which will be run at some specified date
-        and time, and get the result of these queries directly per email. This is a
-        good way to create reminders and to keep track of the activity in your installation.</dd>
+        <dt id="whining" class="[% class %]"><a href="[% basepath FILTER none %]editwhines.cgi">рыдать</a></dt>
+        <dd class="[% class %]">Установите запросы, которые будут выполняться в определенную дату и время, и получите результат этих запросов непосредственно по электронной почте. Это хороший способ создания напоминаний и отслеживания активности в вашей установке.</dd>
 
         [% IF Bugzilla.localconfig.param_override.use_mailer_queue OR Param('use_mailer_queue') %]
           [% class = user.in_group('admin') ? "" : "forbidden" %]
-          <dt id="view_job_queue" class="[% class %]"><a href="[% basepath FILTER none %]view_job_queue.cgi">Job Queue</a></dt>
-          <dd class="[% class %]">View the queue of undelivered/deferred jobs/emails.</dd>
+          <dt id="view_job_queue" class="[% class %]"><a href="[% basepath FILTER none %]view_job_queue.cgi">Очередь работы</a></dt>
+          <dd class="[% class %]">Ознакомьтесь с очередями непоставленных / отложенных рабочих мест / электронных писем.</dd>
         [% END %]
 
         [% IF feature_enabled('oauth2_server') %]
           [% class = user.in_group('admin') ? "" : "forbidden" %]
-          <dt id="custom_fields" class="[% class %]"><a href="/admin/oauth/list">OAuth2 Clients</a></dt>
-          <dd class="[% class %]">Add, modify or remove OAuth2 clients.</dd>
+          <dt id="custom_fields" class="[% class %]"><a href="/admin/oauth/list">OAuth2 Клиенты</a></dt>
+          <dd class="[% class %]">Добавление, изменение или удаление клиентов OAuth2.</dd>
         [% END %]
 
         [% Hook.process('end_links_right') %]

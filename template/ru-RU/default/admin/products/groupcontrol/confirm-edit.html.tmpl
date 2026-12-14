@@ -27,16 +27,14 @@
 [% PROCESS global/header.html.tmpl title = title %]
 [% FOREACH group = mandatory_groups %]
 <P>
-group '[% group.name FILTER html %]' impacts [% group.count %]
-[%+ terms.bugs %] for
-which the group is newly mandatory and will be added.
+группа[% group.name FILTER html %]"Влияние" [% group.count %]
+[%+ terms.bugs %] ' с этого момента является обязательной и будет добавлена к списку групп каждой
 [% END %]
 
 [% FOREACH group = na_groups %]
 <P>
-group '[% group.name FILTER html %]' impacts [% group.count %]&nbsp;
-[% terms.bugs %] for which the group is no longer applicable and will
-be removed.[% END %]
+группа[% group.name FILTER html %]"Влияние" [% group.count %]&nbsp;
+[% terms.bugs %] Для которых группа больше не применяется и будет удалена.[% END %]
 <form action="[% basepath FILTER none %]editproducts.cgi" method="post">
 
   [% PROCESS "global/hidden-fields.html.tmpl" exclude="^Bugzilla_(login|password)$" %]

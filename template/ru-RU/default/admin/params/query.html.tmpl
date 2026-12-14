@@ -20,58 +20,56 @@
   #%]
 [%
    title = "Настройки поиска"
-   desc = "Default options for query and $terms.bug lists"
+   desc = "Параметры по умолчанию для запроса и $terms.bug список"
 %]
 
 [% param_descs = {
-  quip_list_entry_control => "Controls how easily users can add entries to the quip list.
+  quip_list_entry_control => "Контролирует, насколько легко пользователи могут добавлять записи в список quip.
                               <ul>
                                 <li>
-                                  open - Users may freely add to the quip list, and
-                                  their entries will immediately be available for viewing.
+                                  Открытый - Пользователи могут свободно добавлять в список quip, и их записи будут немедленно доступны для просмотра.
                                 </li>
                                 <li>
-                                  moderated - quips can be entered, but need to be approved
-                                  by a moderator before they will be shown.
+                                  модерируемые – вводятся перья, но их необходимо утвердить модератором до того, как они будут показаны.
                                 </li>
                                 <li>
-                                  closed - no new additions to the quips list are allowed.
+                                  закрытые - новые дополнения к списку quips не допускаются.
                                 </li>
                               </ul>",
 
-  mostfreqthreshold => "The minimum number of duplicates $terms.abug needs to show up on the " _
-                       "<a href=\"${basepath}duplicates.cgi\">most frequently reported " _
-                       "$terms.bugs page</a>. If you have a large database and this page takes a " _
-                       "long time to load, try increasing this number.",
+  mostfreqthreshold => "Минимальное количество дубликатов $terms.abug Необходимо показать на " _
+                       "<a href=\"${basepath}duplicates.cgi\">наиболее часто регистрируемых " _
+                       "$terms.bugs страница</a>. Если у вас большая база данных, и эта страница " _
+                       "Для того, чтобы нагружать долго, попробуйте увеличить это число.",
 
-  mybugstemplate => "This is the URL to use to bring up a simple 'all of my $terms.bugs' " _
-                    "list for a user. %userid% will get replaced with the login name of a user.",
+  mybugstemplate => "Это URL-адрес, который можно использовать для создания простого «всего моего» $terms.bugs' " _
+                    "Список для пользователя. %userid% будет заменен именем пользователя.",
 
-  defaultquery => "This is the default query that initially comes up when you " _
-                  "access the advanced query page. It's in URL parameter " _
-                  "format, which makes it hard to read. Sorry!",
+  defaultquery => "Это запрос по умолчанию, который первоначально возникает, когда вы " _
+                  "Получите доступ к расширенной странице запроса. Это в параметре URL " _
+                  "Формат, который затрудняет чтение. Прости!",
 
   search_allow_no_criteria =>
-    "Unless the code explicitly allows all $terms.bugs to be returned, this " _
-    "parameter permits to block the execution of queries with no criteria. " _
-    "When turned off, a query must have some criteria specified to limit " _
-    "the number of $terms.bugs returned to the user. When turned on, a user " _
-    "is allowed to run a query with no criteria and get all $terms.bugs they can " _
-    "see in their list. Turning this parameter on is not recommended on large " _
+    "Если код не позволяет все $terms.bugs Чтобы вернуть, это " _
+    "Параметр позволяет блокировать выполнение запросов без критериев. " _
+    "При выключении запрос должен иметь некоторые критерии, определенные для ограничения " _
+    "количество $terms.bugs Вернемся к пользователю. Когда включено, пользователь " _
+    "Допускается запускать запрос без критериев и получать все $terms.bugs Они могут " _
+    "Смотрите в их списке. Включение этого параметра не рекомендуется на больших " _
     "installations.",
 
   default_search_limit =>
-    "By default, $terms.Bugzilla limits searches done in the web"
-    _ " interface to returning only this many results, for performance"
-    _ " reasons. (This only affects the HTML format of search results--CSV,"
-    _ " XML, and other formats are exempted.) Users can click a link on the"
-    _ " search result page to see all the results."
-    _ "<p>Usually you should not have to change this--the default value"
-    _ " should be acceptable for almost most installations.</p>",
+    "По умолчанию, $terms.Bugzilla Ограничения поиска, выполняемого в Интернете"
+    _ " Интерфейс для возврата только этого количества результатов, для производительности"
+    _ " (Это влияет только на HTML-формат результатов поиска - CSV,"
+    _ " XML и другие форматы освобождены.) Пользователи могут нажать ссылку на"
+    _ " Страница результатов поиска, чтобы увидеть все результаты."
+    _ "<p>Обычно вам не нужно менять это значение по умолчанию."
+    _ " Это должно быть приемлемо для большинства установок.</p>",
 
   max_search_results =>
-    "The maximum number of $terms.bugs that a search can"
-    _ " <strong>ever</strong> return. Tabular and graphical reports"
-    _ " are exempted from this limit, however.",
+    "Максимальное количество $terms.bugs что поиск может"
+    _ " <strong>вечно</strong> Возвращайся. Табличные и графические отчеты"
+    _ " Однако они освобождаются от этого предела.",
 
 } %]

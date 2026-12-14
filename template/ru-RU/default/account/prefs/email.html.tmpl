@@ -36,9 +36,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 <p>
-  If you don't like getting a notification for "trivial"
-  changes to [% terms.bugs %], you can use the settings below to
-  filter some or all notifications.
+  Если вам не нравится получать уведомление о «тривиальных» изменениях [% terms.bugs %], Вы можете использовать настройки ниже, чтобы отфильтровать некоторые или все уведомления.
 </p>
 
 <script [% script_nonce FILTER none %]>
@@ -60,8 +58,8 @@ function SetCheckboxes(setting) {
   }
 }
 
-document.write('<input type="button" value="Enable All Bugmail" onclick="SetCheckboxes(true); return false;">\n');
-document.write('<input type="button" value="Disable All Bugmail" onclick="SetCheckboxes(false); return false;">\n');
+document.write('<input type="button" value="Включить все уведомления" onclick="SetCheckboxes(true); return false;">\n');
+document.write('<input type="button" value="Отключить все уведомления" onclick="SetCheckboxes(false); return false;">\n');
 // -->
 </script>
 
@@ -102,8 +100,7 @@ document.write('<input type="button" value="Disable All Bugmail" onclick="SetChe
   <tr>
     <td width="150"></td>
     <td>
-      You are watching all [% terms.bugs %]. To be removed from this role,
-      contact
+      Ты смотришь все [% terms.bugs %]. Чтобы сняться с этой роли, обратитесь
       <a href="mailto:[% Param("maintainer") %]">[% Param("maintainer") %]</a>.
     </td>
   </tr>
@@ -117,50 +114,50 @@ document.write('<input type="button" value="Disable All Bugmail" onclick="SetChe
 
 [% events = [
     { id = constants.EVT_ADDED_REMOVED,
-      description = "I'm added to or removed from this capacity" },
+      description = "Меня добавляют или удаляют из этой способности." },
     { id = constants.EVT_BUG_CREATED,
-      description = "A new $terms.bug is created" },
+      description = "Новый $terms.bug Создан он был" },
     { id = constants.EVT_OPENED_CLOSED,
-      description = "The $terms.bug is resolved or reopened" },
+      description = " $terms.bug Решается или вновь открывается" },
     { id = constants.EVT_COMPONENT,
-      description = "The product or component changes" },
+      description = "Изменился продукт или компонент" },
     { id = constants.EVT_PROJ_MANAGEMENT,
-      description = "The priority, status, severity, or milestone changes" },
+      description = "Приоритет, статус, серьезность или вехи изменений" },
     { id = constants.EVT_COMMENT,
-      description = "New comments are added" },
+      description = "Добавлены новые комментарии" },
     { id = constants.EVT_ATTACHMENT,
-      description = "New attachments are added" },
+      description = "Добавлены новые вложения" },
     { id = constants.EVT_ATTACHMENT_DATA,
-      description = "Some attachment data changes" },
+      description = "Некоторые изменения данных вложений" },
     { id = constants.EVT_KEYWORD,
-      description = "The keywords field changes" },
+      description = "Поле ключевых слов изменяется" },
     { id = constants.EVT_CC,
-      description = "The CC field changes" },
+      description = "Поле CC изменяется" },
     { id = constants.EVT_DEPEND_BLOCK,
-      description = "The dependency tree changes" },
+      description = "Дерево зависимости меняется" },
     { id = constants.EVT_OTHER,
-      description = "Any field not mentioned above changes" },
+      description = "Любое поле, не упомянутое выше изменений" },
 ] %]
 
 [% neg_events = [
     { id = constants.EVT_UNCONFIRMED,
-      description = "The $terms.bug is in the UNCONFIRMED state" },
+      description = " $terms.bug находится в неподтвержденном состоянии" },
     { id = constants.EVT_CHANGED_BY_ME,
-      description = "The change was made by me" },
+      description = "Изменения были сделаны мной" },
 ] %]
 
 [% relationships = [
     { id = constants.REL_ASSIGNEE,
-      description = "Assignee" },
+      description = "Исполнитель" },
     { id = constants.REL_REPORTER,
-      description = "Reporter" },
+      description = "Автор" },
     { id = constants.REL_CC,
-      description = "CCed" },
+      description = "Получатели копии" },
 ] %]
 
 [% IF Param('useqacontact') %]
   [% relationships.push({ id = constants.REL_QA,
-                          description = "QA Contact" }) %]
+                          description = "Ответственный за проверку" }) %]
 [% END %]
 
 
@@ -175,7 +172,7 @@ document.write('<input type="button" value="Disable All Bugmail" onclick="SetChe
 <thead>
   <tr>
     <td colspan="[% num_columns FILTER html %]" align="center" width="50%">
-      <b>When my relationship to this [% terms.bug %] is:</b>
+      <b>Когда мои отношения с этим [% terms.bug %] is:</b>
     </td>
     <td rowspan="2" width="40%">
       <b>Я должен получать оповещения о:</b>
@@ -250,10 +247,9 @@ document.write('<input type="button" value="Disable All Bugmail" onclick="SetChe
 <b>Дублирование оповещений</b>
 
 <p>
-If you watch a user, it is as if you are standing in their shoes for the
-purposes of getting email. Email is sent or not according to <u>your</u>
-preferences for <u>their</u> relationship to the [% terms.bug %]
-(e.g. Assignee).
+Если вы наблюдаете за пользователем, это как если бы вы стояли на его месте для получения электронной почты. Электронная почта отправляется или не отправляется согласно <u>твой</u>
+преференции для <u>их</u> Отношение к [% terms.bug %]
+(например). Назначатель.
 </p>
 
 <p>
@@ -293,17 +289,14 @@ preferences for <u>their</u> relationship to the [% terms.bug %]
   [% END %]
 </p>
 
-<b>Ignore [% terms.Bugs %]</b>
+<b>Игнорировать [% terms.Bugs %]</b>
 
 <p>
-  You can specify a list of [% terms.bugs %] from which you never want to get
-  any email notification of any kind by adding their ID(s) as a comma-separated
-  list. Removing [% terms.abug %] by selecting it from the current ignored list
-  will re-enable email notifications for the [% terms.bug %].
+  Вы можете указать список [% terms.bugs %] Вы никогда не хотите получать уведомления по электронной почте, добавляя свой идентификатор (идентификаторы) в виде списка, разделенного запятой. Удаление [% terms.abug %] Выбрав его из текущего проигнорированного списка, вы повторно включите уведомления по электронной почте. [% terms.bug %].
 </p>
 [% IF user.bugs_ignored.size %]
   <p>
-    You are currently ignoring:
+    В настоящее время вы игнорируете:
     <table>
     [% FOREACH bug = user.bugs_ignored %]
       <tr>
@@ -318,7 +311,7 @@ preferences for <u>their</u> relationship to the [% terms.bug %]
           [% IF user.can_see_bug(bug.id) %]
             - [% bug.summary FILTER html %]
           [% ELSE %]
-            (private)
+            (частный)
           [% END %]
         </td>
       </tr>
@@ -327,6 +320,6 @@ preferences for <u>their</u> relationship to the [% terms.bug %]
   </p>
 [% END %]
 
-<p>Add [% terms.bugs %]:<br>
+<p>Добавить [% terms.bugs %]:<br>
   <input type="text" id="add_ignored_bugs"
          name="add_ignored_bugs" size="60"></p>

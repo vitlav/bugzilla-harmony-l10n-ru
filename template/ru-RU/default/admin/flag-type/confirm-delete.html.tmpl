@@ -29,15 +29,12 @@
 
 <p>
   [% IF flag_type.flag_count %]
-    There are [% flag_type.flag_count %] flags of type [% flag_type.name FILTER html %].
-    If you delete this type, those flags will also be deleted.
+    Существуют [% flag_type.flag_count %] Флаги типа [% flag_type.name FILTER html %]. Если вы удалите этот тип, эти флаги также будут удалены.
   [% END %]
 
-  Note that instead of deleting the type you can
+  Обратите внимание, что вместо удаления типа вы можете
    <a href="[% basepath FILTER none %]editflagtypes.cgi?action=deactivate&amp;id=[% flag_type.id %]&amp;token=
-           [%- token FILTER html %]">deactivate it</a>,
-   in which case the type [% IF flag_type.flag_count %] and its flags [% END %] will remain
-   in the database but will not appear in the [% terms.Bugzilla %] UI.
+           [%- token FILTER html %]">деактивировать его</a>, В каком случае тип [% IF flag_type.flag_count %] и его флаги [% END %] останется в базе данных, но не появится в [% terms.Bugzilla %] UI.
 </p>
 
 <table>
@@ -49,12 +46,12 @@
    <tr>
       <td>
          <a href="[% basepath FILTER none %]editflagtypes.cgi?action=delete&amp;id=[% flag_type.id %]&amp;token=
-                 [%- token FILTER html %]">Yes, delete
+                 [%- token FILTER html %]">Да, удалить
          </a>
       </td>
       <td align="right">
          <a href="[% basepath FILTER none %]editflagtypes.cgi">
-            No, don't delete
+            Нет, не удаляй.
          </a>
       </td>
    </tr>

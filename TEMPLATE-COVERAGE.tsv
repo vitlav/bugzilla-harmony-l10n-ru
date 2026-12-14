@@ -1,326 +1,326 @@
-harmony_template	package_status	same_path_in_4.4.4_ru	untranslated_candidates
-account/auth/confirm_scopes.html.tmpl	english-upstream	no	7
-account/auth/delegation.html.tmpl	english-upstream	no	17
-account/auth/login-small.html.tmpl	ported-from-4.4.4	yes	12
-account/auth/login.html.tmpl	original-preview	yes	0
-account/auth/signup-form.html.tmpl	adapted	no	0
-account/auth/signup-small.html.tmpl	adapted	no	0
-account/cancel-token.txt.tmpl	ported-from-4.4.4	yes	7
-account/create.html.tmpl	adapted	yes	0
-account/created.html.tmpl	ported-from-4.4.4	yes	0
-account/email/bounced-emails.html.tmpl	english-upstream	no	9
-account/email/change-new.txt.tmpl	ported-from-4.4.4	yes	6
-account/email/change-old.txt.tmpl	ported-from-4.4.4	yes	5
-account/email/confirm-new.html.tmpl	ported-from-4.4.4	yes	2
-account/email/confirm.html.tmpl	ported-from-4.4.4	yes	2
-account/email/request-new.txt.tmpl	ported-from-4.4.4	yes	10
-account/password/forgotten-password.txt.tmpl	adapted	yes	2
-account/password/set-forgotten-password.html.tmpl	ported-from-4.4.4	yes	1
-account/prefs/account.html.tmpl	adapted	yes	1
-account/prefs/apikey.html.tmpl	english-upstream	no	18
-account/prefs/email.html.tmpl	ported-from-4.4.4	yes	19
-account/prefs/mfa.html.tmpl	english-upstream	no	90
-account/prefs/permissions.html.tmpl	ported-from-4.4.4	yes	7
-account/prefs/prefs.html.tmpl	adapted	yes	0
-account/prefs/saved-searches.html.tmpl	ported-from-4.4.4	yes	15
-account/prefs/sessions.html.tmpl	adapted	no	0
-account/prefs/settings.html.tmpl	ported-from-4.4.4	yes	0
-account/prefs/tabs.html.tmpl	upstream-wrapper-or-review	no	0
-account/profile-activity.html.tmpl	ported-from-4.4.4	yes	7
-account/reset-password.html.tmpl	adapted	no	0
-admin/admin.html.tmpl	ported-from-4.4.4	yes	46
-admin/classifications/add.html.tmpl	ported-from-4.4.4	yes	0
-admin/classifications/del.html.tmpl	ported-from-4.4.4	yes	0
-admin/classifications/edit-common.html.tmpl	ported-from-4.4.4	yes	0
-admin/classifications/edit.html.tmpl	ported-from-4.4.4	yes	1
-admin/classifications/footer.html.tmpl	english-upstream	yes	5
-admin/classifications/reclassify.html.tmpl	ported-from-4.4.4	yes	1
-admin/classifications/select.html.tmpl	ported-from-4.4.4	yes	4
-admin/components/confirm-delete.html.tmpl	ported-from-4.4.4	yes	16
-admin/components/create.html.tmpl	ported-from-4.4.4	yes	0
-admin/components/edit-common.html.tmpl	ported-from-4.4.4	yes	5
-admin/components/edit.html.tmpl	ported-from-4.4.4	yes	3
-admin/components/footer.html.tmpl	ported-from-4.4.4	yes	5
-admin/components/list.html.tmpl	ported-from-4.4.4	yes	8
-admin/components/select-product.html.tmpl	ported-from-4.4.4	yes	2
-admin/confirm-action.html.tmpl	ported-from-4.4.4	yes	0
-admin/custom_fields/cf-js.js.tmpl	review-special-format	no	0
-admin/custom_fields/confirm-delete.html.tmpl	ported-from-4.4.4	yes	4
-admin/custom_fields/create.html.tmpl	ported-from-4.4.4	yes	14
-admin/custom_fields/edit.html.tmpl	ported-from-4.4.4	yes	14
-admin/custom_fields/list.html.tmpl	ported-from-4.4.4	yes	1
-admin/default_select.html.tmpl	upstream-wrapper-or-review	no	0
-admin/fieldvalues/confirm-delete.html.tmpl	ported-from-4.4.4	yes	21
-admin/fieldvalues/create.html.tmpl	ported-from-4.4.4	yes	6
-admin/fieldvalues/edit.html.tmpl	ported-from-4.4.4	yes	6
-admin/fieldvalues/footer.html.tmpl	english-upstream	yes	5
-admin/fieldvalues/list.html.tmpl	ported-from-4.4.4	yes	5
-admin/fieldvalues/select-field.html.tmpl	ported-from-4.4.4	yes	0
-admin/flag-type/confirm-delete.html.tmpl	ported-from-4.4.4	yes	11
-admin/flag-type/edit.html.tmpl	ported-from-4.4.4	yes	0
-admin/flag-type/list.html.tmpl	ported-from-4.4.4	yes	7
-admin/groups/confirm-remove.html.tmpl	ported-from-4.4.4	yes	1
-admin/groups/create.html.tmpl	ported-from-4.4.4	yes	28
-admin/groups/delete.html.tmpl	ported-from-4.4.4	yes	27
-admin/groups/edit.html.tmpl	ported-from-4.4.4	yes	9
-admin/groups/email/idle-member-removal-header.txt.tmpl	english-upstream	no	4
-admin/groups/email/idle-member-removal.html.tmpl	english-upstream	no	8
-admin/groups/email/idle-member-removal.txt.tmpl	english-upstream	no	7
-admin/groups/list.html.tmpl	ported-from-4.4.4	yes	18
-admin/keywords/confirm-delete.html.tmpl	ported-from-4.4.4	yes	6
-admin/keywords/create.html.tmpl	ported-from-4.4.4	yes	2
-admin/keywords/edit.html.tmpl	ported-from-4.4.4	yes	4
-admin/keywords/list.html.tmpl	ported-from-4.4.4	yes	3
-admin/milestones/confirm-delete.html.tmpl	ported-from-4.4.4	yes	10
-admin/milestones/create.html.tmpl	ported-from-4.4.4	yes	0
-admin/milestones/edit.html.tmpl	ported-from-4.4.4	yes	1
-admin/milestones/footer.html.tmpl	english-upstream	yes	5
-admin/milestones/list.html.tmpl	ported-from-4.4.4	yes	4
-admin/milestones/select-product.html.tmpl	ported-from-4.4.4	yes	2
-admin/oauth/confirm-delete.html.tmpl	ported-from-4.4.4	no	7
-admin/oauth/create.html.tmpl	english-upstream	no	7
-admin/oauth/edit.html.tmpl	english-upstream	no	8
-admin/oauth/list.html.tmpl	ported-from-4.4.4	no	6
-admin/params/admin.html.tmpl	ported-from-4.4.4	yes	4
-admin/params/advanced.html.tmpl	ported-from-4.4.4	yes	4
-admin/params/attachment.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/auth.html.tmpl	ported-from-4.4.4	yes	14
-admin/params/bugchange.html.tmpl	upstream-wrapper-or-review	yes	0
-admin/params/bugfields.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/common.html.tmpl	english-upstream	yes	1
-admin/params/dependencygraph.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/editparams.html.tmpl	ported-from-4.4.4	yes	7
-admin/params/elastic.html.tmpl	english-upstream	no	2
-admin/params/general.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/groupsecurity.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/index.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/ldap.html.tmpl	ported-from-4.4.4	yes	1
-admin/params/mta.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/patchviewer.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/query.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/radius.html.tmpl	ported-from-4.4.4	yes	1
-admin/params/reports.html.tmpl	english-upstream	no	2
-admin/params/shadowdb.html.tmpl	ported-from-4.4.4	yes	0
-admin/params/usermatch.html.tmpl	ported-from-4.4.4	yes	0
-admin/products/confirm-delete.html.tmpl	ported-from-4.4.4	yes	20
-admin/products/create.html.tmpl	ported-from-4.4.4	yes	0
-admin/products/edit-common.html.tmpl	ported-from-4.4.4	yes	7
-admin/products/edit.html.tmpl	ported-from-4.4.4	yes	4
-admin/products/footer.html.tmpl	ported-from-4.4.4	yes	9
-admin/products/groupcontrol/confirm-edit.html.tmpl	ported-from-4.4.4	yes	6
-admin/products/groupcontrol/edit.html.tmpl	ported-from-4.4.4	yes	33
-admin/products/groupcontrol/updated.html.tmpl	ported-from-4.4.4	yes	8
-admin/products/list-classifications.html.tmpl	ported-from-4.4.4	yes	1
-admin/products/list.html.tmpl	ported-from-4.4.4	yes	3
-admin/products/updated.html.tmpl	ported-from-4.4.4	yes	12
-admin/reports/job_queue.html.tmpl	english-upstream	no	11
-admin/sanitycheck/list.html.tmpl	ported-from-4.4.4	yes	0
-admin/sanitycheck/messages.html.tmpl	ported-from-4.4.4	yes	35
-admin/settings/edit.html.tmpl	ported-from-4.4.4	yes	1
-admin/sudo.html.tmpl	ported-from-4.4.4	yes	12
-admin/table.html.tmpl	ported-from-4.4.4	yes	1
-admin/users/bounce-disabled.txt.tmpl	english-upstream	no	4
-admin/users/confirm-delete.html.tmpl	ported-from-4.4.4	yes	112
-admin/users/create.html.tmpl	ported-from-4.4.4	yes	4
-admin/users/edit.html.tmpl	ported-from-4.4.4	yes	6
-admin/users/list.html.tmpl	ported-from-4.4.4	yes	10
-admin/users/listselectvars.html.tmpl	english-upstream	no	1
-admin/users/responsibilities.html.tmpl	ported-from-4.4.4	yes	1
-admin/users/search.html.tmpl	ported-from-4.4.4	yes	4
-admin/users/userdata.html.tmpl	ported-from-4.4.4	yes	16
-admin/versions/confirm-delete.html.tmpl	ported-from-4.4.4	yes	6
-admin/versions/create.html.tmpl	ported-from-4.4.4	yes	0
-admin/versions/edit.html.tmpl	ported-from-4.4.4	yes	1
-admin/versions/footer.html.tmpl	english-upstream	yes	5
-admin/versions/list.html.tmpl	ported-from-4.4.4	yes	4
-admin/versions/select-product.html.tmpl	ported-from-4.4.4	yes	2
-admin/workflow/comment.html.tmpl	ported-from-4.4.4	yes	2
-admin/workflow/edit.html.tmpl	ported-from-4.4.4	yes	19
-attachment/choose.html.tmpl	ported-from-4.4.4	yes	3
-attachment/confirm-delete.html.tmpl	ported-from-4.4.4	yes	3
-attachment/create.html.tmpl	ported-from-4.4.4	yes	10
-attachment/created.html.tmpl	ported-from-4.4.4	yes	8
-attachment/createformcontents.html.tmpl	ported-from-4.4.4	yes	19
-attachment/delete_reason.txt.tmpl	ported-from-4.4.4	yes	0
-attachment/diff-file.html.tmpl	ported-from-4.4.4	yes	4
-attachment/diff-footer.html.tmpl	english-upstream	yes	2
-attachment/diff-header.html.tmpl	ported-from-4.4.4	yes	15
-attachment/edit.html.tmpl	ported-from-4.4.4	yes	18
-attachment/list.html.tmpl	ported-from-4.4.4	yes	5
-attachment/midair.html.tmpl	ported-from-4.4.4	yes	5
-attachment/show-multiple.html.tmpl	ported-from-4.4.4	yes	9
-attachment/updated.html.tmpl	adapted	yes	0
-bug/activity/show.html.tmpl	upstream-wrapper-or-review	yes	0
-bug/activity/table.html.tmpl	ported-from-4.4.4	yes	6
-bug/choose.html.tmpl	english-upstream	yes	3
-bug/comment.html.tmpl	english-upstream	no	6
-bug/comments.html.tmpl	adapted	yes	3
-bug/create/comment-guided.txt.tmpl	ported-from-4.4.4	yes	1
-bug/create/comment.txt.tmpl	upstream-wrapper-or-review	no	0
-bug/create/create-guided.html.tmpl	ported-from-4.4.4	yes	51
-bug/create/create.html.tmpl	original-preview	yes	39
-bug/create/created.html.tmpl	adapted	yes	0
-bug/create/make-template.html.tmpl	ported-from-4.4.4	yes	5
-bug/create/user-message.html.tmpl	english-upstream	yes	8
-bug/dependency-graph.html.tmpl	ported-from-4.4.4	yes	6
-bug/dependency-tree.html.tmpl	ported-from-4.4.4	yes	17
-bug/edit.html.tmpl	original-preview	yes	85
-bug/field-events.js.tmpl	review-special-format	no	0
-bug/field-help.none.tmpl	review-special-format	yes	0
-bug/field-label.html.tmpl	english-upstream	no	3
-bug/field.html.tmpl	ported-from-4.4.4	yes	4
-bug/format_comment.txt.tmpl	ported-from-4.4.4	yes	3
-bug/knob.html.tmpl	ported-from-4.4.4	yes	2
-bug/link.html.tmpl	ported-from-4.4.4	yes	0
-bug/navigate.html.tmpl	ported-from-4.4.4	yes	10
-bug/process/attachment-results.html.tmpl	english-upstream	no	10
-bug/process/bugmail.html.tmpl	adapted	yes	0
-bug/process/confirm-duplicate.html.tmpl	ported-from-4.4.4	yes	8
-bug/process/header.html.tmpl	ported-from-4.4.4	yes	1
-bug/process/midair.html.tmpl	ported-from-4.4.4	yes	4
-bug/process/results.html.tmpl	adapted	yes	0
-bug/process/updates-disabled.html.tmpl	english-upstream	no	15
-bug/process/verify-new-product.html.tmpl	ported-from-4.4.4	yes	20
-bug/show-header.html.tmpl	upstream-wrapper-or-review	yes	0
-bug/show-multiple.html.tmpl	ported-from-4.4.4	yes	12
-bug/show.html.tmpl	english-upstream	yes	2
-bug/show.xml.tmpl	review-special-format	no	0
-bug/summarize-time.html.tmpl	ported-from-4.4.4	yes	19
-bug/tagging.html.tmpl	english-upstream	no	6
-bug/time.html.tmpl	upstream-wrapper-or-review	no	0
-config.js.tmpl	review-special-format	no	0
-config.rdf.tmpl	review-special-format	no	0
-email/bugmail-common.txt.tmpl	upstream-wrapper-or-review	yes	0
-email/bugmail-header.txt.tmpl	english-upstream	yes	4
-email/bugmail.html.tmpl	ported-from-4.4.4	yes	1
-email/bugmail.txt.tmpl	ported-from-4.4.4	yes	5
-email/header-common.txt.tmpl	upstream-wrapper-or-review	no	0
-email/lockout.txt.tmpl	ported-from-4.4.4	yes	0
-email/new-api-key.txt.tmpl	adapted	no	0
-email/sanitycheck.txt.tmpl	ported-from-4.4.4	yes	0
-email/ses-complaint.txt.tmpl	english-upstream	no	2
-email/sudo.txt.tmpl	ported-from-4.4.4	yes	2
-email/whine.txt.tmpl	ported-from-4.4.4	yes	17
-extensions/config.pm.tmpl	review-special-format	no	0
-extensions/extension.pm.tmpl	review-special-format	no	0
-extensions/hook-readme.txt.tmpl	ported-from-4.4.4	yes	3
-extensions/license.txt.tmpl	upstream-wrapper-or-review	no	0
-extensions/name-readme.txt.tmpl	ported-from-4.4.4	yes	5
-extensions/util.pm.tmpl	review-special-format	no	0
-extensions/web-readme.txt.tmpl	ported-from-4.4.4	yes	0
-filterexceptions.pl	review-special-format	yes	0
-flag/list.html.tmpl	ported-from-4.4.4	yes	5
-global/banner.html.tmpl	upstream-wrapper-or-review	no	0
-global/choose-classification.html.tmpl	ported-from-4.4.4	yes	1
-global/choose-product.html.tmpl	ported-from-4.4.4	yes	1
-global/code-error.html.tmpl	ported-from-4.4.4	yes	90
-global/confirm-action.html.tmpl	ported-from-4.4.4	yes	8
-global/confirm-user-match.html.tmpl	ported-from-4.4.4	yes	6
-global/docslinks.html.tmpl	ported-from-4.4.4	yes	0
-global/field-descs.none.tmpl	original-preview	yes	0
-global/footer.html.tmpl	upstream-wrapper-or-review	no	0
-global/header-search-dropdown.html.tmpl	english-upstream	no	2
-global/header.html.tmpl	original-preview	yes	22
-global/hidden-fields.html.tmpl	ported-from-4.4.4	yes	0
-global/initialize.none.tmpl	review-special-format	no	0
-global/ip-blocked.html.tmpl	adapted	no	0
-global/js-products.html.tmpl	upstream-wrapper-or-review	no	0
-global/message.html.tmpl	upstream-wrapper-or-review	yes	0
-global/message.txt.tmpl	upstream-wrapper-or-review	no	0
-global/messages.html.tmpl	ported-from-4.4.4	yes	124
-global/password-features.html.tmpl	upstream-wrapper-or-review	no	0
-global/reason-descs.none.tmpl	adapted	yes	0
-global/select-menu.html.tmpl	upstream-wrapper-or-review	no	0
-global/setting-descs.none.tmpl	adapted	yes	0
-global/site-navigation.html.tmpl	ported-from-4.4.4	yes	0
-global/tabs.html.tmpl	upstream-wrapper-or-review	no	0
-global/textarea.html.tmpl	upstream-wrapper-or-review	no	0
-global/user-error.html.tmpl	adapted	yes	396
-global/user.html.tmpl	upstream-wrapper-or-review	no	0
-global/userselect.html.tmpl	upstream-wrapper-or-review	no	0
-global/value-descs.js.tmpl	review-special-format	no	0
-global/value-descs.none.tmpl	original-preview	yes	0
-global/variables.none.tmpl	original-preview	yes	0
-index.html.tmpl	original-preview	yes	30
-layouts/bugzilla.html.ep	review-special-format	no	0
-list/change-columns.html.tmpl	ported-from-4.4.4	yes	6
-list/edit-multiple.html.tmpl	ported-from-4.4.4	yes	20
-list/list-simple.html.tmpl	upstream-wrapper-or-review	yes	0
-list/list.atom.tmpl	review-special-format	yes	0
-list/list.csv.tmpl	review-special-format	no	0
-list/list.html.tmpl	ported-from-4.4.4	yes	29
-list/list.ics.tmpl	review-special-format	no	0
-list/list.rdf.tmpl	review-special-format	no	0
-list/quips.html.tmpl	ported-from-4.4.4	yes	6
-list/table.html.tmpl	ported-from-4.4.4	yes	21
-main/root.html.tmpl	upstream-wrapper-or-review	no	0
-mfa/dummy/verify.html.tmpl	adapted	no	0
-mfa/duo/not_enrolled.html.tmpl	adapted	no	1
-mfa/duo/verify.html.tmpl	adapted	no	0
-mfa/protected.html.tmpl	adapted	no	1
-mfa/recovery.html.tmpl	adapted	no	0
-mfa/totp/enroll.html.tmpl	adapted	no	0
-mfa/totp/verify.html.tmpl	adapted	no	0
-pages/bug-writing.html.tmpl	ported-from-4.4.4	yes	48
-pages/bugzilla.dtd.tmpl	review-special-format	no	0
-pages/linked.html.tmpl	ported-from-4.4.4	yes	1
-pages/linkify.html.tmpl	ported-from-4.4.4	yes	3
-pages/quicksearch.html.tmpl	ported-from-4.4.4	yes	174
-pages/release-notes.html.tmpl	english-upstream	no	1117
-pages/release-notes3.html.tmpl	english-upstream	no	2079
-pages/sudo.html.tmpl	ported-from-4.4.4	yes	2
-reports/chart.csv.tmpl	review-special-format	yes	0
-reports/chart.html.tmpl	ported-from-4.4.4	yes	5
-reports/chart.png.tmpl	review-special-format	yes	0
-reports/components.html.tmpl	ported-from-4.4.4	yes	4
-reports/create-chart.html.tmpl	ported-from-4.4.4	yes	3
-reports/delete-series.html.tmpl	ported-from-4.4.4	yes	3
-reports/duplicates-simple.html.tmpl	ported-from-4.4.4	yes	0
-reports/duplicates-table.html.tmpl	english-upstream	yes	2
-reports/duplicates.html.tmpl	ported-from-4.4.4	yes	18
-reports/edit-series.html.tmpl	ported-from-4.4.4	yes	2
-reports/email/security-risk-moderate-low.html.tmpl	english-upstream	no	36
-reports/email/security-risk.html.tmpl	english-upstream	no	34
-reports/keywords.html.tmpl	ported-from-4.4.4	yes	6
-reports/menu.html.tmpl	ported-from-4.4.4	yes	16
-reports/old-charts.html.tmpl	ported-from-4.4.4	yes	0
-reports/report-bar.png.tmpl	review-special-format	no	0
-reports/report-line.png.tmpl	review-special-format	no	0
-reports/report-pie.png.tmpl	review-special-format	no	0
-reports/report-simple.html.tmpl	upstream-wrapper-or-review	yes	0
-reports/report-table.csv.tmpl	review-special-format	yes	0
-reports/report-table.html.tmpl	ported-from-4.4.4	yes	1
-reports/report.csv.tmpl	review-special-format	no	0
-reports/report.html.tmpl	ported-from-4.4.4	yes	14
-reports/series-common.html.tmpl	upstream-wrapper-or-review	no	0
-reports/series.html.tmpl	ported-from-4.4.4	yes	0
-request/email.txt.tmpl	english-upstream	no	9
-request/queue.csv.tmpl	review-special-format	no	0
-request/queue.html.tmpl	ported-from-4.4.4	yes	8
-request/queue.json.tmpl	review-special-format	no	0
-robots.txt.tmpl	english-upstream	no	8
-search/custom-search.html.tmpl	english-upstream	no	2
-search/field.html.tmpl	ported-from-4.4.4	yes	1
-search/form.html.tmpl	ported-from-4.4.4	yes	15
-search/knob.html.tmpl	ported-from-4.4.4	yes	1
-search/search-advanced.html.tmpl	original-preview	yes	0
-search/search-create-series.html.tmpl	ported-from-4.4.4	yes	2
-search/search-google.html.tmpl	english-upstream	no	11
-search/search-instant.html.tmpl	english-upstream	no	5
-search/search-plugin.xml.tmpl	review-special-format	yes	0
-search/search-report-graph.html.tmpl	ported-from-4.4.4	yes	0
-search/search-report-select.html.tmpl	ported-from-4.4.4	yes	0
-search/search-report-table.html.tmpl	ported-from-4.4.4	yes	0
-search/search-specific.html.tmpl	original-preview	yes	0
-search/tabs.html.tmpl	original-preview	yes	0
-search/type-select.html.tmpl	ported-from-4.4.4	yes	0
-setup/strings.txt.pl	review-special-format	yes	0
-users/signup_email.html.tmpl	adapted	no	0
-users/signup_email.txt+email.tmpl	adapted	no	0
-users/signup_email_finish.html.tmpl	adapted	no	0
-users/signup_email_verify.html.tmpl	adapted	no	0
-welcome-admin.html.tmpl	ported-from-4.4.4	yes	13
-whine/mail.html.tmpl	ported-from-4.4.4	yes	8
-whine/mail.txt.tmpl	ported-from-4.4.4	yes	9
-whine/multipart-mime.txt.tmpl	ported-from-4.4.4	yes	0
-whine/schedule.html.tmpl	ported-from-4.4.4	yes	19
+harmony_core_file	source_in_package
+account/auth/confirm_scopes.html.tmpl	ru-RU
+account/auth/delegation.html.tmpl	ru-RU
+account/auth/login-small.html.tmpl	ru-RU
+account/auth/login.html.tmpl	ru-RU
+account/auth/signup-form.html.tmpl	ru-RU
+account/auth/signup-small.html.tmpl	ru-RU
+account/cancel-token.txt.tmpl	ru-RU
+account/create.html.tmpl	ru-RU
+account/created.html.tmpl	ru-RU
+account/email/bounced-emails.html.tmpl	ru-RU
+account/email/change-new.txt.tmpl	ru-RU
+account/email/change-old.txt.tmpl	ru-RU
+account/email/confirm-new.html.tmpl	ru-RU
+account/email/confirm.html.tmpl	ru-RU
+account/email/request-new.txt.tmpl	ru-RU
+account/password/forgotten-password.txt.tmpl	ru-RU
+account/password/set-forgotten-password.html.tmpl	ru-RU
+account/prefs/account.html.tmpl	ru-RU
+account/prefs/apikey.html.tmpl	ru-RU
+account/prefs/email.html.tmpl	ru-RU
+account/prefs/mfa.html.tmpl	ru-RU
+account/prefs/permissions.html.tmpl	ru-RU
+account/prefs/prefs.html.tmpl	ru-RU
+account/prefs/saved-searches.html.tmpl	ru-RU
+account/prefs/sessions.html.tmpl	ru-RU
+account/prefs/settings.html.tmpl	ru-RU
+account/prefs/tabs.html.tmpl	upstream
+account/profile-activity.html.tmpl	ru-RU
+account/reset-password.html.tmpl	ru-RU
+admin/admin.html.tmpl	ru-RU
+admin/classifications/add.html.tmpl	ru-RU
+admin/classifications/del.html.tmpl	ru-RU
+admin/classifications/edit-common.html.tmpl	ru-RU
+admin/classifications/edit.html.tmpl	ru-RU
+admin/classifications/footer.html.tmpl	ru-RU
+admin/classifications/reclassify.html.tmpl	ru-RU
+admin/classifications/select.html.tmpl	ru-RU
+admin/components/confirm-delete.html.tmpl	ru-RU
+admin/components/create.html.tmpl	ru-RU
+admin/components/edit-common.html.tmpl	ru-RU
+admin/components/edit.html.tmpl	ru-RU
+admin/components/footer.html.tmpl	ru-RU
+admin/components/list.html.tmpl	ru-RU
+admin/components/select-product.html.tmpl	ru-RU
+admin/confirm-action.html.tmpl	ru-RU
+admin/custom_fields/cf-js.js.tmpl	upstream
+admin/custom_fields/confirm-delete.html.tmpl	ru-RU
+admin/custom_fields/create.html.tmpl	ru-RU
+admin/custom_fields/edit.html.tmpl	ru-RU
+admin/custom_fields/list.html.tmpl	ru-RU
+admin/default_select.html.tmpl	upstream
+admin/fieldvalues/confirm-delete.html.tmpl	ru-RU
+admin/fieldvalues/create.html.tmpl	ru-RU
+admin/fieldvalues/edit.html.tmpl	ru-RU
+admin/fieldvalues/footer.html.tmpl	ru-RU
+admin/fieldvalues/list.html.tmpl	ru-RU
+admin/fieldvalues/select-field.html.tmpl	ru-RU
+admin/flag-type/confirm-delete.html.tmpl	ru-RU
+admin/flag-type/edit.html.tmpl	ru-RU
+admin/flag-type/list.html.tmpl	ru-RU
+admin/groups/confirm-remove.html.tmpl	ru-RU
+admin/groups/create.html.tmpl	ru-RU
+admin/groups/delete.html.tmpl	ru-RU
+admin/groups/edit.html.tmpl	ru-RU
+admin/groups/email/idle-member-removal-header.txt.tmpl	ru-RU
+admin/groups/email/idle-member-removal.html.tmpl	ru-RU
+admin/groups/email/idle-member-removal.txt.tmpl	ru-RU
+admin/groups/list.html.tmpl	ru-RU
+admin/keywords/confirm-delete.html.tmpl	ru-RU
+admin/keywords/create.html.tmpl	ru-RU
+admin/keywords/edit.html.tmpl	ru-RU
+admin/keywords/list.html.tmpl	ru-RU
+admin/milestones/confirm-delete.html.tmpl	ru-RU
+admin/milestones/create.html.tmpl	ru-RU
+admin/milestones/edit.html.tmpl	ru-RU
+admin/milestones/footer.html.tmpl	ru-RU
+admin/milestones/list.html.tmpl	ru-RU
+admin/milestones/select-product.html.tmpl	ru-RU
+admin/oauth/confirm-delete.html.tmpl	ru-RU
+admin/oauth/create.html.tmpl	ru-RU
+admin/oauth/edit.html.tmpl	ru-RU
+admin/oauth/list.html.tmpl	ru-RU
+admin/params/admin.html.tmpl	ru-RU
+admin/params/advanced.html.tmpl	ru-RU
+admin/params/attachment.html.tmpl	ru-RU
+admin/params/auth.html.tmpl	ru-RU
+admin/params/bugchange.html.tmpl	ru-RU
+admin/params/bugfields.html.tmpl	ru-RU
+admin/params/common.html.tmpl	ru-RU
+admin/params/dependencygraph.html.tmpl	ru-RU
+admin/params/editparams.html.tmpl	ru-RU
+admin/params/elastic.html.tmpl	ru-RU
+admin/params/general.html.tmpl	ru-RU
+admin/params/groupsecurity.html.tmpl	ru-RU
+admin/params/index.html.tmpl	ru-RU
+admin/params/ldap.html.tmpl	ru-RU
+admin/params/mta.html.tmpl	ru-RU
+admin/params/patchviewer.html.tmpl	ru-RU
+admin/params/query.html.tmpl	ru-RU
+admin/params/radius.html.tmpl	ru-RU
+admin/params/reports.html.tmpl	ru-RU
+admin/params/shadowdb.html.tmpl	ru-RU
+admin/params/usermatch.html.tmpl	ru-RU
+admin/products/confirm-delete.html.tmpl	ru-RU
+admin/products/create.html.tmpl	ru-RU
+admin/products/edit-common.html.tmpl	ru-RU
+admin/products/edit.html.tmpl	ru-RU
+admin/products/footer.html.tmpl	ru-RU
+admin/products/groupcontrol/confirm-edit.html.tmpl	ru-RU
+admin/products/groupcontrol/edit.html.tmpl	ru-RU
+admin/products/groupcontrol/updated.html.tmpl	ru-RU
+admin/products/list-classifications.html.tmpl	ru-RU
+admin/products/list.html.tmpl	ru-RU
+admin/products/updated.html.tmpl	ru-RU
+admin/reports/job_queue.html.tmpl	ru-RU
+admin/sanitycheck/list.html.tmpl	ru-RU
+admin/sanitycheck/messages.html.tmpl	ru-RU
+admin/settings/edit.html.tmpl	ru-RU
+admin/sudo.html.tmpl	ru-RU
+admin/table.html.tmpl	ru-RU
+admin/users/bounce-disabled.txt.tmpl	ru-RU
+admin/users/confirm-delete.html.tmpl	ru-RU
+admin/users/create.html.tmpl	ru-RU
+admin/users/edit.html.tmpl	ru-RU
+admin/users/list.html.tmpl	ru-RU
+admin/users/listselectvars.html.tmpl	upstream
+admin/users/responsibilities.html.tmpl	ru-RU
+admin/users/search.html.tmpl	ru-RU
+admin/users/userdata.html.tmpl	ru-RU
+admin/versions/confirm-delete.html.tmpl	ru-RU
+admin/versions/create.html.tmpl	ru-RU
+admin/versions/edit.html.tmpl	ru-RU
+admin/versions/footer.html.tmpl	ru-RU
+admin/versions/list.html.tmpl	ru-RU
+admin/versions/select-product.html.tmpl	ru-RU
+admin/workflow/comment.html.tmpl	ru-RU
+admin/workflow/edit.html.tmpl	ru-RU
+attachment/choose.html.tmpl	ru-RU
+attachment/confirm-delete.html.tmpl	ru-RU
+attachment/create.html.tmpl	ru-RU
+attachment/created.html.tmpl	ru-RU
+attachment/createformcontents.html.tmpl	ru-RU
+attachment/delete_reason.txt.tmpl	ru-RU
+attachment/diff-file.html.tmpl	ru-RU
+attachment/diff-footer.html.tmpl	ru-RU
+attachment/diff-header.html.tmpl	ru-RU
+attachment/edit.html.tmpl	ru-RU
+attachment/list.html.tmpl	ru-RU
+attachment/midair.html.tmpl	ru-RU
+attachment/show-multiple.html.tmpl	ru-RU
+attachment/updated.html.tmpl	ru-RU
+bug/activity/show.html.tmpl	ru-RU
+bug/activity/table.html.tmpl	ru-RU
+bug/choose.html.tmpl	ru-RU
+bug/comment.html.tmpl	ru-RU
+bug/comments.html.tmpl	ru-RU
+bug/create/comment-guided.txt.tmpl	ru-RU
+bug/create/comment.txt.tmpl	upstream
+bug/create/create-guided.html.tmpl	ru-RU
+bug/create/create.html.tmpl	ru-RU
+bug/create/created.html.tmpl	ru-RU
+bug/create/make-template.html.tmpl	ru-RU
+bug/create/user-message.html.tmpl	ru-RU
+bug/dependency-graph.html.tmpl	ru-RU
+bug/dependency-tree.html.tmpl	ru-RU
+bug/edit.html.tmpl	ru-RU
+bug/field-events.js.tmpl	upstream
+bug/field-help.none.tmpl	ru-RU
+bug/field-label.html.tmpl	upstream
+bug/field.html.tmpl	ru-RU
+bug/format_comment.txt.tmpl	ru-RU
+bug/knob.html.tmpl	ru-RU
+bug/link.html.tmpl	ru-RU
+bug/navigate.html.tmpl	ru-RU
+bug/process/attachment-results.html.tmpl	ru-RU
+bug/process/bugmail.html.tmpl	ru-RU
+bug/process/confirm-duplicate.html.tmpl	ru-RU
+bug/process/header.html.tmpl	ru-RU
+bug/process/midair.html.tmpl	ru-RU
+bug/process/results.html.tmpl	ru-RU
+bug/process/updates-disabled.html.tmpl	ru-RU
+bug/process/verify-new-product.html.tmpl	ru-RU
+bug/show-header.html.tmpl	upstream
+bug/show-multiple.html.tmpl	ru-RU
+bug/show.html.tmpl	ru-RU
+bug/show.xml.tmpl	upstream
+bug/summarize-time.html.tmpl	ru-RU
+bug/tagging.html.tmpl	ru-RU
+bug/time.html.tmpl	upstream
+config.js.tmpl	upstream
+config.rdf.tmpl	upstream
+email/bugmail-common.txt.tmpl	upstream
+email/bugmail-header.txt.tmpl	ru-RU
+email/bugmail.html.tmpl	ru-RU
+email/bugmail.txt.tmpl	ru-RU
+email/header-common.txt.tmpl	upstream
+email/lockout.txt.tmpl	ru-RU
+email/new-api-key.txt.tmpl	ru-RU
+email/sanitycheck.txt.tmpl	ru-RU
+email/ses-complaint.txt.tmpl	ru-RU
+email/sudo.txt.tmpl	ru-RU
+email/whine.txt.tmpl	ru-RU
+extensions/config.pm.tmpl	upstream
+extensions/extension.pm.tmpl	upstream
+extensions/hook-readme.txt.tmpl	ru-RU
+extensions/license.txt.tmpl	upstream
+extensions/name-readme.txt.tmpl	ru-RU
+extensions/util.pm.tmpl	upstream
+extensions/web-readme.txt.tmpl	ru-RU
+filterexceptions.pl	upstream
+flag/list.html.tmpl	ru-RU
+global/banner.html.tmpl	upstream
+global/choose-classification.html.tmpl	ru-RU
+global/choose-product.html.tmpl	ru-RU
+global/code-error.html.tmpl	ru-RU
+global/confirm-action.html.tmpl	ru-RU
+global/confirm-user-match.html.tmpl	ru-RU
+global/docslinks.html.tmpl	ru-RU
+global/field-descs.none.tmpl	ru-RU
+global/footer.html.tmpl	upstream
+global/header-search-dropdown.html.tmpl	ru-RU
+global/header.html.tmpl	ru-RU
+global/hidden-fields.html.tmpl	ru-RU
+global/initialize.none.tmpl	upstream
+global/ip-blocked.html.tmpl	ru-RU
+global/js-products.html.tmpl	upstream
+global/message.html.tmpl	ru-RU
+global/message.txt.tmpl	upstream
+global/messages.html.tmpl	ru-RU
+global/password-features.html.tmpl	upstream
+global/reason-descs.none.tmpl	ru-RU
+global/select-menu.html.tmpl	upstream
+global/setting-descs.none.tmpl	ru-RU
+global/site-navigation.html.tmpl	ru-RU
+global/tabs.html.tmpl	upstream
+global/textarea.html.tmpl	upstream
+global/user-error.html.tmpl	ru-RU
+global/user.html.tmpl	upstream
+global/userselect.html.tmpl	upstream
+global/value-descs.js.tmpl	upstream
+global/value-descs.none.tmpl	ru-RU
+global/variables.none.tmpl	ru-RU
+index.html.tmpl	ru-RU
+layouts/bugzilla.html.ep	upstream
+list/change-columns.html.tmpl	ru-RU
+list/edit-multiple.html.tmpl	ru-RU
+list/list-simple.html.tmpl	ru-RU
+list/list.atom.tmpl	upstream
+list/list.csv.tmpl	upstream
+list/list.html.tmpl	ru-RU
+list/list.ics.tmpl	upstream
+list/list.rdf.tmpl	upstream
+list/quips.html.tmpl	ru-RU
+list/table.html.tmpl	ru-RU
+main/root.html.tmpl	upstream
+mfa/dummy/verify.html.tmpl	ru-RU
+mfa/duo/not_enrolled.html.tmpl	ru-RU
+mfa/duo/verify.html.tmpl	ru-RU
+mfa/protected.html.tmpl	ru-RU
+mfa/recovery.html.tmpl	ru-RU
+mfa/totp/enroll.html.tmpl	ru-RU
+mfa/totp/verify.html.tmpl	ru-RU
+pages/bug-writing.html.tmpl	ru-RU
+pages/bugzilla.dtd.tmpl	upstream
+pages/linked.html.tmpl	ru-RU
+pages/linkify.html.tmpl	ru-RU
+pages/quicksearch.html.tmpl	ru-RU
+pages/release-notes.html.tmpl	ru-RU
+pages/release-notes3.html.tmpl	ru-RU
+pages/sudo.html.tmpl	ru-RU
+reports/chart.csv.tmpl	ru-RU
+reports/chart.html.tmpl	ru-RU
+reports/chart.png.tmpl	upstream
+reports/components.html.tmpl	ru-RU
+reports/create-chart.html.tmpl	ru-RU
+reports/delete-series.html.tmpl	ru-RU
+reports/duplicates-simple.html.tmpl	ru-RU
+reports/duplicates-table.html.tmpl	ru-RU
+reports/duplicates.html.tmpl	ru-RU
+reports/edit-series.html.tmpl	ru-RU
+reports/email/security-risk-moderate-low.html.tmpl	ru-RU
+reports/email/security-risk.html.tmpl	ru-RU
+reports/keywords.html.tmpl	ru-RU
+reports/menu.html.tmpl	ru-RU
+reports/old-charts.html.tmpl	ru-RU
+reports/report-bar.png.tmpl	upstream
+reports/report-line.png.tmpl	upstream
+reports/report-pie.png.tmpl	upstream
+reports/report-simple.html.tmpl	ru-RU
+reports/report-table.csv.tmpl	ru-RU
+reports/report-table.html.tmpl	ru-RU
+reports/report.csv.tmpl	upstream
+reports/report.html.tmpl	ru-RU
+reports/series-common.html.tmpl	upstream
+reports/series.html.tmpl	ru-RU
+request/email.txt.tmpl	ru-RU
+request/queue.csv.tmpl	ru-RU
+request/queue.html.tmpl	ru-RU
+request/queue.json.tmpl	upstream
+robots.txt.tmpl	upstream
+search/custom-search.html.tmpl	ru-RU
+search/field.html.tmpl	ru-RU
+search/form.html.tmpl	ru-RU
+search/knob.html.tmpl	ru-RU
+search/search-advanced.html.tmpl	ru-RU
+search/search-create-series.html.tmpl	ru-RU
+search/search-google.html.tmpl	ru-RU
+search/search-instant.html.tmpl	ru-RU
+search/search-plugin.xml.tmpl	ru-RU
+search/search-report-graph.html.tmpl	ru-RU
+search/search-report-select.html.tmpl	ru-RU
+search/search-report-table.html.tmpl	ru-RU
+search/search-specific.html.tmpl	ru-RU
+search/tabs.html.tmpl	ru-RU
+search/type-select.html.tmpl	ru-RU
+setup/strings.txt.pl	ru-RU
+users/signup_email.html.tmpl	ru-RU
+users/signup_email.txt+email.tmpl	ru-RU
+users/signup_email_finish.html.tmpl	ru-RU
+users/signup_email_verify.html.tmpl	ru-RU
+welcome-admin.html.tmpl	ru-RU
+whine/mail.html.tmpl	ru-RU
+whine/mail.txt.tmpl	ru-RU
+whine/multipart-mime.txt.tmpl	ru-RU
+whine/schedule.html.tmpl	ru-RU

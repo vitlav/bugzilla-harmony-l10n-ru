@@ -23,9 +23,7 @@
 [% INCLUDE global/header.html.tmpl title = "Разметка текста" %]
 
 <p>
-  If you enter some text, this form will return it marked up like a
-  standard [% terms.Bugzilla %] comment. That is, valid [% terms.bug %] numbers,
-  URLs, email addresses and so on will be replaced with appropriate HTML links.
+  Если вы введете какой-то текст, эта форма вернет его помеченным как стандарт. [% terms.Bugzilla %] Комментарий. То есть, действительно [% terms.bug %] , адреса URL и адреса электронной почты будут дополнены гиперссылками.
 </p>
 
 <form action="[% basepath FILTER none %]page.cgi" method="post">

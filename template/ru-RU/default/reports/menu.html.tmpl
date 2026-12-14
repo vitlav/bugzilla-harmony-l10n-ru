@@ -31,34 +31,29 @@
 %]
 
 <p>
-  [% terms.Bugzilla %] allows you to view and track the state of the [% terms.bug %] database in
-  all manner of exciting ways.
+  [% terms.Bugzilla %] позволяет просматривать и отслеживать состояние [% terms.bug %] База данных во всех отношениях захватывающих способов.
 </p>
 
 <h2>Текущее состояние</h2>
 
 <ul>
   <li id="report_search">
-    <strong><a href="[% basepath FILTER none %]query.cgi">Search</a></strong> -
-    list sets of [% terms.bugs %].
+    <strong><a href="[% basepath FILTER none %]query.cgi">Поиск</a></strong> - наборы списков [% terms.bugs %].
   </li>
   <li id="report_tabular">
     <strong>
-      <a href="[% basepath FILTER none %]query.cgi?format=report-table">Tabular reports</a>
-    </strong> -
-    tables of [% terms.bug %] counts in 1, 2 or 3 dimensions, as HTML or CSV.
+      <a href="[% basepath FILTER none %]query.cgi?format=report-table">Табличные доклады</a>
+    </strong> - столы [% terms.bug %] в 1, 2 или 3 измерениях, в формате HTML или CSV.
   </li>
   [% IF feature_enabled('graphical_reports') %]
     <li id="report_graphical">
       <strong>
-        <a href="[% basepath FILTER none %]query.cgi?format=report-graph">Graphical reports</a>
-      </strong> -
-      line graphs, bar and pie charts.
+        <a href="[% basepath FILTER none %]query.cgi?format=report-graph">Графические отчеты</a>
+      </strong> - линейные графики, диаграммы баров и пирогов.
     </li>
   [% END %]
   <li id="report_duplicates">
-    <strong><a href="[% basepath FILTER none %]duplicates.cgi">Duplicates</a></strong> -
-    list of most frequently reported [% terms.bugs %].
+    <strong><a href="[% basepath FILTER none %]duplicates.cgi">Дубли</a></strong> - список наиболее часто регистрируемых [% terms.bugs %].
   </li>
   [% Hook.process('current_state') %]
 </ul>
@@ -69,15 +64,12 @@
   <ul>
     [% IF feature_enabled('old_charts') %]
       <li id="old_charts">
-        <strong><a href="[% basepath FILTER none %]reports.cgi">Old Charts</a></strong> -
-        plot the status and/or resolution of [% terms.bugs %] against
-        time, for each product in your database.
+        <strong><a href="[% basepath FILTER none %]reports.cgi">Старые карты</a></strong> - нарисовать статус и/или разрешение [% terms.bugs %] вдоль оси времени, для каждого продукта.
       </li>
     [% END %]
     [% IF feature_enabled('new_charts') AND user.in_group(Param("chartgroup")) %]
       <li id="new_charts">
-        <strong><a href="[% basepath FILTER none %]chart.cgi">New Charts</a></strong> -
-        plot any arbitrary search against time. Far more powerful.
+        <strong><a href="[% basepath FILTER none %]chart.cgi">Новые диаграммы</a></strong> - проведите произвольный поиск во времени. Гораздо мощнее.
       </li>
     [% END %]
   </ul>

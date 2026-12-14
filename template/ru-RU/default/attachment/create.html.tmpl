@@ -24,8 +24,8 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [%# Define strings that will serve as the title and header of this page %]
-[% title = BLOCK %]Create New Attachment for [% terms.Bug %] #[% bug.bug_id %][% END %]
-[% header = BLOCK %]Create New Attachment for
+[% title = BLOCK %]Новое вложение к задаче №[% bug.bug_id %][% END %]
+[% header = BLOCK %]Новое вложение к задаче
   [%+ "$terms.Bug $bug.bug_id" FILTER bug_link(bug) FILTER none %][% END %]
 [% subheader = BLOCK %][% bug.short_desc FILTER html %][% END %]
 
@@ -53,7 +53,7 @@
     <tr>
       <th>Заменяет:</th>
       <td>
-        <em>(optional) Check each existing attachment made obsolete by your new attachment.</em><br>
+        <em>Отметьте прежние вложения, которые заменяет новое.</em><br>
         [% IF attachments.size %]
           [% FOREACH attachment = attachments %]
             [% IF ((attachment.isprivate == 0) || user.is_insider) %]
@@ -63,7 +63,7 @@
             [% END %]
           [% END %]
         [% ELSE %]
-            [no attachments can be made obsolete]
+            Нет вложений, которые можно отметить как устаревшие.
         [% END %]
       </td>
     </tr>
@@ -72,13 +72,12 @@
       <tr>
         <th>Изменение исполнителя:</th>
         <td>
-          <em>If you want to assign this [% terms.bug %] to yourself,
-              check the box below.</em><br>
+          <em>Чтобы стать исполнителем задачи, установите флажок.</em><br>
           [% IF bug.assigned_to.login == Bugzilla.localconfig.nobody_user || bug.assigned_to.login.search('@(?!invalid).+\.bugs$') %]
             [% take_if_patch = 1 %]
           [% END %]
           <input type="checkbox" id="takebug" name="takebug" value="1" [% IF take_if_patch %] data-take-if-patch="1" [% END %]>
-          <label for="takebug">take [% terms.bug %]</label>
+          <label for="takebug">Назначить на себя</label>
           [% bug_statuses = [] %]
           [% FOREACH bug_status = bug.status.can_change_to %]
             [% NEXT IF bug_status.name == "UNCONFIRMED"
@@ -86,9 +85,9 @@
             [% bug_statuses.push(bug_status) IF bug_status.is_open %]
           [% END %]
           [% IF bug_statuses.size %]
-            <label for="takebug">and set the [% terms.bug %] status to</label>
+            <label for="takebug">и установить статус</label>
             <select id="bug_status" name="bug_status">
-              <option value="[% bug.status.name FILTER html %]">[% display_value("bug_status", bug.status.name) FILTER html %] (текущее)</option>
+              <option value="[% bug.status.name FILTER html %]">[% display_value("bug_status", bug.status.name) FILTER html %] (текущий)</option>
               [% FOREACH bug_status = bug_statuses %]
                 [% NEXT IF bug_status.id == bug.status.id %]
                 <option value="[% bug_status.name FILTER html %]">[% display_value("bug_status", bug_status.name) FILTER html %]</option>
@@ -101,7 +100,7 @@
     <tr>
       <th><label for="comment">Комментарий:</label></th>
       <td>
-        <em>(optional) Add a comment about this attachment to the [% terms.bug %].</em><br>
+        <em>Здесь можно добавить к задаче комментарий о вложении.</em><br>
         [% INCLUDE bug/comment.html.tmpl
            minrows = 6
            maxrows = 15
@@ -117,7 +116,7 @@
           <input type="checkbox" name="isprivate" id="isprivate"
           value="1" onClick="updateCommentPrivacy(this)">
           <label for="isprivate">
-            Сделать приложение и комментарий конфиденциальными (видимыми только членам группы <strong>[% Param('insidergroup') FILTER html %]</strong>
+            Сделать вложение и комментарий конфиденциальными (видимыми только членам группы <strong>[% Param('insidergroup') FILTER html %]</strong>
             )
           </label>
         </td>

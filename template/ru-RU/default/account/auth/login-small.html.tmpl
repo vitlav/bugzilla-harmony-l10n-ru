@@ -40,7 +40,7 @@
      [% IF !use_login_page %]
      class='show_mini_login_form'
      [% END %]
-     data-qs-suffix="[% qs_suffix FILTER html %]">Log In</a>
+     data-qs-suffix="[% qs_suffix FILTER html %]">Войти</a>
 
   [% IF !use_login_page %]
   <div id="mini_login[% qs_suffix FILTER html %]" class="mini-popup mini_login bz_default_hidden">
@@ -52,9 +52,9 @@
     <input id="Bugzilla_login[% qs_suffix FILTER html %]"
            class="bz_login"
            name="Bugzilla_login"
-           title="Login"
-           placeholder="Email"
-           aria-label="Email"
+           title="Логин"
+           placeholder="Электронная почта"
+           aria-label="Электронная почта"
            type="email"
            required
     >
@@ -62,14 +62,14 @@
            id="Bugzilla_password[% qs_suffix FILTER html %]"
            name="Bugzilla_password"
            type="password"
-           title="Password"
-           placeholder="Password"
-           aria-label="Password"
+           title="Пароль"
+           placeholder="Пароль"
+           aria-label="Пароль"
            required
     >
     <input class="bz_password bz_default_hidden bz_mini_login_help" type="text"
            id="Bugzilla_password_dummy[% qs_suffix %]" value="password"
-           title="Password"
+           title="Пароль"
     >
     [% IF Param('rememberlogin') == 'defaulton' ||
           Param('rememberlogin') == 'defaultoff'
@@ -84,7 +84,7 @@
     <input type="submit" name="GoAheadAndLogIn" value="Войти"
            class="check_mini_login_fields"
             id="log_in[% qs_suffix %]">
-    <a href="#" id="hide_mini_login[% qs_suffix FILTER html %]" aria-label="Close"
+    <a href="#" id="hide_mini_login[% qs_suffix FILTER html %]" aria-label="Закрыть"
        class="close-button hide_mini_login_form" data-qs-suffix="[% qs_suffix FILTER html %]">
       <span class="icon" aria-hidden="true"></span>
     </a>
@@ -96,15 +96,15 @@
 <li id="forgot_container[% qs_suffix %]">
   <a id="forgot_link[% qs_suffix %]" href="[% script_url FILTER html %]#forgot"
      class='show_forgot_form'
-     data-qs-suffix="[% qs_suffix FILTER html %]">Forgot Password</a>
+     data-qs-suffix="[% qs_suffix FILTER html %]">Забыли пароль?</a>
   <div id="forgot_form[% qs_suffix %]" class="mini-popup mini_forgot bz_default_hidden">
   <form action="[% basepath FILTER none %]token.cgi" method="post">
-    <input type="email" name="loginname" size="20" placeholder="Email" aria-label="Email" required>
+    <input type="email" name="loginname" size="20" placeholder="Электронная почта" aria-label="Электронная почта" required>
     <input id="forgot_button[% qs_suffix %]" value="Сбросить пароль"
            type="submit">
     <input type="hidden" name="a" value="reqpw">
     <input type="hidden" id="token[% qs_suffix FILTER html %]" name="token" value="[% issue_hash_token(['reqpw']) FILTER html %]">
-    <a href="#" class="close-button hide_forgot_form" aria-label="Close" data-qs-suffix="[% qs_suffix FILTER html %]">
+    <a href="#" class="close-button hide_forgot_form" aria-label="Закрыть" data-qs-suffix="[% qs_suffix FILTER html %]">
       <span class="icon" aria-hidden="true"></span>
     </a>
   </form>

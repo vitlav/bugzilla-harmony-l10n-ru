@@ -27,12 +27,12 @@
 [% dontchange = "--do_not_change--" %]
 <input type="hidden" name="dontchange" value="[% dontchange FILTER html %]">
 <input type="hidden" name="token" value="[% token FILTER html %]">
-<input type="button" id="uncheck_all" name="uncheck_all" value="Uncheck All">
-<input type="button" id="check_all" name="check_all" value="Check All">
+<input type="button" id="uncheck_all" name="uncheck_all" value="Проверить все">
+<input type="button" id="check_all" name="check_all" value="Проверьте все">
 <hr>
 
 <p style="font-size: var(--font-size-small);">
- To change multiple [% terms.bugs %]:</p>
+ Чтобы изменить несколько [% terms.bugs %]:</p>
 <ol style="font-size: var(--font-size-small);">
   <li>Отметьте [% terms.bugs %] в списке сверху.</li>
   <li>Введите изменения в предлагаемой форме. При необходимости добавьте комментарий.</li>
@@ -67,7 +67,7 @@
 
     <th>
       <label for="priority">
-        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#priority">Priority</a>:
+        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#priority">Приоритет</a>:
       </label>
     </th>
     <td>
@@ -80,7 +80,7 @@
 
     <th>
       <label for="rep_platform">
-        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#rep_platform">Platform</a>:
+        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#rep_platform">Платформа</a>:
       </label>
     </th>
     <td>
@@ -90,7 +90,7 @@
 
     <th>
       <label for="bug_severity">
-        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_severity">Severity</a>:
+        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_severity">Серьёзность</a>:
       </label>
     </th>
     <td>
@@ -103,7 +103,7 @@
   <tr>
     <th>
       <label for="op_sys">
-        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#op_sys">OS</a>:
+        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#op_sys">ОС</a>:
       </label>
     </th>
     <td [% " colspan=\"3\"" IF !Param("usetargetmilestone") %]>
@@ -126,7 +126,7 @@
 
     <th>
       <label for="bug_type">
-        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_type">Type</a>:
+        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_type">Тип</a>:
       </label>
     </th>
     <td>
@@ -136,7 +136,7 @@
   </tr>
   [% IF user.is_timetracker %]
     <tr>
-      <th><label for="estimated_time">Estimated Hours:</label></th>
+      <th><label for="estimated_time">Предполагаемые часы:</label></th>
       <td>
         <input id="estimated_time"
                name="estimated_time"
@@ -148,7 +148,7 @@
           editable = 1, allow_dont_change = 1 %]
     </tr>
     <tr>
-      <th><label for="remaining_time">Remaining Hours:</label></th>
+      <th><label for="remaining_time">Оставшиеся часы:</label></th>
       <td>
         <input id="remaining_time"
                name="remaining_time"
@@ -224,7 +224,7 @@
         <select name="keywordaction">
           <option value="add">Добавить ключевые слова</option>
           <option value="remove">Удалить ключевые слова</option>
-          <option value="set">Make the keywords be exactly this list</option>
+          <option value="set">Сделайте ключевые слова именно этим списком.</option>
         </select>
       </td>
 
@@ -265,7 +265,7 @@
     <tr>
       <th>
         <label for="regresses">
-            Regressions:
+            Регрессии:
         </label>
       </th>
       <td colspan="3">
@@ -280,7 +280,7 @@
     <tr>
       <th>
         <label for="regressed_by">
-            Regressed by:
+            В регрессе:
         </label>
       </th>
       <td colspan="3">
@@ -367,8 +367,8 @@
   <b>Принадлежность группам:</b><br>
   <table border="1">
     <tr>
-      <th>Remove<br>[% terms.bugs %]<br>from this<br>group</th>
-      <th>Add<br>[% terms.bugs %]<br>to this<br>group</th>
+      <th>Удалить<br>[% terms.bugs %]<br>из этой<br>группа</th>
+      <th>Добавить<br>[% terms.bugs %]<br>в эту<br>группа</th>
       <th>Группа:</th>
     </tr>
 
@@ -403,7 +403,7 @@
   </table>
 
   [% IF foundinactive %]
-    <p style="font-size: var(--font-size-small);">(Note: [% terms.Bugs %] may not be added to [% FILTER inactive %]закрытые группы[% END %]невозможно. Удаление — разрешено.)</p>
+    <p style="font-size: var(--font-size-small);">(Примечание: [% terms.Bugs %] не может быть добавлено к [% FILTER inactive %]закрытые группы[% END %]невозможно. Удаление — разрешено.)</p>
   [% END %]
 
 [% END %]

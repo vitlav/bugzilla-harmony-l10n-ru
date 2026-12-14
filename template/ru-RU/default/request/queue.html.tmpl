@@ -51,7 +51,7 @@
 </script>
 
 [% BLOCK js_comp %]
-  cpts['[% n %]'] = [
+  cpts[править править код][% n %]'] = [
     [%- FOREACH comp = prod.components %]'[% comp.name FILTER js %]'[% ", " UNLESS loop.last %] [%- END -%]];
   [% n = n+1 %]
 [% END %]
@@ -73,7 +73,7 @@
            value => cgi.param('requester')
            size => 20
            emptyok => 1
-           field_title => "Requester's email address"
+           field_title => "Адрес электронной почты запрашивающего"
         %]
       </td>
       <th>Продукт:</th>
@@ -131,7 +131,7 @@
            size => 20
            emptyok => 1
            hyphenok => 1
-           field_title => "Requestee's email address or \"-\" (hyphen) for requests with no requestee"
+           field_title => "адрес электронной почты или \"-\" (дефис) для запросов без запроса"
         %]
       </td>
       <th>Компонент:</th>
@@ -159,27 +159,26 @@
       <th></th>
       <td>
         <label><input type="radio" name="do_union" value="0"
-            [% 'checked="checked"' IF !cgi.param('do_union') %]>AND *</label>
+            [% 'checked="checked"' IF !cgi.param('do_union') %]>И *</label>
         <label><input type="radio" name="do_union" value="1"
-            [% 'checked="checked"' IF cgi.param('do_union') %]>OR *</label>
+            [% 'checked="checked"' IF cgi.param('do_union') %]>ИЛИ *</label>
       </td>
       <td colspan="3"></td>
       <td><input type="submit" id="filter" value="Выбрать"></td>
     </tr>
   </table>
 
-  <p>(* The logical conjunction/disjunction between the requester
-          and the requestee)</p>
+  <p>(* Логическое соединение/расхождение между запрашивающим и запрашивающим)</p>
 </form>
 
 [% column_headers = {
-      "type"       => "Flag" ,
-      "status"     => "Status" ,
+      "type"       => "Флаг" ,
+      "status"     => "Статус" ,
       "bug"        => "$terms.Bug" ,
-      "attachment" => "Attachment" ,
-      "requester"  => "Requester" ,
-      "requestee"  => "Requestee" ,
-      "created"    => "Opened" ,
+      "attachment" => "Вложение" ,
+      "requester"  => "Запрашивающий" ,
+      "requestee"  => "Запрос" ,
+      "created"    => "Открыто" ,
       "category"   => "Product/Component"    } %]
 
 [% DEFAULT display_columns = ["requester", "requestee", "type", "bug", "attachment", "created"]
@@ -219,7 +218,7 @@
   [% END %]
   [% PROCESS display_buglist %]
   <br><br>
-  <a href="[% basepath FILTER none %]request.cgi?[% urlquerypart FILTER html %]&amp;ctype=csv">(view entire list as CSV)</a>
+  <a href="[% basepath FILTER none %]request.cgi?[% urlquerypart FILTER html %]&amp;ctype=csv">(Просмотр всего списка как CSV)</a>
 [% END %]
 
 [% PROCESS global/footer.html.tmpl %]
@@ -228,7 +227,7 @@
   [% buglist = {} %]
 
   <h3>[% column_headers.$group_field %]:
-    [%+ (request.$group_field.email || request.$group_field || "None") FILTER email FILTER html %]</h3>
+    [%+ (request.$group_field.email || request.$group_field || "Нет") FILTER email FILTER html %]</h3>
   <table class="standard">
     <tr>
       [% FOREACH column = display_columns %]
@@ -256,9 +255,9 @@
   [% IF request.attach_id %]
     <a href="[% basepath FILTER none %]attachment.cgi?id=[% request.attach_id %]">
       [% request.attach_id %]: [%+ request.attach_summary FILTER html %]</a>
-    [<a href="[% basepath FILTER none %]attachment.cgi?id=[% request.attach_id %]&amp;action=edit">details</a>]
+    [<a href="[% basepath FILTER none %]attachment.cgi?id=[% request.attach_id %]&amp;action=edit">детали</a>]
   [% ELSE %]
-    N/A
+    Не применяется
   [% END %]
 [% END %]
 
@@ -287,6 +286,6 @@
   </table>
   [% NEXT UNLESS buglist.keys.size %]
   <a href="[% basepath FILTER none %]buglist.cgi?bug_id=
-           [%- buglist.keys.nsort.join(",") FILTER html %]">(view as
-  [%+ terms.bug %] list)</a>
+           [%- buglist.keys.nsort.join(",") FILTER html %]">(см.
+  [%+ terms.bug %] список</a>
 [% END %]

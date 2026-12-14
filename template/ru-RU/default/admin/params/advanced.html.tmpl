@@ -25,12 +25,9 @@
 %]
 
 [% sts_desc = BLOCK %]
-  Enables the sending of the
-  <a href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">Strict-Transport-Security</a>
-  header along with HTTP responses on SSL connections. This adds greater
-  security to your SSL connections by forcing the browser to always
-  access your domain over SSL and never accept an invalid certificate.
-  However, it should only be used if you have the <code>ssl_redirect</code>
+  Позволяет посылать
+  <a href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">Строго-транспортная безопасность</a>
+  Заголовок вместе с HTTP-ответами на SSL-соединениях. Это повышает безопасность ваших SSL-соединений, заставляя браузер всегда получать доступ к вашему домену через SSL и никогда не принимать недействительный сертификат. Однако его следует использовать только в том случае, если вы <code>ssl_redirect</code>
   , [% terms.Bugzilla %] является единственной службой работающей в этом домене (т.е., ваш <code>urlbase</code> это что-то вроде
   <code>http://bugzilla.example.com/</code>) и вы планируете никогда не отключать параметр <code>ssl_redirect</code> parameter.
   <ul>
@@ -49,20 +46,20 @@
 [% param_descs = {
 
   proxy_url =>
-    "$terms.Bugzilla may have to access the web to get notifications about"
-    _ " new releases (see the <tt>upgrade_notification</tt> parameter)."
-    _ " If your $terms.Bugzilla server is behind a proxy, it may be"
-    _ " necessary to enter its URL if the web server cannot access the"
-    _ " HTTP_PROXY environment variable. If you have to authenticate,"
-    _ " use the <code>http://user:pass@proxy_url/</code> syntax.",
+    "$terms.Bugzilla Возможно, вам придется получить доступ к Интернету, чтобы получать уведомления о"
+    _ " Новые выпуски (см. <tt>upgrade_notification</tt> параметр)."
+    _ " Если вы $terms.Bugzilla Сервер стоит за прокси, это может быть"
+    _ " необходимо ввести свой URL, если веб-сервер не может получить доступ к"
+    _ " Переменная среды HTTP_PROXY. Если вам нужно подтвердить подлинность,"
+    _ " использовать <code>http://user:pass@proxy_url/</code> syntax.",
 
   strict_transport_security => sts_desc,
 
   disable_bug_updates =>
-    "When enabled, all updates to $terms.bugs will be blocked.",
+    "При включении все обновления для $terms.bugs будут заблокированы.",
 
   use_markdown =>
-    "When enabled, existing markdown comments will be rendered as markdown"
-    _ " and new comments will be treated as markdown. When disabled ALL comments,"
-    _ " will be rendered as plaintext and new comments will be plaintext.",
+    "При включении существующие комментарии разметки будут отображаться как разметка."
+    _ " Новые комментарии будут рассматриваться как разметка. Если все комментарии отключены,"
+    _ " Они будут отображаться в виде простого текста, а новые комментарии будут представлять собой простой текст.",
 } %]

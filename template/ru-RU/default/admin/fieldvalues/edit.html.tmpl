@@ -21,8 +21,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% title = BLOCK %]
-  Edit Value '[% value.name FILTER html %]' for the
-  '[% field.description FILTER html %]' ([% field.name FILTER html %]) field
+  Редактировать значение '[% value.name FILTER html %]"Для"[% field.description FILTER html %]' ([% field.name FILTER html %]) поле
 [% END %]
 [% PROCESS global/header.html.tmpl
   title = title
@@ -61,8 +60,8 @@
     [% IF field.value_field %]
       <tr>
         <th align="right">
-          <label for="visibility_value_id">Only appears when
-           [%+ field.value_field.description FILTER html %] is set to:
+          <label for="visibility_value_id">Появляется только тогда, когда
+           [%+ field.value_field.description FILTER html %] Назначено для:
           </label>
         </th>
         <td>
@@ -85,7 +84,7 @@
       </tr>
     [% END %]
     <tr>
-      <th align="right"><label for="is_active">Enabled for [% terms.bugs %]:</label></th>
+      <th align="right"><label for="is_active">с возможностью [% terms.bugs %]:</label></th>
       <td><input id="is_active" name="is_active" type="checkbox" value="1"
            [%+ 'checked="checked"' IF value.is_active %]
            [%+ 'disabled="disabled"' IF value.is_default OR value.is_static %]>

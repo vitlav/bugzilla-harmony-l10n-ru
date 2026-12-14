@@ -35,28 +35,27 @@
 [% END %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Attachment $attachment.id added to $terms.Bug $attachment.bug_id"
+  title = "Вложение $attachment.id добавлено к $terms.Bug $attachment.bug_id"
 %]
 
 <dl>
   <dt>
     <a title="[% attachment.description FILTER html %]"
-       href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">Attachment #[% attachment.id %]</a>
-    to [% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] created
+       href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">Вложение №[% attachment.id %]</a>
+    в [% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] создано
   </dt>
   <dd>
     [% INCLUDE "bug/process/bugmail.html.tmpl" mailing_bugid = attachment.bug_id %]
     [% IF convertedbmp %]
       <p>
-        <b>Note:</b> [% terms.Bugzilla %] автоматически преобразовала файл BMP в сжатый формат PNG.
+        <b>Примечание:</b> [% terms.Bugzilla %] автоматически преобразовала файл BMP в сжатый формат PNG.
       </p>
     [% END %]
     [% IF contenttypemethod == 'autodetect' %]
       <p>
-        <b>Note:</b> [% terms.Bugzilla %] automatically detected the content type
-        <em>[% attachment.contenttype FILTER html %]</em> for this attachment.  If this is
-        incorrect, correct the value by editing the attachment's
-        <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">details</a>.
+        <b>Примечание:</b> [% terms.Bugzilla %] автоматически определила тип
+        <em>[% attachment.contenttype FILTER html %]</em> Для этой привязанности. Если это неправильно, исправьте значение, отредактировав вложение
+        <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">детали</a>.
       </p>
     [% END %]
 
@@ -66,8 +65,7 @@
 </dl>
 
 <p>
-<a href="[% basepath FILTER none %]attachment.cgi?bugid=[% attachment.bug_id %]&amp;action=enter">Create
- Another Attachment to [% terms.Bug %] [%+ attachment.bug_id %]</a>
+<a href="[% basepath FILTER none %]attachment.cgi?bugid=[% attachment.bug_id %]&amp;action=enter">Создать еще одну привязку [% terms.Bug %] [%+ attachment.bug_id %]</a>
 </p>
 
 [%# BMO: allow experimental UIs to replace show-bug %]

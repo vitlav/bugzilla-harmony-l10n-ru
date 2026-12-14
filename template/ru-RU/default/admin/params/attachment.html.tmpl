@@ -25,32 +25,32 @@
 
 [% param_descs = {
   allow_attachment_display =>
-    "If this option is on, users will be able to view attachments from"
-    _ " their browser, if their browser supports the attachment's MIME type."
-    _ " If this option is off, users are forced to download attachments,"
-    _ " even if the browser is able to display them."
-    _ "<p>This is a security restriction for installations where untrusted"
-    _ " users may upload attachments that could be potentially damaging if"
-    _ " viewed directly in the browser.</p>"
-    _ "<p>It is highly recommended that you set the <tt>attachment_base</tt>"
-    _ " parameter if you turn this parameter on.",
+    "Если эта опция включена, пользователи смогут просматривать вложения из"
+    _ " их браузер, если их браузер поддерживает тип вложения MIME."
+    _ " Если эта опция отключена, пользователи вынуждены загружать вложения,"
+    _ " Даже если браузер способен их отобразить."
+    _ "<p>Это ограничение безопасности для установок, где не доверяют."
+    _ " Пользователи могут загружать вложения, которые могут быть потенциально опасными."
+    _ " просматривается непосредственно в браузере.</p>"
+    _ "<p>Настоятельно рекомендуется установить <tt>attachment_base</tt>"
+    _ " параметр, если вы включите этот параметр.",
 
   allow_attachment_deletion =>
-    "If this option is on, administrators will be able to delete " _
-    "the content of attachments.",
+    "Если эта опция включена, администраторы смогут удалить ее. " _
+    "Содержание прикреплений.",
 
   maxattachmentsize =>
-    "The maximum size (in kilobytes) of attachments.",
+    "Максимальный размер (в килобайтах) наложений.",
 
   attachment_storage =>
-    "Where attachment data should be stored.  If this value is changed you " _
-    "must use <tt>scripts/migrate-attachments</tt> to migrate existing " _
+    "Где должны храниться данные вложения. Если эта ценность изменится, вы " _
+    "должны использовать <tt>scripts/migrate-attachments</tt> мигрировать существующие " _
     "attachments.",
 
   attachment_s3_minsize =>
-    "When attachment_storage is set to S3, only attachments larger than this " _
-    "value will be uploaded to S3 for performance reasons. Smaller attachments " _
-    "will be stored in the database."
+    "Когда вложение_хранение установлено на S3, только вложения больше этого. " _
+    "Значение будет загружено в S3 по причинам производительности. Меньшие вложения " _
+    "Они будут храниться в базе данных."
 
   }
 %]

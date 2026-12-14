@@ -100,7 +100,7 @@
     </tr>
 
     <tr>
-      <th>Owner:</th>
+      <th>Владелец:</th>
       <td>
         [% INCLUDE global/userselect.html.tmpl
            id      => "owner"
@@ -113,18 +113,18 @@
 
     <tr>
       <th>
-        Idle Member Removal:
+        Удаление неработающего члена:
       </th>
       <td>
         <input type="text" size="5" maxlength="5" id="idle_member_removal"
                name="idle_member_removal" value="[% group.idle_member_removal FILTER html %]">
-        days (setting to 0 disables this feature)
+        дни (установка до 0 отключает эту функцию)
       </td>
     </tr>
 
     [% IF group.is_bug_group %]
       <tr>
-        <th>Use For [% terms.Bugs %]:</th>
+        <th>Использовать для [% terms.Bugs %]:</th>
         <td>
           <input type="checkbox" name="isactive"
                  value="1" [% 'checked="checked"' IF group.is_active %]>
@@ -232,7 +232,7 @@
 </form>
 </td></tr></table>
 
-<p>Back to the <a href="[% basepath FILTER none %]editgroups.cgi">group list</a>.</p>
+<p>Назад к черту <a href="[% basepath FILTER none %]editgroups.cgi">групповой список</a>.</p>
 
 [% PROCESS global/footer.html.tmpl %]
 

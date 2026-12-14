@@ -34,7 +34,7 @@
 [% END %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Select product $classification_title"
+  title = "Выберите продукт $classification_title"
 %]
 
 [% columns = [
@@ -50,11 +50,11 @@
      },
      {
        name => "default_bug_type"
-       heading => "Default $terms.Bug Type"
+       heading => "По умолчанию $terms.Bug Тип"
      },
      {
        name => "is_active"
-       heading => "Open For New $terms.Bugs"
+       heading => "Открыт для новых $terms.Bugs"
        yesno_field => 1
      },
 ] %]
@@ -63,7 +63,7 @@
 
   [% columns.push({
        name => "bug_count"
-       heading => "$terms.Bug Count"
+       heading => "$terms.Bug Граф"
        align => 'right'
        contentlink => 'buglist.cgi?product=%%name%%'
      })
@@ -88,7 +88,7 @@
 [% IF !showbugcounts %]
 
   <p><a href="[% basepath FILTER none %]editproducts.cgi?showbugcounts=1[% classification_url_part %]">
-      Redisplay table with [% terms.bug %] counts (slower)</a></p>
+      Таблица отображения с [% terms.bug %] Счет (медленнее)</a></p>
 
 [% END %]
 

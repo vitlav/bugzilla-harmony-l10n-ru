@@ -31,7 +31,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-  title = "$terms.Bugzilla Keyword Descriptions"
+  title = "$terms.Bugzilla Описание ключевых слов"
 %]
 
 <script [% script_nonce FILTER none %]>
@@ -44,12 +44,12 @@
          if (show_inactive_keywords) {
              show_inactive_keywords = false;
              rows.show();
-             link.html("Hide inactive keywords");
+             link.html("Скрыть неактивные ключевые слова");
          }
          else {
              show_inactive_keywords = true;
              rows.hide();
-             link.html("Show inactive keywords");
+             link.html("Показать неактивные ключевые слова");
          }
          event.preventDefault();
      }).click();
@@ -58,16 +58,16 @@
 
 <p>
   <a href="[% basepath FILTER html %]?show_inactive_keywords=[% show_inactive_keywords ? "1" : "0" FILTER none %]"
-     id="keywords_show_hide">[% show_inactive_keywords ? "Show" : "Hide" FILTER html %] inactive keywords</a>
+     id="keywords_show_hide">[% show_inactive_keywords ? "Show" : "Hide" FILTER html %] Неактивные ключевые слова</a>
 </p>
 
 <table class="standard">
   <tr>
     <th align="left">Слово</th>
     <th align="left">Значение</th>
-    <th>Active</th>
-    <th align="left">Open [% terms.Bugs %]</th>
-    <th align="left">Total [% terms.Bugs %]</th>
+    <th>Активно</th>
+    <th align="left">Открыть [% terms.Bugs %]</th>
+    <th align="left">Итого [% terms.Bugs %]</th>
   </tr>
 
 [% FOREACH keyword = keywords %]
@@ -81,7 +81,7 @@
     <td align="center">
       [% IF keyword.bug_count > 0 %]
         <a href="[% basepath FILTER none %]buglist.cgi?keywords=[% keyword.name FILTER uri %]&amp;resolution=---">
-          Search</a>
+          Поиск</a>
       [% ELSE %]
         нет
       [% END %]
@@ -101,7 +101,7 @@
 
 [% IF caneditkeywords %]
   <p>
-    <a href="[% basepath FILTER none %]editkeywords.cgi">Edit keywords</a>.
+    <a href="[% basepath FILTER none %]editkeywords.cgi">Редактировать ключевые слова</a>.
   </p>
 [% END %]
 

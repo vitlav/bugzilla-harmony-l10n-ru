@@ -35,11 +35,11 @@ function toggle_display(link) {
     }
 
     if (YAHOO.util.Dom.hasClass(rows[0], 'bz_default_hidden')) {
-        link.innerHTML = "Show Obsolete";
+        link.innerHTML = "Показать Устаревший";
         view_all.href = view_all.href + hide_obsolete_url_parameter
     }
     else {
-        link.innerHTML = "Hide Obsolete";
+        link.innerHTML = "Скрыть устарелый";
         view_all.href = view_all.href.replace(hide_obsolete_url_parameter,"");
     }
 
@@ -141,9 +141,9 @@ function toggle_display(link) {
         [% END %]
 
         <td class="bz_attach_actions" valign="top">
-          <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">Details</a>
+          <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">Подробности</a>
           [% IF attachment.ispatch && feature_enabled('patch_viewer') %]
-            | <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=diff">Diff</a>
+            | <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=diff">дифф</a>
           [% END %]
           [% Hook.process("action") %]
         </td>
@@ -161,12 +161,12 @@ function toggle_display(link) {
           [% IF Param("allow_attachment_display") %]
             <a id="view_all" href="[% basepath FILTER none %]attachment.cgi?bugid=
                   [%- bugid %]&amp;action=viewall
-                  [%- "&amp;hide_obsolete=1" IF obsolete_attachments %]">View All</a>
+                  [%- "&amp;hide_obsolete=1" IF obsolete_attachments %]">Просмотреть все</a>
           [% END %]
         </span>
       [% END %]
-      <a href="[% basepath FILTER none %]attachment.cgi?bugid=[% bugid %]&amp;action=enter">Add an attachment</a>
-      (proposed patch, testcase, etc.)
+      <a href="[% basepath FILTER none %]attachment.cgi?bugid=[% bugid %]&amp;action=enter">Добавить вложение</a>
+      (предложенный патч, тест-кейс и т.д.)
     </td>
   </tr>
 

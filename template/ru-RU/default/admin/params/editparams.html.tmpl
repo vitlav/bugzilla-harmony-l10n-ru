@@ -44,9 +44,9 @@
 
 [% title = BLOCK %]
   [% IF curpanel == -1 %]
-    Parameter Index
+    Индекс параметра
   [% ELSE %]
-    Parameters:
+    Параметры:
     [%+ current_panel.title FILTER html %]
   [% END %]
 [% END %]
@@ -66,7 +66,7 @@
       <table id="menu">
         <tr>
           <td class="index [% 'selected_section' IF curpanel == -1 %]">
-            <a href="[% basepath FILTER none %]editparams.cgi?section=index" title="Все параметры">Index</a>
+            <a href="[% basepath FILTER none %]editparams.cgi?section=index" title="Все параметры">Индекс</a>
           </td>
         </tr>
         [% FOREACH panel = panels %]
@@ -87,13 +87,12 @@
       </table>
       <div class="contribute"><strong>Обратите внимание:</strong>
         B[% %]ugzilla разработана добровольцами. Лучший способ отблагодарить создателей B[% %]ugzilla project is to
-        <a href="https://www.bugzilla.org/contribute/">contribute</a> yourself! You don’t have to be a programmer to
-        contribute, there are lots of things that we need.
+        <a href="https://www.bugzilla.org/contribute/">вносить свой вклад</a> Сама! Вам не нужно быть программистом, чтобы внести свой вклад, есть много вещей, которые нам нужны.
       </div>
     </td>
     <td id="panel-content">
       [% IF curpanel == -1 %]
-        <h2>Parameter Index</h2>
+        <h2>Индекс параметра</h2>
         [% PROCESS admin/params/index.html.tmpl panels = panels %]
       [% ELSE %]
 

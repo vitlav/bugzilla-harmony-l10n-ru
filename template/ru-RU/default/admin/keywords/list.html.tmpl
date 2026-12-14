@@ -23,7 +23,7 @@
 [% columns = [
     {
         name        => "name"
-        heading     => "Edit keyword..."
+        heading     => "Редактировать ключевое слово..."
         contentlink => "editkeywords.cgi?action=edit&amp;id=%%id%%"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
         name        => "is_active",
-        heading     => "Active",
+        heading     => "Активно",
         yesno_field => 1
     },
     {
@@ -56,6 +56,6 @@
     footer  = footer_row
 %]
 
-<p><a href="[% basepath FILTER none %]editkeywords.cgi?action=add">Add a new keyword</a></p>
+<p><a href="[% basepath FILTER none %]editkeywords.cgi?action=add">Добавить новое ключевое слово</a></p>
 
 [% PROCESS global/footer.html.tmpl %]

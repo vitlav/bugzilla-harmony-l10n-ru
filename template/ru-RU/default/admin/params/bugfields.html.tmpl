@@ -19,57 +19,57 @@
   #                 Frédéric Buclin <LpSolit@gmail.com>
   #%]
 [%
-   title = "$terms.Bug Fields"
+   title = "$terms.Bug Поля"
    desc = "Настройка используемых системой полей"
 %]
 
 [% param_descs = {
-  useclassification => "If this is on, $terms.Bugzilla will associate each product with a " _
-                       "specific classification. But you must have 'editclassification' " _
-                       "permissions enabled in order to edit classifications.",
+  useclassification => "Если это включено, $terms.Bugzilla Каждое изделие ассоциируется с " _
+                       "специфической классификации. Но вы должны иметь \"редактирование\" " _
+                       "разрешений, позволяющих редактировать классификации.",
 
-  usetargetmilestone => "Do you wish to use the Target Milestone field?",
+  usetargetmilestone => "Вы хотите использовать поле Target Milestone?",
 
-  useqacontact => "Do you wish to use the QA Contact field?",
+  useqacontact => "Вы хотите использовать поле QA Contact?",
 
-  usestatuswhiteboard => "Do you wish to use the Status Whiteboard field?",
+  usestatuswhiteboard => "Хотите использовать поле Ссылки? Оно позволяет ссылаться на",
 
-  usebugaliases => "Do you wish to use $terms.bug aliases, which allow you to assign " _
-                   "$terms.bugs an easy-to-remember name by which you can refer to them?",
+  usebugaliases => "Вы хотите использовать $terms.bug псевдонимы, которые позволяют назначать " _
+                   "$terms.bugs Легко запоминающееся имя, под которым вы можете обратиться к ним?",
 
   use_regression_fields =>
-    "Do you wish to use the “Regressions” and “Regressed by” fields? These allow you to"
-    _ " efficiently track software regressions, which might previously be managed using"
-    _ " the “Depends on” and “Blocks” fields along with the “regression” keyword."
+    "Вы хотите использовать поля «Регрессии» и «Регрессии»? Это позволяет вам"
+    _ " эффективно отслеживать программные регрессии, которые ранее могли управляться с помощью"
+    _ " Поля «Зависит от» и «Блокирует» вместе с ключевым словом «регрессия»."
 
   use_see_also =>
-    "Do you wish to use the See Also field? It allows you refer to"
-    _ " $terms.bugs in other installations. Even if you disable this field,"
-    _ " $terms.bug relationships (URLs) already set on $terms.bugs will"
-    _ " still appear and can be removed.",
+    "Вы хотите использовать поле See Also? Это позволяет вам ссылаться на"
+    _ " $terms.bugs в других установках. Даже если вы отключите это поле,"
+    _ " $terms.bug уже установленные связи $terms.bugs будет"
+    _ " Они появляются и могут быть удалены.",
 
-  defaultpriority => "This is the priority that newly entered $terms.bugs are set to.",
+  defaultpriority => "Это тот приоритет, который был введен $terms.bugs Настроены.",
 
-  defaultseverity => "This is the severity that newly entered $terms.bugs are set to.",
+  defaultseverity => "Это и есть та степень тяжести, которую вновь ввели. $terms.bugs Настроены.",
 
-  defaultplatform => "This is the platform that is preselected on the $terms.bug " _
-                     "entry form.<br> " _
-                     "You can leave this empty: " _
-                     "$terms.Bugzilla will then use the platform that the browser " _
-                     "reports to be running on as the default.",
+  defaultplatform => "Это платформа, которая предварительно выбрана на $terms.bug " _
+                     "Форма входа.<br> " _
+                     "Вы можете оставить это пустым: " _
+                     "$terms.Bugzilla Затем будет использоваться платформа, которую браузер " _
+                     "Отчеты, которые будут работать по умолчанию.",
 
-  defaultopsys => "This is the operating system that is preselected on the $terms.bug " _
-                  "entry form.<br> " _
-                  "You can leave this empty: " _
-                  "$terms.Bugzilla will then use the operating system that the browser " _
-                  "reports to be running on as the default.",
+  defaultopsys => "Это операционная система, которая предварительно выбрана на $terms.bug " _
+                  "Форма входа.<br> " _
+                  "Вы можете оставить это пустым: " _
+                  "$terms.Bugzilla После этого будет использоваться операционная система, которую браузер " _
+                  "Отчеты, которые будут работать по умолчанию.",
 
-  default_bug_type => "This is the type that newly entered $terms.bugs are set to.",
+  default_bug_type => "Это тот тип, который недавно был введен. $terms.bugs Настроены.",
 
   require_bug_type =>
-    "If this is on, users are asked to choose a type when they file a new ${terms.bug}.",
+    "Если это включено, пользователям предлагается выбрать тип при подаче нового файла. ${terms.bug}.",
 
-  collapsed_comment_tags => "A comma separated list of tags which, when applied " _
-                            "to comments, will cause them to be collapsed by default",
+  collapsed_comment_tags => "Запятая разделила список меток, которые при нанесении " _
+                            "Комментарии, заставят их рухнуть по умолчанию",
   }
 %]

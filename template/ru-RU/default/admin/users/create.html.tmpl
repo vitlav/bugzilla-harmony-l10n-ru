@@ -47,11 +47,9 @@
 </form>
 
 <p>
-  You can also <a href="[% basepath FILTER none %]editusers.cgi">find a user</a>
-  [% IF listselectionvalues %],
-    or
-    <a href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">go
-    back to the user list</a>
+  Вы также можете <a href="[% basepath FILTER none %]editusers.cgi">поиск пользователей</a>
+  [% IF listselectionvalues %], или
+    <a href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">к списку пользователей</a>
   [% END %].
 </p>
 

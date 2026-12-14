@@ -1,25 +1,25 @@
 [% PROCESS global/header.html.tmpl
-  title = "Delete OAuth2 Client"
+  title = "Удаление клиента OAuth2"
 %]
 
 <table class="standard">
 <tr>
-  <th valign="top" align="left">Field</th>
-  <th valign="top" align="left">Value</th>
+  <th valign="top" align="left">Поле</th>
+  <th valign="top" align="left">ценность</th>
 </tr>
 <tr>
-  <td valign="top">Client Description</td>
+  <td valign="top">Клиентское описание</td>
   <td valign="top">[% client.description FILTER html %]</td>
 </tr>
 <tr>
-  <td valign="top">Client ID</td>
+  <td valign="top">Клиентский ID</td>
   <td valign="top">[% client.client_id FILTER html %]</td>
 </tr>
 </table>
 
-<h2>Confirmation</h2>
+<h2>Подтверждение</h2>
 
-<p>Do you really want to delete this client?<p>
+<p>Вы действительно хотите удалить этого клиента?<p>
 
 <form method="post" action="[% basepath FILTER none %]admin/oauth/delete">
   <input type="submit" id="delete" value="Да, удалить">

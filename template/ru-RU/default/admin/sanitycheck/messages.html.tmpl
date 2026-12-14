@@ -38,58 +38,58 @@
        [%- issue_hash_token(['sanitycheck']) FILTER uri %]">[% text FILTER html %]</a>.
 
   [% ELSIF san_tag == "bug_check_creation_date" %]
-    Checking for [% terms.bugs %] with no creation date (which makes them invisible).
+    Проверить [% terms.bugs %] И нет даты, когда они были бы сотворены.
 
   [% ELSIF san_tag == "bug_check_creation_date_error_text" %]
     [% terms.Bugs %] без даты регистрации
 
   [% ELSIF san_tag == "bug_check_creation_date_repair_text" %]
-    Repair missing creation date for these [% terms.bugs %]
+    Исчезновение отсутствующей даты создания этих [% terms.bugs %]
 
   [% ELSIF san_tag == "bug_check_bugs_fulltext" %]
-    Checking for [% terms.bugs %] with no entry for full text searching.
+    Проверить [% terms.bugs %] Без ввода для полного поиска текста.
 
   [% ELSIF san_tag == "bug_check_bugs_fulltext_error_text" %]
     [% terms.Bugs %] , не охваченные полнотекстовым поиском
 
   [% ELSIF san_tag == "bug_check_bugs_fulltext_repair_text" %]
-    Repair missing full text search entries for these [% terms.bugs %]
+    Исправьте недостающие полные текстовые поисковые записи для этих [% terms.bugs %]
 
   [% ELSIF san_tag == "bug_check_res_dupl" %]
-    Checking resolution/duplicates
+    Проверка разрешения/дубликатов
 
   [% ELSIF san_tag == "bug_check_res_dupl_error_text" %]
-    [% terms.Bugs %] found on duplicates table that are not marked duplicate
+    [% terms.Bugs %] найденные на столе дубликатов, которые не отмечены дубликатами
 
   [% ELSIF san_tag == "bug_check_res_dupl_error_text2" %]
-    [% terms.Bugs %] found marked resolved duplicate and not on duplicates table
+    [% terms.Bugs %] найденные помеченные разрешенные дубликаты, а не на столе с дубликатами
 
   [% ELSIF san_tag == "bug_check_status_res" %]
     Проверка состояний и решений
 
   [% ELSIF san_tag == "bug_check_status_res_error_text" %]
-    [% terms.Bugs %] with open status and a resolution
+    [% terms.Bugs %] Открытый статус и резолюция
 
   [% ELSIF san_tag == "bug_check_status_res_error_text2" %]
-    [% terms.Bugs %] with non-open status and no resolution
+    [% terms.Bugs %] Неоткрытый статус и отсутствие резолюции
 
   [% ELSIF san_tag == "bug_check_status_everconfirmed" %]
     Проверка состояния подтверждения
 
   [% ELSIF san_tag == "bug_check_status_everconfirmed_error_text" %]
-    [% terms.Bugs %] that are UNCONFIRMED but have everconfirmed set
+    [% terms.Bugs %] которые не подтверждены, но всегда подтверждаются
 
   [% ELSIF san_tag == "bug_check_status_everconfirmed_error_text2" %]
-    [% terms.Bugs %] with confirmed status but don't have everconfirmed set
+    [% terms.Bugs %] с подтвержденным статусом, но никогда не подтверждал набор
 
   [% ELSIF san_tag == "bug_check_control_values" %]
     Поиск недопустимых значений записей управления доступом
 
   [% ELSIF san_tag == "bug_check_control_values_alert" %]
-    Found [% entries FILTER html %] bad group_control_map entries
+    Найден [% entries FILTER html %] Bad group_control_ap entrys (недоступная ссылка)
 
   [% ELSIF san_tag == "bug_check_control_values_violation" %]
-    Checking for [% terms.bugs %] with groups violating their product's group controls
+    Проверить [% terms.bugs %] с группами, нарушающими групповой контроль своего продукта;
 
   [% ELSIF san_tag == "bug_check_control_values_error_text" %]
     Найдены группы, недопустимые для соответствующих продуктов
@@ -101,16 +101,16 @@
     Поиск несуществующих групп, обязательных для продуктов.
 
   [% ELSIF san_tag == "bug_creation_date_start" %]
-    OK, now fixing missing [% terms.bug %] creation dates.
+    Хорошо, теперь исправляем пропажу [% terms.bug %] Даты создания.
 
   [% ELSIF san_tag == "bug_creation_date_fixed" %]
-    [% bug_count FILTER html %] [%+ terms.bugs %] have been fixed.
+    [% bug_count FILTER html %] [%+ terms.bugs %] Они были исправлены.
 
   [% ELSIF san_tag == "bugs_fulltext_start" %]
-    OK, now fixing [% terms.bug %] entries for full text searching.
+    Хорошо, теперь исправляем [% terms.bug %] Записи для полнотекстового поиска.
 
   [% ELSIF san_tag == "bugs_fulltext_fixed" %]
-    [% bug_count FILTER html %] [%+ terms.bugs %] have been fixed.
+    [% bug_count FILTER html %] [%+ terms.bugs %] Они были исправлены.
 
   [% ELSIF san_tag == "bug_reference_deletion_start" %]
     Удаляем ссылки на несуществующие [% terms.bugs %].
@@ -137,13 +137,11 @@
 
   [% ELSIF san_tag == "cross_check_attachment_has_references" %]
     <a href="[% basepath FILTER none %]sanitycheck.cgi?remove_invalid_attach_references=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Remove
-    invalid references to non existent attachments.</a>
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Удалите недействительные ссылки на несуществующие приложения.</a>
 
   [% ELSIF san_tag == "cross_check_bug_has_references" %]
     <a href="[% basepath FILTER none %]sanitycheck.cgi?remove_invalid_bug_references=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Remove
-    invalid references to non existent [% terms.bugs %].</a>
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Удалить недействительные ссылки на несуществующие [% terms.bugs %].</a>
 
   [% ELSIF san_tag == "double_cross_check_to" %]
     Проверка ссылок на [% table FILTER html %].[% field1 FILTER html %] /
@@ -182,14 +180,13 @@
   [% ELSIF san_tag == "flag_alert" %]
     Недопустимое согласование [% flag_id FILTER html %] для
     [% IF attach_id %]
-      приложения [% attach_id FILTER html %] in
+      приложения [% attach_id FILTER html %] в
     [% END %]
     [%+ PROCESS bug_link bug_id = bug_id %].
 
   [% ELSIF san_tag == "flag_fix" %]
     <a href="[% basepath FILTER none %]sanitycheck.cgi?remove_invalid_flags=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Click
-    here to delete invalid flags</a>
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Нажмите здесь, чтобы удалить недействительные флаги</a>
 
   [% ELSIF san_tag == "group_control_map_entries_creation" %]
     Генерация записей доступа <code>SHOWN</code> для комбинаций группа/продукт без соответствующих записей.
@@ -204,7 +201,7 @@
     <em>[% product_name FILTER html %]</em>.
 
   [% ELSIF san_tag == "group_control_map_entries_repaired" %]
-    Repaired [% counter FILTER html %] defective group control settings.
+    отремонтированный [% counter FILTER html %] Неисправные настройки группового контроля.
 
   [% ELSIF san_tag == "keyword_check_start" %]
     Проверка таблицы ключевых слов.
@@ -235,8 +232,7 @@
     Попытка отправки задержанных оповещений.
 
   [% ELSIF san_tag == "send_bugmail_status" %]
-    [% bug_count FILTER html %] [%+ terms.bugs %] found with
-    possibly unsent mail.
+    [% bug_count FILTER html %] [%+ terms.bugs %] Найдено с возможно неотправленной почтой.
 
   [% ELSIF san_tag == "send_bugmail_end" %]
     Задержанные оповещения отправлены.
@@ -249,7 +245,7 @@
 
   [% ELSIF san_tag == "unsent_bugmail_fix" %]
     <a href="[% basepath FILTER none %]sanitycheck.cgi?rescanallBugMail=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Send these mails</a>.
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Отправьте эти письма</a>.
 
   [% ELSIF san_tag == "whines_obsolete_target_deletion_start" %]
     OK, удаляем несуществующих пользователей и группы из оповещений.
@@ -262,14 +258,13 @@
 
   [% ELSIF san_tag == "whines_obsolete_target_alert" %]
     [% FOREACH schedule = schedules %]
-      Non-existent [% (type == constants.MAILTO_USER) ? "user" : "group" FILTER html %]
+      несуществующий [% (type == constants.MAILTO_USER) ? "user" : "group" FILTER html %]
       [%+ schedule.1 FILTER html %] для оповещения [% schedule.0 FILTER html %]<br>
     [% END %]
 
   [% ELSIF san_tag == "whines_obsolete_target_fix" %]
     <a href="[% basepath FILTER none %]sanitycheck.cgi?remove_old_whine_targets=1&amp;token=
-       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Click here to
-    remove old users/groups</a>
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]">Нажмите здесь, чтобы удалить старых пользователей / группы</a>
 
   [% ELSE %]
     [% message = Hook.process("statuses") %]
@@ -301,7 +296,7 @@
     <a href="[% basepath FILTER none %]show_bug.cgi?id=[% bug_id FILTER uri %]">[% bug_id FILTER html %]</a>
     [% ", " IF !loop.last %]
   [% END %]
-  (<a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% badbugs.join(",") FILTER uri %]">as [% terms.bug %] list</a>).
+  (<a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% badbugs.join(",") FILTER uri %]">как [% terms.bug %] список</a>).
 [% END %]
 
 [% BLOCK bug_link %]

@@ -28,16 +28,15 @@
 %]
 
 <p>
-  Select the columns you wish to appear in your [% terms.bug %] lists. Note that
-  this feature requires cookies to work.
+  Выберите столбцы, которые вы хотите видеть в своем [% terms.bug %] Списки. Обратите внимание, что эта функция требует печенье для работы.
 </p>
 
 [% PROCESS "global/field-descs.none.tmpl" %]
-[% field_descs.short_short_desc     = "Summary (first 60 characters)" %]
-[% field_descs.short_desc           = "Summary (Full)" %]
-[% field_descs.assigned_to_realname = "$field_descs.assigned_to Real Name" %]
-[% field_descs.reporter_realname    = "$field_descs.reporter Real Name" %]
-[% field_descs.qa_contact_realname  = "$field_descs.qa_contact Real Name" %]
+[% field_descs.short_short_desc     = "Резюме (первые 60 символов)" %]
+[% field_descs.short_desc           = "Резюме (полное)" %]
+[% field_descs.assigned_to_realname = "$field_descs.assigned_to Настоящее имя" %]
+[% field_descs.reporter_realname    = "$field_descs.reporter Настоящее имя" %]
+[% field_descs.qa_contact_realname  = "$field_descs.qa_contact Настоящее имя" %]
 
 [%# Create a mapping of field descriptions to field names, so that
   # the "Available Columns" list can be sorted alphabetically by
@@ -140,7 +139,7 @@
   </p>
 
   <input type="submit" id="resetit" class="secondary" name="resetit"
-         value="Reset to [% terms.Bugzilla %] default">
+         value="Перезагрузить [% terms.Bugzilla %] по умолчанию">
 </form>
 
 [% PROCESS global/footer.html.tmpl %]

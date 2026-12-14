@@ -35,7 +35,7 @@
   #%]
 
 [% title = BLOCK %]
-  [% IF action == 'admin_activity' %]Admin[% ELSE %]Account[% END %] History for '[% otheruser.login FILTER html %]'
+  [% IF action == 'admin_activity' %]Админ[% ELSE %]Учётная запись[% END %] История для '[% otheruser.login FILTER html %]'
 [% END %]
 
 
@@ -74,12 +74,11 @@
 
 <p><a href="[% basepath FILTER none %]editusers.cgi?action=edit&amp;userid=
   [%- otheruser.id FILTER uri %]"
-  title="Edit user '[% otheruser.login FILTER html %]'">Edit this user</a> or
-  <a title="Поиск пользователей" href="[% basepath FILTER none %]editusers.cgi">search for other accounts</a>
+  title="Изменить данные пользователя &#x27;[% otheruser.login FILTER html %]'">Изменить пользователя</a> или
+  <a title="Поиск пользователей" href="[% basepath FILTER none %]editusers.cgi">Поиск других аккаунтов</a>
   [% IF listselectionvalues.matchtype != 'exact' %]
-    or go <a title="Вернуться к списку пользователей"
-       href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">back
-    to the user list</a>
+    или <a title="Вернуться к списку пользователей"
+       href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">вернуться к списку пользователей</a>
   [% END %]
 </p>
 

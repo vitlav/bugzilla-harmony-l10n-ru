@@ -21,14 +21,14 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% INCLUDE global/header.html.tmpl
-   title  = "$terms.Bugzilla QuickSearch",
+   title  = "$terms.Bugzilla Быстрый поиск",
    style_urls = ['skins/standard/page.css']
    onload = 'document.forms[\'f\'].quicksearch.focus()'
  %]
 
 [% USE Bugzilla %]
 
-<p>Type in one or more words (or pieces of words) to search for:</p>
+<p>Введите одно или несколько слов (или фрагментов слов) для поиска:</p>
 
 <form name="f" action="[% basepath FILTER none %]buglist.cgi" method="get"
       class='quicksearch_check_empty' data-no-csrf>
@@ -46,15 +46,13 @@
 </ul>
 
 
-<h2 id="intro">"Is this going to be a stand-up fight, sir, or another [% terms.bug %] hunt?"</h2>
+<h2 id="intro">"Это будет бой в стиле стендап, сэр, или еще что-нибудь? [% terms.bug %] охотиться?</h2>
 <ul>
-  <li>Private First Class William L. Hudson, "<i>Aliens</i>".</li>
+  <li>Частный первый класс Уильям Л. Хадсон, "<i>Инопланетяне</i>".</li>
 </ul>
 
-<p>This is an overview of how to effectively use search in [% terms.Bugzilla %].
-  For more general information about [% terms.Bugzilla %] usage, please see the
-  <a href="[% docs_urlbase FILTER html %]using/finding.html">Finding Bu[% %]gs</a> page
-  in <a href="[% docs_urlbase FILTER html %]">the documentation</a>.</p>
+<p>Это обзор того, как эффективно использовать поиск в [% terms.Bugzilla %]. Для более общей информации о [% terms.Bugzilla %] Использование, пожалуйста, посмотрите
+  <a href="[% docs_urlbase FILTER html %]using/finding.html">Finding Bu[% %]gs</a> страница в <a href="[% docs_urlbase FILTER html %]">документация</a>.</p>
 
 <h2 id="basics">Основы</h2>
 
@@ -67,13 +65,12 @@
     [%+ IF Param('usebugaliases') %][% field_descs.alias FILTER html %],[% END %]
     [%+ field_descs.short_desc FILTER html %],
     [%+ IF Param('usestatuswhiteboard') %][% field_descs.status_whiteboard FILTER html %],[% END %]
-    and [% field_descs.longdesc FILTER html %] fields for your word or words.</li>
+    и [% field_descs.longdesc FILTER html %] Поля для ваших слов или слов.</li>
 
-  <li>Typing just a <strong>number</strong> in the search box will take
-    you directly to the [% terms.bug %] with that ID.
+  <li>Просто нарисовать <strong>номер</strong> В поле поиска вы попадете прямо в [% terms.bug %] с этим удостоверением.
     [% IF Param('usebugaliases') %]
-      Also, just typing the <strong>alias</strong> of [% terms.abug %]
-      will take you to that [% terms.bug %].
+      Кроме того, просто набрав <strong>псевдоним</strong> из [% terms.abug %]
+      Вы будете вести вас к этому [% terms.bug %].
     [% END %]
   </li>
 
@@ -89,17 +86,12 @@
     упоминающая "с<strong>кот</strong>" или "ро<strong>кот</strong>". Однако, поиск не найдет фрагментов слов в полях [% field_descs.longdesc FILTER html %]
     или [% field_descs.keywords FILTER html %] &mdash; только целые слова.</li>
 
-  <li>By default, only <strong>open</strong> [% terms.bugs %] are
-    searched. If you want to know how to also search closed [% terms.bugs %],
-    see the <a href="#shortcuts">Advanced Shortcuts</a> section.</li>
+  <li>По умолчанию, только <strong>открытый</strong> [% terms.bugs %] Их обыскивают. Если вы хотите знать, как найти закрытый [% terms.bugs %], Посмотри на это. <a href="#shortcuts">Продвинутые ярлыки</a> section.</li>
 
-  <li>If you want to search <strong>specific fields</strong>, you do it like
-    <kbd>field:value</kbd>, where <kbd>field</kbd> is one of the
-    <a href="#fields">field names</a> lower down in this
-    document and <kbd>value</kbd> is the value you want to search for
-    in that field. If you put commas in the <kbd>value</kbd>, then it is
-    interpreted as a list of values, and [% terms.bugs %] that match
-    <em>any</em> of those values will be searched for.</li>
+  <li>Если вы хотите искать <strong>Конкретные поля</strong>, Ты делаешь это как
+    <kbd>field:value</kbd>, где <kbd>field</kbd> является одним из
+    <a href="#fields">названия полей</a> ниже в этом документе и <kbd>value</kbd> Это ценность, которую вы хотите найти в этой области. Если вы положите запятые в <kbd>value</kbd>, то он интерпретируется как список ценностей, и [% terms.bugs %] этот матч
+    <em>любой</em> И эти ценности будут искать.</li>
 </ul>
 
 <h2 id="basic_examples">Примеры простых запросов</h2>
@@ -110,9 +102,8 @@
 <ul class="qs_help">
   <li>Все открытые [% terms.bugs %] , в которых userA@company.com находится в списке подписчиков (нет необходимости упоминать открытые [% terms.bugs %], так как это значение по умолчанию):<br>
     <kbd>cc:userA@company.com</kbd></li>
-  <li>All unconfirmed [% terms.bugs %] in product productA (putting the
-    [%+ terms.bug %] status at the first position make it being automatically
-    considered as [% terms.abug %] status):<br>
+  <li>Все неподтвержденные [% terms.bugs %] в продукте A (поставление
+    [%+ terms.bug %] Статус на первой позиции позволяет автоматически рассматривать его как [% terms.abug %] статус:<br>
     <kbd>UNCONFIRMED product:productA</kbd>
   <li>Все открытые и закрытые [% terms.bugs %] , зарегистрированные userB@company.com (необходимо указать в качестве первого слова ALL, иначе будут выведены только открытые [% terms.bugs %]
     ):<br>
@@ -172,25 +163,25 @@
 <ul class="qs_help">
   <li>Если вы хотите найти <strong>фразу</strong> или что-то, что содержит пробелы, запятые, двоеточия или кавычки, вы должны поместить запрос в кавычки, например:
     <kbd>"да, это фраза"</kbd>. Вы также должны использовать кавычки для поиска символов, которые иначе были бы интерпретированы быстрым поиском специальным образом. Например, <kbd>"this|that"</kbd> в буквальном смысле будет искать фразу
-    <em>this|that</em> и не будет распарсено как <kbd>"this OR that"</kbd>. Также, <kbd>"-field:value"</kbd> в буквальном смысле будет искать фразу
-    <em>-field:value</em> и не будет распарсено как
+    <em>что такое</em> и не будет распарсено как <kbd>"this OR that"</kbd>. Также, <kbd>"-field:value"</kbd> в буквальном смысле будет искать фразу
+    <em>Поле: ценность</em> и не будет распарсено как
     <kbd>"NOT field:value"</kbd>.</li>
 
-  <li>При поиске вы можете использовать операторы <strong>AND</strong>, <strong>NOT</strong>и <strong>OR</strong> . Вы можете также использовать <kbd>-</kbd> что означает "NOT" и <kbd>|</kbd> что означает "OR". Для "AND" нет специального символа, так как по умолчанию любые условия поиска, разделенные пробелом, соединены "AND". Примеры:
+  <li>При поиске вы можете использовать операторы <strong>И</strong>, <strong>Нет.</strong>и <strong>или</strong> . Вы можете также использовать <kbd>-</kbd> что означает "NOT" и <kbd>|</kbd> что означает "OR". Для "AND" нет специального символа, так как по умолчанию любые условия поиска, разделенные пробелом, соединены "AND". Примеры:
     <ul>
       <li>
-        <strong>NOT</strong>:<br>
+        <strong>Нет.</strong>:<br>
         Используйте <kbd><strong>-</strong><em>summary:foo</em></kbd> чтобы исключить
         [%+ terms.bugs %] с <kbd>foo</kbd> в аннотации.<br>
         <kbd><em>NOT summary:foo</em></kbd> будет иметь тот же эффект.
       </li>
       <li>
-        <strong>AND</strong>:<br>
+        <strong>И</strong>:<br>
         <kbd><em>foo bar</em></kbd> будет искать [% terms.bugs %] содержащие и <kbd>foo</kbd> и <kbd>bar</kbd>.<br>
         <kbd><em>foo AND bar</em></kbd> будет иметь тот же эффект.
       </li>
       <li>
-        <strong>OR</strong>:<br>
+        <strong>или</strong>:<br>
         <kbd><em>foo<strong>|</strong>bar</em></kbd> будет искать [% terms.bugs %] содержащие <kbd>foo</kbd> ИЛИ <kbd>bar</kbd>.<br>
         <kbd><em>foo OR bar</em></kbd> будет иметь тот же эффект.<br>
       </li>
@@ -205,47 +196,47 @@
   </li>
 
   <li>
-    The default operator, colon (:), performs a <strong>substring</strong>
-    match of the value. The following operators are supported:
+    Оператор по умолчанию, Col (:), выполняет a <strong>подстрочный</strong>
+    Соответствие ценности. Поддерживаются следующие операторы:
     <ul>
       <li>
-        <strong>:</strong> (substring):<br>
-        <kbd><em>summary:foo</em></kbd> will search for [% terms.bugs %]
-        where the <kbd>summary</kbd> contains <kbd>foo</kbd>.
+        <strong>:</strong> (подстрочник):<br>
+        <kbd><em>summary:foo</em></kbd> будет искать в [% terms.bugs %]
+        где <kbd>summary</kbd> содержит <kbd>foo</kbd>.
       </li>
       <li>
-        <strong>=</strong> (equals):<br>
-        <kbd><em>summary=foo</em></kbd> will search for [% terms.bugs %]
-        where the <kbd>summary</kbd> is exactly <kbd>foo</kbd>.
+        <strong>=</strong> (равные):<br>
+        <kbd><em>summary=foo</em></kbd> будет искать в [% terms.bugs %]
+        где <kbd>summary</kbd> Точно. <kbd>foo</kbd>.
       </li>
       <li>
-        <strong>!=</strong> (notequals):<br>
-        <kbd><em>summary!=foo</em></kbd> will search for [% terms.bugs %]
-        where the <kbd>summary</kbd> is not <kbd>foo</kbd>.
+        <strong>!=</strong> (примечания):<br>
+        <kbd><em>summary!=foo</em></kbd> будет искать в [% terms.bugs %]
+        где <kbd>summary</kbd> не является <kbd>foo</kbd>.
       </li>
       <li>
-        <strong>&gt;</strong> (greaterthan):<br>
-        <kbd><em>creation_ts&gt;-2w</em></kbd> will search for [% terms.bugs %]
-        where that were created between two weeks ago and now, excluding [%
-        terms.bugs %] exactly two weeks old.
+        <strong>&gt;</strong> (Больше, чем):<br>
+        <kbd><em>creation_ts&gt;-2w</em></kbd> будет искать в [% terms.bugs %]
+        где они были созданы между двумя неделями назад и сейчас, исключая [%
+        terms.bugs %] ровно две недели.
       </li>
       <li>
-        <strong>&gt;=</strong> (greaterthaneq):<br>
-        <kbd><em>creation_ts&gt;=-2w</em></kbd> will search for [% terms.bugs %]
-        where that were created between two weeks ago and now, including [%
-        terms.bugs %] exactly two weeks old.
+        <strong>&gt;=</strong> (Большой Ганек):<br>
+        <kbd><em>creation_ts&gt;=-2w</em></kbd> будет искать в [% terms.bugs %]
+        где они были созданы две недели назад и сейчас, включая [%
+        terms.bugs %] ровно две недели.
       </li>
       <li>
-        <strong>&lt;</strong> (lessthan):<br>
-        <kbd><em>creation_ts&lt;-2w</em></kbd> will search for [% terms.bugs %]
-        where that were created more than two weeks ago, excluding [%
-        terms.bugs %] exactly two weeks old.
+        <strong>&lt;</strong> (Меньше):<br>
+        <kbd><em>creation_ts&lt;-2w</em></kbd> будет искать в [% terms.bugs %]
+        где они были созданы более двух недель назад, за исключением [%
+        terms.bugs %] ровно две недели.
       </li>
       <li>
-        <strong>&lt;=</strong> (lessthaneq):<br>
-        <kbd><em>creation_ts&lt;=-2w</em></kbd> will search for [% terms.bugs %]
-        where that were created more than two weeks ago, including [%
-        terms.bugs %] exactly two weeks old.
+        <strong>&lt;=</strong> (Лесстанек):<br>
+        <kbd><em>creation_ts&lt;=-2w</em></kbd> будет искать в [% terms.bugs %]
+        где они были созданы более двух недель назад, в том числе [%
+        terms.bugs %] ровно две недели.
       </li>
     </ul>
   </li>
@@ -266,30 +257,23 @@
     <tr>
       <td class="field_name">[% field_descs.bug_status FILTER html %]</td>
       <td class="field_nickname">
-        Make the <strong>first word</strong> of your search the name of any
-        status, or even an abbreviation of any status, and [% terms.bugs %]
-        in that status will be searched. <strong><kbd>ALL</kbd></strong>
-        is a special shortcut that means "all statuses".
-        <strong><kbd>OPEN</kbd></strong> is a special shortcut that means
-        "all open statuses". Adding a '+' to the end of a status name will
-        set the result limit to 0.
+        Сделай это <strong>первое слово</strong> в вашем поиске имя любого статуса или даже сокращение любого статуса; [% terms.bugs %]
+        В этом статусе будет проведен обыск. <strong><kbd>ALL</kbd></strong>
+        Это специальный ярлык, который означает «все статусы».
+        <strong><kbd>OPEN</kbd></strong> Это специальный ярлык, который означает «все открытые статусы». Добавление «+» в конец имени статуса установит предел результата до 0.
       </td>
     </tr>
     <tr>
       <td class="field_name">[% field_descs.resolution FILTER html %]</td>
       <td class="field_nickname">
-        Make the <strong>first word</strong> of your search the name of any
-        resolution, or even an abbreviation of any resolution, and
-        [%+ terms.bugs %] with that resolution will be searched. For example,
-        making <kbd>FIX</kbd> the first word of your search will find all
-        [%+ terms.bugs %] with a resolution of <kbd>FIXED</kbd>.
-        Adding a '+' to the end of a resolution name will set the result limit
-        to 0.
+        Сделай это <strong>первое слово</strong> в вашем поиске название любой резолюции или даже аббревиатура любой резолюции, и
+        [%+ terms.bugs %] С этой резолюцией будет проведен обыск. Например, сделать <kbd>FIX</kbd> Первое слово в вашем поиске найдет все
+        [%+ terms.bugs %] с резолюцией о <kbd>FIXED</kbd>. Добавление «+» в конец имени разрешения установит предел результата до 0.
     </tr>
     <tr>
       <td class="field_name">[% field_descs.priority FILTER html %]</td>
       <td class="field_nickname">"<strong>P1</strong>" (как слово в любом месте поискового запроса) означает "найти [% terms.bugs %] с наивысшим приоритетом". "P2" означает второй по важности приоритет и т.д.
-        <p>Поиск по "<strong>P1-3</strong>" найдёт [% terms.bugs %] с любым из трёх самых высоких приоритетов и т.д.</p>
+        <p>Поиск по "<strong>Р1-3</strong>" найдёт [% terms.bugs %] с любым из трёх самых высоких приоритетов и т.д.</p>
       </td>
     </tr>
     <tr>
@@ -322,13 +306,13 @@
       </td>
     </tr>
     <tr>
-      <td class="field_name">Comment Searching</td>
+      <td class="field_name">Комментарий Searching</td>
       <td class="field_nickname">
-        Allows overriding of the comment searching preference.<br>
-        "<strong>++comments</strong>" enables full-text search (all comments, slow)<br>
-        "<strong>--comments</strong>" disables full-text search<br>
-        "<strong>++description</strong>" enables description search (initial comment only)<br>
-        "<strong>--description</strong>" disables description search<br>
+        Позволяет переопределить предпочтения поиска комментариев.<br>
+        "<strong>Комментарии ++</strong>"позволяет осуществлять полнотекстовый поиск (все комментарии, медленно)<br>
+        "<strong>--comments</strong>"отключает полнотекстовый поиск<br>
+        "<strong>++ описание</strong>"позволяет осуществлять поиск по описанию (только первоначальный комментарий)<br>
+        "<strong>--description</strong>"отключает поиск по описанию<br>
       </td>
     </tr>
     [% IF Param('usestatuswhiteboard') %]
@@ -343,21 +327,19 @@
 
 <h2 id="advanced_examples">Примеры сложных запросов</h2>
 
-<p>It is pretty easy to write rather complex queries without too much effort.
-  For very complex queries, you have to use the
-  <a href="[% basepath FILTER none %]query.cgi?format=advanced">Advanced Search</a> form.</p>
+<p>Довольно легко писать довольно сложные запросы без особых усилий. Для очень сложных запросов вы должны использовать
+  <a href="[% basepath FILTER none %]query.cgi?format=advanced">Расширенный поиск</a> form.</p>
 
 <ul class="qs_help">
-  <li>All [% terms.bugs %] reported by userA@company.com or assigned to them
-    (the initial @ is a shortcut for the assignee, see the
-    <a href="#shortcuts">Advanced Shortcuts</a> section above):<br>
+  <li>Все [% terms.bugs %] сообщенный userA@company.com или назначены им (первоначальный @ является ярлыком для цессионария, см.
+    <a href="#shortcuts">Продвинутые ярлыки</a> Раздел выше:<br>
     <kbd>ALL @userA@company.com OR reporter:userA@company.com</kbd></li>
   <li>Все открытые [% terms.bugs %] в продукте productA либо с серьёзностью "чрезвычайная", "критическая" или "серьёзная", либо с важностью P1, либо с установленным согласованием blocker+, и которые не назначены ни userB@company.com ни userC@company.com (предполагается, что у нас только два пользователя, подходящие под userB и userC, иначе нужно будет писать логин целиком):<br>
     <kbd>:productA sev:blocker,critical,major OR pri:P1 OR flag:blocker+ -assign:userB,userC</kbd></li>
   <li>Все РЕШЁННЫЕ [% terms.bugs %] с установленным согласованием blocker+, но для которых не установлено ни согласование approval+ ни согласование approval?:<br>
     <kbd>FIXED flag:blocker+ -flag:approval+ -flag:approval?</kbd></li>
-  <li>[% terms.Bugs %] with <em>That's a "unusual" issue</em> in the
-    [%+ terms.bug %] summary (double quotes are escaped using <em>\"</em>):<br>
+  <li>[% terms.Bugs %] с <em>Это «необычный» вопрос.</em> в
+    [%+ terms.bug %] резюме (двойные цитаты избегают использования) <em>\"</em>):<br>
     <kbd>summary:"That's a \"unusual\" issue"</kbd></li>
 </ul>
 

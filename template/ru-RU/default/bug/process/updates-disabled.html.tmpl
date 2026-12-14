@@ -1,0 +1,66 @@
+[%# The contents of this file are subject to the Mozilla Public License Version
+  # 1.1 (the "License"); you may not use this file except in compliance with
+  # the License. You may obtain a copy of the License at
+  # http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS IS" basis,
+  # WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License
+  # for the specific language governing rights and limitations under the
+  # License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is
+  # the Mozilla Foundation.
+  # Portions created by the Initial Developer are Copyright (C) 2011
+  # the Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s): Byron Jones <glob@mozilla.com>
+  #
+  #%]
+[% PROCESS global/variables.none.tmpl %]
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<title>[% terms.Bugzilla %] - [% terms.Bug %] Обновления временно приостановлены</title>
+<style>
+body {
+  margin: 2em;
+  background-color: #455372;
+  color: #fff;
+  font-family: Verdana, sans-serif;
+  font-size: small;
+}
+a {
+  color: #fff;
+  text-decoration: underline;
+}
+#buggie {
+  float: left;
+}
+#content {
+  margin-left: 100px;
+  max-width: 600px;
+}
+</style>
+</head>
+<body>
+<img src="[% basepath FILTER none %]images/buggie.png" id="buggie" alt="коляска">
+<div id="content">
+<h1>[% terms.Bug %] Обновления временно приостановлены</h1>
+
+<p>
+В настоящее время мы добавляем поле для [% terms.Bugzilla %]. Это требует от нас предотвращения обновлений. [% terms.bugs %] на время изменения схемы базы данных добавить поле (обычно от 3 до 5 минут).
+</p>
+
+<p>
+<b>Вы должны быть в состоянии оставить эту страницу открытой, подождать минуту или две, а затем перезагрузить или обновить ее в своем браузере.</b> (и OK любой запрос на повторную отправку данных формы) для заполнения [% terms.bug %] Переоденься. Как только это обслуживание будет завершено, ваши изменения будут успешными, и вы больше не получите эту страницу.
+</p>
+
+<p>
+Только обновления для [% terms.bugs %] блокируются этой страницей, любыми другими действиями в [% terms.Bugzilla %] Это все еще честная игра. <a href="[% basepath FILTER none %]index.cgi"
+target="_blank">Открыть [% terms.Bugzilla %] В новой вкладке / окне</a> Если хотите, продолжайте работать над другими вещами в ожидании.
+</p>
+</div>
+</body>
+</html>

@@ -29,19 +29,13 @@
 <div class="throw_error">
 <!--reason=[%reason FILTER html %]-->
   [% IF reason == "expired_token" %]
-    Your changes have been rejected because you exceeded the time limit
-    of [% constants.MAX_TOKEN_AGE FILTER html %] days before submitting your
-    changes to [% script_name FILTER html %]. Your page may have been displayed
-    for too long, or old changes have been resubmitted by accident.
+    Ваши изменения были отклонены, потому что вы превысили срок. [% constants.MAX_TOKEN_AGE FILTER html %] за несколько дней до внесения изменений в [% script_name FILTER html %]. Ваша страница может отображаться слишком долго, или старые изменения были повторно представлены случайно.
 
   [% ELSIF reason == "missing_token" %]
     Попытка сохранения с нестандартной страницы. Возможно, адрес введен напрямую в поле адреса веб-обозревателя, это должно быть безопасно. Другой причиной может быть переход по ссылке, которая перенаправила сюда <b>без Вашего согласия</b>.
 
   [% ELSIF reason == "invalid_token" %]
-    You submitted changes to [% script_name FILTER html %] with an invalid
-    token, which may indicate that someone tried to abuse you, for instance
-    by making you click on a URL which redirected you here <b>without your
-    consent</b>.
+    Вы внесли изменения [% script_name FILTER html %] с недействительным токеном, который может указывать на то, что кто-то пытался злоупотребить вами, например, заставив вас щелкнуть по URL, который перенаправил вас сюда. <b>без Вашего согласия</b>.
   [% END %]
   <p>
     Вы уверены, что изменения следует сохранить?
@@ -55,7 +49,6 @@
   <input type="submit" id="confirm" value="Да, подтверждаю изменения">
 </form>
 
-<p><a href="[% basepath FILTER none %]index.cgi">No, throw away these changes</a> (you will be redirected
-to the home page).</p>
+<p><a href="[% basepath FILTER none %]index.cgi">Нет, отбросьте эти изменения</a> (Вы будете перенаправлены на главную страницу).</p>
 
 [% PROCESS global/footer.html.tmpl %]

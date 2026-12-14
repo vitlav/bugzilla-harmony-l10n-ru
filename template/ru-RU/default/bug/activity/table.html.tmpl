@@ -40,11 +40,8 @@
 
 [% IF incomplete_data %]
   <p>
-    There used to be an issue in <a href="https://www.bugzilla.org/">Bugzilla</a>
-    which caused activity data to be lost if there were a large number of cc's
-    or dependencies.  That has been fixed, but some data was already lost in
-    your activity table that could not be regenerated.  The changes that the
-    script could not reliably determine are prefixed by '?'.
+    Когда-то существовала проблема в <a href="https://www.bugzilla.org/">Bugzilla</a>
+    Это привело к потере данных о деятельности, если было большое количество cc или зависимостей. Это было исправлено, но некоторые данные уже были потеряны в таблице активности, которая не могла быть восстановлена. Изменения, которые сценарий не мог достоверно определить, закрепляются приставкой «?».
   </p>
 [% END %]
 
@@ -71,7 +68,7 @@
             <td>
               [% IF change.attachid %]
                 <a href="[% basepath FILTER none %]attachment.cgi?id=[% change.attachid %]">
-                Attachment #[% change.attachid %]</a>
+                Вложение №[% change.attachid %]</a>
               [% END %]
               [% IF change.comment.defined %]
                  [% comment_desc = field_descs.${change.fieldname} %]
@@ -89,7 +86,7 @@
   </table>
 [% ELSE %]
   <p>
-    No changes have been made to this [% terms.bug %] yet.
+    Никаких изменений к этому не вносилось. [% terms.bug %] yet.
   </p>
 [% END %]
 

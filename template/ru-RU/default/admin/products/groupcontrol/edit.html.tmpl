@@ -41,7 +41,7 @@
       <th>Редакторы</th>
       <th>Компоненты</th>
       <th>Подтверждение</th>
-      <th>editbugs</th>
+      <th>редактировать жучки</th>
       <th>[% terms.Bugs %]</th>
     </tr>
     [% FOREACH group = product.group_controls(1).values.sort("name") %]
@@ -71,7 +71,7 @@
               <option value=[% constants.CONTROLMAPNA %]
                 [% " selected=\"selected\""
                   IF group.membercontrol == constants.CONTROLMAPNA %]
-                >NA
+                >Не применяется
               </option>
               <option value=[% constants.CONTROLMAPSHOWN %]
                 [% " selected=\"selected\""
@@ -95,7 +95,7 @@
               <option value=[% constants.CONTROLMAPNA %]
                 [% " selected=\"selected\""
                   IF group.othercontrol == constants.CONTROLMAPNA %]
-                >NA
+                >Не применяется
               </option>
               <option value=[% constants.CONTROLMAPSHOWN %]
                 [% " selected=\"selected\""
@@ -148,16 +148,10 @@
 Эти параметры регулируют отношение различных групп пользователей к данному продукту.
 </p>
 <p>
-If any group has <b>Entry</b> selected, then this product will
-restrict [% terms.bug %] entry to only those users who are members of all the
-groups with entry selected.
+Если какая-либо группа имеет <b>Вступление</b> Выбранный продукт ограничит [% terms.bug %] Вход только тем пользователям, которые являются членами всех групп с выбранным входом.
 </p>
 <p>
-If any group has <b>Canedit</b> selected, then this product
-will be read-only for any users who are not members of all of
-the groups with Canedit selected. ONLY users who are members of
-all the canedit groups will be able to edit. This is an additional
-restriction that further restricts what can be edited by a user.
+Если какая-либо группа имеет <b>Канедит</b> Выбранный продукт будет доступен только для всех пользователей, которые не являются членами всех групп с выбранным Canedit. Редактировать смогут только те пользователи, которые являются членами всех групп Canedit. Это дополнительное ограничение, которое еще больше ограничивает то, что может быть отредактировано пользователем.
 </p>
 <p>
 Следующие настройки позволяют регулировать доступ <b>на уровне продукта</b>. Это удобный способ предоставления пользователю привилегий на отдельные продукты, без использования глобальных привилегий, действующих на все продукты:
@@ -169,13 +163,10 @@ restriction that further restricts what can be edited by a user.
 Установка флажка <b>Подтверждение</b> позволит членам группы подтверждать [% terms.bugs %] в этом продукте.
 </p>
 <p>
-Any group having <b>editbugs</b> selected allows users who are
-in this group to edit all fields of [% terms.bugs %] in this product.
+Любая группа, имеющая <b>редактировать жучки</b> Выбранный позволяет пользователям, входящим в эту группу, редактировать все поля. [% terms.bugs %] в этом продукте.
 </p>
 <p>
-The <b>MemberControl</b> and <b>OtherControl</b> fields
-indicate which [% terms.bugs %] will be placed in
-this group according to the following definitions.
+ <b>ЧленКонтроля</b> и <b>ПрочееУправление</b> Поля указывают на то, [% terms.bugs %] Они будут помещены в эту группу согласно следующим определениям.
 </p>
 
 <table border=1>
@@ -192,10 +183,10 @@ this group according to the following definitions.
   </tr>
   <tr>
     <td>
-      NA
+      Не применяется
     </td>
     <td>
-      NA
+      Не применяется
     </td>
     <td>
       [% terms.Bugs %] этого продукта не могут быть связаны с этой группой.
@@ -206,7 +197,7 @@ this group according to the following definitions.
       Разрешено
     </td>
     <td>
-      NA
+      Не применяется
     </td>
     <td>
       [% terms.Bugs %] этого продукта могут быть связаны с этой группой. Только участникам группы разрешено связывать [% terms.bugs %] с ней.
@@ -220,9 +211,7 @@ this group according to the following definitions.
       Разрешено
     </td>
     <td>
-      [% terms.Bugs %] in this product can be placed in this group by anyone
-      with permission to edit the [% terms.bug %] even if they are not a member
-      of this group.
+      [% terms.Bugs %] в этом продукте может быть размещен в этой группе любым, кто имеет разрешение на редактирование [% terms.bug %] Даже если они не являются членами этой группы.
     </td>
   </tr>
   <tr>
@@ -233,9 +222,7 @@ this group according to the following definitions.
       Включено
     </td>
     <td>
-      [% terms.Bugs %] in this product can be placed in this group by anyone
-      with permission to edit the [% terms.bug %] even if they are not a member
-      of this group. Non-members place [% terms.bugs %] in this group by default.
+      [% terms.Bugs %] в этом продукте может быть размещен в этой группе любым, кто имеет разрешение на редактирование [% terms.bug %] Даже если они не являются членами этой группы. Место нечленов [% terms.bugs %] в этой группе по умолчанию.
     </td>
   </tr>
   <tr>
@@ -246,10 +233,8 @@ this group according to the following definitions.
       Обязательно
     </td>
     <td>
-      [% terms.Bugs %] in this product are permitted to be restricted to this
-      group.  Users who are members of this group will be able to place [% terms.bugs %]
-       in this group.  Non-members will be forced to restrict [% terms.bugs %] to
-       this group when they initially enter [% terms.abug %] in this product.
+      [% terms.Bugs %] В этом продукте разрешается ограничиваться этой группой. Пользователи, которые являются членами этой группы, смогут размещать [% terms.bugs %]
+       в этой группе. Нерезиденты будут вынуждены ограничить [% terms.bugs %] к этой группе, когда они изначально входят в [% terms.abug %] в этом продукте.
     </td>
   </tr>
   <tr>
@@ -257,7 +242,7 @@ this group according to the following definitions.
       Включено
     </td>
     <td>
-      NA
+      Не применяется
     </td>
     <td>
       [% terms.Bugs %] этого продукта могут быть связаны с этой группой и связаны по умолчанию при создании. Только участникам группы разрешено связывать [% terms.bugs %] с ней.
@@ -271,10 +256,7 @@ this group according to the following definitions.
       Включено
     </td>
     <td>
-      [% terms.Bugs %] in this product are permitted to be restricted to this
-      group and are placed in this group by default.  Users who are members of this group
-      will be able to place [% terms.bugs %] in this group.  Non-members will be
-      able to restrict [% terms.bugs %] to this group on entry and will do so by default.
+      [% terms.Bugs %] В этом продукте разрешается ограничиваться этой группой и по умолчанию помещаются в эту группу. Пользователи, которые являются членами этой группы, смогут размещать [% terms.bugs %] в этой группе. Нерезиденты смогут ограничить [% terms.bugs %] Для этой группы вход и будет делать это по умолчанию.
     </td>
   </tr>
   <tr>
@@ -285,10 +267,7 @@ this group according to the following definitions.
       Обязательно
     </td>
     <td>
-      [% terms.Bugs %] in this product are permitted to be restricted to this
-      group and are placed in this group by default.  Users who are members of this group
-      will be able to place [% terms.bugs %] in this group. Non-members will be forced
-      to place [% terms.bugs %] in this group on entry.
+      [% terms.Bugs %] В этом продукте разрешается ограничиваться этой группой и по умолчанию помещаются в эту группу. Пользователи, которые являются членами этой группы, смогут размещать [% terms.bugs %] в этой группе. Нерезиденты будут вынуждены размещать [% terms.bugs %] в этой группе при входе.
     </td>
   </tr>
   <tr>

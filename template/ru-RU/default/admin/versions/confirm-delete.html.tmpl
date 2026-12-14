@@ -50,7 +50,7 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF version.bug_count %]
-  <a title="List of [% terms.bugs %] targeted at version '
+  <a title="Список [% terms.bugs %] Ориентирован на версию
            [%- version.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?version=[% version.name FILTER uri %]&amp;product=
           [%- product.name FILTER uri %]">
@@ -66,21 +66,21 @@
 
 [% IF version.bug_count %]
   <p>
-  Sorry, there
+  Извините, там
   [% IF version.bug_count > 1 %]
-    are [% version.bug_count FILTER none %] [%+ terms.bugs %]
+     [% version.bug_count FILTER none %] [%+ terms.bugs %]
   [% ELSE %]
-    is [% version.bug_count FILTER none %] [%+ terms.bug %]
+     [% version.bug_count FILTER none %] [%+ terms.bug %]
   [% END %]
 
-  outstanding for this version. You must move
+  Выдающийся для этой версии. Вы должны двигаться
 
   [% IF version.bug_count > 1 %]
-     those [% terms.bugs %]
+     тех, [% terms.bugs %]
   [% ELSE %]
-     that [% terms.bug %]
+     это [% terms.bug %]
   [% END %]
-  to another version before you can delete this one.
+  В другой версии, прежде чем вы сможете удалить эту.
   </p>
 [% ELSE %]
 

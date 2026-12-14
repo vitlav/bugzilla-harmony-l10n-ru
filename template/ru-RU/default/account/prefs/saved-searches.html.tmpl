@@ -59,8 +59,7 @@
         Удалить
       </th>
       <th>
-        Show in
-        Search Bar
+        Показать в Search Bar
       </th>
       [% may_share = user.in_group(Param('querysharegroup')) && queryshare_groups.size %]
       [% IF may_share %]
@@ -73,10 +72,10 @@
   </thead>
   <tbody>
     <tr>
-      <td>My [% terms.Bugs %]</td>
+      <td>Мои [% terms.Bugs %]</td>
       <td>
         [% filtered_username = user.login FILTER uri %]
-        <a href="[% basepath FILTER none %][% Param('mybugstemplate').replace('%userid%', filtered_username) %]">Run</a>
+        <a href="[% basepath FILTER none %][% Param('mybugstemplate').replace('%userid%', filtered_username) %]">Беги.</a>
       </td>
       <td>
         &nbsp;
@@ -101,19 +100,19 @@
         <td>[% q.name FILTER html %]</td>
         <td>
           <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=run&amp;namedcmd=[% q.name FILTER uri %]
-                   [% IF q.shared_with_group.id %]&amp;sharer_id=[% user.id FILTER uri %][% END %]">Run</a>
+                   [% IF q.shared_with_group.id %]&amp;sharer_id=[% user.id FILTER uri %][% END %]">Беги.</a>
         </td>
         <td>
           <a href="[% basepath FILTER none %]query.cgi?[% q.edit_link FILTER html %]&amp;known_name=
-                   [% q.name FILTER uri %]">Edit</a>
+                   [% q.name FILTER uri %]">Изменить</a>
         </td>
         <td>
           [% IF q.used_in_whine %]
-            Remove from <a href="[% basepath FILTER none %]editwhines.cgi">whining</a> first
+            Удалить из <a href="[% basepath FILTER none %]editwhines.cgi">нытье</a> первый
           [% ELSE %]
             <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=forget&amp;namedcmd=
                      [% q.name FILTER uri %]&amp;token=
-                     [% issue_hash_token([q.id, q.name]) FILTER uri %]">Forget</a>
+                     [% issue_hash_token([q.id, q.name]) FILTER uri %]">Забудь.</a>
           [% END %]
         </td>
         <td align="center">
@@ -140,11 +139,11 @@
                      %]class="bz_default_hidden"[% END %]>
                 <input type="checkbox" id="force_[% q.id FILTER html %]"
                        name="force_[% q.id FILTER html %]" value="1">
-                <label for="force_[% q.id FILTER html %]">Add to Search Bar</label>
+                <label for="force_[% q.id FILTER html %]">Добавить в Search Bar</label>
               </span>
             [% END %]
             [% IF q.shared_with_users %]
-              (shared with [% q.shared_with_users FILTER html %]
+              (совместно с [% q.shared_with_users FILTER html %]
               [%+ q.shared_with_users > 1 ? "users" : "user" %])
             [% END %]
           </td>
@@ -155,9 +154,7 @@
   </tbody>
   </table>
 [% IF user.can_bless %]
-  <p>Note that for every search that has the "Add to Search Bar" selected, a
-     link to the shared search is added to the Search Bar of every user that is
-     a direct member of the group at the time you click Submit Changes.</p>
+  <p>Обратите внимание, что для каждого поиска, в котором выбрана строка «Добавить в строку поиска», ссылка на общий поиск добавляется в строку поиска каждого пользователя, который является прямым членом группы во время нажатия кнопки «Изменить отправку».</p>
 [% END %]
 </blockquote>
 
@@ -183,8 +180,7 @@
         Изменить
       </th>
       <th>
-        Show in
-        Search Bar
+        Показать в Search Bar
       </th>
     </tr>
   </thead>
@@ -197,11 +193,11 @@
         <td>
           <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=run&amp;namedcmd=
                    [% q.name FILTER uri %]&amp;sharer_id=
-                   [% q.user.id FILTER uri %]">Run</a>
+                   [% q.user.id FILTER uri %]">Беги.</a>
         </td>
         <td>
           <a href="[% basepath FILTER none %]query.cgi?[% q.edit_link FILTER html %]&amp;known_name=
-                   [% q.name FILTER uri %]">Edit</a>
+                   [% q.name FILTER uri %]">Изменить</a>
         </td>
         <td align="center">
           <input type="checkbox"

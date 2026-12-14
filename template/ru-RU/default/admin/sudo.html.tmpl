@@ -30,10 +30,7 @@
 [% DEFAULT target_login = "" %]
 
 <p>
-  The <b>sudo</b> feature of [% terms.Bugzilla %] allows you to impersonate a
-  user for a short time  While an sudo session is in progress, every action you
-  perform will be taking place as if you had logged in as the user whom will be
-  impersonating.
+   <b>судо</b> особенность [% terms.Bugzilla %] Это позволяет вам выдавать себя за пользователя в течение короткого времени, в то время как сеанс sudo продолжается, каждое действие, которое вы выполняете, будет происходить так, как если бы вы вошли в систему как пользователь, который будет выдавать себя.
 </p>
 
 <p class="areyoureallyreallysure">
@@ -42,13 +39,13 @@
 
 <form action="[% basepath FILTER none %]relogin.cgi" method="POST">
   <p>
-    To begin,
+    Для начала,
     [% IF Param('usemenuforusers') %]
       Выберите
     [% ELSE %]
       Введите регистрационное имя
     [% END %]
-    <label for="target_login">the <u>u</u>ser to impersonate</label>:
+    <label for="target_login"> Пользователь, от имени которого нужно войти</label>:
     [% INCLUDE global/userselect.html.tmpl
        id => "target_login"
        name => "target_login"
@@ -65,8 +62,7 @@
   [% END %]
 
   <p>
-    Next, please take a moment to explain <label for="reason">why you are doing
-    this:<br>
+    Далее, пожалуйста, найдите минутку, чтобы объяснить <label for="reason">Почему вы делаете это:<br>
     <input type="text" id="reason" name="reason" size="80" maxlength="200"
            value="[% reason_default FILTER html %]">
   </p>
@@ -77,8 +73,8 @@
 
   [% IF user.authorizer.can_login %]
     <p>
-      Finally, enter <label for="current_password">your [% terms.Bugzilla %]
-      password</label>:
+      Наконец, введите <label for="current_password">твой [% terms.Bugzilla %]
+      пароль</label>:
       <input type="password" id="current_password" name="current_password" size="20">
       <br>
       У этого требования есть две причины. Во-первых это снижает вероятность неавторизованного использования рабочего места уже вошедшего в систему пользователя. Во-вторых это шанс ещё раз обдумать необходимость работы под чужой учетной записью.

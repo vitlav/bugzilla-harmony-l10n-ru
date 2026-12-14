@@ -1,16 +1,16 @@
 [% PROCESS global/header.html.tmpl
-  title = "Select OAuth2 Client"
+  title = "Выберите клиента OAuth2"
 %]
 
 [% columns = [
      {
        name => "description"
-       heading => "Edit client..."
+       heading => "Редактировать клиент..."
        contentlink => "admin/oauth/edit?id=%%id%%"
      },
      {
        name => "active"
-       heading => "Active"
+       heading => "Активно"
        yesno_field => 1
      }
      {
@@ -30,6 +30,6 @@
      overrides = overrides
 %]
 
-<a title="Add a client" href="[% basepath FILTER none %]admin/oauth/create">Add</a> a client.
+<a title="Добавить клиента" href="[% basepath FILTER none %]admin/oauth/create">Добавить</a> Клиент.
 
 [% PROCESS global/footer.html.tmpl %]

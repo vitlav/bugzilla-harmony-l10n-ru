@@ -23,7 +23,7 @@
   #%]
 
 <tr id="att-selector">
-  <th class="required"><label for="att-file">File</label>:</th>
+  <th class="required"><label for="att-file">Файл</label>:</th>
   <td>
     <input hidden id="att-file" type="file" name="data" size="50">
     <input id="att-filename" type="hidden" name="filename">
@@ -31,16 +31,15 @@
       <header>
         <span class="icon" aria-hidden="true"></span>
         <span>
-          <label id="att-browse-label" tabindex="0" role="button">Browse a file</label>,
-          drag &amp; drop it, paste text/link/image below, or
-          <label id="att-capture-label" tabindex="0" role="button">take a screenshot</label>.
+          <label id="att-browse-label" tabindex="0" role="button">Выберите файл</label> или перетащите его сюда. Можно также вставить текст, ссылку или изображение ниже либо
+          <label id="att-capture-label" tabindex="0" role="button">сделать снимок экрана</label>.
         </span>
       </header>
       <div>
         <textarea hidden id="att-data" name="data_base64" aria-hidden="true"></textarea>
         <textarea id="att-textarea" name="attach_text" cols="80" rows="10"
-                  aria-label="Attachment Content" aria-invalid="false" aria-errormessage="att-error-message"
-                  aria-description="Paste text, link or image to be added as an attachment"></textarea>
+                  aria-label="Содержимое вложения" aria-invalid="false" aria-errormessage="att-error-message"
+                  aria-description="Вставьте текст, ссылку или изображение для добавления во вложение"></textarea>
         <div hidden id="att-preview">
           <figure role="img" aria-labelledby="att-preview-name" itemscope itemtype="http://schema.org/MediaObject">
             <meta itemprop="encodingFormat">
@@ -49,7 +48,7 @@
             <figcaption id="att-preview-name" itemprop="name"></figcaption>
             <span class="icon" aria-hidden="true"></span>
           </figure>
-          <span id="att-remove-button" tabindex="0" role="button" aria-label="Remove attachment">
+          <span id="att-remove-button" tabindex="0" role="button" aria-label="Удалить вложение">
             <span class="icon" aria-hidden="true"></span>
           </span>
         </div>
@@ -59,35 +58,35 @@
   </td>
 </tr>
 <tr>
-  <th class="required"><label for="att-description">Description</label>:</th>
+  <th class="required"><label for="att-description">Описание</label>:</th>
   <td>
-    <em>Кратко опишите приложение.</em><br>
+    <em>Кратко опишите вложение.</em><br>
     <input id="att-description" class="required" type="text" name="description" size="60" maxlength="200">
   </td>
 </tr>
 <tr[% ' class="expert_fields"' UNLESS bug.id %]>
-  <th>Тип приложения:</th>
+  <th>Тип вложения:</th>
   <td>
-    <em>If the attachment is a patch, check the box below.</em><br>
+    <em>Если вы прикладываете патч, установите флажок ниже.</em><br>
     [% Hook.process("patch_notes") %]
     <input id="att-ispatch" type="checkbox" name="ispatch">
-    <label for="att-ispatch">patch</label><br><br>
-    <em>If the attachment is not suitable for preview in the browser, check the box below.</em><br>
-    <label><input id="att-hide-preview" type="checkbox" name="hide_preview"> hide preview</label><br><br>
+    <label for="att-ispatch">патч</label><br><br>
+    <em>Если содержимое не следует показывать в браузере, отключите предварительный просмотр.</em><br>
+    <label><input id="att-hide-preview" type="checkbox" name="hide_preview"> Скрыть предварительный просмотр</label><br><br>
     <div id="att-type-outer">
-      <em>Otherwise, choose a method for determining the content type.</em>
+      <em>Укажите, как задать тип содержимого.</em>
       <div>
         <input id="att-type-list" type="radio" name="contenttypemethod" value="list" checked>
-        <label for="att-type-list">select from list</label>:
-        <select id="att-type-select" name="contenttypeselection" aria-label="Select Content Type">
+        <label for="att-type-list">Выбрать из списка</label>:
+        <select id="att-type-select" name="contenttypeselection" aria-label="Выберите тип содержимого">
           [% PROCESS content_types %]
         </select>
       </div>
       <div>
       <input id="att-type-manual" type="radio" name="contenttypemethod" value="manual">
-        <label for="att-type-manual">enter manually</label>:
+        <label for="att-type-manual">Ввести вручную</label>:
         <input id="att-type-input" type="text" name="contenttypeentry" size="30" maxlength="200"
-               aria-label="Enter Content Type">
+               aria-label="Введите тип содержимого">
       </div>
     </div>
   </td>
@@ -103,15 +102,15 @@
 
 [% BLOCK content_types %]
   [% mimetypes = [{type => "text/plain", desc => "простой текст"},
-                  {type => "text/html",  desc => "HTML файл"},
-                  {type => "application/xml", desc => "XML файл"},
-                  {type => "application/json", desc => "JSON source"},
+                  {type => "text/html",  desc => "файл HTML"},
+                  {type => "application/xml", desc => "файл XML"},
+                  {type => "application/json", desc => "данные JSON"},
                   {type => "image/gif",  desc => "изображение GIF"},
                   {type => "image/jpeg", desc => "изображение JPEG"},
                   {type => "image/png",  desc => "изображение PNG"},
-                  {type => "image/svg+xml", desc => "SVG image"},
+                  {type => "image/svg+xml", desc => "изображение SVG"},
                   {type => "application/pdf", desc => "документ PDF"},
-                  {type => "application/octet-stream", desc => "бинарный файл"}]
+                  {type => "application/octet-stream", desc => "двоичный файл"}]
   %]
   [% Hook.process("mimetypes", "attachment/createformcontents.html.tmpl") %]
 

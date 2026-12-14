@@ -1,0 +1,57 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Dave Miller <justdave@bugzilla.org>
+  #                 Frédéric Buclin <LpSolit@gmail.com>
+  #%]
+[%
+   title = "$terms.Bug Менять политику"
+   desc = "Настройка $terms.bug Менять политику"
+%]
+
+[% PROCESS "global/field-descs.none.tmpl" %]
+
+[% accept_status = display_value('bug_status', 'IN_PROGRESS') FILTER html %]
+
+[% param_descs = {
+  duplicate_or_move_bug_status => "Когда $terms.abug Помечается как дубликат другого " _
+                                  "или переносится на другую установку, использовать $terms.bug status."
+
+  letsubmitterchoosepriority => "Если это так, то люди покоряются $terms.bugs может " _
+                                "Выберите первоначальный приоритет для этого. ${terms.bug}. " _
+                                "Если выключить, то все $terms.bugs изначально имеют дефолт " _
+                                "Приоритет выбран ниже.",
+
+  letsubmitterchoosemilestone => "Если это так, то люди покоряются $terms.bugs может " _
+                                 "Выберите цель для этого ${terms.bug}. " _
+                                 "Если выключить, то все $terms.bugs изначально имеют дефолт " _
+                                 "Веха для продукта, который подается в.",
+
+  musthavemilestoneonaccept =>
+    "Если вы используете ${field_descs.target_milestone}, Вы хотите, чтобы требовать"
+    _ " чтобы веха была установлена для того, чтобы пользователь установил"
+    _ "  ${terms.abug}Статус для ${accept_status}?",
+
+  commentonchange_resolution => "Если эта опция включена, пользователю необходимо ввести короткий " _
+                                "Замечание, если резолюция $terms.bug changes.",
+
+  commentonduplicate => "Если эта опция включена, пользователю необходимо ввести короткий комментарий. " _
+                        "если $terms.bug Помечено как дубликат.",
+
+  noresolveonopenblockers => "Дон\'t разрешать $terms.bugs решаться как фиксированная " _
+                             "Если у них есть неразрешенные проблемы." }
+%]

@@ -28,8 +28,8 @@
 
 [% PROCESS global/variables.none.tmpl %]
 
-[% title = BLOCK %]Select value for the '[% field.description FILTER html %]'
-                   ([% field.name FILTER html %]) field[% END %]
+[% title = BLOCK %]Выберите значение для '[% field.description FILTER html %]'
+                   ([% field.name FILTER html %]) поле[% END %]
 [% PROCESS global/header.html.tmpl
   title = title
 %]
@@ -43,7 +43,7 @@
 [% columns = [
      {
        name => "name"
-       heading => "Edit field value..."
+       heading => "Редактировать значение поля..."
        contentlink => edit_contentlink
      },
      {
@@ -52,7 +52,7 @@
      },
      {
        name => "isactive"
-       heading => "Enabled for $terms.bugs"
+       heading => "с возможностью $terms.bugs"
        yesno_field => 1
      },
      {
