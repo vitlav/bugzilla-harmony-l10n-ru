@@ -1,0 +1,116 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% INCLUDE global/header.html.tmpl
+  title = "Отзывы о Tracking Report"
+  style_urls = [ "extensions/BMO/web/styles/reports.css",
+                 "js/jquery/plugins/datetimepicker/datetimepicker.css" ]
+  javascript_urls = [ "extensions/BMO/web/js/release_tracking_report.js" ]
+  jquery = [ "datetimepicker" ]
+%]
+
+<noscript>
+<h1>Для использования этого отчета требуется JavaScript.</h1>
+</noscript>
+
+<script [% script_nonce FILTER none %]>
+var flags_data = $.parseJSON("[% flags_json FILTER js %]");
+var products_data = $.parseJSON("[% products_json FILTER js %]");
+var fields_data = $.parseJSON("[% fields_json FILTER js %]");
+var default_query = '[% default_query FILTER js %]';
+</script>
+
+<form action="[% basepath FILTER none %]page.cgi" method="get" onSubmit="return onFormSubmit()">
+<input type="hidden" name="id" value="release_tracking_report.html">
+<input type="hidden" name="q" id="q" value="">
+<table>
+
+<tr>
+  <th>Утверждение:</th>
+  <td>
+    Показать [% terms.bugs %] где
+    <select id="flag" onChange="onFlagChange()">
+      [% FOREACH flag_name = flag_names %]
+        <option value="[% flag_name FILTER html %]">[% flag_name FILTER html %]</option>
+      [% END %]
+    </select>
+
+    был изменен на (и в настоящее время)
+    <select id="flag_value" onchange="serializeForm()">
+      <option value="?">?</option>
+      <option value="-">-</option>
+      <option value="+">+</option>
+    </select>
+
+    между
+    <span id="fixed_range">
+      <select id="range" onChange="serializeForm()">
+        [% FOREACH range = ranges %]
+          <option value="[% range.value FILTER html %]">
+            [% range.label FILTER html %]
+          </option>
+        [% END %]
+      </select>
+    </span>
+    <span id="custom_range" style="display:none;">
+      <input class="date_field" name="from" id="from" onChange="serializeForm()">
+      <img class="date_field-img" id="from-img" src="[% basepath FILTER none %]extensions/BugModal/web/calendar.png" width="16" height="16">
+      и
+      <input class="date_field" name="to" id="to" onChange="serializeForm()">
+      <img class="date_field-img" id="to-img" src="[% basepath FILTER none %]extensions/BugModal/web/calendar.png" width="16" height="16">
+    </span>
+    <input type="checkbox" id="is_custom" onchange="selectRangeType()" [% "checked" IF is_custom %]>
+    <label for="is_custom">обычай</label>
+  </td>
+</tr>
+
+<tr>
+  <th>Статус:</th>
+  <td>
+    Для продукта
+    <select id="product" onChange="onProductChange()">
+    </select>
+  </td>
+</tr>
+
+<tr>
+  <td>&nbsp;</td>
+  <td>
+    <select id="op" onChange="serializeForm()">
+      <option value="and">Все выбранные поля отслеживания (и)</option>
+      <option value="or">Любые выбранные поля отслеживания (OR)</option>
+    </select>
+    [
+      <a href="javascript:void(0)" onClick="selectAllFields()">Все</a> |
+      <a href="javascript:void(0)" onClick="selectNoFields()">Нет</a>
+    ]
+    [
+      <a href="javascript:void(0)" onClick="invertFields()">перевернутый</a>
+    ]
+    <br>
+    <span id="tracking_span">
+    </span>
+  </td>
+</tr>
+
+<tr>
+  <td>&nbsp;</td>
+  <td colspan="2">
+    <input type="submit" value="Поиск">
+    <input type="submit" value="Сбросить" onClick="onFormReset(); return false">
+    <a href="?" id="bookmark">Замечательная ссылка</a>
+  </td>
+</tr>
+</table>
+</form>
+
+<p>
+  <i>«фиксированный» в поле статуса проверяет статус «проверенный», а также «фиксированный».</i>
+</p>
+
+[% INCLUDE global/footer.html.tmpl %]

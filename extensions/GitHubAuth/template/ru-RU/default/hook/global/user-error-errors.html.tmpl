@@ -1,0 +1,21 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "github_no_emails" %]
+  Ваша учетная запись GitHub не может быть использована, потому что [% terms.Bugzilla %] Не вижу никаких полезных адресов электронной почты. Ваша учетная запись GitHub может не иметь верифицированных адресов электронной почты, [% terms.Bugzilla %] Вы не имеете права видеть их, или у вас есть адреса электронной почты, которые не могут быть отправлены. Норадренабельные адреса электронной почты GitHub не приемлемы [% terms.Bugzilla %] Учетные записи, потому что они не могут получать электронную почту.
+
+[% ELSIF error == "github_invalid_email" %]
+  Ваш аккаунт GitHub email[% email FILTER html %]Это недействительно.
+
+[% ELSIF error == "github_auth_account_too_powerful" %]
+  [% title = "Слишком мощный аккаунт" %]
+  Ваша учетная запись является членом группы, которой не разрешается использовать GitHub для входа в систему. Пожалуйста, зарегистрируйтесь с вашим [% terms.Bugzilla %] имя пользователя и пароль.
+  <br><br>
+  (Логины GitHub отключены для учетных записей, которые являются членами определенных особо чувствительных групп, в то время как мы получаем опыт работы с технологией.)
+
+[% END %]

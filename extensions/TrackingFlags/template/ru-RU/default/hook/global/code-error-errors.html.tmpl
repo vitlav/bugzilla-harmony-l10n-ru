@@ -1,0 +1,25 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "tracking_flags_invalid_product" %]
+  [% title = "Недействительный продукт" %]
+  Продукт под названием[% product FILTER html %]Не существует.
+
+[% ELSIF error == "tracking_flags_invalid_component" %]
+  [% title = "Недействительный компонент" %]
+  Компонент под названием "[% component_name FILTER html %]«В продукте не существует»[% product FILTER html %]'.
+
+[% ELSIF error == "tracking_flags_invalid_item_id" %]
+  [% title = "недействительный " _ item _ " ID" %]
+  недействительный [% item FILTER html %] Идентификатор[% id FILTER html %]).
+
+[% ELSIF error == "tracking_flags_invalid_param" %]
+  [% title = "Недействительный параметр" %]
+  Неверный параметр.[% value FILTER html %]Для[% name FILTER html %]"Было предоставлено".
+
+[% END %]

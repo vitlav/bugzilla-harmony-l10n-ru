@@ -1,0 +1,36 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+[% PROCESS "bug/create/initial-questions-comment.txt.tmpl" %]
+
+[% RETURN IF cgi.param('vendor_cost') != '< $25,000 PO Needed' && cgi.param('vendor_cost') != '> $25,000' %]
+Финансовый вопрос
+
+Есть ли эта статья в бюджете:
+[%+ cgi.param('finance_purchase_inbudget') %]
+
+Для чего делается покупка?:
+[%+ cgi.param('finance_purchase_what') %]
+
+Зачем нужна покупка?:
+[%+ cgi.param('finance_purchase_why') %]
+
+Каков риск, если его не купить?:
+[%+ cgi.param('finance_purchase_risk') %]
+
+Какая альтернатива?:
+[%+ cgi.param('finance_purchase_alternative') %]
+
+Каков адрес доставки?:
+[%+ cgi.param('finance_shipment_address') %]
+
+Общая сумма не должна превышать сумму:
+[%+ cgi.param('sow_vendor_total_max') %]

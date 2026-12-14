@@ -1,0 +1,100 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/header.html.tmpl
+   title = "Запрос Defer Reminder"
+   style_urls = [ "extensions/RequestNagger/web/style/requestnagger.css" ]
+   javascript_urls = [ "extensions/RequestNagger/web/js/requestnagger.js" ]
+%]
+
+<h2>Запрос Defer Reminder</h2>
+
+[% IF saved %]
+  <div id="message">
+    Отсрочка напоминания была сохранена.
+  </div>
+[% END %]
+
+<form method="post" action="[% basepath FILTER none %]page.cgi">
+<input type="hidden" name="id" value="request_defer.html">
+<input type="hidden" name="flag" value="[% flag.id FILTER none %]">
+<input type="hidden" name="save" value="1">
+
+<table class="edit_form">
+<tr><td>
+
+  <div class="flag-bug">
+    <a href="[% basepath FILTER none %]show_bug.cgi?id=[% flag.bug.id FILTER none %]">
+      [% terms.Bug %] [%+ flag.bug.id FILTER none %]
+    </a>
+    -
+    <a href="[% basepath FILTER none %]show_bug.cgi?id=[% flag.bug.id FILTER none %]">
+      [% flag.bug.short_desc FILTER html %]
+    </a>
+  </div>
+
+  [% IF flag.attachment %]
+    <div class="flag-attach">
+      <div class="flag-attach-desc">
+        <a href="[% basepath FILTER none %]attachment.cgi?id=[% flag.attachment.id FILTER none %]&amp;action=edit">
+          [% flag.attachment.description FILTER html %]
+        </a>
+      </div>
+      <div class="flag-attach-details">
+        [% flag.attachment.filename FILTER html %] ([% flag.attachment.contenttype FILTER html %]),
+        [% IF flag.attachment.datasize %]
+          [%+ flag.attachment.datasize FILTER unitconvert %]
+        [% ELSE %]
+          <em>удалено</em>
+        [% END %], созданный путем [%+ INCLUDE global/user.html.tmpl who = flag.attachment.attacher %]
+      </div>
+      [% IF flag.attachment.ispatch %]
+        <div class="flag-attach-actions">
+          <a href="[% basepath FILTER none %]attachment.cgi?id=[% flag.attachment.id FILTER none ~%]
+                   &amp;action=diff">дифф</a> |
+          <a href="[% basepath FILTER none %]review?bug=[% flag.bug.id FILTER none ~%]
+                   &amp;attachment=[% flag.attachment.id FILTER none %]">Обзор</a>
+        </div>
+      [% END %]
+    </div>
+  [% END %]
+
+  <div class="flag-details">
+    <span class="flag-type">
+      [% flag.type.name FILTER html %]
+    </span>
+    запрошенный [%+ INCLUDE global/user.html.tmpl who = flag.setter %]
+    [% flag.age FILTER html %]
+  </div>
+
+  [% IF saved %]
+    <div class="deferred">
+      Отсрочка до [% defer_until.ymd FILTER html %].
+    </div>
+  [% ELSE %]
+    <div class="defer">
+      Защитник[% "Эд" IF flag.deferred %] для
+      <select name="defer-until" id="defer-until">
+        [% FOREACH defer = defer_until %]
+          <option value="[% defer.date.ymd FILTER html %]"
+            [%+ "selected" IF flag.deferred.ymd == defer.date.ymd %]
+          >
+            [% defer.days FILTER html %] День[% "s" UNLESS defer.days == 1 %]
+          </option>
+        [% END %]
+      </select>
+      <span id="defer-date"></span>
+    </div>
+    <input type="submit" value="Отправить">
+  [% END %]
+</td></tr>
+</table>
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

@@ -1,0 +1,122 @@
+[%#
+  # The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla SecureMail Extension.
+  #
+  # The Initial Developer of the Original Code is the Mozilla Foundation.
+  # Portions created by Mozilla are Copyright (C) 2008 Mozilla Foundation.
+  # All Rights Reserved.
+  #
+  # Contributor(s): Max Kanat-Alexander <mkanat@bugzilla.org>
+  #                 Gervase Markham <gerv@gerv.net>
+  # Dave Lawrence <dkl@mozilla.com>
+  #%]
+
+[% PROCESS global/header.html.tmpl
+  title = "Secure Mail Помощь"
+%]
+
+[% terms.Bugzilla %] Некоторые группы считаются «безопасными». Если [% terms.bug %] В одной из таких групп, [% terms.Bugzilla %] Не будет отправлять незашифрованное электронное письмо об этом. Чтобы получить зашифрованную электронную почту, а не просто «что-то измененное» в заполнителе, вы должны предоставить либо S / MIME, либо ключ GPG / PGP. <a href="[% basepath FILTER none %]userprefs.cgi?tab=securemail">SecureMail Преференции вкладка</a>.<br>
+<br>
+Кроме того, если вы загрузили ключ S/MIME или GPG/PGP <a href="[% basepath FILTER none %]userprefs.cgi?tab=securemail">
+SecureMail Преференции вкладка</a>, Если вы запрашиваете сброс пароля, [% terms.Bugzilla %] Вы отправите зашифрованное электронное письмо с сбросом, и вам потребуется расшифровать его, чтобы просмотреть инструкции по сбросу.
+
+<h2>S/MIME</h2>
+
+<b>S/MIME-ключи должны быть в формате PEM. Базовый 64-кодированный текст с первой строкой, содержащей BEGIN CERTIFICATE.</b></p>
+
+<p>Сертификаты S/MIME могут быть получены от нескольких поставщиков. После того, как он у вас есть, экспортируйте его из браузера в файл .p12 и импортируйте его в почтовый клиент. Вам нужно будет предоставить пароль при экспорте - выберите надежный, а затем резервное копирование файла .p12 в безопасном месте.</p>
+
+<p>Импорт на Thunderbird:</p>
+
+<ul>
+<li>Открытые предпочтения в Thunderbird.</li>
+<li>Активировать Advanced Pane.</li>
+<li>Активируйте вкладку «Сертификаты».</li>
+<li>Нажмите кнопку Просмотр сертификатов.</li>
+<li>Нажмите кнопку Импорт.</li>
+<li>Откройте файл .p12.</li>
+<li>Введите пароль для разблокировки .p12 по запросу.</li>
+</ul>
+
+<p>
+Затем нужно преобразовать его в файл .pem. Вот два возможных способа сделать это.</p>
+
+<h3>Громовая птица</h3>
+
+<ul>
+<li>Открытые предпочтения в Thunderbird.</li>
+<li>Активировать Advanced Pane.</li>
+<li>Активируйте вкладку «Сертификаты».</li>
+<li>Нажмите кнопку Просмотр сертификатов.</li>
+<li>Выберите строку в виджете дерева, которая представляет собой сертификат, который вы импортировали.</li>
+<li>Нажмите кнопку View.</li>
+<li>Активируйте вкладку Детали.</li>
+<li>Нажмите кнопку Экспорт.</li>
+<li>Выберите, где сохранить файл .pem.</li>
+</ul>
+
+<p>Вставьте содержимое файла .pem в текстовое поле SecureMail [% terms.Bugzilla %].</p>
+
+<h3>OpenSSL</h3>
+
+<p>Если у вас установлен OpenSSL, сделайте следующее:</p>
+
+<p>
+<code>openssl pkcs12 -in certificate.p12 -out certificate.pem -nodes -nokeys</code></p>
+
+<p>
+Откройте файл .pem в текстовом редакторе. Вы можете распознать открытый ключ, потому что он начинается с «BEGIN CERTIFICATE» и заканчивается «END CERTIFICATE» и имеет соответствующее дружественное имя (например, «StartCom Free Certificate Member’s StartCom Ltd.»). Идентификатор".</p>
+
+<p>Вставьте содержимое файла .pem в текстовое поле SecureMail [% terms.Bugzilla %].</p>
+
+<h2>PGP</h2>
+
+<b>PGP-ключи должны быть ASCII-бронированными, то есть текстом с первой строкой, содержащей BEGIN PGP PUBLIC KEY.</b></p>
+
+<p>
+Если у вас уже есть собственный ключ PGP в кейринге, перейдите прямо на шаг 3. Иначе:</p>
+
+<ol>
+
+<li>Установите набор утилит GPG для вашей операционной системы, используя менеджер пакетов или загруженный из <a href="https://www.gnupg.org/download/">gnupg.org</a>.</p>
+
+<li><p>Создайте приватный ключ.</p>
+
+<p><code>gpg --gen-key</code></p>
+
+<p>
+Вам придется ответить на несколько вопросов:</p>
+
+<p>
+<ul>
+  <li>Какой тип и размер ключа вы хотите; по умолчанию, вероятно, достаточно хороши.</li>
+  <li>Как долго должен быть действителен ключ, можно смело выбирать не истекающий ключ.</li>
+  <li>Ваше настоящее имя и адрес электронной почты; они необходимы для идентификации вашего ключа в большем наборе ключей.</li>
+  <li>Комментарий к вашему ключу; комментарий может быть пустым.</li>
+  <li>Пасфраза. Что бы вы ни делали, не забывайте об этом! Ваш ключ и все зашифрованные файлы будут бесполезны, если вы это сделаете.</li>
+</ul>
+
+<li><p>Создайте ASCII-версию вашего открытого ключа.</p>
+
+<p><code>gpg --armor --output pubkey.txt --export 'Your Name'</code></p>
+
+<p>Вставить содержимое pubkey.txt В текстовом поле SecureMail в [% terms.Bugzilla %].
+
+<li>Настройте свой почтовый клиент, чтобы использовать связанный с ним закрытый ключ для расшифровки зашифрованных писем. Для Thunderbird вам понадобится <a href="https://addons.mozilla.org/en-us/thunderbird/addon/enigmail/">Загадка</a> extension.</p>
+</ol>
+
+<p>
+Дополнительное чтение: <a href="https://www.madboa.com/geek/gpg-quickstart/">GPG: краткое руководство</a>.
+
+[% PROCESS global/footer.html.tmpl %]
+
+

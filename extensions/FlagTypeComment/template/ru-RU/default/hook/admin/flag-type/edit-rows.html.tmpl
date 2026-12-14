@@ -1,0 +1,45 @@
+[%# The contents of this file are subject to the Mozilla Public License Version
+  # 1.1 (the "License"); you may not use this file except in compliance with
+  # the License. You may obtain a copy of the License at
+  # http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS IS" basis,
+  # WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License
+  # for the specific language governing rights and limitations under the
+  # License.
+  #
+  # The Original Code is FlagTypeComment Bugzilla Extension.
+  #
+  # The Initial Developer of the Original Code is
+  # the Mozilla Foundation.
+  # Portions created by the Initial Developer are Copyright (C) 2011
+  # the Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #   Alex Keybl <akeybl@mozilla.com>
+  #   byron jones <glob@mozilla.com>
+  #%]
+
+[% IF ftc_states %]
+  <tr>
+    <th>Флаг Комментарии:</th>
+    <td>Добавьте текст в поле комментариев, когда флаг будет изменен на государственный.</td>
+  </tr>
+
+  [% FOREACH state = ftc_states %]
+    [% ftc_type_id = "ftc_${type.id}_$state" %]
+    [% IF action == 'insert' %]
+      [% ftc_type_id = "ftc_new_$state" %]
+    [% END %]
+    <tr>
+      <td>&nbsp;</td>
+      <td>
+        для [% state FILTER html %]<br>
+        <textarea
+          id="[% ftc_type_id FILTER html %]"
+          name="[% ftc_type_id FILTER html %]"
+          cols="50" rows="2">[% ftc_flags.${type.id}.$state FILTER html %]</textarea>
+      </td>
+    </tr>
+  [% END %]
+[% END %]

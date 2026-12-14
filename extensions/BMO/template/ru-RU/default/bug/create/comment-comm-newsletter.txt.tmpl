@@ -1,0 +1,53 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi +%]
+>> Заголовок возможностей
+[%+ cgi.param('short_desc') FILTER html %]
+
+Ваша возможность один раз или повторяется?
+[%+ cgi.param('recurring') || 'None' FILTER html %]
+
+Опишите возможность, цель проекта и то, что получат вкладчики
+>> Участие в проекте. Поддерживает ли проект миссию Mozilla
+Или цели на 2014 год?
+[%+ cgi.param('description') FILTER html %]
+
+>> Требуемое время
+[%+ cgi.param('time_required') FILTER html %]
+
+>> Адрес электронной почты для связи
+[%+ cgi.param('primary_contact') FILTER html %]
+
+>>> Резервное копирование человека или группы, чтобы связаться с ним, если это необходимо
+[%+ cgi.param('backup_contact') || 'None' FILTER html %]
+
+Функциональная область или зона продукта
+Кодирование: [% IF cgi.param('area_coding') %] Да [% ELSE %] Нет [% END %]
+Общественное здание: [% IF cgi.param('area_community_building') %] Да [% ELSE %] Нет [% END %]
+Образование: [% IF cgi.param('area_education') %] Да [% ELSE %] Нет [% END %]
+Значки: [% IF cgi.param('area_badges') %] Да [% ELSE %] Нет [% END %]
+UX: [% IF cgi.param('area_ux') %] Да [% ELSE %] Нет [% END %]
+Дизайн: [% IF cgi.param('area_design') %] Да [% ELSE %] Нет [% END %]
+Маркетинг: [% IF cgi.param('area_marketing') %] Да [% ELSE %] Нет [% END %]
+Вовлечение: [% IF cgi.param('area_engagement') %] Да [% ELSE %] Нет [% END %]
+Firefox Desktop: [% IF cgi.param('area_firefox_desktop') %] Да [% ELSE %] Нет [% END %]
+Firefox для Android: [% IF cgi.param('area_firefox_android') %] Да [% ELSE %] Нет [% END %]
+Пользовательский дизайн / User Centered Design: [% IF cgi.param('area_user_research') %] Да [% ELSE %] Нет [% END %]
+Безопасность: [% IF cgi.param('area_security') %] Да [% ELSE %] Нет [% END %]
+Поддержка: [% IF cgi.param('area_support') %] Да [% ELSE %] Нет [% END %]
+Государственная политика: [% IF cgi.param('area_public_policy') %] Да [% ELSE %] Нет [% END %]
+Приватность: [% IF cgi.param('area_privacy') %] Да [% ELSE %] Нет [% END %]
+Другое: [% IF cgi.param('area_other') %][% cgi.param('area_other_text') FILTER html %][% ELSE %] Нет [% END %]
+
+>>> Таймфреймы
+[%+ cgi.param("timeframe") FILTER html %]
+
+>> Справочный URL
+[%+ cgi.param('background_url') FILTER html %]

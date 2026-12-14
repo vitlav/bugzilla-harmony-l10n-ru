@@ -1,0 +1,330 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Mozilla ответила на запрос о бюджете"
+   generate_api_token = 1
+   style_urls = [ 'extensions/REMO/web/styles/moz_reps.css' ]
+   javascript_urls = [ 'extensions/REMO/web/js/form_validate.js',
+                       'js/field.js' ]
+%]
+
+[% IF user.in_group("mozilla-reps") %]
+
+<p>Эти запросы будут видны только лицу, подающему запрос, любым лицам, указанным в строке CC, и уполномоченным членам команды Mozilla Rep.</p>
+
+<script [% script_nonce FILTER none %]>
+function trySubmit() {
+  var firstname = document.getElementById('firstname').value;
+  var lastname = document.getElementById('lastname').value;
+  var eventpage = document.getElementById('eventpage').value;
+  var shortdesc = 'Budget Request - ' + firstname + ' ' + lastname + ' - ' + eventpage;
+  document.getElementById('short_desc').value = shortdesc;
+  document.getElementById('cc').value = document.getElementById('mentoremail').value;
+  return true;
+}
+
+function validateAndSubmit() {
+  var alert_text = '';
+  if(!isFilledOut('firstname')) alert_text += "Please enter your first name\n";
+  if(!isFilledOut('lastname')) alert_text += "Please enter your last name\n";
+  if(!isFilledOut('profilepage')) alert_text += "Please enter a Mozilla Reps profile page.\n";
+  if(!isFilledOut('eventpage')) alert_text += "Please enter an event page address.\n";
+  if(!isFilledOut('cf_due_date')) alert_text += "Please enter an event date.\n";
+  if(!isFilledOut('functional_goals')) alert_text += "Please list functional goals the event will be supporting.\n";
+  if(!isFilledOut('event_goals')) alert_text += "Please list event goals and how it will be measured.\n";
+  if(!isFilledOut('budget_reason')) alert_text += "Please enter a reason the budget is needed.\n";
+  if(!isFilledOut('agenda_link')) alert_text += "Please enter a link to the agenda describing what you are doing.\n";
+  if(!isFilledOut('mentoremail')) alert_text += "Please enter a valid [% terms.Bugzilla %] email for mentor.\n";
+  if(!isFilledOut('country')) alert_text += "Please enter a valid value for country.\n";
+  if(!isFilledOut('budgettotal')) alert_text += "Please enter the total budget for the event.\n";
+  if(!isFilledOut('service1') || !isFilledOut('cost1')) alert_text += "Please enter at least one service and cost value.\n";
+
+  //Everything required is filled out..try to submit the form!
+  if(alert_text == '') {
+    return trySubmit();
+  }
+
+  //alert text, stay here on the page
+  alert(alert_text);
+  return false;
+}
+</script>
+
+<h1>Mozilla Reps - Форма запроса бюджета</h1>
+
+<h3>ВАЖНО: Пожалуйста, убедитесь, что вы читаете и соблюдаете <a href="https://wiki.mozilla.org/ReMo/SOPs/Budget">Бюджетная СОП</a>
+  перед заполнением этой формы. Запросы, не следующие процедуре, будут автоматически отклонены.</h3>
+
+<p>
+  Если ваш запрос связан с сообществом, пожалуйста, подайте его
+  <a href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Mozilla%20Reps;component=Community%20IT%20Requests">здесь</a>.
+</p>
+
+<p>
+  <span class="required_star">*</span> - <span class="required_explanation">Необходимые поля</span>
+</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="swagRequestForm" enctype="multipart/form-data"
+      onSubmit="return validateAndSubmit();">
+
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="format" value="remo-budget">
+  <input type="hidden" name="created-format" value="remo-budget">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="product" value="Mozilla Reps">
+  <input type="hidden" name="component" value="Budget Requests">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="short_desc" id="short_desc" value="">
+  <input type="hidden" name="cc" id="cc" value="">
+  <input type="hidden" name="groups" value="mozilla-reps">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+<table id="reps-form">
+
+<tr class="odd">
+  <th class="field_label required">Первое имя:</th>
+  <td>
+    <input type="text" name="firstname" id="firstname" value="" size="40" placeholder="Джон">
+  </td>
+</tr>
+
+<tr class="even">
+  <th class="field_label required">Фамилия:</th>
+  <td>
+    <input type="text" name="lastname" id="lastname" value="" size="40" placeholder="Доу">
+  </td>
+</tr>
+
+<tr class="odd">
+  <th class="field_label required">Страница профиля Mozilla Reps:</th>
+  <td>
+    <input type="text" name="profilepage" id="profilepage"
+           value="" size="40" placeholder="https://reps.mozilla.org/u/JohnDoe">
+  </td>
+</tr>
+
+<tr class="even">
+  <th class="field_label required">Страница событий:</th>
+  <td>
+    <input type="text" name="eventpage" id="eventpage"
+           value="" size="40" placeholder="https://reps.mozilla.org/e/TestEvent">
+  </td>
+</tr>
+
+<tr class="odd">
+  <th class="field_label required">Дата мероприятия:</th>
+  <td>
+    <input name="cf_due_date" size="20" id="cf_due_date" value=""
+           onchange="updateCalendarFromField(this)">
+    <button type="button" class="calendar_button"
+            id="button_calendar_cf_due_date"
+            onclick="showCalendar('cf_due_date')">
+      <span>Календарь</span>
+    </button>
+    <div id="con_calendar_cf_due_date"></div>
+    <script [% script_nonce FILTER none %]>
+      createCalendar('cf_due_date')
+    </script>
+  </td>
+</tr>
+
+<tr class="even">
+  <th class="field_label required">
+    Какие цели функциональной области это поддерживает и как?
+  </th>
+  <td>
+    <textarea id="functional_goals" name="functional_goals" rows="5" cols="50"
+              placeholder="Опишите, какие конкретные цели из функциональной области вы поддерживаете и как этот бюджет помогает им быть успешными. Контактная функциональная зона, ответственная при необходимости."></textarea>
+  </td>
+</tr>
+
+<tr class="odd">
+  <th class="field_label required">
+    Каковы цели мероприятия/инициатива? Что такое успех?<br>
+    Как вы собираетесь его измерять?
+  </th>
+  <td>
+    <textarea id="event_goals" name="event_goals" rows="5" cols="50"
+              placeholder="Пожалуйста, подробно опишите цели этой инициативы и как вы собираетесь измерить их успех после того, как инициатива / мероприятие будет завершено."></textarea>
+  </td>
+</tr>
+
+<tr class="even">
+  <th class="field_label required">
+    Почему этот бюджет необходим для успеха<br>Инициатива/событие?
+  </th>
+  <td>
+    <textarea id="budget_reason" name="budget_reason" rows="5" cols="50"
+              placeholder="Объясните, почему этот конкретный бюджет необходим для достижения целей, которые вы ранее описали."></textarea>
+  </td>
+</tr>
+
+<tr class="odd">
+  <th class="field_label required">
+    Ссылка на подробную повестку дня, описывающую, кто вы<br>
+    выполнение (мероприятия по поддержке целей и графика)
+  </th>
+  <td>
+    <input type="text" id="agenda_link" name="agenda_link" size="40"
+           placeholder="https://public.etherpad.mozilla.org/p/my-event">
+  </td>
+</tr>
+
+<tr class="even">
+  <th class="field_label required">[% terms.Bugzilla %] Электронная почта вашего наставника:</th>
+  <td>
+    [% INCLUDE global/userselect.html.tmpl
+       id    => "mentoremail"
+       name  => "mentoremail"
+       value => ""
+       size  => 40
+    %]
+  </td>
+</tr>
+
+<tr class="odd">
+  <th class="field_label">Электронная почта PayPal:</th>
+  <td>
+    <input type="text" name="paypal" id="paypal"
+           value="" size="40" placeholder=""><br>
+    <span style="font-size: var(--font-size-small);">
+      * В настоящее время Вы не можете осуществлять платежи с помощью других онлайн-платежей.</span>
+  </td>
+</tr>
+
+<tr class="even">
+  <th class="field_label required">Страна, в которой вы проживаете:</th>
+  <td>
+    <input type="text" name="country" id="country"
+           value="" size="40" placeholder="США">
+  </td>
+</tr>
+
+<tr class="odd">
+  <th class="field_label">Нужна ли авансовая плата?</th>
+  <td>
+    <input type="checkbox" name="advancepayment" id="advancepayment" value="1">
+  </td>
+</tr>
+
+<tr class="even">
+  <td><!--spacer-->&nbsp;</td>
+  <td><!--spacer-->&nbsp;</td>
+</tr>
+
+<tr class="odd">
+  <th colspan="2" class="field_label">Бюджетный запрос:</th>
+</tr>
+
+<tr class="odd">
+  <th class="field_label required">Общая сумма, запрашиваемая $USD:</th>
+  <td>
+    <input type="text" name="budgettotal" id="budgettotal" value="" size="40">
+  </td>
+ </tr>
+
+<tr class="odd">
+  <th colspan="2" class="field_label">
+    Стоимость за услугу:</th>
+</tr>
+<tr class="odd">
+  <td colspan="2">
+    Пожалуйста, определите, какие расходы являются необязательными для успеха мероприятия, проверив <strong>необязательный</strong>.
+  </td>
+</tr>
+
+<tr class="odd">
+  <td colspan="2">
+    <table>
+    <tr>
+      <td></td>
+      <td></td>
+      <th>Услуги</th>
+      <th>Стоимость</th>
+      <th>необязательный</th>
+    </tr>
+    <tr>
+      <th class="required">&nbsp;</th>
+      <th class="field_label">1:</th>
+      <td><input type="text" id="service1" name="service1" size="30"></td>
+      <td><input type="text" id="cost1" name="cost1" size="30"></td>
+      <td><input type="checkbox" id="service1_optional" name="service1_optional"></td>
+    </tr>
+    <tr>
+      <td></td>
+      <th class="field_label">2:</th>
+      <td><input type="text" id="service2" name="service2" size="30"></td>
+      <td><input type="text" id="cost2" name="cost2" size="30"></td>
+      <td><input type="checkbox" id="service2_optional" name="service2_optional"></td>
+    </tr>
+    <tr>
+      <td></td>
+      <th class="field_label">3:</th>
+      <td><input type="text" id="service3" name="service3" size="30"></td>
+      <td><input type="text" id="cost3" name="cost3" size="30"></td>
+      <td><input type="checkbox" id="service3_optional" name="service3_optional"></td>
+    </tr>
+    <tr>
+      <td></td>
+      <th class="field_lable">4:</th>
+      <td><input type="text" id="service4" name="service4" size="30"></td>
+      <td><input type="text" id="cost4" name="cost4" size="30"></td>
+      <td><input type="checkbox" id="service4_optional" name="service4_optional"></td>
+    </tr>
+    <tr>
+      <td></td>
+      <th class="field_lable">5:</th>
+      <td><input type="text" id="service5" name="service5" size="30"></td>
+      <td><input type="text" id="cost5" name="cost5" size="30"></td>
+      <td><input type="checkbox" id="service5_optional" name="service5_optional"></td>
+    </tr>
+    </table>
+  </td>
+</tr>
+
+<tr class="odd">
+  <th colspan="2" class="field_label">Дополнительные расходы:</th>
+</tr>
+
+<tr class="odd">
+  <td colspan="2">
+    <textarea id="costadditional" name="costadditional" rows="5" cols="50"></textarea><br>
+    Используйте <a href="https://docs.google.com/spreadsheets/u/1/d/12FDeW3Qd5M2Mfpr8e7edCfXcUtqHP3lh3xwSln8w4G4/edit?usp=drive_web">Шаблон разбивки doc</a>
+    и прикрепить/связать его с этим [% terms.bug  %] Для того, чтобы определить все индивидуальные расходы и кто покрывает этот бюджет.
+  </td>
+</tr>
+
+<tr class="even">
+  <td>&nbsp;</td>
+  <td align="right">
+    <input type="submit" id="commit" value="Отправить запрос">
+  </td>
+</tr>
+
+</table>
+
+</form>
+
+<p style="font-weight:bold;">
+  Бюджетные запросы, полученные менее чем за 3 недели до даты целевого запуска соответствующего мероприятия/мероприятия, будут автоматически отклонены (исключения могут быть сделаны, но только с одобрения совета). Этот 3-недельный «буфер» гарантирует, что каждый бюджетный запрос проходит один и тот же тщательный отбор.
+</p>
+
+<p>
+  Спасибо, что связались с нами.
+</p>
+
+[% ELSE %]
+  <p>Извините, у вас нет доступа к этой странице.</p>
+[% END %]
+
+[% PROCESS global/footer.html.tmpl %]

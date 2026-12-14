@@ -1,0 +1,38 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "reviewer_required" %]
+  [% title = "Требуется рецензент" %]
+  Вы должны предоставить рецензента для запросов на рецензию.
+
+[% ELSIF error == "reviewer_inactive" %]
+  [% title = "Рецензент неактивен" %]
+  Ты не можешь спросить <em>[% reviewer.identity FILTER html %]</em> Для обзора, потому что они не вошли в [% terms.Bugzilla %] В пределах последней
+  [%+ timeout FILTER none %] days.
+
+[% ELSIF error == "reviewer_suggestions_param_required" %]
+  [% title = "Необходимый параметр" %]
+  Вы должны предоставить либо bug_id, либо продукт (и необязательно компонент).
+
+[% ELSIF error == "invalid_flag_type_id" %]
+  [% title = "Недействительный тип флага" %]
+  Флаг типа id [% type_id FILTER html %] Это недействительно.
+
+[% ELSIF error == "flag_activity_parameters_required" %]
+  [% title = "Необходимые параметры" %]
+  Вы не можете искать активность государства флага без каких-либо условий поиска.
+
+[% ELSIF error == "reviews_blocked" %]
+  [% title = "Запрос заблокирован" %]
+  [% requestee.identity FILTER html %] В настоящее время он не принимает[% flagtype FILTER html %]Запросы.
+
+[% ELSIF error == "mentor_limit_exceeded" %]
+  [% title = "Слишком много наставников" %]
+  Нельзя добавить больше, чем [% limit FILTER html %] Наставники в a [% terms.bug %].
+
+[% END %]

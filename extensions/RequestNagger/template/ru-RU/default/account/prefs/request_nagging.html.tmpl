@@ -1,0 +1,71 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+<label for="request_nagging">
+  Присылайте мне напоминания о просроченных запросах:
+</label>
+<select name="request_nagging" id="request_nagging">
+  <option value="default" [% "selected" IF user.settings.request_nagging.is_default %]>
+    Дефолт сайта (On)
+  </option>
+  <option value="on" [% "selected" IF !user.settings.request_nagging.is_default
+                                      && user.settings.request_nagging.value == "on" %]>
+    Включаю
+  </option>
+  <option value="off" [% "selected" IF !user.settings.request_nagging.is_default
+                                       && user.settings.request_nagging.value == "off" %]>
+    Остановиться
+  </option>
+</select>
+
+<h4>Запрос пользователя Reminder Watching</h4>
+
+<p>
+  Если вы посмотрите на пользователя, вы получите отчет об их просроченных запросах.
+</p>
+
+<p>
+  [% IF watching.size %]
+    Вы наблюдаете за всеми в следующем списке:<br>
+    <select id="del_watching" name="del_watching" multiple="multiple" size="5">
+    [% FOREACH u = watching %]
+      <option value="[% u FILTER html %]">[% u FILTER html %]</option>
+    [% END %]
+    </select><br>
+    <input type="checkbox" id="remove_watched_users" name="remove_watched_users">
+    <label for="remove_watched_users">Удалите выбранных пользователей из моего списка просмотра</label>
+  [% ELSE %]
+    <i>В настоящее время вы не наблюдаете за пользователями.</i>
+  [% END %]
+</p>
+
+<p>
+  Добавьте пользователей в мой список просмотра (список, разделенный на запятую):<br>
+  [% INCLUDE global/userselect.html.tmpl
+     id       => "add_watching"
+     name     => "add_watching"
+     value    => ""
+     size     => 60
+     multiple => 5
+  %]
+</p>
+
+<h4>Пользователь Request Напоминание о предпочтениях просмотра</h4>
+
+<input type="checkbox" id="reviews_only" name="reviews_only" value="1"
+  [%= "checked" IF settings.reviews_only %]>
+<label for="reviews_only">Доклад о просьбах об обзоре только</label><br>
+
+<input type="checkbox" id="extended_period" name="extended_period" value="1"
+  [%= "checked" IF settings.extended_period %]>
+<label for="extended_period">Продлить просроченный срок на один день</label><br>
+
+<input type="checkbox" id="no_encryption" name="no_encryption" value="1"
+  [%= "checked" IF settings.no_encryption %]>
+<label for="no_encryption">Не шифруйте электронную почту (конфиденциальная информация будет дезинфицирована)</label><br>
+<br>

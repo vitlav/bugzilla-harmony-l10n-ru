@@ -1,0 +1,25 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Целенаправленные локальные
+[%+ cgi.param('targeted_locales') %]
+
+> Показатели отбора проб
+[%+ cgi.param('sampling_rates') %]
+
+Канал(ы)
+[%+ cgi.param('channels') %]
+
+> Какой размер выборки необходим?
+[%+ cgi.param('sample_size') %]
+
+Как долго будет продолжаться ваше исследование?
+[%+ cgi.param('study_length') %]

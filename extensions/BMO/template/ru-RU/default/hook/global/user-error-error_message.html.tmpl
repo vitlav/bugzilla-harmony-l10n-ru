@@ -1,0 +1,20 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == 'illegal_change' || error == 'illegal_change_deps' %]
+  <p>
+    Если вы пытаетесь подтвердить неподтвержденное [% terms.bug %] или с правой стороны, [% terms.bug %], <a href="[% basepath FILTER none %]page.cgi?id=get_permissions.html">Узнайте, как получить необходимые разрешения</a>.
+  </p>
+[% END %]
+
+[% IF error == 'entry_access_denied' && product == 'Legal' %]
+  <p>
+    К сожалению, мы должны сохранить [% terms.bugs %] в Юридическом продукте, ограниченном работниками, с целью сохранения привилегий адвоката-клиента и защиты конфиденциальности. Из-за дороги [% terms.Bugzilla %] Это значит, что мы не можем позволить вам подать такой файл. [% terms.abug %] себя. Однако вы можете связаться с Mozilla Legal через любой из них. legal-notices@mozilla.com или
+    trademarks@mozilla.com, В зависимости от обстоятельств.
+  </p>
+[% END %]

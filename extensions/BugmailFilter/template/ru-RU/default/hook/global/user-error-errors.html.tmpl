@@ -1,0 +1,21 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "bugmail_filter_exists" %]
+  [% title = "Фильтр уже существует" %]
+  Фильтр уже существует с выбранными критериями.
+
+[% ELSIF error == "bugmail_filter_too_long" %]
+  [% title = "Недействительное название поля" %]
+  Имя поля для фильтрации слишком длинное (должно быть 63 символа или меньше).
+
+[% ELSIF error == "bugmail_filter_invalid" %]
+  [% title = "Недействительное название поля" %]
+  Название поля содержит недействительные символы (алфавитные, подчеркивающие, дефис и только период).
+
+[% END %]

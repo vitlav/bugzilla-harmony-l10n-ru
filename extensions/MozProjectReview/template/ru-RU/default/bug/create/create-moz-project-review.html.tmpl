@@ -1,0 +1,631 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Проект Mozilla Project"
+   generate_api_token = 1
+   style_urls = [ 'skins/standard/create_bug.css',
+                  'extensions/MozProjectReview/web/style/moz_project_review.css'
+                  'js/jquery/plugins/datetimepicker/datetimepicker.css' ]
+   javascript_urls = [ 'js/field.js',
+                       'extensions/MozProjectReview/web/js/moz_project_review.js' ]
+   jquery = ["datetimepicker" ]
+%]
+
+<div id="custom_form_list">
+  <div id="custom_form_list_text">
+    Прочие конкретные задачи [% terms.bug %] Существуют формы, которые следует использовать в случае необходимости:
+    <ul>
+      <li><a href="[% basepath FILTER none %]enter_bug.cgi?product=Mozilla%20Foundation%20Operations">Продавец Mozilla Foundation</a></li>
+      <li><a href="[% basepath FILTER none %]form.name.clearance">Имя Запрос на очистку</a></li>
+      <li><a href="[% basepath FILTER none %]form.nda">Запрос NDA</a></li>
+    </ul>
+  </div>
+</div>
+
+<div id="message">
+  Добро пожаловать в новую форму контракта! Мы пересмотрели форму запуска, чтобы она была специально разработана для контрактов и была более простой в использовании. Нет больше мастера [% terms.bug %]. Законный [% terms.bug %] Это будет основной
+  [% terms.bug %], а также финансы и безопасность [% terms.bugs %] Они будут его блокировать. Вы можете добавить вложения как часть отправки вашего запроса. Если у вас есть какие-либо вопросы или комментарии, пожалуйста, свяжитесь
+  <a href="mailto:liz@mozilla.com">liz@mozilla.com</a>.
+</div>
+
+<p>
+  <strong>Пожалуйста, используйте эту форму для подачи запроса на заключение договора, запроса на одобрение и / или запроса на проверку поставщика.</strong>
+</p>
+
+<p>
+  (<span class="required_star">*</span> =
+  <span class="required_explanation">Обязательное поле</span>)
+</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="mozProjectForm" enctype="multipart/form-data">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" id="bug_type" name="bug_type" value="task">
+  <input type="hidden" id="product" name="product" value="Legal">
+  <input type="hidden" id="component" name="component" value="General">
+  <input type="hidden" id="rep_platform" name="rep_platform" value="All">
+  <input type="hidden" id="op_sys" name="op_sys" value="All">
+  <input type="hidden" id="version" name="version" value="unspecified">
+  <input type="hidden" id="format" name="format" value="moz-project-review">
+  <input type="hidden" id="groups" name="groups" value="mozilla-employee-confidential">
+  <input type="hidden" id="short_desc" name="short_desc" value="">
+  <input type="hidden" id="token" name="token" value="[% token FILTER html %]">
+
+  <div id="initial_questions">
+    <div class="header">Первоначальные вопросы</div>
+
+    <div id="contract_type_row" class="field_row">
+      <span class="field_label required">Что ты делаешь?:</span>
+      <span class="field_data">
+        <div class="field_description">Выберите один из списка</div>
+        <select name="contract_type" id="contract_type">
+          <option value="">Выберите вариант</option>
+          <option value="Engaging a new vendor company">Вовлечение новой компании-поставщика</option>
+          <option value="Engaging an individual (independent contractor, temp agency worker, incorporated)">Вовлечение физического лица (независимый подрядчик, сотрудник временного агентства, зарегистрированный)</option>
+          <option value="Adding a new SOW with a vendor">Добавление нового SOW с продавцом</option>
+          <option value="Extending a SOW or renewing a contract">Продление SOW или продление контракта</option>
+          <option value="Purchasing software">Покупка программного обеспечения</option>
+          <option value="Purchasing hardware">Покупка аппаратного обеспечения</option>
+          <option value="Signing up for an online service">Подписаться на онлайн-сервис</option>
+          <option value="An agreement with a partner">Соглашение с партнером</option>
+          <option value="Other">Другое</option>
+        </select>
+        <br>
+        <input type="text" name="contract_type_other" id="contract_type_other" size="60" style="display:none;">
+      </span>
+    </div>
+
+    <div id="description_row" class="field_row">
+      <span class="field_label required">Описание:</span>
+      <span class="field_data">
+        <div class="field_description">
+          Расширение запроса, но наиболее необходимая информация будет запрошена в последующих вопросах.
+        </div>
+        <textarea name="comment" id="comment" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+
+    <div id="other_party_row" class="field_row">
+      <span class="field_label required">Продавец/подрядчик/партнер Имя:</span>
+      <span class="field_data">
+        <div class="field_description">Имя другой вовлеченной стороны</div>
+        <input type="text" name="other_party" id="other_party" size="60">
+      </span>
+    </div>
+
+    <div id="cc_row" class="field_row">
+      <span class="field_label">Сс:</span>
+      <span class="field_data">
+        [% INCLUDE global/userselect.html.tmpl
+           id       => "cc"
+           name     => "cc"
+           size     => 60
+           classes  => ["bz_userfield"]
+           multiple => 5
+        %]
+      </span>
+    </div>
+
+    <div id="key_initiative_row" class="field_row">
+      <span class="field_label required">Ключевая инициатива:</span>
+      <span class="field_data">
+        <div class="field_description">
+          Какую ключевую инициативу это поддерживает?
+        </div>
+        <select name="key_initiative" id="key_initiative">
+          <option value="">Выберите вариант</option>
+          <option value="Business Support">Бизнес-поддержка</option>
+          <option value="Connected Devices">Подключенные устройства</option>
+          <option value="Content Services">Контент-услуги</option>
+          <option value="Firefox Desktop">Firefox Desktop</option>
+          <option value="Firefox Mobile">Firefox Mobile</option>
+          <option value="Firefox Platform">Платформа Firefox</option>
+          <option value="Labs/Research/H3">Labs/Research/H3</option>
+          <option value="Other">Другое</option>
+        </select>
+        <br>
+        <input type="text" name="key_initiative_other" id="key_initiative_other" size="60" style="display:none;">
+      </span>
+    </div>
+
+    <div id="mozilla_data_row" class="field_row">
+      <span class="field_label required">Доступ к данным</span>
+      <span class="field_data">
+        <div class="field_description">
+          Будет ли поставщик или системы поставщика получать доступ, взаимодействовать или хранить данные о клиенте, участнике, пользователе или сотруднике? Примеры таких данных включают адреса электронной почты, имя и фамилию, адреса, номера телефонов, данные кредитной карты.
+        </div>
+        <select name="mozilla_data" id="mozilla_data">
+          <option value="">Выберите вариант</option>
+          <option value="Don't Know">Не знаю.</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+        <div id="mozilla_data_explain_row" style="display:none;">
+          <div class="field_description required">
+            Если да, то объясните
+          </div>
+          <textarea name="mozilla_data_explain" id="mozilla_data_explain" rows="10" cols="80"></textarea>
+        </div>
+     </span>
+    </div>
+
+    <div id="vendor_cost_row" class="field_row">
+      <span class="field_label required">Стоимость продавца:</span>
+      <span class="field_data">
+        <div class="field_description">
+          Какова ожидаемая стоимость отношений с продавцом? (полная стоимость контракта, а не ежемесячная стоимость)
+        </div>
+        <select name="vendor_cost" id="vendor_cost">
+          <option value="">Выберите вариант</option>
+          <option value="&lt; $25,000 PO Needed">&lt; $25, Для этого необходимо 1000</option>
+          <option value="&lt; $25,000 No PO Needed">&lt; $25, 5000 не требуется</option>
+          <option value="&gt; $25,000">&gt; $25,000</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="timeframe_row" class="field_row">
+      <span class="field_label required">График времени для завершения:</span>
+      <span class="field_data">
+        <div class="field_description">Каков желательный срок, чтобы это было завершено.</div>
+        <select name="timeframe" id="timeframe">
+          <option value="">Выберите вариант</option>
+          <option value="2 days">2 дня</option>
+          <option value="a week">неделю</option>
+          <option value="2-4 weeks">2-4 недели</option>
+          <option value="will take a while but please start soon">
+            Это займет некоторое время, но, пожалуйста, начните быстро.</option>
+          <option value="no rush" selected>Не спешите</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="contract_priority_row" class="field_row">
+      <span class="field_label required">Приоритет:</span>
+      <span class="field_data">
+        <div class="field_description">Приоритет для вашей команды</div>
+        <select name="contract_priority" id="contract_priority">
+          <option value="">Выберите вариант</option>
+          <option value="high">высокий</option>
+          <option value="medium">средний</option>
+          <option value="low">низкий</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="internal_org_row" class="field_row">
+      <span class="field_label required">Внутренняя организация:</span>
+      <span class="field_data">
+        <select id="internal_org" name="internal_org">
+          <option value="">Выберите вариант</option>
+          <option value="Firefox">Firefox</option>
+          <option value="Connected Devices">Подключенные устройства</option>
+          <option value="Emerging Technologies">Новые технологии</option>
+          <option value="Innovation">Инновации</option>
+          <option value="Marketing">Маркетинг</option>
+          <option value="BD/Legal/Policy">BD/Legal/Policy</option>
+          <option value="Finance &amp; Accounting">Финансы &amp; Бухгалтерия</option>
+          <option value="WPR">ВРП</option>
+          <option value="IT">Это</option>
+          <option value="People">Люди</option>
+          <option value="Internal Comms">Внутренние коммы</option>
+          <option value="Metrics">Метрики</option>
+          <option value="Other">Другое</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="total_cost_row" class="field_row" style="display:none;">
+      <span class="field_label required">Общая стоимость:</span>
+      <span class="field_data">
+        <div class="field_description">
+          Пожалуйста, введите общую стоимость, если единовременный платеж или общую сумму за весь срок контракта, если ежемесячные или годовые платежи.
+        </div>
+        <input type="text" name="total_cost" id="total_cost" size="60">
+      </span>
+    </div>
+
+    <div id="attachment_row" class="field_row">
+      <span class="field_label">Вложение:</span>
+      <span class="field_data">
+      <div class="field_description">
+        Загрузите любой подтверждающий документ в виде проекта SOW, цитаты, формы заказа и т. Д.
+      </div>
+      <input type="file" id="attachment" name="data" size="50"><br>
+      <input type="hidden" name="contenttypemethod" value="autodetect">
+      <div class="field_description">Описание</div>
+      <input type="text" name="description" id="description" size="30">
+    </div>
+  </div>
+
+  <div id="independent_contractor_questions" style="display:none">
+    <div class="header">Вопросы независимых подрядчиков</div>
+
+    <div id="independent_contractor_prev_work_row" class="field_row">
+      <span class="field_label required">Предыдущая работа:</span>
+      <span class="field_data">
+        <div class="field_description">Это тот, с кем мы работали раньше?</div>
+        <select name="independent_contractor_prev_work" id="independent_contractor_prev_work">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+        <div id="independent_contractor_prev_work_bug_row" style="display:none;">
+          <div class="field_description required">
+            Если да, то введите [% terms.bug %] номер для предыдущей работы или отметьте, что это бывший сотрудник
+          </div>
+          <input type="text" name="independent_contractor_prev_work_bug" id="independent_contractor_prev_work_bug" size="30">
+        </div>
+      </span>
+    </div>
+
+    <div id="independent_contractor_incorporated_row" class="field_row">
+      <span class="field_label required">Включено:</span>
+      <span class="field_data">
+        <div class="field_description">Включено ли это лицо (единственное право собственности или аналогичная форма)?</div>
+        <select name="independent_contractor_incorporated" id="independent_contractor_incorporated">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="independent_contractor_staff_agency_row" class="field_row">
+      <span class="field_label required">Кадровое агентство:</span>
+      <span class="field_data">
+        <div class="field_description">Будет ли человек привлечен через кадровое агентство?</div>
+        <select name="independent_contractor_staff_agency" id="independent_contractor_staff_agency">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="independent_contractor_other_clients_row" class="field_row">
+      <span class="field_label required">Другие клиенты:</span>
+      <span class="field_data">
+        <div class="field_description">Есть ли у человека другие клиенты?</div>
+        <select name="independent_contractor_other_clients" id="independent_contractor_other_clients">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="independent_contractor_dupe_services_row" class="field_row">
+      <span class="field_label required">Дублирующие услуги:</span>
+      <span class="field_data">
+        <div class="field_description">Предоставляет ли человек услуги, аналогичные оплачиваемому сотруднику Mozilla?</div>
+        <select name="independent_contractor_dupe_services" id="independent_contractor_dupe_services">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+        <div id="independent_contractor_dupe_services_temp_row" style="display:none;">
+          <div class="field_description required">
+            Если да, то является ли лицо в первую очередь занятым из-за временного увеличения рабочей нагрузки или в качестве запасного варианта для сотрудника в отпуске?
+          </div>
+          <select name="independent_contractor_dupe_services_temp" id="independent_contractor_dupe_services_temp">
+            <option value="">Выберите вариант</option>
+            <option value="Yes">Да</option>
+            <option value="No">Нет</option>
+          </select>
+        </div>
+      </span>
+    </div>
+
+    <div id="independent_contractor_self_manage_row" class="field_row">
+      <span class="field_label required"a>Самоуправляемые:</span>
+      <span class="field_data">
+        <div class="field_description">Будет ли человек управлять своим временем?</div>
+        <select name="independent_contractor_self_manage" id="independent_contractor_self_manage">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </span>
+    </div>
+
+-    <div id="independent_contractor_own_equipment_row" class="field_row">
+      <span class="field_label required">Собственное оборудование:</span>
+      <span class="field_data">
+        <div class="field_description">Будет ли человек пользоваться собственным оборудованием?</div>
+        <select name="independent_contractor_own_equipment" id="independent_contractor_own_equipment">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </span>
+    </div>
+
+     <div id="independent_contractor_mozilla_facility_row" class="field_row">
+      <span class="field_label required">Объект Mozilla:</span>
+      <span class="field_data">
+        <div class="field_description">Будет ли он регулярно работать в Моцилле?</div>
+        <select name="independent_contractor_mozilla_facility" id="independent_contractor_mozilla_facility">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </span>
+    </div>
+
+    <div id="independent_contractor_supervising_row" class="field_row">
+      <span class="field_label required">Надзор за сотрудниками Mozilla:</span>
+      <span class="field_data">
+        <div class="field_description">Будет ли он контролировать сотрудников Mozilla?</div>
+        <select name="independent_contractor_supervising" id="independent_contractor_supervising">
+          <option value="">Выберите вариант</option>
+          <option value="Yes">Да</option>
+          <option value="No">Нет</option>
+        </select>
+      </span>
+    </div>
+  </div>
+
+  <div id="contract_specific_questions">
+    <div class="header">Конкретные вопросы контракта</div>
+
+    <div id="sow_details" style="display:none;">
+      <div class=field_row">
+        <span class="field_label">SOW Подробности:</span>
+        <span class="field_data">
+          Пожалуйста, предоставьте следующую информацию для СОУ
+        </span>
+      </div>
+
+      <div id="sow_vendor_address_row" class="field_row">
+        <span class="field_label required">Адрес продавца:</span>
+        <span class="field_data">
+          <textarea name="sow_vendor_address" id="sow_vendor_address" rows="10" cols="80"></textarea>
+        </span>
+      </div>
+
+      <div id="sow_vendor_email_row" class="field_row">
+        <span class="field_label required">Электронная почта продавца для юридических уведомлений:</span>
+        <span class="field_data">
+          <input type="text" name="sow_vendor_email" id="sow_vendor_email" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_mozcontact_row" class="field_row">
+        <span class="field_label required">Основной контакт Mozilla:</span>
+        <span class="field_data">
+          [% INCLUDE global/userselect.html.tmpl
+             id       => "sow_vendor_mozcontact"
+             name     => "sow_vendor_mozcontact"
+             size     => 60
+             classes  => ["bz_userfield"]
+          %]
+        </span>
+      </div>
+
+      <div id="sow_vendor_contact_row" class="field_row">
+        <span class="field_label required">Контакты и электронная почта главного поставщика:</span>
+        <span class="field_data">
+          <input type="text" name="sow_vendor_contact" id="sow_vendor_contact" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_services_row" class="field_row">
+        <span class="field_label required">Услуги поставщика будут предоставляться:</span>
+        <span class="field_data">
+          <textarea name="sow_vendor_services" id="sow_vendor_services" rows="10" cols="80"></textarea>
+        </span>
+      </div>
+
+      <div id="sow_vendor_mozilla_systems_row" class="field_row">
+        <span class="field_label required">Системы Mozilla:</span>
+        <span class="field_data">
+          <div class="field_description">
+            Потребуется ли поставщику доступ к системам Mozilla (например). Рабочий день, электронная почта, документы Google, серверы)?
+          </div>
+          <select name="sow_vendor_mozilla_systems" id="sow_vendor_mozilla_systems">
+            <option value="">Выберите вариант</option>
+            <option value="Yes">Да</option>
+            <option value="No">Нет</option>
+          </select>
+          <div id="sow_vendor_mozilla_systems_explain_row" style="display:none;">
+            <div class="field_description required">
+              Если да, то объясните
+            </div>
+            <textarea name="sow_vendor_mozilla_systems_explain" id="sow_vendor_mozilla_systems_explain" rows="10" cols="80"></textarea>
+          </div>
+        </span>
+      </div>
+
+      <div id="sow_vendor_onsite_row" class="field_row">
+        <span class="field_label required">Продавец на месте:</span>
+        <span class="field_data">
+          <div class="field_description">
+            Будет ли продавец физически находиться в офисе Mozilla?
+          </div>
+          <select name="sow_vendor_onsite" id="sow_vendor_onsite">
+            <option value="">Выберите вариант</option>
+            <option value="Yes">Да</option>
+            <option value="No">Нет</option>
+          </select>
+          <div id="sow_vendor_onsite_where_row" style="display:none;">
+            <div class="field_description required">
+              Если да, то где и когда?
+            </div>
+            <textarea name="sow_vendor_onsite_where" id="sow_vendor_onsite_where" rows="10" cols="80"></textarea>
+          </div>
+        </span>
+      </div>
+
+      <div id="sow_vendor_deliverables_row" class="field_row">
+        <span class="field_label required">Описание результатов:</span>
+        <span class="field_data">
+          <textarea name="sow_vendor_deliverables" id="sow_vendor_deliverables" rows="10" cols="80"></textarea>
+        </span>
+      </div>
+
+      <div id="sow_start_date_row" class="field_row">
+        <span class="field_label required">Дата начала:</span>
+        <span class="field_data">
+          <input class="date-field" name="sow_start_date" id="sow_start_date">
+          <img class="date-field-img" id="sow_start_date-img"
+               src="[% basepath FILTER none %]extensions/BugModal/web/calendar.png" width="16" height="16">
+        </span>
+      </div>
+
+      <div id="sow_end_date_row" class="field_row">
+        <span class="field_label required">Дата окончания:</span>
+        <span class="field_data">
+          <input class="date-field" name="sow_end_date" id="sow_end_date">
+          <img class="date-field-img" id="sow_end_date-img"
+               src="[% basepath FILTER none %]extensions/BugModal/web/calendar.png" width="16" height="16">
+        </span>
+      </div>
+
+      <div id="sow_vendor_payment_row" class="field_row">
+        <span class="field_label required">Ставка оплаты:</span>
+        <span class="field_data">
+          <div class="field_description">Включает в себя валюту</div>
+          <input type="text" name="sow_vendor_payment" id="sow_vendor_payment" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_payment_basis_row" class="field_row">
+        <span class="field_label required">Основа для оплаты:</span>
+        <span class="field_data">
+          <div class="field_description">Почасовая, фиксированная плата, за доставку, за веху и т. Д.</div>
+          <input type="text" name="sow_vendor_payment_basis" id="sow_vendor_payment_basis" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_cap_expenses_row" class="field_row">
+        <span class="field_label required">Ограничьте возмещаемые расходы, если таковые имеются:</span>
+        <span class="field_data">
+          <input type="text" name="sow_vendor_cap_expenses" id="sow_vendor_cap_expenses" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_hours_row" class="field_row">
+        <span class="field_label">Макс Часы / Неделя (и средний, если отличается):</span>
+        <span class="field_data">
+          <div class="field_description">Если оплачивается почасово</div>
+          <input type="text" name="sow_vendor_hours" id="sow_vendor_hours" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_payment_schedule_row" class="field_row">
+        <span class="field_label required">Расписание платежей:</span>
+        <span class="field_data">
+          <div class="field_description">Когда мы будем производить платежи? Например, каждые 30 дней; половина должна быть заранее, половина - после завершения; после принятия каждого результата и т.д.</div>
+          <input type="text" name="sow_vendor_payment_schedule" id="sow_vendor_payment_schedule" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_total_max_row" class="field_row">
+        <span class="field_label required">Сумма не должна превышать:</span>
+        <span class="field_data">
+          <input type="text" name="sow_vendor_total_max" id="sow_vendor_total_max" size="60">
+        </span>
+      </div>
+
+      <div id="sow_vendor_special_terms_row" class="field_row">
+        <span class="field_label">Любые специальные условия:</span>
+        <span class="field_data">
+          <textarea name="sow_vendor_special_terms" id="sow_vendor_special_terms" rows="10" cols="80"></textarea>
+        </span>
+      </div>
+    </div>
+
+    <div id="vendor_services_where_row" class="field_row">
+      <span class="field_label required">Где будут предоставляться услуги?:</span>
+      <span class="field_data">
+        <input type="text" name="vendor_services_where" id="vendor_services_where" size="60">
+      </span>
+    </div>
+  </div>
+
+  <div id="sec_review_questions" style="display:none">
+    <div class="header">Обзор безопасности поставщика</div>
+
+    <div id="sec_review_invitees_row" class="field_row">
+      <span class="field_label">Обзор приглашенных:</span>
+      <span class="field_data">
+        <div class="field_description">Кого следует пригласить на рецензию?</div>
+        <input type="text" name="sec_review_invitees" id="sec_review_invitees" size="60">
+      </span>
+    </div>
+
+    <div id="sec_review_extra_row" class="field_row">
+      <span class="field_label">Дополнительная информация:</span>
+      <span class="field_data">
+        <div class="field_description">
+          Пожалуйста, добавьте любую дополнительную информацию, связанную с обработкой данных Продавцом, которую, по вашему мнению, должна знать команда безопасности.
+        </div>
+        <textarea name="sec_review_extra" id="sec_review_extra" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+  </div>
+
+  <div id="finance_questions" style="display:none">
+    <div class="header">Финансы</div>
+
+    <div id="finance_purchase_inbudget_row" class="field_row">
+      <span class="field_label required">Есть ли эта статья в бюджете:</span>
+      <span class="field_data">
+        <div class="field_description">Если нет, объясните, пожалуйста, необходимость покупки и почему не в бюджете.</div>
+        <textarea name="finance_purchase_inbudget" id="finance_purchase_inbudget" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+
+    <div id="finance_purchase_what_row" class="field_row">
+      <span class="field_label required">Для чего делается покупка?:</span>
+      <span class="field_data">
+        <textarea name="finance_purchase_what" id="finance_purchase_what" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+
+    <div id="finance_purchase_why_row" class="field_row">
+      <span class="field_label required">Зачем нужна покупка?:</span>
+      <span class="field_data">
+        <textarea name="finance_purchase_why" id="finance_purchase_why" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+
+    <div id="finance_purchase_risk_row" class="field_row">
+      <span class="field_label required">Что такое риск<br>Если не купить:</span>
+      <span class="field_data">
+        <textarea name="finance_purchase_risk" id="finance_purchase_risk" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+
+    <div id="finance_purchase_alternative_row" class="field_row">
+      <span class="field_label required">Какая альтернатива?:</span>
+      <span class="field_data">
+        <textarea name="finance_purchase_alternative" id="finance_purchase_alternative" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+
+    <div id="finance_shipment_address_row" class="field_row">
+      <span class="field_label">Что такое адрес доставки<br>(если применимо):</span>
+      <span class="field_data">
+        <div class="field_description">Пожалуйста, введите полный адрес.</div>
+        <textarea name="finance_shipment_address" id="finance_shipment_address" rows="10" cols="80"></textarea>
+      </span>
+    </div>
+  </div>
+
+  <input type="submit" id="commit" value="Отправить комментарий">
+</form>
+
+<p>
+  Спасибо, что связались с нами. Правовые, финансы и безопасность [% terms.bugs %] Они будут открыты, чтобы эти команды могли работать с вами по этому запросу.
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

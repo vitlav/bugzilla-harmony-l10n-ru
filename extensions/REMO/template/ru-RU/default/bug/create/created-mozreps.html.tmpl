@@ -1,0 +1,51 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the REMO Bugzilla Extension.
+  #
+  # The Initial Developer of the Original Code is the Mozilla Foundation
+  # Portions created by the Initial Developers are Copyright (C) 2011 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s): Byron Jones <glob@mozilla.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Mozilla Reps - Форма заявки"
+
+%]
+
+<h1>Спасибо!</h1>
+
+<p>
+  Спасибо, что подали заявку в программу Reps.
+</p>
+
+<p>
+  Что будет дальше:
+</p>
+
+<ul>
+  <li>Моциллы, которые поручили вам, должны прокомментировать заявку [% terms.bug %] Подтверждая ваше заявление. Пожалуйста, свяжитесь с ними, чтобы убедиться, что они одобряют вас, это необходимо для заполнения вашей заявки.</li>
+  <li>Заявка будет рассмотрена после того, как вы одобрены и вся необходимая информация предоставлена.</li>
+  <li>Команда Reps Onboarding рассмотрит вашу заявку и сообщит о своем решении.</li>
+</ul>
+
+<p>
+  Это может занять некоторое время, поэтому мы приносим извинения за любые задержки и благодарим вас за терпение.
+</p>
+
+<p style="font-size: var(--font-size-small);">
+  Ссылка: <a href="[% basepath FILTER none %]show_bug.cgi?id=[% id FILTER uri %]">#[% id FILTER html %]</a>
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

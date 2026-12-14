@@ -1,0 +1,33 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+[%- MACRO cmt_field(name, content) BLOCK -%]
+>> [% content FILTER clean_text %]
+[%+ cgi.param(name) %]
+
+[% END %]
+
+[% cmt_field('mozilla_team_dept', 'Mozilla Team/Департамент') %]
+[% cmt_field('relationship_development', 'Какие отношения вы хотите развивать?') %]
+[% cmt_field('relationship_goal', 'Как вы будете развивать эти отношения?') %]
+[% IF cgi.param('new_program_request') == 'Yes' %]
+[% cmt_field('way_to_solve', 'Есть ли у вас в настоящее время способ решить эту проблему?') %]
+[% cmt_field('pain_points', 'Каковы болевые точки в текущем процессе?') %]
+[% cmt_field('perceived_benefits', 'Каковы предполагаемые преимущества изменения процесса?') %]
+[% cmt_field('data_size', 'Насколько велик набор данных?') %]
+[% cmt_field('how_many_train_people', 'Сколько людей в вашей команде нуждаются в доступе или обучении?') %]
+[% END %]
+[% cmt_field('kpis', 'Как будет измеряться успех?') %]
+[% cmt_field('risk', 'Каков риск не делать этого?') %]
+[% cmt_field('timeline_for_launch', 'Что\'Сроки запуска?') %]
+[% IF cgi.param('other_info') %]
+[% cmt_field('other_info', 'Есть ли другая информация, которую мы должны знать?') %]
+[% END %]

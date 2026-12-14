@@ -1,0 +1,25 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "webhooks_select_event" %]
+  [% title = "Выберите хотя бы одно событие" %]
+  Вы не выбрали ни одного события. Выберите хотя бы одну.
+
+[% ELSIF error == "webhooks_define_name" %]
+  [% title = "Определить имя" %]
+  Вы не определили имя для своего веб-хука. Определите имя, чтобы идентифицировать ваш веб-хук.
+
+[% ELSIF error == "webhooks_define_url" %]
+  [% title = "Определите URL" %]
+  Вы не определили URL для своего веб-хокка. Определи одну.
+
+[% ELSIF error == "webhooks_invalid_option" %]
+  [% title = "Недействительный вариант" %]
+  Указанное значение опциона является недействительным.
+
+[% END %]

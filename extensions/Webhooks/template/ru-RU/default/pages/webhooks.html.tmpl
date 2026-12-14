@@ -1,0 +1,178 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is  |  "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/header.html.tmpl
+   title = "Webhooks Документация"
+   style = "#bugzilla-body li {
+              margin: 5px
+            }
+            h4 {
+              margin-bottom: 0px
+            }
+            .heading {
+              font-weight: bold
+            }
+            #main-inner{
+              margin-left: 20%;
+              margin-right: 20%;
+              margin-bottom: 5%
+            }
+            "
+%]
+
+<h1>[% terms.Bugzilla %] Вебхуки</h1>
+
+<p>Webhook - это пользовательский обратный вызов, определяемый событиями. Срабатывает, когда происходят эти события, и запрос POST отправляется на определенный URL-адрес.</p>
+
+<p>В случае если [% terms.Bugzilla %], веб-хук может быть вызван изменением или созданием [% terms.bug %]. Параметры этого [% terms.bug %] Они подвергаются воздействию обработчика веб-хуков, который делает обратный вызов (по HTTP) другому веб-приложению.</p>
+
+<p>Примеры [% terms.Bugzilla %] Webhooks может включать в себя:</p>
+<ul>
+  <li>Обновление копии [% terms.Bugzilla %] [% terms.bug %] в другой системе, такой как джира</li>
+  <li>Отправка сообщения на чат-сервер, такой как Matrix или Slack</li>
+</ul>
+
+<h2>Создание webhook</h2>
+<p>Чтобы создать веб-хук, выполните следующие шаги:</p>
+<ol>
+  <li>Доступ к вашему [% terms.Bugzilla %] Account.</li>
+  <li>Перейдите в панель предпочтений &gt; Webhooks.</li>
+  <li>Заполните все параметры:</li>
+    <h4>Название</h4>
+    <p>Название веб-хука, которое должно быть описательным (например, «Jira Webhook for New &amp; Updated) [% terms.Bugs %] в Core::Graphics”)</p>
+
+    <h4>URL</h4>
+    <p>URL, который будет получать и обрабатывать веб-хук.</p>
+
+    <h4>События</h4>
+    <p> [% terms.bug %] События, которые вызовут ваш новый веб-хук.</p>
+      <ul>
+        <li><b>Когда новый [% terms.bug %] Создан он был</b></li>
+        <li><b>Если существующий [% terms.bug %] модифицируется</b></li>
+      </ul>
+
+    <h4>Фильтры</h4>
+    <p>Свойства a [% terms.bug %] Указать, какой [% terms.bugs %] Вы будете получать.</p>
+      <ul>
+        <li><b>Продукт</b>: Название продукта The Product of the [% terms.bugs %] которые вы хотите получить.</li>
+        <li><b>Компонент</b>: Название компонента в составе [% terms.bugs %] которые вы хотите получить. Если вы хотите получить [% terms.bugs %] всех компонентов продукта, выбрать <b>Любой</b>.</li>
+      </ul>
+    <br>
+  <li>Добавить webhook.</li>
+</ol>
+
+<p>Вы можете увидеть свои зарегистрированные веб-хуки на той же панели.</p>
+<p>Если вы хотите удалить веб-хук, выберите веб-хук в таблице «Ваши веб-хуки» и нажмите «Удалить выбранный». Вы можете выбрать более одного.</p>
+
+<h2>Доставленный webhook</h2>
+<p>Когда веб-хук запускается, HTTP POST фиксированной полезной нагрузки структуры JSON, которая поставляется, содержит идентификатор webhook_id, имя webhook_name и информацию о [% terms.bug %] Соответствует событию и фильтрует.</p>
+
+<p>Если [% terms.bug %] является частным, только [% terms.bug %] id и некоторая другая базовая информация отправляется, и внешней системе необходимо будет запросить BMO по API REST, чтобы получить фактические данные о том, что происходит. [% terms.bug %].</p>
+
+<p>Веб-хуки будут называться в том же порядке, что и события, запускающие их, и будут представлять собой один запрос на новый.
+[% terms.bug %] и с изменением [% terms.bug %]. Параметр «изменения» будет отправлен только тогда, когда срабатывающее событие будет изменено и будет удовлетворять каждое изменение, сделанное в этом случае. [% terms.bug %].</p>
+
+<h4>Публичное [% terms.Bug %] Просьба</h4>
+<xmp>{
+"webhook_id": 23,
+"webhook_name": "Example webhook",
+"event": {
+      "action": "create",
+      "time": "2020-07-24T20:11:22",
+      "user": {
+          "id": 1,
+            "login": "admin@bmo.test",
+            "real_name": "Vagrant User"
+      },
+      "changes": [
+          {
+            "field": "priority",
+            "removed": "P3",
+            "added": "P1"
+            }
+        ],
+},
+"[% terms.bug %]": {
+      "version": {
+            "name": "unspecified",
+            "id": 1
+      },
+      "qa_contact": null,
+      "product": {
+            "id": 1,
+            "name": "TestProduct"
+      },
+      "creation_time": "2020-07-23T00:01:45",
+      "resolution": "",
+      "flags": [],
+      "classification": "Unclassified",
+      "url": "",
+      "type": "enhancement",
+      "operating_system": "Linux",
+      "keywords": [],
+      "status": {
+            "name": "CONFIRMED",
+            "id": 2
+      },
+      "last_change_time": "2020-07-23T00:01:45",
+      "is_private": false,
+      "severity": "normal",
+      "summary": "Test",
+      "alias": "",
+      "reporter": {
+            "id": 1,
+            "real_name": "Vagrant User",
+            "login": "admin@bmo.test"
+      },
+      "assigned_to": {
+          "id": 1,
+            "login": "admin@bmo.test",
+            "real_name": "Vagrant User"
+        },
+      "platform": "PC",
+      "id": 11,
+      "priority": "P1",
+      "target_milestone": null,
+      "cf_user_story": "",
+      "cf_last_resolved": null,
+      "whiteboard": "",
+      "component": {
+            "id": 2,
+            "name": "TestComponent"
+      }
+   }
+}</xmp>
+
+<h4>частный [% terms.Bug %] Просьба</h4>
+<xmp>{
+"webhook_id": 23,
+"webhook_name": "Example webhook",
+"event": {
+      "action": "change",
+      "time": "2020-07-24T20:11:22",
+      "user": {
+          "id": 1,
+            "login": "admin@bmo.test",
+            "real_name": "Vagrant User"
+      },
+},
+"[% terms.bug %]": {
+      "id": 2,
+      "is_private": true
+      }
+}</xmp>
+
+<h4>Ответ</h4>
+<p>HTTP 200 OK. Запрос удался.</p>
+
+<h4>Ошибки</h4>
+<p>Если ответ не 200, то [% terms.Bugzilla %] Система будет повторять 4 попытки, ожидая 5s, 10s, 15s и 20s между каждой попыткой. Если ни одна из этих попыток не увенчается успехом, система будет продолжать пробовать каждые 15 минут.</p>
+
+<p>Если сообщение застряло без успешной попытки, следующие сообщения, которые запускают веб-хук, будут храниться в очереди в порядке, который был запущен, и будут доставлены в этом порядке, когда будет доставлено первое сообщение в очереди.</p>
+
+[% INCLUDE global/footer.html.tmpl %]

@@ -1,0 +1,23 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: [% to_user %]
+Subject: [% terms.Bugzilla %] Тест SecureMail на электронную почту
+X-Bugzilla-Type: securemail-test
+
+Поздравляю! Если вы можете прочитать это, то ваше шифрование SecureMail
+Ключ, загруженный в [% terms.Bugzilla %] Работает правильно.
+
+Чтобы в любое время обновить настройки SecureMail, пожалуйста, перейдите по ссылке:
+[%+ urlbase %]userprefs.cgi?tab=securemail
+
+Искренне,
+Твой дружный [% terms.Bugzilla %] Администратор

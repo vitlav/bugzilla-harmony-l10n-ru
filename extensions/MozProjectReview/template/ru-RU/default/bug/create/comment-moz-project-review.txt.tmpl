@@ -1,0 +1,128 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+[% PROCESS "bug/create/initial-questions-comment.txt.tmpl" %]
+
+[% IF cgi.param('contract_type') == 'Engaging an individual (independent contractor, temp agency worker, incorporated)' %]
+>> Независимые вопросы подрядчика
+
+Это тот, с кем мы работали раньше?
+[%+ cgi.param('independent_contractor_prev_work') %]
+
+[% IF cgi.param('independent_contractor_prev_work') == 'Yes' %]
+Если да, то введите [% terms.bug %] Номер для предыдущей работы или отметьте, что это бывший сотрудник:
+[%+ terms.Bug +%] [%+ cgi.param('independent_contractor_prev_work_bug') %]
+[% END %]
+
+Включено ли это лицо (единственное право собственности или аналогичная форма)?
+[%+ cgi.param('independent_contractor_incorporated') %]
+
+Будет ли человек привлечен через кадровое агентство?
+[%+ cgi.param('independent_contractor_staff_agency') %]
+
+Есть ли у человека другие клиенты?
+[%+ cgi.param('independent_contractor_other_clients') %]
+
+Предоставляет ли человек услуги, аналогичные оплачиваемому сотруднику Mozilla?
+[%+ cgi.param('independent_contractor_dupe_services') %]
+
+[% IF cgi.param('independent_contractor_dupe_services') == 'Yes' %]
+Если да, то является ли лицо в первую очередь занятым из-за временного увеличения рабочей нагрузки или в качестве запасного варианта для сотрудника в отпуске?
+[%+ cgi.param('independent_contractor_dupe_services_temp') %]
+[% END %]
+
+Будет ли человек управлять своим временем?
+[%+ cgi.param('independent_contractor_self_manage') %]
+
+Будет ли человек пользоваться собственным оборудованием?
+[%+ cgi.param('independent_contractor_own_equipment') %]
+
+Будет ли он регулярно работать в Моцилле?
+[%+ cgi.param('independent_contractor_mozilla_facility') %]
+
+Будет ли он контролировать сотрудников Mozilla?
+[%+ cgi.param('independent_contractor_supervising') %]
+[% END %]
+
+>> Конкретные вопросы договора
+
+Продавец/подрядчик/партнер Имя:
+[%+ cgi.param('other_party') %]
+
+[% IF cgi.param('contract_type') == 'Engaging a new vendor company'
+      || cgi.param('contract_type') == 'Engaging an individual (independent contractor, temp agency worker, incorporated)'
+      || cgi.param('contract_type') == 'Adding a new SOW with a vendor' %]
+>> Посмотреть подробности
+
+Адрес продавца:
+[%+ cgi.param('sow_vendor_address') %]
+
+Электронная почта продавца для юридических уведомлений:
+[%+ cgi.param('sow_vendor_email') %]
+
+Контакты Mozilla:
+[%+ cgi.param('sow_vendor_mozcontact') %]
+
+Контакты и адрес электронной почты продавца:
+[%+ cgi.param('sow_vendor_contact') %]
+
+Услуги поставщика будут предоставляться:
+[%+ cgi.param('sow_vendor_services') %]
+
+Доступ к системам Mozilla:
+[%+ cgi.param('sow_vendor_mozilla_systems') %]
+
+[% IF cgi.param('sow_vendor_mozilla_systems') == 'Yes' %]
+Пояснение к Mozilla Systems Access:
+[%+ cgi.param('sow_vendor_mozilla_systems_explain') %]
+[% END %]
+
+Продавец на сайте Mozilla Location:
+[%+ cgi.param('sow_vendor_onsite') %]
+
+[% IF cgi.param('sow_vendor_onsite') == 'Yes' %]
+Где и когда продавец будет находиться:
+[%+ cgi.param('sow_vendor_onsite_where') %]
+[% END %]
+
+Описание результатов:
+[%+ cgi.param('sow_vendor_deliverables') %]
+
+Дата начала:
+[%+ cgi.param('sow_start_date') %]
+
+Дата окончания:
+[%+ cgi.param('sow_end_date') %]
+
+Ставка оплаты:
+[%+ cgi.param('sow_vendor_payment') %]
+
+Основа для оплаты:
+[%+ cgi.param('sow_vendor_payment_basis') %]
+
+Размер возмещения расходов:
+[%+ cgi.param('sow_vendor_cap_expenses') %]
+
+Средние/максимальные часы:
+[%+ cgi.param('sow_vendor_hours') %]
+
+Расписание платежей:
+[%+ cgi.param('sow_vendor_payment_schedule') %]
+
+Сумма не должна превышать:
+[%+ cgi.param('sow_vendor_total_max') %]
+
+Любые специальные условия:
+[%+ cgi.param('sow_vendor_special_terms') || 'None' %]
+
+Где будут предоставляться услуги?:
+[%+ cgi.param('vendor_services_where') %]
+[% END %]

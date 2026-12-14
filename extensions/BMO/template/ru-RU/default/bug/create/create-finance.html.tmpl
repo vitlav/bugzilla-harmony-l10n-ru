@@ -1,0 +1,256 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+  #bug_form input[type=text], #bug_form input[type=file], #bug_form textarea {
+    width: 100%;
+  }
+[% END %]
+
+[% inline_js = BLOCK %]
+  var compdesc = new Array();
+  [% FOREACH comp = product.components %]
+    compdesc['[% comp.name FILTER js %]'] = '[% comp.description FILTER js %]';
+  [% END %]
+  function showCompDesc(component) {
+    var value = component.value;
+    document.getElementById('comp_description').innerHTML = compdesc[value];
+  }
+
+  function onSubmit() {
+    var alert_text = '';
+    if (!isFilledOut('component'))
+      alert_text += "Please select a value for request type.\n";
+    if (!isFilledOut('short_desc'))
+      alert_text += "Please enter a value for the summary.\n";
+    if (!isFilledOut('team_priority'))
+      alert_text += "Please select a value for team priority.\n";
+    if (!isFilledOut('signature_time'))
+      alert_text += "Please enter a value for signature timeframe.\n";
+    if (!isFilledOut('other_party'))
+      alert_text += "Please enter a value for the name of other party.\n";
+    if (!isFilledOut('business_obj'))
+      alert_text += "Please enter a value for business objective.\n";
+    if (!isFilledOut('what_purchase'))
+      alert_text += "Please enter a value for what you are purchasing.\n";
+    if (!isFilledOut('why_purchase'))
+      alert_text += "Please enter a value for why the purchase is needed.\n";
+    if (!isFilledOut('risk_purchase'))
+      alert_text += "Please enter a value for the risk if not purchased.\n";
+    if (!isFilledOut('alternative_purchase'))
+      alert_text += "Please enter a value for the purchase alternative.\n";
+    if (!isFilledOut('total_cost'))
+      alert_text += "Please enter a value for total cost.\n";
+    if (!isFilledOut('attachment'))
+      alert_text += "Please enter an attachment.\n";
+
+    if (alert_text != '') {
+      alert(alert_text);
+      return false;
+    }
+
+    return true;
+  }
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Финансы"
+   generate_api_token = 1
+   style = inline_style
+   style_urls = [ 'skins/standard/enter_bug.css' ]
+   javascript = inline_js
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js',
+                       'js/attachment.js', 'js/field.js' ]
+   onload = "showCompDesc(document.getElementById('component'));"
+%]
+
+<h2>Финансы</h2>
+
+<p>Все поля обязательны.</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="bug_form" class="enter_bug_form"
+      enctype="multipart/form-data" onsubmit="return onSubmit();">
+<input type="hidden" name="filed_via" value="custom_form">
+<input type="hidden" name="format" value="finance">
+<input type="hidden" name="product" value="Finance">
+<input type="hidden" name="rep_platform" value="All">
+<input type="hidden" name="op_sys" value="Other">
+<input type="hidden" name="bug_type" value="task">
+<input type="hidden" name="version" value="unspecified">
+<input type="hidden" name="comment" id="comment" value="">
+<input type="hidden" name="groups" id="groups" value="finance">
+<input type="hidden" name="token" value="[% token FILTER html %]">
+
+<table>
+
+<tr>
+  <th>
+    <label for="component">Тип запроса:</label>
+  </th>
+  <td>
+    <select name="component" id="component" onchange="showCompDesc(this);">
+      [%- FOREACH comp = product.components %]
+        [% NEXT IF NOT comp.is_active %]
+        <option value="[% comp.name FILTER html %]"
+                id="v[% comp.id FILTER html %]_component"
+          [% IF comp.name == default.component_ %]
+                selected="selected"
+          [% END %]>
+          [% comp.name FILTER html -%]
+        </option>
+      [%- END %]
+    </select
+  </td>
+</tr>
+
+<tr>
+  <td></td>
+  <td id="comp_description" align="left" style="color: green; padding-left: 1em"></td>
+</tr>
+
+<tr>
+  <th>
+    <label for="short_desc">Описание:</label>
+  </th>
+  <td>
+    <i>Краткое описание того, что предлагается подписать</i><br>
+    <input name="short_desc" id="short_desc" size="60"
+           value="[% short_desc FILTER html %]">
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="team_priority">Приоритет для вашей команды:</label>
+  </th>
+  <td>
+    <select id="team_priority" name="team_priority">
+      <option value="Low">низкий</option>
+      <option value="Medium">средний</option>
+      <option value="High">высокий</option>
+    </select>
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="signature_time">Сроки подписания:</label>
+  </th>
+  <td>
+    <select id="signature_time" name="signature_time">
+      <option value="24 hours">В течение 24 часов</option>
+      <option value="2 days">2 дня</option>
+      <option value="A week">Неделя</option>
+      <option value="2 - 4 weeks" selected>2-4 недели</option>
+    </select>
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="other_party">Наименование другой стороны:</label>
+  </th>
+  <td>
+    <i>Включите полное имя юридического лица и любую другую соответствующую контактную информацию.</i><br>
+    <textarea id="other_party" name="other_party"
+              rows="5" cols="40"></textarea>
+  </td>
+<tr>
+
+<tr>
+  <th>
+    <label for="business_obj">Бизнес-цель:</label>
+  </th>
+  <td>
+    <i>
+      Для каких целей или для какой цели эта покупка предназначена? Центр обработки данных, сеть и т.д.</i><br>
+    <textarea id="business_obj" name="business_obj" rows="5" cols="40"></textarea>
+  </td>
+<tr>
+
+<tr>
+  <th>
+    <label for="what_purchase">Если это заказ на покупку,<br>Что мы покупаем?</label>
+  </th>
+  <td>
+    <i>
+      Опишите ваш запрос, какие товары мы покупаем, включая количество единиц, если таковые имеются.<br>Также предоставьте контекст и фон. Нет, если не заказ на покупку.</i><br>
+    <textarea name="what_purchase" id="what_purchase" rows="5" cols="40"></textarea>
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="why_purchase">Зачем нужна эта покупка?</label>
+  </th>
+  <td>
+    <i>
+      Зачем нам это нужно? Какова работа, если она не одобрена?</i><br>
+    <textarea name="why_purchase" id="why_purchase" rows="5" cols="40"></textarea>
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="risk_purchase">Каков риск, если<br>Это не куплено?</label>
+  </th>
+  <td>
+    <i>
+      Что будет, если его не купят?</i><br>
+    <textarea name="risk_purchase" id="risk_purchase" rows="5" cols="40"></textarea>
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="alternative_purchase">Какая альтернатива?</label>
+  </th>
+  <td>
+    <i>
+      Как команда пришла к этой рекомендации? Получили ли мы другие заявки, если да, то сколько?</i><br>
+    <textarea name="alternative_purchase" id="alternative_purchase" rows="5" cols="40"></textarea>
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="total_cost">Общая стоимость</label>
+  </th>
+  <td>
+    <input type="text" name="total_cost" id="total_cost" value="" size="60">
+  </td>
+</tr>
+
+<tr>
+  <th>
+    <label for="attachment">Вложение:</label>
+  </th>
+  <td>
+    <i>Загрузите документ, который необходимо подписать. Если это форма запроса на покупку,<br>
+      Также загружайте любой подтверждающий документ, такой как проект SOW, цитата, форма заказа и т. Д.</i>
+    <div>
+      <input type="file" id="attachment" name="data" size="50">
+      <input type="hidden" name="contenttypemethod" value="autodetect">
+      <input type="hidden" name="description" value="Finance Document">
+    </div>
+  </td>
+</tr>
+
+<tr>
+  <td>&nbsp;</td>
+  <td>
+    <input type="submit" id="commit" value="Отправить запрос">
+  </td>
+</tr>
+</table>
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

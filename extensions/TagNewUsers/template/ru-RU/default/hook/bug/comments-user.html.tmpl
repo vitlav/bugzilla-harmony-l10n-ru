@@ -1,0 +1,24 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% RETURN UNLESS user.in_group('canconfirm') %]
+[% IF comment.author.is_new %]
+<span class="user-role new_user" title="
+[%- comment.author.comment_count FILTER html %] комментарий[% "s" IF comment.author.comment_count != 1 -%]
+, созданный [%
+IF comment.author.creation_age == 0 %]сегодня[%
+ELSIF comment.author.creation_age > 365 %]Больше года назад[%
+ELSE %][% comment.author.creation_age FILTER html %] день[% "s" IF comment.author.creation_age != 1 %] давно[% END %]."
+>Новый для [% terms.Bugzilla %]</span>
+[% END %]
+[% IF comment.is_about_attachment
+      && comment.author.first_patch_bug_id == bug.id
+      && comment.attachment.ispatch
+%]
+<span class="user-role new_user">Первый патч</span>
+[% END %]

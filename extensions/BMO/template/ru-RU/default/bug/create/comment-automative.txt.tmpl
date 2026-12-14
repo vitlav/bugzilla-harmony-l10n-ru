@@ -1,0 +1,52 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+[% PROCESS global/variables.none.tmpl %]
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi +%]
+>>Проблема:
+[%+ cgi.param('desc_problem') %]
+
+>>Решение:
+[%+ cgi.param('desc_solution') %]
+
+>>> Цель Mozilla:
+[%+ cgi.param('desc_top_level_goal') %]
+
+>> Существующий [% terms.Bug %]:
+[% IF cgi.param('existing_bug') %]
+[%+ terms.Bug %] [% cgi.param("existing_bug") %]
+[% ELSE %]
+Нет [% terms.bug %]
+[% END %]
+
+>>Пер-Комитет:
+[%+ cgi.param('per_commit') || 'No' %]
+
+Данные, отличные от Pass/Fail:
+[%+ cgi.param('desc_data_produce') || 'No' %]
+
+>> Дата прототипа:
+[%+ cgi.param("prototype_date") || 'Not provided' %]
+
+>> Дата производства:
+[%+ cgi.param("production_date") || 'Not provided' %]
+
+Самый ценный кусочек:
+[%+ cgi.param('most_valuable_piece') || 'Not provided' %]
+
+>> Ответственный инженер:
+[%+ cgi.param('responsible_engineer') || 'Not provided' %]
+
+>> Менеджер:
+[%+ cgi.param('manager') || 'Not provided' %]
+
+Другие команды / внешние зависимости:
+[%+ cgi.param('other_teams') || 'Not provided' %]
+
+>>Дополнительная информация:
+[%+ cgi.param('additional_info') || 'Not provided' %]

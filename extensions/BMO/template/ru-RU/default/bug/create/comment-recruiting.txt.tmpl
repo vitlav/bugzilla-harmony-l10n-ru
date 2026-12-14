@@ -1,0 +1,69 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%#
+  # IMPORTANT
+  #
+  # If you update this template, you must also update the parsing code in
+  # extensions/BMO/lib/Reports/Recruiting.pm
+  #
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Должность Семейное название:
+[%+ cgi.param('position_job_family_title') %]
+
+Центр затрат:
+[%+ cgi.param('cost_center') %]
+
+Менеджер по найму:
+[%+ cgi.param('hiring_manager_name') %]
+
+Оригинальное название: Workday Title:
+[%+ cgi.param('hiring_manager_workday_title') %]
+
+Административный директор:
+[%+ cgi.param('director_authority') %]
+
+Вице-президент:
+[%+ cgi.param('vp_authority') %]
+
+HRBP:
+[%+ cgi.param('hrbp_name') %]
+
+Тип занятости:
+[%+ cgi.param('employment_type') %]
+
+Желаемые места:
+[%+ cgi.param("desired_location").join(', ') %]
+
+Уровень работы:
+[%+ cgi.param('job_level') %]
+
+Комп класс:
+[%+ cgi.param("comp_grade") %]
+
+Это новый состав или заполнение?
+[%+ cgi.param("new_or_backfill") %]
+
+Название Backfill:
+[%+ cgi.param('backfill_name') %]
+
+Вы нанимаете несколько таких должностей в этом году?
+[%+ cgi.param("multiple") %]
+
+Пожалуйста, включите семью:
+[%+ cgi.param("job_family") %]
+
+Какая часть вашего стратегического плана влияет на эту роль?
+[%+ cgi.param("plan_impact") %]
+
+Почему это важно для успеха?
+[%+ cgi.param("critical_success") %]

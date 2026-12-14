@@ -1,0 +1,47 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "invalid_phabricator_uri" %]
+  [% title = "Недействительный Фабрикатор URI" %]
+  Вы должны предоставить действительный Фабрикатор URI.
+
+[% ELSIF error == "invalid_phabricator_api_key" %]
+  [% title = "Недействительный Phabricator API Key" %]
+  Вы должны предоставить действительный ключ API Phabricator.
+
+[% ELSIF error == "invalid_phabricator_projects" %]
+  [% title = "Недействительные фабричные проекты" %]
+  Один или несколько выбранных Фабрикаторов проектов являются недействительными.
+
+[% ELSIF error == "invalid_phabricator_revision_id" %]
+  [% title = "Недействительный Phabricator Revision ID" %]
+  Вы должны предоставить действительный идентификатор пересмотра Фабрикатора.
+
+[% ELSIF error == "invalid_phabricator_build_target" %]
+  [% title = "Недействительный Фабрикатор Строит Цели" %]
+  Вы должны предоставить действительный Phabricator Build Target PHID.
+
+[% ELSIF error == "phabricator_not_enabled" %]
+  [% title = "Поддержка фабричных программ не включена" %]
+  Библиотека PhabBugz, PhabBugz, не включена в Bugzilla.
+
+[% ELSIF error == "phabricator_invalid_request_params" %]
+  [% title = "Неполная информация, предоставленная Phabricator" %]
+  Параметры "user_id" и "[% terms.bug %]_id должен быть предоставлен.
+
+[% ELSIF error == "phabricator_unauthorized_user" %]
+  [% title = "Несанкционированный пользователь" %]
+  У вас нет разрешения на использование этой конечной точки.
+
+[% ELSIF error == "phabricator_merge_user_abort" %]
+  [% title = "Не удается объединить пользователя" %]
+  ERROR: не удается объединить старых пользователей [% user.login FILTER html %] поскольку старый пользователь имеет учетную запись в Phabricator, и пользователь больше не будет соответствовать учетной записи в [% terms.Bugzilla %]. Пользователю необходимо создать нового пользователя в Phabricator и связать его с новой учетной записью. [% terms.Bugzilla %]. Затем подавать [% terms.bug %]
+  для администратора фабрикатора, чтобы исправить учетные записи в фабрикаторе. Инструкции: https://mana.mozilla.org/wiki/display/EW/Phabricator+-+Renaming+a+user+account.
+  Как только это будет завершено, повторите merge-users.pl Использование - Force switch.
+
+[% END %]

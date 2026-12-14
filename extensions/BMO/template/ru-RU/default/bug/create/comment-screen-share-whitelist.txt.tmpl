@@ -1,0 +1,27 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi +%]
+>> Имя продавца
+[%+ cgi.param('vendor') %]
+
+>> Контактная точка
+[%+ cgi.param("contact") %]
+
+>> URL сайта
+[%+ cgi.param("site_urls") %]
+
+Предоставляет ли приложение пользователям уведомление и контроль?
+[%+ cgi.param("notice") %]
+
+Вы видели и согласны с политикой предоставления доступа к экрану разработчика?
+[%+ cgi.param("compliance_agreement") %]
+
+> Соответствует ли использование правилам Политики предоставления доступа к экрану разработчика?
+[%+ cgi.param("compliance_usage") %]

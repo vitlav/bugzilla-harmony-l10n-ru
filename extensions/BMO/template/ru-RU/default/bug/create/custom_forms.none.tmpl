@@ -1,0 +1,196 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%# link  => URL (can be relative to bugzilla.mozilla.org, or full URL)
+  # title => visible title
+  # group => optional group name, if present the form won't be show to
+  #          users not in this group
+  # hide  => optional boolean, if true the form will not be shown on
+  #          enter_bug (but will be visible on the custom forms list)
+  #%]
+
+[%
+custom_forms = {
+  "addons.mozilla.org" => [
+    {
+      link  => "https://github.com/mozilla/addons/issues",
+      title => "Сообщите о проблеме с addons.mozilla.org на GitHub."
+    }
+  ],
+  "mozilla.org" => [
+    {
+      link  => basepath _ "form.moz.project.review",
+      title => "Проект Mozilla Project",
+      group => "mozilla-employee-confidential",
+    },
+    {
+      link  => basepath _ "form.trademark",
+      title => "Запросы на использование товарных знаков",
+    },
+    {
+      link  => basepath _ "form.gear",
+      title => "Запрос Mozilla Gear",
+      group => "mozilla-employee-confidential",
+    },
+    {
+      link  => basepath _ "form.mozlist",
+      title => "Форум Mozilla Discussion Forum Запросы",
+      group => "mozilla-employee-confidential",
+    },
+  ],
+  "Marketing" => [
+    {
+      link  => basepath _ "form.user.engagement",
+      title => "Форма инициации взаимодействия с пользователем",
+      group => "mozilla-employee-confidential",
+    },
+    {
+      link  => basepath _ "form.gear",
+      title => "Запрос Mozilla Gear",
+      group => "mozilla-employee-confidential",
+    },
+    {
+      link  => basepath _ "form.creative",
+      title => "Формы инициации участия бренда",
+      group => "mozilla-employee-confidential",
+    },
+    {
+      link  => basepath _ "form.comm.newsletter",
+      title => "Информационный бюллетень Mozilla Communities",
+    },
+    {
+      link  => basepath _ "form.costume",
+      title => "Костюмы Firefox требуются",
+    },
+  ],
+  "Finance" => [
+    {
+      link  => basepath _ "form.finance",
+      title => "Финансовый запрос",
+      group => "mozilla-employee-confidential",
+    },
+  ],
+  "Mozilla PR" => [
+    {
+      link  => basepath _ "form.mozpr",
+      title => "Форма PR проекта",
+      group => "pr-private",
+    },
+  ],
+  "Infrastructure & Operations" => [
+    {
+      link  => basepath _ "form.itrequest",
+      title => "Форма запроса IT",
+      group => "mozilla-employee-confidential",
+    },
+    {
+      link  => basepath _ "form.mozlist",
+      title => "Форум Mozilla Discussion Forum Запросы",
+      group => "mozilla-employee-confidential",
+    },
+  ],
+  "Tech Evangelism" => [
+    {
+      link  => basepath _ "form.mobile.compat",
+      title => "Проблема совместимости мобильного интернета",
+    },
+  ],
+  "Air Mozilla" => [
+    {
+      link  => "https://air.mozilla.org/requests/",
+      title => "Air Mozilla/Brown Bag Запросить",
+      group => "mozilla-employee-confidential",
+    },
+  ],
+  "Websites" => [
+    {
+      link  => basepath _ "form.web.bounty",
+      title => "Web Bounty Form (Форма Web Bounty)",
+    },
+  ],
+  "Firefox" => [
+    {
+      link  => basepath _ "form.screen.share.whitelist",
+      title => "Запрос на разрешение демонстрации экрана в Firefox",
+      hide  => 1,
+    }
+  ],
+  "Testing" => [
+    {
+      link  => basepath _ "form.automative",
+      title => "Форма запроса на автоматизацию",
+    },
+  ],
+  "Developer Engagement" => [
+    {
+      link  => "https://mzl.la/devevents",
+      title => "Разработчик: Events Request Form",
+    },
+  ],
+  "developer.mozilla.org" => [
+    {
+      link  => basepath _ "form.mdn",
+      title => "Обратная связь MDN Web Docs",
+    },
+  ],
+  "Internet Public Policy" => [
+    {
+      link  => basepath _ "form.ipp",
+      title => "Вопросы публичной политики в Интернете",
+    },
+  ],
+  "Data Compliance" => [
+    {
+      link  => basepath _ "form.data.compliance",
+      title => "Форма соответствия данных",
+    },
+  ],
+  "Recruiting" => [
+    {
+      link => basepath _ "form.recruiting",
+      title => "Рекрутинг запросов",
+    },
+    {
+       link => basepath _ "form.intern",
+       title => "Запросы интернов",
+    },
+  ]
+  "Legal" => [
+    {
+      title => 'Продавец Mozilla Foundation',
+      link  => basepath _ 'enter_bug.cgi?product=Mozilla%20Foundation%20Operations',
+    },
+    {
+      title => 'Продавец Mozilla Corporation',
+      link  => basepath _ 'form.moz.project.review'
+    },
+    {
+      title => 'Коммерческое (партнерское) соглашение',
+      link  => basepath _ 'form.moz.project.review'
+    },
+    {
+      title => 'Запрос независимого подрядчика',
+      link  => basepath _ 'form.moz.project.review'
+    },
+    {
+      title => "Запрос NDA",
+      link  => basepath _ "form.nda",
+    },
+    {
+      title => "Имя Запрос на очистку",
+      link  => basepath _ "form.name.clearance",
+    }
+  ],
+  "Toolkit" => [
+    {
+      link  => basepath _ "form.blocklist",
+      title => "Запрос на политику Blocklist",
+    },
+  ]
+}
+%]

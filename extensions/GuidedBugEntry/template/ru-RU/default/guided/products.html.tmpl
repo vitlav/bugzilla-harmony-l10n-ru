@@ -1,0 +1,46 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% WRAPPER product_block
+   name="Firefox"
+   icon="firefox.png"
+%]
+Для [% terms.bugs %] Firefox, веб-браузер Mozilla Foundation.
+
+(<a href="https://www.mozilla.org/en-US/firefox/desktop/">Больше информации</a>)
+[% END %]
+[% WRAPPER product_block
+   name="Firefox for Android"
+   icon="firefox_android.png"
+   onclick="document.location='https://github.com/mozilla-mobile/fenix/issues/'"
+%]
+Firefox для Android - это мобильный опыт Firefox, разработанный для Android. [% terms.Bugs %] Этот продукт отслеживается на GitHub.
+
+<i>Если вы сообщаете о проблеме безопасности, которая ставит пользователей под угрозу,
+<b><a href="/enter_bug.cgi?format=guided#h=dupes|Fenix|Security%3A%20Android">Используйте эту форму</a>.</b></i>
+[% END %]
+[% WRAPPER product_block
+   name="Firefox for iOS"
+   icon="firefox_ios.png"
+   onclick="document.location='https://github.com/mozilla-mobile/firefox-ios/issues'"
+%]
+Firefox для iOS - это мобильный интерфейс Firefox, разработанный для платформы iOS. [% terms.Bugs %] Этот продукт отслеживается на GitHub.
+
+<i>Если вы сообщаете о проблеме безопасности, которая ставит пользователей под угрозу,
+<b><a href="/enter_bug.cgi?format=guided#h=dupes|Focus|Security%3A iOS">Используйте эту форму</a>.</b></i>
+[% END %]
+[% INCLUDE product_block
+   name="Thunderbird"
+   icon="thunderbird.png"
+%]
+[% WRAPPER product_block
+   name="Other Products"
+   icon="other.png"
+   onclick="guided.setStep('otherProducts')" %]
+Другие продукты Mozilla, которые не перечислены здесь
+[% END %]

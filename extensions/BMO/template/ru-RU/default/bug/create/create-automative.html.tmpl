@@ -1,0 +1,248 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+#automative_form {
+  padding: 10px;
+}
+#automative_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#automative_form .field_label {
+  font-weight: bold;
+}
+#automative_form .field_desc {
+  padding-bottom: 3px;
+  width: 600px;
+  word-wrap: normal;
+}
+#automative_form .form_section {
+  margin-bottom: 10px;
+}
+.yui-calcontainer {
+  z-index: 2;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+function validateAndSubmit() {
+  'use strict';
+  var alert_text = '';
+  var requiredLabels = YAHOO.util.Selector.query('label.required');
+  if (requiredLabels) {
+    requiredLabels.forEach(function (label) {
+      var name = label.getAttribute('for');
+      var ids = YAHOO.util.Selector.query(
+        '#automative_form *[name="' + name + '"]'
+      ).map(function (e) {
+        return e.id
+      });
+
+      if (ids && ids[0]) {
+        if (!isFilledOut(ids[0])) {
+          var desc = label.textContent || name;
+          alert_text +=
+            "Please enter a value for " +
+            desc.replace(/[\r\n]+/, "").replace(/\s+/g, " ") +
+            "\n";
+        }
+      }
+    });
+  }
+
+  if (alert_text != '') {
+    alert(alert_text);
+    return false;
+  }
+  return true;
+}
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Форма запроса на автоматизацию"
+   generate_api_token = 1
+   style = inline_style
+   javascript = inline_javascript
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js',
+                       'js/field.js' ]
+%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+<form id="automative_form" method="post" action="[% basepath FILTER none %]post_bug.cgi"
+  enctype="multipart/form-data" onSubmit="return validateAndSubmit();">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="format" value="automative">
+  <input type="hidden" name="product" value="Testing">
+  <input type="hidden" name="component" value="General">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+  <input type="hidden" name="assigned_to" value="jgriffin@mozilla.com">
+
+  <h1>Добро пожаловать в форму запроса на автоматизацию!</h1>
+
+  <div class="form_section">
+    <label for="short_desc" class="field_label required">Краткое описание</label>
+    <div class="field_desc">
+      Однострочное резюме проблемы, которую вы хотели бы автоматизировать, чтобы помочь решить
+    </div>
+    <input type="text" name="short_desc" id="short_desc" size="80">
+  </div>
+
+  <div class="form_section">
+    <label for="desc_problem" class="field_label required">Проблема</label>
+    <div class="field_desc">
+      Подробное описание проблемы
+    </div>
+    <textarea id="desc_problem" name="desc_problem"
+      cols="80" rows="5"></textarea>
+  </div>
+
+  <div class="form_section">
+    <label for="desc_solution" class="field_label required">Решение</label>
+    <div class="field_desc">
+      Подробное описание предлагаемого решения для автоматизации
+    </div>
+    <textarea id="desc_solution" name="desc_solution"
+      cols="80" rows="5"></textarea>
+  </div>
+
+  <div class="form_section">
+    <label for="desc_top_level_goal" class="field_label required">Цель высшего уровня</label>
+    <div class="field_desc">Опишите цель проекта на высшем уровне, которую он поддерживает.</div>
+    <textarea id="desc_top_level_goal" name="desc_top_level_goal" cols="80"
+      rows="5"></textarea>
+  </div>
+
+  <div class="form_section">
+    <label for="existing_bug" class="field_label">существующий [% terms.Bug %]
+      номер </label>
+    <div class="field_desc"> существующий [% terms.bug %] (если есть) </div>
+    <input type="text" name="existing_bug" id="existing_bug" size="80">
+  </div>
+
+  <div class="form_section">
+    <label for="per_commit" class="field_label">Запуск по обязательствам?</label>
+    <div class="field_desc">
+      Должна ли эта автоматизация выполняться по обязательствам и отчитываться перед TBPL? Может ли он работать реже?
+    </div>
+    <input type="text" name="per_commit" id="per_commit" size="80">
+  </div>
+
+  <div class="form_section">
+    <label for="desc_data_produce" class="field_label">Захват данных?</label>
+    <div class="field_desc">Если эта автоматизация будет сообщать данные, отличные от Pass / Fail (например, какой-либо показатель производительности), опишите данные, которые вы хотели бы иметь продукт автоматизации. У нас уже есть метод сбора данных такого рода, или нам нужно его разработать?</div>
+    <textarea id="desc_data_produce" name="desc_data_produce" cols="80"
+      rows="5"></textarea>
+  </div>
+
+  <div class="form_section">
+    <label for="prototype_date" class="field_label">Дата прототипа</label>
+    <div class="field_desc">
+      Когда необходим прототип?
+    </div>
+    <input name="prototype_date" size="20" id="prototype_date" value=""
+      onchange="updateCalendarFromField(this)">
+    <button type="button" class="calendar_button"
+      id="button_calendar_prototype_date"
+      onclick="showCalendar('prototype_date')">
+      <span>Календарь</span>
+    </button>
+    <div id="con_calendar_prototype_date"></div>
+    <script [% script_nonce FILTER none %]>
+      createCalendar('prototype_date')
+    </script>
+  </div>
+
+  <div class="form_section">
+    <label for="production_date" class="field_label">Дата производства</label>
+    <div class="field_desc">
+      Когда необходимо завершение проекта, работающего в производстве?
+    </div>
+    <input name="production_date" size="20" id="production_date" value=""
+      onchange="updateCalendarFromField(this)">
+    <button type="button" class="calendar_button"
+      id="button_calendar_production_date"
+      onclick="showCalendar('production_date')">
+      <span>Календарь</span>
+    </button>
+    <div id="con_calendar_production_date"></div>
+    <script [% script_nonce FILTER none %]>
+      createCalendar('production_date')
+    </script>
+  </div>
+
+  <div class="form_section">
+    <label for="most_valuable_piece" class="field_label">Самый ценный кусок?</label>
+    <div class="field_desc">Если в предлагаемой автоматизации есть несколько частей, тестов или функций, что является наиболее ценным?</div>
+    <input type="text" name="most_valuable_piece" id="most_valuable_piece"
+      size="80">
+  </div>
+
+  <div class="form_section">
+    <label for="responsible_engineer" class="field_label">Ответственный инженер</label>
+    <div class="field_desc">
+      Какой инженер отвечает за работу с инженером по автоматизации для информации, поддержки и устранения неполадок?
+    </div>
+    [% INCLUDE global/userselect.html.tmpl
+      id       => "responsible_engineer"
+      name     => "responsible_engineer"
+      value    => ""
+      size     => 80
+      classes  => ["bz_userfield"]
+    %]
+  </div>
+
+  <div class="form_section">
+    <label for="manager" class="field_label">Менеджер</label>
+    <div class="field_desc">
+      Какой менеджер/менеджер проекта отвечает за вопросы, связанные с этапами и приоритетами?
+    </div>
+    [% INCLUDE global/userselect.html.tmpl
+      id       => "manager"
+      name     => "manager"
+      value    => ""
+      size     => 80
+      classes  => ["bz_userfield"]
+    %]
+  </div>
+
+  <div class="form_section">
+    <label for="other_teams" class="field_label">Другие команды</label>
+    <div class="field_desc">
+      Какие еще команды задействованы и есть ли какие-то внешние зависимости?
+    </div>
+    <textarea id="other_teams" name="other_teams" cols="80"
+      rows="5"></textarea>
+  </div>
+
+  <div class="form_section">
+    <label for="additional_info" class="field_label">Дополнительные сведения</label>
+    <div class="field_desc">
+      Дополнительная информация
+    </div>
+    <textarea id="additional_info" name="additional_info" cols="80"
+      rows="5"></textarea>
+  </div>
+
+  <input type="submit" id="commit" value="Отправить">
+
+  <p>
+    [ <span class="required_star">*</span> <span class="required_explanation">
+      Обязательное поле</span> ]
+  </p>
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

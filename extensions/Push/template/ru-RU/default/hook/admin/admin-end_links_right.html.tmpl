@@ -1,0 +1,18 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF user.in_group('admin') %]
+  <dt id="push">
+    Толкать
+  </dt>
+  <dd>
+    <a href="[% basepath FILTER none %]page.cgi?id=push_config.html">конфигурация</a><br>
+    <a href="[% basepath FILTER none %]page.cgi?id=push_queues.html">Очередь</a><br>
+    <a href="[% basepath FILTER none %]page.cgi?id=push_log.html">Логично</a><br>
+  </dd>
+[% END %]

@@ -1,0 +1,60 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%
+  PROCESS "global/field-descs.none.tmpl";
+  requestee = requests.item(recipient.login).requestee;
+  summary   = requests.item(recipient.login).summary;
+  types     = requests.item(recipient.login).types;
+%]
+
+Просроченные запросы, требующие от вас действий:
+[%+ summary.requestee %]
+
+[%+ PROCESS requests report="requestee" request_list=requestee %]
+
+[% BLOCK requests %]
+[% FOREACH type IN types.item(report) %]
+:: [% type FILTER upper FILTER html %] просьбы
+
+[% FOREACH request IN request_list.item(type) %]
+[[% terms.Bug %] [%+ request.bug.id %]] [% request.bug.short_desc %]
+  [% IF report == "requestee" %]
+  [%+ request.flag.age %] из [% request.setter.realname || request.setter.login %]
+  [% ELSE %]
+  [%+ request.flag.age %] в [% request.requestee.realname || request.requestee.login %]
+  [% END %]
+  [%+ urlbase %]show_bug.cgi?id=[% request.bug.id +%]
+  [% IF request.attachment && request.attachment.ispatch %]
+  Обзор: [% urlbase %]Обсуждение?Задание[% request.bug.id %]&attachment=[% request.attachment.id %]
+  [% END %]
+  [% IF report == "requestee" %]
+  Защитник: [% urlbase %]Запрос_defer?flag[% request.flag.id %]
+  [% END %]
+
+[% END %]
+[% END %]
+[% END %]
+
+::
+
+[% IF requestee.item('review').size || requestee.item('feedback').size %]
+Руководящие указания по обработке запросов:
+  https://wiki.mozilla.org/BMO/Handling_Requests
+[% END %]
+
+Смотрите все ваши просроченные запросы:
+  [%+ urlbase %]request.cgi?action=queue&requestee=[% recipient.login FILTER uri %]&group=type
+
+Выберите из этих писем:
+  [%+ urlbase %]userprefs.cgi?tab=request_nagging
+
+--
+Вы получаете это письмо, потому что у вас есть просроченные запросы.
+
+@@body-headers@@

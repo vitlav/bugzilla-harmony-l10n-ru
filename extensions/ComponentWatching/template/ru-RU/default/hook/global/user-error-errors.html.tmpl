@@ -1,0 +1,17 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "component_watch_invalid_watch_user" %]
+   [% title = "Недействительный пользователь Watch" %]
+   «Пользователь» должен быть <b>.bugs</b> Адрес электронной почты.<br>
+   Например: <i>accessibility-apis@core.bugs</i>
+[% ELSIF error == "component_watch_missing_watch_user" %]
+   [% title = "Пропавший пользователь Watch" %]
+   Вы должны предоставить a <b>.bugs</b> Адрес электронной почты для «Пользователя просмотра».<br>
+   Например: <i>accessibility-apis@core.bugs</i>
+[% END %]

@@ -1,0 +1,405 @@
+[%# 1.0@bugzilla.org %]
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Mozilla Corporation.
+  # Portions created by Mozilla are Copyright (C) 2008 Mozilla
+  # Corporation. All Rights Reserved.
+  #
+  # Contributor(s): Mark Smith <mark@mozilla.com>
+  #                 Reed Loden <reed@mozilla.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+p {
+   max-width: 40%;
+}
+label.required:before {
+  content: "* ";
+  color: var(--required-label-color);
+}
+.required_star {
+  color: var(--required-label-color);
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+function jobDescToggle(what) {
+  switch (what) {
+  case 'text':
+    $('#jobDescText').show();
+    $('#jobDescFile').hide();
+    break;
+
+  case 'file':
+    $('#jobDescText').hide();
+    $('#jobDescFile').show();
+    break;
+  }
+}
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title              = "Mozilla Corporation HR и рекрутинг запросов"
+   generate_api_token = 1
+   style_urls         = [ 'skins/standard/attachment.css' ]
+   javascript_urls    = [ 'js/attachment.js', 'js/field.js' ]
+   style              = inline_style
+   javascript         = inline_javascript
+%]
+
+[% IF user.in_group("mozilla-employee-confidential")
+   OR user.in_group("mozilla-messaging-confidential")
+   OR user.in_group("mozilla-foundation-confidential") %]
+  <h1>вербовка</h1>
+
+  <p>
+    вербовка [% terms.Bugs %] Они видны только Репортеру, членам Народной команды и тем, кто входит в список CC. Пожалуйста, не добавляйте неработающих в список CC. Эта форма предназначена только для запроса нового открытого реквизита и не предназначена для сообщения о существующих открытых реквизициях в Greenhouse.
+  </p>
+
+  <form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="recruitingForm" enctype="multipart/form-data">
+    <input type="hidden" name="filed_via" value="custom_form">
+    <input type="hidden" name="product" value="Recruiting">
+    <input type="hidden" name="component" value="General">
+    <input type="hidden" name="rep_platform" value="All">
+    <input type="hidden" name="op_sys" value="Other">
+    <input type="hidden" name="version" value="unspecified">
+    <input type="hidden" name="bug_type" value="task">
+    <input type="hidden" name="format" value="recruiting">
+    <input type="hidden" name="created-format" value="recruiting">
+    <input type="hidden" name="token" value="[% token FILTER html %]">
+    <input type="hidden" id="description" name="description" value="Job Description">
+    <input type="hidden" name="contenttypemethod" value="autodetect">
+    [% IF user.in_group('canconfirm') %]
+      <input type="hidden" name="bug_status" value="NEW">
+    [% END %]
+
+    <table>
+      <tr>
+        <th align="right" valign="top" width="170">
+          <label class="required" for="short_desc">Заголовок публикации:</label>
+        </th>
+        <td>
+          <input required name="short_desc" id="short_desc" size="60" value="[% short_desc FILTER html %]">
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right">
+          <label class="required" for="cost_center">Центр затрат:</label>
+        </th>
+        <td>
+          [% PROCESS "bug/create/cost-centers.none.tmpl" %]
+          <select required id="cost_center" name="cost_center">
+            <option value="">Select..</option>
+            [% FOREACH cost_center IN cost_centers %]
+              <option value="[% cost_center FILTER html %]">[% cost_center FILTER html %]</option>
+            [% END %]
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="hiring_manager_name">Имя менеджера по найму:</label>
+        </th>
+        <td>
+          <input required name="hiring_manager_name" id="hiring_manager_name" size="60">
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="hiring_manager_workday_title">Оригинальное название: Workday Title:</label>
+        </th>
+        <td>
+          <input required name="hiring_manager_workday_title" id="hiring_manager_workday_title" size="60">
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="director_authority">Административный директор:</label>
+        </th>
+        <td>
+          <input required name="director_authority" id="director_authority" size="60">
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right">
+          <label class="required" for="vp_authority">Вице-президент</label>
+        </th>
+        <td>
+          <select required id="vp_authority" name="vp_authority">
+            <option value="">Select..</option>
+            [% INCLUDE "bug/create/vp-authority.html.tmpl" %]
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right">
+          <label class="required" for="hrbp_name">Название HRBP</label>
+        </th>
+        <td>
+          <select required id="hrbp_name" name="hrbp_name">
+            <option value="">Select...</option>
+            <option value="Tyler Haugen">Тайлер Хауген</option>
+            <option value="Josh Kruse">Джош Крузе</option>
+            <option value="Matt Frassica">Мэтт Фрэссика</option>
+            <option value="Huma Shah">Хума Шах</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right">
+          <label class="required" for="employment_type">Тип занятости</label>
+        </th>
+        <td>
+          <select required id="employment_type" name="employment_type">
+            <option value="">Select...</option>
+            <option value="Full-time">полный рабочий день</option>
+            <option value="Part-time">неполный рабочий день</option>
+            <option value="Intern">Стажер</option>
+            <option value="Contract">контракт</option>
+            <option value="Temporary">временный</option>
+            <option value="Student Worker">Студенческий рабочий</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="desired_location">Желаемые места</label>
+        </th>
+        <td>
+          <select required id="desired_location" name="desired_location" multiple="5">
+            <option value="any">Любое место</option>
+            <option value="remote">удаленный</option>
+            <option value="europe">Европа</option>
+            <option value="latinamerica">Латинская Америка</option>
+            <option value="northamerica">Северная Америка</option>
+            <option value="bayarea">Район залива</option>
+            <option value="berlin">Берлин</option>
+            <option value="boston">Бостон</option>
+            <option value="london">Лондон</option>
+            <option value="mountainview">Вид на горы</option>
+            <option value="newzealand">Новая Зеландия</option>
+            <option value="paris">Париж</option>
+            <option value="portland">Портленд</option>
+            <option value="sanfrancisco">Сан-Франциско</option>
+            <option value="toronto">Торонто</option>
+            <option value="vancouver">Ванкувер</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right">
+          <label class="required" for="job_level">Уровень работы</label></th>
+        <td>
+          <select required id="job_level" name="job_level">
+            <option value="">Select...</option>
+            <option value="P1">P1</option>
+            <option value="P2">P2</option>
+            <option value="P3 - Senior">P3 - старший</option>
+            <option value="P4 - Staff">Р4 - Персонал</option>
+            <option value="P5 - Sr Staff">P5 - старший сотрудник</option>
+            <option value="P6 - Principal">Р6 - Принципал</option>
+            <option value="P7 - Sr Principal">P7 - старший директор</option>
+            <option value="P8 - Fellow">P8 - Сотрудник</option>
+            <option value="M1">М1</option>
+            <option value="M2 - Supervisor">М2 - супервайзер</option>
+            <option value="M3 - Manager">M3 - менеджер</option>
+            <option value="M4 - Sr Manager">M4 - Sr Manager</option>
+            <option value="M5 - Director">M5 - директор</option>
+            <option value="M6 - Sr Director">M6 - старший директор</option>
+            <option value="E1 - VP">Е1 - ВП</option>
+            <option value="E2 - SVP/C-Level">E2 - SVP/C-уровень</option>
+            <option value="E3 - CEO/President">E3 - генеральный директор/президент</option>
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+            <option value="S3 - Senior">S3 - старший</option>
+            <option value="S4 - Staff">S4 - Персонал</option>
+            <option value="S5 - Sr Staff">S5 - старший сотрудник</option>
+            <option value="Steering Committee Member">Член Руководящего комитета</option>
+            <option value="Seasonal">сезонный</option>
+            <option value="Seasonal Hourly">Сезонный час</option>
+            <option value="Intern">Стажер</option>
+            <option value="Student Worker">Студенческий рабочий</option>
+            <option value="Mozilla Foundation">Фонд Mozilla</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="comp_grade">Комп класс:</label>
+        </th>
+        <td>
+          <select required name="comp_grade" id="comp_grade">
+            <option value="">Select...</option>
+            <option value="Grade C">Класс C</option>
+            <option value="Grade D">Степень D</option>
+            <option value="Grade E">Степень E</option>
+            <option value="Grade F">Класс F</option>
+            <option value="Grade G">Класс G</option>
+            <option value="Grade H">Класс H</option>
+            <option value="Grade I">Класс I</option>
+            <option value="Grade J">Класс J</option>
+            <option value="Grade K">Класс К</option>
+            <option value="Grade L">Класс L</option>
+            <option value="Grade M">Степень M</option>
+            <option value="Grade N">Класс N</option>
+            <option value="Grade O">Сорт О</option>
+            <option value="Grade P">Класс P</option>
+            <option value="Grade Q">Класс Q</option>
+            <option value="Grade R">Класс R</option>
+            <option value="Grade S">Сорт S</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="new_or_backfill">Это новый состав или заполнение?</label>
+        </th>
+        <td>
+          <select required name="new_or_backfill" id="new_or_backfill">
+            <option value="">Select...</option>
+            <option value="new">Новый</option>
+            <option value="backfill">Заполнить</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="backfill_name">
+            Название Backfill
+          </label>
+        </th>
+        <td>
+          <input required name="backfill_name" id="backfill_name" size="60">
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="multiple">
+            Вы нанимаете несколько таких должностей в этом году?
+          </label>
+        </th>
+        <td>
+          <select required name="multiple" id="multiple">
+            <option value="">Select...</option>
+            <option value="Yes">Да</option>
+            <option value="No">Нет</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label class="required" for="job_family">
+            Пожалуйста, включите семью работы<br>(если вы не знаете, пожалуйста, проконсультируйтесь с HRBP)
+          </label>
+        </th>
+        <td>
+          <input required name="job_family" id="job_family" size="60">
+        </td>
+      </tr>
+
+      <tr id="jobDescFile">
+        <th align="right" valign="top">
+          <label for="data">Описание работы:</label>
+        </th>
+        <td>
+          <em>
+            Все описания вакансий должны выполняться с помощью Textio (инструмент, который Mozilla использует для облегчения процесса найма/описания работы) и оценивать не менее 90 из 100, прежде чем публиковаться на странице карьеры Mozilla. Пожалуйста, запустите свое описание через Textio, прежде чем загружать его в свой запрос. [% terms.bug %]. Чтобы узнать больше о Textio и научиться создавать учетную запись Textio,
+            <a href="https://mana.mozilla.org/wiki/display/globalstaffing/Diversity+Recruiting+Initiatives">
+              Посетить страницу Мана</a>.<br><br>
+            Пожалуйста, загрузите проект описания работы, которое вы хотели бы связать с этим запросом (или <a href="javascript:jobDescToggle('text')">Вставить текст как приложение</a>).</em><br>
+          <input type="file" id="data" name="data" size="60"><br>
+          <em>Для руководства по форматированию описания работы и помощи в написании вашего описания работы, пожалуйста, прочитайте
+            <a href="https://mana.mozilla.org/wiki/display/globalstaffing/Best+Practices+Guide%3A+Writing+Job+Descriptions"
+               target="_blank" rel="noopener noreferrer">Руководство по передовой практике</a>.</em>
+        </td>
+      </tr>
+
+      <tr id="jobDescText" style="display:none;">
+        <th align="right" valign="top">
+          <label for="attach_text">Описание работы:</label>
+        </th>
+        <td>
+          <em>Пожалуйста, скопируйте / вставьте проект описания работы, которое вы хотели бы связать с этим запросом (или <a href="javascript:jobDescToggle('file')">прикрепить файл</a>).</em><br>
+          <textarea id="attach_text" name="attach_text" cols="60" rows="4"></textarea><br>
+          <em>Для руководства по форматированию описания работы и помощи в написании вашего описания работы, пожалуйста, прочитайте
+            <a href="https://mana.mozilla.org/wiki/display/globalstaffing/Best+Practices+Guide%3A+Writing+Job+Descriptions"
+               target="_blank" rel="noopener noreferrer">Руководство по передовой практике</a>.</em>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label for="plan_impact" class="required">Какая часть вашего стратегического плана влияет на эту роль?</label>
+        </th>
+        <td>
+          <textarea required id="plan_impact" name="plan_impact" cols="60" rows="4"></textarea>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right" valign="top">
+          <label for="critical_success" class="required">Почему это важно для успеха?</label>
+        </th>
+        <td>
+          <textarea required id="critical_success" name="critical_success" cols="60" rows="4"></textarea>
+        </td>
+      </tr>
+
+      <tr>
+        <th align="right">
+          <label for="cc">Копия:</label>
+        </th>
+        <td colspan="3">
+          [% INCLUDE global/userselect.html.tmpl
+             id       => "cc"
+             name     => "cc"
+             value    => cc
+             size     => 60
+             multiple => 5
+             %]
+        </td>
+      </tr>
+    </table>
+
+    <br>
+
+    <input type="submit" id="commit" value="Отправить запрос">
+    <p>
+      [ <span class="required_star">*</span> <span class="required_explanation">
+      Обязательное поле</span> ]
+    </p>
+  </form>
+
+  <p>Спасибо, что связались с нами. Вы будете уведомлены по электронной почте о любом прогрессе, достигнутом в решении вашего запроса.</p>
+
+[% ELSE %]
+  <p>Извините, у вас нет доступа к этой странице.</p>
+[% END %]
+
+[% PROCESS global/footer.html.tmpl %]

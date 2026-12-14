@@ -1,0 +1,42 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+>> Первоначальные вопросы
+
+Описание:
+[%+ cgi.param('comment') %]
+
+Ключевая инициатива:
+[%+ cgi.param('key_initiative') == 'Other' ? cgi.param('key_initiative_other') : cgi.param('key_initiative') %]
+
+Данные Mozilla:
+[%+ cgi.param('mozilla_data') %]
+
+[% IF cgi.param('mozilla_data') == 'Yes' %]
+Объяснение данных Mozilla:
+[%+ cgi.param('mozilla_data_explain') %]
+[% END %]
+
+Тип контракта:
+[%+ cgi.param('contract_type') %]
+
+Стоимость продавца:
+[%+ cgi.param('vendor_cost') %]
+
+График времени для завершения:
+[%+ cgi.param('timeframe') %]
+
+Приоритет:
+[%+ cgi.param('contract_priority') %]
+
+Внутренняя организация:
+[%+ cgi.param('internal_org') %]
+
+[% IF cgi.param('total_cost') %]
+Общая стоимость:
+[%+ cgi.param('total_cost') %]
+[% END %]
