@@ -30,6 +30,13 @@
 [% PROCESS "global/setting-descs.none.tmpl" %]
 
 [% SET category_names = settings.keys.sort %]
+[% SET category_labels = {
+  "Bug Editing"          => "Редактирование задач",
+  "Email Notifications"  => "Уведомления по почте",
+  "Reviews and Needinfo" => "Ревью и запросы информации",
+  "Searching"            => "Поиск",
+  "User Interface"       => "Интерфейс",
+} %]
 
 [% IF category_names.size %]
   [% UNLESS has_settings_enabled %]
@@ -44,7 +51,7 @@
   [% FOREACH category = category_names %]
     <tr>
       <td class="category_header">
-        [% category FILTER html %]
+        [% (category_labels.$category OR category) FILTER html %]
       </td>
     </tr>
     [% FOREACH setting = settings.$category %]
