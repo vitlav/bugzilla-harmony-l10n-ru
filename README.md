@@ -2,23 +2,35 @@
 
 This preview targets Bugzilla Harmony commit
 [3da95cc44](https://github.com/bugzilla/harmony/commit/3da95cc44f0c0c3bcef6be1f3d6a57d1db6ee267).
-The current package includes 278 Russian templates for the core interface and
-its Russian setup catalog. It covers the main pages, advanced search controls,
-administration, account and security settings, notifications, and the core
-JavaScript messages listed in the [translation status](TRANSLATION-STATUS.md).
+This combined review package extends the published core translation at
+`4ff603c` with 350 extension templates. It contains 278 core templates,
+350 extension templates and all 105 installation messages. Template coverage
+by extension and English fallback paths are listed in
+[EXTENSION-COVERAGE.tsv](EXTENSION-COVERAGE.tsv). Some conditional text is
+still English or machine-assisted. The user manual is a separate project.
 
 ## Installation
 
-Download and extract the [current archive](https://github.com/vitlav/bugzilla-harmony-l10n-ru/archive/refs/tags/harmony-ru-core-3da95cc44.tar.gz).
-Copy `template/ru-RU` into the `template` directory of your Harmony installation,
-alongside `template/en`. Back up any existing Russian locale directory first.
-The package also contains the existing setup catalogs for Push and Example.
+Download the [combined review archive](https://github.com/vitlav/bugzilla-harmony-l10n-ru/archive/refs/tags/harmony-ru-extensions-review-3da95cc44.tar.gz)
+and extract it. Back up existing Russian locales. Copy `template/ru-RU` and
+the `extensions/<name>/template/ru-RU` directories into the matching locations
+in a checkout of the pinned Harmony source. Preserve existing configuration.
 
-To localize messages stored directly in core JavaScript, apply
-`patches/core-js-ru.patch` from the exact clean Harmony revision. Run
-`git apply --check /path/to/pack/patches/core-js-ru.patch` first, then
-`git apply /path/to/pack/patches/core-js-ru.patch` in the Harmony checkout.
-The patched JavaScript uses Russian only when the page language is Russian.
+Installing localization for many stock extensions exceeds Template Toolkit’s
+default limit of 64 directories. For the pinned baseline, apply the included
+`patches/template-provider-static-include-path.patch` or the corresponding
+[upstream fix](https://github.com/bugzilla/harmony/pull/217).
+To enable localized JavaScript dialogs, apply `patches/core-js-ru.patch`
+first and `patches/extensions-js-ru.patch` second. Run
+`git apply --check /path/to/pack/patches/<patch>` before applying each patch
+with `git apply /path/to/pack/patches/<patch>` in the Harmony checkout.
+The English interface keeps its original JavaScript messages.
+
+The core and stock-extension pack was checked against an isolated Harmony
+installation with MariaDB and disabled outbound mail. Russian and English
+Chromium sessions exercised sign-in, both search forms, attachment upload,
+saving a comment and an administrative product edit. An empty BMO triage report
+produced its localized validation dialog in each language.
 
 Select Russian in your browser's language preferences. On the baseline
 revision, browser language detection on native Mojolicious routes such as the

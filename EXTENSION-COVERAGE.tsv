@@ -1,0 +1,432 @@
+English template	Russian template	Coverage
+extensions/AntiSpam/template/en/default/admin/params/antispam.html.tmpl	extensions/AntiSpam/template/ru-RU/default/admin/params/antispam.html.tmpl	Russian overlay; review rare conditional text
+extensions/AntiSpam/template/en/default/hook/admin/admin-end_links_right.html.tmpl	extensions/AntiSpam/template/ru-RU/default/hook/admin/admin-end_links_right.html.tmpl	Russian overlay; review rare conditional text
+extensions/AntiSpam/template/en/default/hook/admin/params/editparams-current_panel.html.tmpl	extensions/AntiSpam/template/ru-RU/default/hook/admin/params/editparams-current_panel.html.tmpl	Russian overlay; review rare conditional text
+extensions/AntiSpam/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/AntiSpam/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/account/create.html.tmpl	extensions/BMO/template/ru-RU/default/account/create.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-automative.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-automative.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-comm-newsletter.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-comm-newsletter.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-costume.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-costume.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-creative.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-creative.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-crm.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-crm.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-data-compliance.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-data-compliance.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-doc.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-doc.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-employee-incident.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-employee-incident.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-finance.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-finance.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-fsa-budget.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-fsa-budget.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-intern.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-intern.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-ipp.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-ipp.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-legal.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-legal.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-mdn.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-mdn.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-mobile-compat.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-mobile-compat.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-mozlist.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-mozlist.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-mozpr.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-mozpr.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-name-clearance.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-name-clearance.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-nda.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-nda.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-recoverykey.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-recoverykey.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-recruiting.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-recruiting.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-screen-share-whitelist.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-screen-share-whitelist.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-shield-studies-data-review.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-shield-studies-data-review.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-shield-studies-legal.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-shield-studies-legal.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-shield-studies-shipping-status.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-shield-studies-shipping-status.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-shield-studies-validation-review.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-shield-studies-validation-review.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-shield-studies.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-shield-studies.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-swag.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-swag.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/comment-user-engagement.txt.tmpl	extensions/BMO/template/ru-RU/default/bug/create/comment-user-engagement.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/cost-centers.none.tmpl		English fallback; configured accounting codes and names
+extensions/BMO/template/en/default/bug/create/create-automative.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-automative.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-blocklist.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-blocklist.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-client-bounty.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-client-bounty.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-comm-newsletter.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-comm-newsletter.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-costume.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-costume.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-creative.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-creative.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-crm.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-crm.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-data-compliance.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-data-compliance.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-doc.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-doc.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-employee-incident.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/bug/create/create-finance.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-finance.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-fsa-budget.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-fsa-budget.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-intern.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-intern.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-ipp.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-ipp.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-itrequest.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-itrequest.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-legal.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-legal.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-mdn.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-mdn.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-mobile-compat.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-mobile-compat.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-mozlist.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-mozlist.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-mozpr.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-mozpr.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-name-clearance.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-name-clearance.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-nda.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-nda.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-presentation.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/bug/create/create-recoverykey.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-recoverykey.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-recruiting.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-recruiting.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-screen-share-whitelist.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-screen-share-whitelist.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-shield-studies.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-shield-studies.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-swag.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-swag.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-trademark.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-trademark.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-user-engagement.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-user-engagement.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/create-web-bounty.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/create-web-bounty.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/created-intern.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/created-intern.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/created-recruiting.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/created-recruiting.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/custom_forms.none.tmpl	extensions/BMO/template/ru-RU/default/bug/create/custom_forms.none.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/user-message.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/user-message.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/create/vp-authority.html.tmpl	extensions/BMO/template/ru-RU/default/bug/create/vp-authority.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/bug/legal_disclaimer.html.tmpl	extensions/BMO/template/ru-RU/default/bug/legal_disclaimer.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/email/bugmail.html.tmpl	extensions/BMO/template/ru-RU/default/email/bugmail.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/email/bugmail.txt.tmpl	extensions/BMO/template/ru-RU/default/email/bugmail.txt.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/global/choose-product.html.tmpl	extensions/BMO/template/ru-RU/default/global/choose-product.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/global/redirect.html.tmpl	extensions/BMO/template/ru-RU/default/global/redirect.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/admin/params/editparams-current_panel.html.tmpl	extensions/BMO/template/ru-RU/default/hook/admin/params/editparams-current_panel.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/admin/products/edit-common-rows.html.tmpl	extensions/BMO/template/ru-RU/default/hook/admin/products/edit-common-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/admin/products/updated-changes.html.tmpl	extensions/BMO/template/ru-RU/default/hook/admin/products/updated-changes.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	extensions/BMO/template/ru-RU/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/attachment/createformcontents-patch_notes.html.tmpl	extensions/BMO/template/ru-RU/default/hook/attachment/createformcontents-patch_notes.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/attachment/edit-view.html.tmpl	extensions/BMO/template/ru-RU/default/hook/attachment/edit-view.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/attachment/list-action.html.tmpl	extensions/BMO/template/ru-RU/default/hook/attachment/list-action.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/attachment/list-warnings.html.tmpl	extensions/BMO/template/ru-RU/default/hook/attachment/list-warnings.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/comments-a_comment-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/bug/comments-aftercomments.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/comments-aftercomments.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/comments-comment_banner.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/bug/create/create-after_custom_fields.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/create/create-after_custom_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/create/create-custom_field.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/bug/create/create-end.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/create/create-end.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/create/create-form.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/create/create-form.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/edit-after_importance.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/edit-after_importance.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/edit-after_op_sys.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/edit-after_op_sys.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/edit-before_restrict_visibility.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/edit-before_restrict_visibility.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/edit-custom_field.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/edit-custom_field.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/field-help-end.none.tmpl	extensions/BMO/template/ru-RU/default/hook/bug/field-help-end.none.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug/process/header-title.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/bug_modal/attachments-row.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug_modal/attachments-row.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug_modal/attachments-warnings.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug_modal/attachments-warnings.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug_modal/edit-after_modules.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/bug_modal/edit-custom_field-cf_crash_signature.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug_modal/edit-custom_field-cf_crash_signature.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug_modal/edit-top_actions.html.tmpl	extensions/BMO/template/ru-RU/default/hook/bug_modal/edit-top_actions.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/bug_modal/header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/flag/type_comment-form.html.tmpl	extensions/BMO/template/ru-RU/default/hook/flag/type_comment-form.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/code-error-errors.html.tmpl	extensions/BMO/template/ru-RU/default/hook/global/code-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/header-additional_header.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/global/messages-messages.html.tmpl	extensions/BMO/template/ru-RU/default/hook/global/messages-messages.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/BMO/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/user-error-auth_failure_object.html.tmpl	extensions/BMO/template/ru-RU/default/hook/global/user-error-auth_failure_object.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/user-error-error_message.html.tmpl	extensions/BMO/template/ru-RU/default/hook/global/user-error-error_message.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/BMO/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/user-error.html.tmpl/auth_failure/permissions.html.tmpl	extensions/BMO/template/ru-RU/default/hook/global/user-error.html.tmpl/auth_failure/permissions.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/global/variables-end.none.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/list/list-links.html.tmpl	extensions/BMO/template/ru-RU/default/hook/list/list-links.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/list/table-before_table.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/pages/fields-resolution.html.tmpl	extensions/BMO/template/ru-RU/default/hook/pages/fields-resolution.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/reports/components-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/hook/reports/menu-end.html.tmpl	extensions/BMO/template/ru-RU/default/hook/reports/menu-end.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/hook/request/email-start.txt.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/list/list.microsummary.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/pages/attachment_bounty_form.html.tmpl	extensions/BMO/template/ru-RU/default/pages/attachment_bounty_form.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/bug-writing.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/pages/custom_forms.html.tmpl	extensions/BMO/template/ru-RU/default/pages/custom_forms.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/email_queue.html.tmpl	extensions/BMO/template/ru-RU/default/pages/email_queue.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/etiquette.html.tmpl	extensions/BMO/template/ru-RU/default/pages/etiquette.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/get_permissions.html.tmpl	extensions/BMO/template/ru-RU/default/pages/get_permissions.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/group_admins.html.tmpl	extensions/BMO/template/ru-RU/default/pages/group_admins.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/group_members.html.tmpl	extensions/BMO/template/ru-RU/default/pages/group_members.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/group_members.json.tmpl		English fallback; JSON output
+extensions/BMO/template/en/default/pages/group_membership.html.tmpl	extensions/BMO/template/ru-RU/default/pages/group_membership.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/group_membership.txt.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BMO/template/en/default/pages/internship_dashboard.html.tmpl	extensions/BMO/template/ru-RU/default/pages/internship_dashboard.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/product_security_report.html.tmpl	extensions/BMO/template/ru-RU/default/pages/product_security_report.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/query_database.csv.tmpl		English fallback; configured query columns and data
+extensions/BMO/template/en/default/pages/query_database.html.tmpl	extensions/BMO/template/ru-RU/default/pages/query_database.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/recruiting_dashboard.html.tmpl	extensions/BMO/template/ru-RU/default/pages/recruiting_dashboard.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/release_tracking_report.html.tmpl	extensions/BMO/template/ru-RU/default/pages/release_tracking_report.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/socorro-lens.html.tmpl	extensions/BMO/template/ru-RU/default/pages/socorro-lens.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/triage_owners.html.tmpl	extensions/BMO/template/ru-RU/default/pages/triage_owners.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/triage_reports.html.tmpl	extensions/BMO/template/ru-RU/default/pages/triage_reports.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/triage_request.html.tmpl	extensions/BMO/template/ru-RU/default/pages/triage_request.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/upgrade-3.6.html.tmpl	extensions/BMO/template/ru-RU/default/pages/upgrade-3.6.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/pages/user_activity.html.tmpl	extensions/BMO/template/ru-RU/default/pages/user_activity.html.tmpl	Russian overlay; review rare conditional text
+extensions/BMO/template/en/default/search/search-plugin.xml.tmpl	extensions/BMO/template/ru-RU/default/search/search-plugin.xml.tmpl	Russian overlay; review rare conditional text
+extensions/Bitly/template/en/default/hook/admin/params/editparams-current_panel.html.tmpl	extensions/Bitly/template/ru-RU/default/hook/admin/params/editparams-current_panel.html.tmpl	Russian overlay; review rare conditional text
+extensions/Bitly/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Bitly/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Bitly/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Bitly/template/en/default/hook/list/list-links.html.tmpl	extensions/Bitly/template/ru-RU/default/hook/list/list-links.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug/show-modal.html.tmpl	extensions/BugModal/template/ru-RU/default/bug/show-modal.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/activity_stream.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/activity_stream.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/attachments.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/attachments.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/cc_list.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/cc_list.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/edit.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/edit.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/field.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/field.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/flags.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/flags.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/groups.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/groups.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/header.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BugModal/template/en/default/bug_modal/module.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BugModal/template/en/default/bug_modal/navigate.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/navigate.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/new_comment.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/new_comment.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/new_product_groups.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/new_product_groups.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/rel_time.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BugModal/template/en/default/bug_modal/tracking_flags.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/tracking_flags.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugModal/template/en/default/bug_modal/user.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BugModal/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/BugModal/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/BugmailFilter/template/en/default/account/prefs/bugmail_filter.html.tmpl	extensions/BugmailFilter/template/ru-RU/default/account/prefs/bugmail_filter.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugmailFilter/template/en/default/hook/account/prefs/prefs-tabs.html.tmpl	extensions/BugmailFilter/template/ru-RU/default/hook/account/prefs/prefs-tabs.html.tmpl	Russian overlay; review rare conditional text
+extensions/BugmailFilter/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/BugmailFilter/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/BzAPI/template/en/default/config.json.tmpl		English fallback; JSON output
+extensions/BzAPI/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/BzAPI/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/account/prefs/component_watch.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/account/prefs/component_watch.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/account/prefs/email-relationships.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/account/prefs/email-relationships.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/account/prefs/prefs-tabs.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/account/prefs/prefs-tabs.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/admin/components/edit-common-rows.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/admin/components/edit-common-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/global/code-error-errors.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/global/code-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/global/messages-component_updated_fields.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/global/messages-component_updated_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/global/reason-descs-end.none.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/global/reason-descs-end.none.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/reports/components-component_footer.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/reports/components-component_footer.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/reports/components-product_header.html.tmpl	extensions/ComponentWatching/template/ru-RU/default/hook/reports/components-product_header.html.tmpl	Russian overlay; review rare conditional text
+extensions/ComponentWatching/template/en/default/hook/reports/components-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/ContributorEngagement/template/en/default/contributor/email.txt.tmpl	extensions/ContributorEngagement/template/ru-RU/default/contributor/email.txt.tmpl	Russian overlay; review rare conditional text
+extensions/EditComments/template/en/default/hook/admin/params/editparams-current_panel.html.tmpl	extensions/EditComments/template/ru-RU/default/hook/admin/params/editparams-current_panel.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditComments/template/en/default/hook/bug_modal/activity_stream-comment_action.html.tmpl	extensions/EditComments/template/ru-RU/default/hook/bug_modal/activity_stream-comment_action.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditComments/template/en/default/hook/bug_modal/activity_stream-comment_meta.html.tmpl	extensions/EditComments/template/ru-RU/default/hook/bug_modal/activity_stream-comment_meta.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditComments/template/en/default/hook/bug_modal/header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/EditComments/template/en/default/hook/global/header-start.html.tmpl	extensions/EditComments/template/ru-RU/default/hook/global/header-start.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditComments/template/en/default/hook/global/user-error-auth_failure_object.html.tmpl	extensions/EditComments/template/ru-RU/default/hook/global/user-error-auth_failure_object.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditComments/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/EditComments/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditComments/template/en/default/pages/comment-revisions.html.tmpl	extensions/EditComments/template/ru-RU/default/pages/comment-revisions.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditTable/template/en/default/hook/global/user-error-auth_failure_object.html.tmpl	extensions/EditTable/template/ru-RU/default/hook/global/user-error-auth_failure_object.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditTable/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/EditTable/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/EditTable/template/en/default/pages/edit_table.html.tmpl	extensions/EditTable/template/ru-RU/default/pages/edit_table.html.tmpl	Russian overlay; review rare conditional text
+extensions/Ember/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Ember/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/account/prefs/my_tab.html.tmpl	extensions/Example/template/ru-RU/default/account/prefs/my_tab.html.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/admin/params/example.html.tmpl	extensions/Example/template/ru-RU/default/admin/params/example.html.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/hook/account/prefs/prefs-tabs.html.tmpl	extensions/Example/template/ru-RU/default/hook/account/prefs/prefs-tabs.html.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/hook/admin/params/editparams-current_panel.html.tmpl	extensions/Example/template/ru-RU/default/hook/admin/params/editparams-current_panel.html.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	extensions/Example/template/ru-RU/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/Example/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Example/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Example/template/en/default/pages/example.html.tmpl	extensions/Example/template/ru-RU/default/pages/example.html.tmpl	Russian overlay; review rare conditional text
+extensions/FlagDefaultRequestee/template/en/default/flag/default_requestees.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/FlagDefaultRequestee/template/en/default/hook/admin/flag-type/edit-rows.html.tmpl	extensions/FlagDefaultRequestee/template/ru-RU/default/hook/admin/flag-type/edit-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/FlagDefaultRequestee/template/en/default/hook/attachment/create-end.html.tmpl		English fallback; delegates rendering
+extensions/FlagDefaultRequestee/template/en/default/hook/attachment/edit-end.html.tmpl		English fallback; delegates rendering
+extensions/FlagDefaultRequestee/template/en/default/hook/bug/create/create-form.html.tmpl		English fallback; delegates rendering
+extensions/FlagDefaultRequestee/template/en/default/hook/bug/edit-after_custom_fields.html.tmpl		English fallback; delegates rendering
+extensions/FlagDefaultRequestee/template/en/default/hook/global/messages-flag_type_updated_fields.html.tmpl	extensions/FlagDefaultRequestee/template/ru-RU/default/hook/global/messages-flag_type_updated_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/FlagDefaultRequestee/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/FlagDefaultRequestee/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/FlagTypeComment/template/en/default/flag/type_comment.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/FlagTypeComment/template/en/default/hook/admin/flag-type/edit-rows.html.tmpl	extensions/FlagTypeComment/template/ru-RU/default/hook/admin/flag-type/edit-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/FlagTypeComment/template/en/default/hook/attachment/create-end.html.tmpl		English fallback; delegates rendering
+extensions/FlagTypeComment/template/en/default/hook/attachment/edit-end.html.tmpl		English fallback; delegates rendering
+extensions/FlagTypeComment/template/en/default/hook/bug/edit-after_custom_fields.html.tmpl		English fallback; delegates rendering
+extensions/GitHubAuth/template/en/default/account/auth/github-verify-account.html.tmpl	extensions/GitHubAuth/template/ru-RU/default/account/auth/github-verify-account.html.tmpl	Russian overlay; review rare conditional text
+extensions/GitHubAuth/template/en/default/admin/params/githubauth.html.tmpl	extensions/GitHubAuth/template/ru-RU/default/admin/params/githubauth.html.tmpl	Russian overlay; review rare conditional text
+extensions/GitHubAuth/template/en/default/hook/account/auth/login-additional_methods.html.tmpl	extensions/GitHubAuth/template/ru-RU/default/hook/account/auth/login-additional_methods.html.tmpl	Russian overlay; review rare conditional text
+extensions/GitHubAuth/template/en/default/hook/account/auth/login-small-additional_methods.html.tmpl	extensions/GitHubAuth/template/ru-RU/default/hook/account/auth/login-small-additional_methods.html.tmpl	Russian overlay; review rare conditional text
+extensions/GitHubAuth/template/en/default/hook/global/code-error-errors.html.tmpl	extensions/GitHubAuth/template/ru-RU/default/hook/global/code-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/GitHubAuth/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/GitHubAuth/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/GoogleAnalytics/template/en/default/admin/params/googleanalytics.html.tmpl	extensions/GoogleAnalytics/template/ru-RU/default/admin/params/googleanalytics.html.tmpl	Russian overlay; review rare conditional text
+extensions/GoogleAnalytics/template/en/default/hook/global/header-additional_header.html.tmpl	extensions/GoogleAnalytics/template/ru-RU/default/hook/global/header-additional_header.html.tmpl	Russian overlay; review rare conditional text
+extensions/GoogleAnalytics/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Gravatar/template/en/default/hook/bug/comments-user-image.html.tmpl	extensions/Gravatar/template/ru-RU/default/hook/bug/comments-user-image.html.tmpl	Russian overlay; review rare conditional text
+extensions/Gravatar/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Gravatar/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/Gravatar/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/GuidedBugEntry/template/en/default/bug/create/comment-guided.txt.tmpl	extensions/GuidedBugEntry/template/ru-RU/default/bug/create/comment-guided.txt.tmpl	Russian overlay; review rare conditional text
+extensions/GuidedBugEntry/template/en/default/guided/guided.html.tmpl	extensions/GuidedBugEntry/template/ru-RU/default/guided/guided.html.tmpl	Russian overlay; review rare conditional text
+extensions/GuidedBugEntry/template/en/default/guided/products.html.tmpl	extensions/GuidedBugEntry/template/ru-RU/default/guided/products.html.tmpl	Russian overlay; review rare conditional text
+extensions/GuidedBugEntry/template/en/default/pages/guided_products.js.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/InlineHistory/template/en/default/hook/bug/comments-aftercomments.html.tmpl	extensions/InlineHistory/template/ru-RU/default/hook/bug/comments-aftercomments.html.tmpl	Russian overlay; review rare conditional text
+extensions/InlineHistory/template/en/default/hook/bug/comments-comment_banner.html.tmpl	extensions/InlineHistory/template/ru-RU/default/hook/bug/comments-comment_banner.html.tmpl	Russian overlay; review rare conditional text
+extensions/InlineHistory/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/InlineHistory/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/InlineHistory/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/LastResolved/template/en/default/hook/bug/edit-custom_field.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/LastResolved/template/en/default/hook/global/field-descs-end.none.tmpl	extensions/LastResolved/template/ru-RU/default/hook/global/field-descs-end.none.tmpl	Russian overlay; review rare conditional text
+extensions/LastResolved/template/en/default/hook/list/edit-multiple-custom_field.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/MozProjectReview/template/en/default/bug/create/comment-moz-project-review-finance.txt.tmpl	extensions/MozProjectReview/template/ru-RU/default/bug/create/comment-moz-project-review-finance.txt.tmpl	Russian overlay; review rare conditional text
+extensions/MozProjectReview/template/en/default/bug/create/comment-moz-project-review-sec-review.txt.tmpl	extensions/MozProjectReview/template/ru-RU/default/bug/create/comment-moz-project-review-sec-review.txt.tmpl	Russian overlay; review rare conditional text
+extensions/MozProjectReview/template/en/default/bug/create/comment-moz-project-review.txt.tmpl	extensions/MozProjectReview/template/ru-RU/default/bug/create/comment-moz-project-review.txt.tmpl	Russian overlay; review rare conditional text
+extensions/MozProjectReview/template/en/default/bug/create/create-moz-project-review.html.tmpl	extensions/MozProjectReview/template/ru-RU/default/bug/create/create-moz-project-review.html.tmpl	Russian overlay; review rare conditional text
+extensions/MozProjectReview/template/en/default/bug/create/initial-questions-comment.txt.tmpl	extensions/MozProjectReview/template/ru-RU/default/bug/create/initial-questions-comment.txt.tmpl	Russian overlay; review rare conditional text
+extensions/MozProjectReview/template/en/default/hook/global/messages-messages.html.tmpl	extensions/MozProjectReview/template/ru-RU/default/hook/global/messages-messages.html.tmpl	Russian overlay; review rare conditional text
+extensions/MyDashboard/template/en/default/hook/account/prefs/saved-searches-saved-header.html.tmpl	extensions/MyDashboard/template/ru-RU/default/hook/account/prefs/saved-searches-saved-header.html.tmpl	Russian overlay; review rare conditional text
+extensions/MyDashboard/template/en/default/hook/account/prefs/saved-searches-saved-row.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/MyDashboard/template/en/default/hook/global/header-action-links.html.tmpl	extensions/MyDashboard/template/ru-RU/default/hook/global/header-action-links.html.tmpl	Russian overlay; review rare conditional text
+extensions/MyDashboard/template/en/default/pages/mydashboard.html.tmpl	extensions/MyDashboard/template/ru-RU/default/pages/mydashboard.html.tmpl	Russian overlay; review rare conditional text
+extensions/Needinfo/template/en/default/bug/needinfo.html.tmpl	extensions/Needinfo/template/ru-RU/default/bug/needinfo.html.tmpl	Russian overlay; review rare conditional text
+extensions/Needinfo/template/en/default/hook/account/prefs/account-field.html.tmpl	extensions/Needinfo/template/ru-RU/default/hook/account/prefs/account-field.html.tmpl	Russian overlay; review rare conditional text
+extensions/Needinfo/template/en/default/hook/attachment/create-form_before_submit.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Needinfo/template/en/default/hook/attachment/edit-after_comment_textarea.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Needinfo/template/en/default/hook/bug/create/create-after_custom_fields.html.tmpl	extensions/Needinfo/template/ru-RU/default/hook/bug/create/create-after_custom_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/Needinfo/template/en/default/hook/bug/edit-after_comment_commit_button.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Needinfo/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Needinfo/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/Needinfo/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/Needinfo/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Needinfo/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Needinfo/template/en/default/hook/request/email-after_summary.txt.tmpl	extensions/Needinfo/template/ru-RU/default/hook/request/email-after_summary.txt.tmpl	Russian overlay; review rare conditional text
+extensions/OldBugMove/template/en/default/admin/params/oldbugmove.html.tmpl	extensions/OldBugMove/template/ru-RU/default/admin/params/oldbugmove.html.tmpl	Russian overlay; review rare conditional text
+extensions/OldBugMove/template/en/default/hook/bug/edit-after_comment_textarea.html.tmpl	extensions/OldBugMove/template/ru-RU/default/hook/bug/edit-after_comment_textarea.html.tmpl	Russian overlay; review rare conditional text
+extensions/OldBugMove/template/en/default/hook/bug/format_comment-type.txt.tmpl	extensions/OldBugMove/template/ru-RU/default/hook/bug/format_comment-type.txt.tmpl	Russian overlay; review rare conditional text
+extensions/OldBugMove/template/en/default/hook/global/user-error-auth_failure_action.html.tmpl	extensions/OldBugMove/template/ru-RU/default/hook/global/user-error-auth_failure_action.html.tmpl	Russian overlay; review rare conditional text
+extensions/OldBugMove/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/OldBugMove/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/OldBugMove/template/en/default/hook/list/edit-multiple-after_groups.html.tmpl	extensions/OldBugMove/template/ru-RU/default/hook/list/edit-multiple-after_groups.html.tmpl	Russian overlay; review rare conditional text
+extensions/OpenGraph/template/en/default/admin/params/opengraph.html.tmpl	extensions/OpenGraph/template/ru-RU/default/admin/params/opengraph.html.tmpl	Russian overlay; review rare conditional text
+extensions/OpenGraph/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/OpenGraph/template/en/default/hook/robots-end.txt.tmpl	extensions/OpenGraph/template/ru-RU/default/hook/robots-end.txt.tmpl	Russian overlay; review rare conditional text
+extensions/OrangeFactor/template/en/default/hook/bug/edit-after_custom_fields.html.tmpl	extensions/OrangeFactor/template/ru-RU/default/hook/bug/edit-after_custom_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/OrangeFactor/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/OrangeFactor/template/en/default/hook/bug_modal/edit-details_rhs.html.tmpl	extensions/OrangeFactor/template/ru-RU/default/hook/bug_modal/edit-details_rhs.html.tmpl	Russian overlay; review rare conditional text
+extensions/OrangeFactor/template/en/default/hook/bug_modal/header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/OrangeFactor/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/OrangeFactor/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/admin/email/squatter-alert.txt.tmpl	extensions/PhabBugz/template/ru-RU/default/admin/email/squatter-alert.txt.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/admin/params/phabbugz.html.tmpl	extensions/PhabBugz/template/ru-RU/default/admin/params/phabbugz.html.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/hook/attachment/edit-view.html.tmpl	extensions/PhabBugz/template/ru-RU/default/hook/attachment/edit-view.html.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/hook/bug/edit-after_bug_data.html.tmpl	extensions/PhabBugz/template/ru-RU/default/hook/bug/edit-after_bug_data.html.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/PhabBugz/template/en/default/hook/bug_modal/edit-module.html.tmpl	extensions/PhabBugz/template/ru-RU/default/hook/bug_modal/edit-module.html.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/hook/bug_modal/header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/PhabBugz/template/en/default/hook/global/code-error-errors.html.tmpl	extensions/PhabBugz/template/ru-RU/default/hook/global/code-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/PhabBugz/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/phabricator/header.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/PhabBugz/template/en/default/phabricator/table.html.tmpl	extensions/PhabBugz/template/ru-RU/default/phabricator/table.html.tmpl	Russian overlay; review rare conditional text
+extensions/PhabBugz/template/en/default/revision/comments.html.tmpl	extensions/PhabBugz/template/ru-RU/default/revision/comments.html.tmpl	Russian overlay; review rare conditional text
+extensions/ProdCompSearch/template/en/default/pages/prodcompsearch.html.tmpl	extensions/ProdCompSearch/template/ru-RU/default/pages/prodcompsearch.html.tmpl	Russian overlay; review rare conditional text
+extensions/ProdCompSearch/template/en/default/prodcompsearch/form.html.tmpl	extensions/ProdCompSearch/template/ru-RU/default/prodcompsearch/form.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/hook/admin/admin-end_links_right.html.tmpl	extensions/Push/template/ru-RU/default/hook/admin/admin-end_links_right.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/hook/global/code-error-errors.html.tmpl	extensions/Push/template/ru-RU/default/hook/global/code-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/hook/global/messages-messages.html.tmpl	extensions/Push/template/ru-RU/default/hook/global/messages-messages.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Push/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/pages/push_config.html.tmpl	extensions/Push/template/ru-RU/default/pages/push_config.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/pages/push_log.html.tmpl	extensions/Push/template/ru-RU/default/pages/push_log.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/pages/push_queues.html.tmpl	extensions/Push/template/ru-RU/default/pages/push_queues.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/pages/push_queues_view.html.tmpl	extensions/Push/template/ru-RU/default/pages/push_queues_view.html.tmpl	Russian overlay; review rare conditional text
+extensions/Push/template/en/default/pages/webhooks_config.html.tmpl	extensions/Push/template/ru-RU/default/pages/webhooks_config.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/comment-csa-discourse.txt.tmpl	extensions/REMO/template/ru-RU/default/bug/create/comment-csa-discourse.txt.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/comment-mozreps.txt.tmpl	extensions/REMO/template/ru-RU/default/bug/create/comment-mozreps.txt.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/comment-remo-budget.txt.tmpl	extensions/REMO/template/ru-RU/default/bug/create/comment-remo-budget.txt.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/comment-remo-swag.txt.tmpl	extensions/REMO/template/ru-RU/default/bug/create/comment-remo-swag.txt.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/create-csa-discourse.html.tmpl	extensions/REMO/template/ru-RU/default/bug/create/create-csa-discourse.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/create-mozreps.html.tmpl	extensions/REMO/template/ru-RU/default/bug/create/create-mozreps.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/create-remo-budget.html.tmpl	extensions/REMO/template/ru-RU/default/bug/create/create-remo-budget.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/create-remo-swag.html.tmpl	extensions/REMO/template/ru-RU/default/bug/create/create-remo-swag.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/create-remo-swag.xml.tmpl		English fallback; XML serialization
+extensions/REMO/template/en/default/bug/create/created-mozreps.html.tmpl	extensions/REMO/template/ru-RU/default/bug/create/created-mozreps.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/bug/create/created-remo-budget.html.tmpl	extensions/REMO/template/ru-RU/default/bug/create/created-remo-budget.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/REMO/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/pages/comment-remo-form-payment.txt.tmpl	extensions/REMO/template/ru-RU/default/pages/comment-remo-form-payment.txt.tmpl	Russian overlay; review rare conditional text
+extensions/REMO/template/en/default/pages/remo-form-payment.html.tmpl	extensions/REMO/template/ru-RU/default/pages/remo-form-payment.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/account/prefs/request_nagging.html.tmpl	extensions/RequestNagger/template/ru-RU/default/account/prefs/request_nagging.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/email/request_nagging-user-header.txt.tmpl	extensions/RequestNagger/template/ru-RU/default/email/request_nagging-user-header.txt.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/email/request_nagging-user.html.tmpl	extensions/RequestNagger/template/ru-RU/default/email/request_nagging-user.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/email/request_nagging-user.txt.tmpl	extensions/RequestNagger/template/ru-RU/default/email/request_nagging-user.txt.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/email/request_nagging-watching-header.txt.tmpl	extensions/RequestNagger/template/ru-RU/default/email/request_nagging-watching-header.txt.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/email/request_nagging-watching.html.tmpl	extensions/RequestNagger/template/ru-RU/default/email/request_nagging-watching.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/email/request_nagging-watching.txt.tmpl	extensions/RequestNagger/template/ru-RU/default/email/request_nagging-watching.txt.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/hook/account/prefs/prefs-tabs.html.tmpl	extensions/RequestNagger/template/ru-RU/default/hook/account/prefs/prefs-tabs.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/hook/admin/products/edit-common-rows.html.tmpl	extensions/RequestNagger/template/ru-RU/default/hook/admin/products/edit-common-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/hook/admin/products/updated-changes.html.tmpl	extensions/RequestNagger/template/ru-RU/default/hook/admin/products/updated-changes.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/RequestNagger/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/RequestNagger/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/RequestNagger/template/en/default/pages/request_defer.html.tmpl	extensions/RequestNagger/template/ru-RU/default/pages/request_defer.html.tmpl	Russian overlay; review rare conditional text
+extensions/RestrictComments/template/en/default/admin/params/restrictcomments.html.tmpl	extensions/RestrictComments/template/ru-RU/default/admin/params/restrictcomments.html.tmpl	Russian overlay; review rare conditional text
+extensions/RestrictComments/template/en/default/hook/bug/edit-after_comment_commit_button.html.tmpl	extensions/RestrictComments/template/ru-RU/default/hook/bug/edit-after_comment_commit_button.html.tmpl	Russian overlay; review rare conditional text
+extensions/RestrictComments/template/en/default/pages/restrict_comments_guidelines.html.tmpl	extensions/RestrictComments/template/ru-RU/default/pages/restrict_comments_guidelines.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/account/prefs/account-field.html.tmpl	extensions/Review/template/ru-RU/default/hook/account/prefs/account-field.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/admin/components/edit-common-rows.html.tmpl	extensions/Review/template/ru-RU/default/hook/admin/components/edit-common-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/admin/params/editparams-current_panel.html.tmpl	extensions/Review/template/ru-RU/default/hook/admin/params/editparams-current_panel.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/admin/products/edit-common-rows.html.tmpl	extensions/Review/template/ru-RU/default/hook/admin/products/edit-common-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/admin/products/updated-changes.html.tmpl	extensions/Review/template/ru-RU/default/hook/admin/products/updated-changes.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/attachment/create-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Review/template/en/default/hook/attachment/edit-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Review/template/en/default/hook/bug/create/create-after_custom_fields.html.tmpl	extensions/Review/template/ru-RU/default/hook/bug/create/create-after_custom_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/bug/create/create-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Review/template/en/default/hook/bug/edit-after_people.html.tmpl	extensions/Review/template/ru-RU/default/hook/bug/edit-after_people.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/bug/show-bug_end.xml.tmpl		English fallback; XML serialization
+extensions/Review/template/en/default/hook/flag/list-requestee.html.tmpl	extensions/Review/template/ru-RU/default/hook/flag/list-requestee.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/global/header-badge.html.tmpl	extensions/Review/template/ru-RU/default/hook/global/header-badge.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Review/template/en/default/hook/global/messages-component_updated_fields.html.tmpl	extensions/Review/template/ru-RU/default/hook/global/messages-component_updated_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/global/setting-descs-settings.none.tmpl	extensions/Review/template/ru-RU/default/hook/global/setting-descs-settings.none.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/global/user-error-auth_failure_object.html.tmpl	extensions/Review/template/ru-RU/default/hook/global/user-error-auth_failure_object.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Review/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/hook/reports/menu-end.html.tmpl	extensions/Review/template/ru-RU/default/hook/reports/menu-end.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/pages/review_history.html.tmpl	extensions/Review/template/ru-RU/default/pages/review_history.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/pages/review_requests_rebuild.html.tmpl	extensions/Review/template/ru-RU/default/pages/review_requests_rebuild.html.tmpl	Russian overlay; review rare conditional text
+extensions/Review/template/en/default/pages/review_suggestions.html.tmpl	extensions/Review/template/ru-RU/default/pages/review_suggestions.html.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/account/email/encryption-required.txt.tmpl	extensions/SecureMail/template/ru-RU/default/account/email/encryption-required.txt.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/account/email/securemail-test.txt.tmpl	extensions/SecureMail/template/ru-RU/default/account/email/securemail-test.txt.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/account/prefs/securemail.html.tmpl	extensions/SecureMail/template/ru-RU/default/account/prefs/securemail.html.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/hook/account/prefs/prefs-tabs.html.tmpl	extensions/SecureMail/template/ru-RU/default/hook/account/prefs/prefs-tabs.html.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/hook/admin/groups/create-field.html.tmpl	extensions/SecureMail/template/ru-RU/default/hook/admin/groups/create-field.html.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/hook/admin/groups/edit-field.html.tmpl	extensions/SecureMail/template/ru-RU/default/hook/admin/groups/edit-field.html.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/hook/admin/users/userdata-end.html.tmpl	extensions/SecureMail/template/ru-RU/default/hook/admin/users/userdata-end.html.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/SecureMail/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/SecureMail/template/en/default/pages/securemail/help.html.tmpl	extensions/SecureMail/template/ru-RU/default/pages/securemail/help.html.tmpl	Russian overlay; review rare conditional text
+extensions/ShadowBugs/template/en/default/hook/bug/comments-aftercomments.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/ShadowBugs/template/en/default/hook/bug/edit-after_comment_textarea.html.tmpl	extensions/ShadowBugs/template/ru-RU/default/hook/bug/edit-after_comment_textarea.html.tmpl	Russian overlay; review rare conditional text
+extensions/ShadowBugs/template/en/default/hook/bug/edit-after_custom_fields.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/ShadowBugs/template/en/default/hook/bug/edit-custom_field.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/ShadowBugs/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/ShadowBugs/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/ShadowBugs/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/SiteMapIndex/template/en/default/hook/global/header-additional_header.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/SiteMapIndex/template/en/default/hook/global/messages-messages.html.tmpl	extensions/SiteMapIndex/template/ru-RU/default/hook/global/messages-messages.html.tmpl	Russian overlay; review rare conditional text
+extensions/SiteMapIndex/template/en/default/hook/robots-end.txt.tmpl	extensions/SiteMapIndex/template/ru-RU/default/hook/robots-end.txt.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/admin/params/splinter.html.tmpl	extensions/Splinter/template/ru-RU/default/admin/params/splinter.html.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/hook/attachment/edit-action.html.tmpl	extensions/Splinter/template/ru-RU/default/hook/attachment/edit-action.html.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/hook/attachment/list-action.html.tmpl	extensions/Splinter/template/ru-RU/default/hook/attachment/list-action.html.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Splinter/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/hook/request/email-after_summary.txt.tmpl	extensions/Splinter/template/ru-RU/default/hook/request/email-after_summary.txt.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/hook/request/queue-after_column.html.tmpl	extensions/Splinter/template/ru-RU/default/hook/request/queue-after_column.html.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/pages/splinter/help.html.tmpl	extensions/Splinter/template/ru-RU/default/pages/splinter/help.html.tmpl	Russian overlay; review rare conditional text
+extensions/Splinter/template/en/default/pages/splinter.html.tmpl	extensions/Splinter/template/ru-RU/default/pages/splinter.html.tmpl	Russian overlay; review rare conditional text
+extensions/TagNewUsers/template/en/default/hook/bug/changes-user.html.tmpl	extensions/TagNewUsers/template/ru-RU/default/hook/bug/changes-user.html.tmpl	Russian overlay; review rare conditional text
+extensions/TagNewUsers/template/en/default/hook/bug/comments-user.html.tmpl	extensions/TagNewUsers/template/ru-RU/default/hook/bug/comments-user.html.tmpl	Russian overlay; review rare conditional text
+extensions/TagNewUsers/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/bug/tracking_flags.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/admin/admin-end_links_right.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/hook/admin/admin-end_links_right.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/hook/bug/create/create-bug_flags.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/hook/bug/create/create-bug_flags.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/hook/bug/create/create-form.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/bug/create/create-winqual-bug_flags_end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/bug/create/create-winqual-project_flags_end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/bug/create/create-winqual-tracking_flags_end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/bug/edit-after_custom_fields.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/hook/bug/edit-after_custom_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/hook/bug/field-editable.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/bug/field-non_editable.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/global/code-error-errors.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/hook/global/code-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/TrackingFlags/template/en/default/hook/global/messages-messages.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/hook/global/messages-messages.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/pages/tracking_flags_admin_edit.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/pages/tracking_flags_admin_edit.html.tmpl	Russian overlay; review rare conditional text
+extensions/TrackingFlags/template/en/default/pages/tracking_flags_admin_list.html.tmpl	extensions/TrackingFlags/template/ru-RU/default/pages/tracking_flags_admin_list.html.tmpl	Russian overlay; review rare conditional text
+extensions/UserProfile/template/en/default/hook/account/prefs/account-start.html.tmpl	extensions/UserProfile/template/ru-RU/default/hook/account/prefs/account-start.html.tmpl	Russian overlay; review rare conditional text
+extensions/UserProfile/template/en/default/pages/user_profile.html.tmpl	extensions/UserProfile/template/ru-RU/default/pages/user_profile.html.tmpl	Russian overlay; review rare conditional text
+extensions/UserStory/template/en/default/hook/bug/comments-comment_banner.html.tmpl	extensions/UserStory/template/ru-RU/default/hook/bug/comments-comment_banner.html.tmpl	Russian overlay; review rare conditional text
+extensions/UserStory/template/en/default/hook/bug/create/create-after_custom_fields.html.tmpl	extensions/UserStory/template/ru-RU/default/hook/bug/create/create-after_custom_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/UserStory/template/en/default/hook/bug/create/create-custom_field.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/UserStory/template/en/default/hook/bug/edit-custom_field.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/UserStory/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Voting/template/en/default/hook/account/prefs/email-relationships.html.tmpl	extensions/Voting/template/ru-RU/default/hook/account/prefs/email-relationships.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/admin/products/edit-common-rows.html.tmpl	extensions/Voting/template/ru-RU/default/hook/admin/products/edit-common-rows.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/admin/products/updated-changes.html.tmpl	extensions/Voting/template/ru-RU/default/hook/admin/products/updated-changes.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	extensions/Voting/template/ru-RU/default/hook/admin/sanitycheck/messages-statuses.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/admin/users/confirm-delete-warn_safe.html.tmpl	extensions/Voting/template/ru-RU/default/hook/admin/users/confirm-delete-warn_safe.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/bug/edit-after_importance.html.tmpl	extensions/Voting/template/ru-RU/default/hook/bug/edit-after_importance.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/bug/format_comment-type.txt.tmpl	extensions/Voting/template/ru-RU/default/hook/bug/format_comment-type.txt.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/bug/process/header-title.html.tmpl	extensions/Voting/template/ru-RU/default/hook/bug/process/header-title.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/bug/process/results-title.html.tmpl	extensions/Voting/template/ru-RU/default/hook/bug/process/results-title.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Voting/template/en/default/hook/global/code-error-errors.html.tmpl	extensions/Voting/template/ru-RU/default/hook/global/code-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/global/field-descs-end.none.tmpl	extensions/Voting/template/ru-RU/default/hook/global/field-descs-end.none.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/global/reason-descs-end.none.tmpl	extensions/Voting/template/ru-RU/default/hook/global/reason-descs-end.none.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Voting/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/search/form-after_freetext_fields.html.tmpl	extensions/Voting/template/ru-RU/default/hook/search/form-after_freetext_fields.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/hook/search/search-report-select-rep_fields.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/Voting/template/en/default/pages/voting/bug.html.tmpl	extensions/Voting/template/ru-RU/default/pages/voting/bug.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/pages/voting/user.html.tmpl	extensions/Voting/template/ru-RU/default/pages/voting/user.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/pages/voting.html.tmpl	extensions/Voting/template/ru-RU/default/pages/voting.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/voting/delete-all.html.tmpl	extensions/Voting/template/ru-RU/default/voting/delete-all.html.tmpl	Russian overlay; review rare conditional text
+extensions/Voting/template/en/default/voting/votes-removed.txt.tmpl	extensions/Voting/template/ru-RU/default/voting/votes-removed.txt.tmpl	Russian overlay; review rare conditional text
+extensions/Webhooks/template/en/default/account/prefs/webhooks.html.tmpl	extensions/Webhooks/template/ru-RU/default/account/prefs/webhooks.html.tmpl	Russian overlay; review rare conditional text
+extensions/Webhooks/template/en/default/admin/params/webhooks.html.tmpl	extensions/Webhooks/template/ru-RU/default/admin/params/webhooks.html.tmpl	Russian overlay; review rare conditional text
+extensions/Webhooks/template/en/default/hook/account/prefs/prefs-tabs.html.tmpl	extensions/Webhooks/template/ru-RU/default/hook/account/prefs/prefs-tabs.html.tmpl	Russian overlay; review rare conditional text
+extensions/Webhooks/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/Webhooks/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
+extensions/Webhooks/template/en/default/pages/webhooks.html.tmpl	extensions/Webhooks/template/ru-RU/default/pages/webhooks.html.tmpl	Russian overlay; review rare conditional text
+extensions/ZPushNotify/template/en/default/hook/admin/params/editparams-current_panel.html.tmpl	extensions/ZPushNotify/template/ru-RU/default/hook/admin/params/editparams-current_panel.html.tmpl	Russian overlay; review rare conditional text
