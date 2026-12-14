@@ -1,0 +1,130 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi +%]
+[% PROCESS global/variables.none.tmpl +%]
+
+      Название проекта: [% cgi.param("short_desc") %]
+
+Описание проекта и область применения:
+[%+ cgi.param("desc") %]
+
+== Время
+
+         Дата начала: [% cgi.param("start_date") %]
+  Дата объявления: [% cgi.param("announce_date") %]
+  Внутренний срок: [% cgi.param("cf_due_date") %]
+
+== Владельцы
+
+   Владелец PR проекта: [% cgi.param("pr_owner") %]
+[%~ " " _ cgi.param("pr_owner_other") IF cgi.param("pr_owner") == "Other:" %]
+      Владелец проекта: [% cgi.param("owner") %]
+
+== Раши
+
+        Ответственный: [% cgi.param("rasci_r") || "-" %]
+           Утвердитель: [% cgi.param("rasci_a") %]
+          Сторонник: [% cgi.param("rasci_s") || "-" %]
+         Консультант: [% cgi.param("rasci_c") || "-" %]
+           Информирован: [% cgi.param("rasci_i") || "-" %]
+
+== Подробности
+
+               Уровни: [% cgi.param("tier") %]
+        PR-подход: [% cgi.param("pr_approach") %]
+Фокус группы продуктов: [% cgi.param("group_focus") %]
+[%~ " " _ cgi.param("group_focus_other") IF cgi.param("group_focus") == "Other:" %]
+             Регион: [% cgi.param("region") %]
+[%~ " " _ cgi.param("region_other") IF cgi.param("region") == "Other:" %]
+
+== Цели, Аудитория и Послания
+
+Цели проекта:
+[%+ cgi.param("project_goals") %]
+
+PR-цели:
+[%+ cgi.param("pr_goals") %]
+
+Цель компании: [% cgi.param("company_goal") %]
+
+Аудитория:
+[% FOREACH audience = cgi.param("audience") %]
+  - [% audience %]
+[% " " _ cgi.param("audience_other") IF audience == "Other:" %]
+[% END %]
+
+Ключевые сообщения:
+[%+ cgi.param("key_messages") %]
+[% IF cgi.param("proj_mat_online") %]
+
+== Материалы проекта - Документация онлайн
+
+        Описание: [% cgi.param("proj_mat_online_desc") %]
+               Ссылка: [% cgi.param("proj_mat_online_link") %]
+[% END %]
+[% IF cgi.param("proj_mat_file") %]
+
+== Материалы проекта - Прилагается
+
+        Описание: [% cgi.param("proj_mat_file_desc") %]
+          Файловое имя: [% cgi.param("proj_mat_file_attach") %]
+[% END %]
+[% IF cgi.param("pr_mat_online") %]
+
+== Материалы PR-проектов - Документация онлайн
+
+        Описание: [% cgi.param("pr_mat_online_desc") %]
+               Ссылка: [% cgi.param("pr_mat_online_link") %]
+[% END %]
+[% IF cgi.param("pr_mat_file") %]
+
+== Материалы PR-проекта - Прилагается
+
+        Описание: [% cgi.param("pr_mat_file_desc") %]
+          Файловое имя: [% cgi.param("pr_mat_file_attach") %]
+[% END %]
+
+== Требования
+
+   Метрика покрытия: [% cgi.param("metrica") %]
+[% IF cgi.param("press_center") %]
+
+Обновление пресс-центра:
+[% FOREACH option = cgi.param("press_center") %]
+  - [% option %]
+[% " " _ cgi.param("press_center_other") IF option == "Other:" %]
+[% END %]
+[% END %]
+[% IF cgi.param("resources") || cgi.param("internal_resources") %]
+
+ Внутренние ресурсы:
+[% " " _ cgi.param("resources") IF cgi.param("resources") %]
+[% FOREACH option = cgi.param("internal_resources") %]
+  - [% option %]
+[% " " _ cgi.param("internal_resources_other") IF option == "Other:" %]
+[% END %]
+[% END %]
+[% IF cgi.param("resources") || cgi.param("external_resources") %]
+
+ Внешние ресурсы:
+[% FOREACH option = cgi.param("external_resources") %]
+  - [% option %]
+[% " " _ cgi.param("external_resources_other") IF option == "Other:" %]
+[% END %]
+[% END %]
+
+       Локализация: [% cgi.param("localization") %]
+[%~ " " _ cgi.param("localization_other") IF cgi.param("localization") == "Other:" %]
+
+== Бюджет
+
+             Бюджет: [% cgi.param("budget") %]
+[%~ " " _ cgi.param("budget_extra") IF cgi.param("budget") == "Extra" %]
+

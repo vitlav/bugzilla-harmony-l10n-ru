@@ -1,0 +1,59 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%
+  PROCESS global/variables.none.tmpl;
+  PROCESS global/header.html.tmpl
+    title           = "$terms.Bug $bug.id Комментарий $comment.count Редактировать историю"
+    style_urls      = ['extensions/EditComments/web/styles/revisions.css']
+    javascript_urls = (user.is_edit_comments_admin ? ['extensions/EditComments/web/js/revisions.js'] : [])
+    generate_api_token = 1
+%]
+
+<h2>[% "$terms.Bug $bug.id Комментарий $comment.count" FILTER none %] Редактировать историю</h2>
+
+<p>
+  <strong>Замечание</strong>: Редактированный комментарий в The [% terms.bug %] На странице просмотра всегда будет отображаться имя оригинального комментатора и оригинальная метка времени.
+</p>
+
+[% SET rev_count = 0 %]
+[% FOREACH a = comment.activity %]
+  <article class="revision" data-comment-id="[% comment.id FILTER html %]" data-revised-time="[% a.revised_time FILTER html %]">
+    <header>
+      <div class="metadata">
+        [% rev_count == 0 ? "Original comment" : "Revision $rev_count" FILTER html %]
+        через [% INCLUDE bug_modal/user.html.tmpl u=a.author %]
+        on <time datetime="[% a.created_time FILTER html %]">[% a.created_time FILTER time %]</time>
+      </div>
+      [% IF user.is_edit_comments_admin && a.revised_time %]
+        <div class="actions">
+          <label><input type="checkbox" name="is_hidden" [% "checked" IF a.is_hidden %]> Скрыть</label>
+        </div>
+      [% END %]
+    </header>
+    <div class="body">
+      [% IF !user.is_insider && a.is_hidden %]
+        <div class="hidden-comment">(скрыто администратором)</div>
+      [% ELSIF comment.count == 0 && a.new == "" %]
+        <div class="empty-comment">Никакого описания.</div>
+      [% ELSE %]
+        <pre class="bz_comment_text">[% a.new FILTER quoteUrls(bug) %]</pre>
+      [% END %]
+    </div>
+  </article>
+  [% rev_count = rev_count + 1 %]
+[% END %]
+
+[% IF !comment.activity.size %]
+  <p><em>Никаких изменений в этот комментарий не было внесено.</em></p>
+[% END %]
+
+<p>[% "Вернуться к $terms.Bug $bug.id Комментарий $comment.count"
+      FILTER bug_link(bug, { comment_num => comment.count }) FILTER none %]</p>
+
+[% PROCESS global/footer.html.tmpl %]

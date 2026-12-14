@@ -1,0 +1,674 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+#pr_form {
+  padding: 10px;
+  width: 600px;
+}
+
+#pr_form input[type="text"], #pr_form textarea {
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+#pr_form .calendar {
+  width: 100px;
+}
+
+#pr_form .user {
+  width: 300px;
+}
+
+#pr_form select {
+  width: 200px;
+}
+
+#pr_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+
+#pr_form .missing {
+  box-shadow: 0px 0px 5px red;
+}
+
+#pr_form label {
+  font-weight: bold;
+  display: block;
+}
+
+#pr_form label.normal {
+  font-weight: normal;
+  display: inline;
+}
+
+#pr_form .calendar_button {
+  margin-top: 0.5em;
+}
+
+#pr_form .desc {
+  padding-bottom: 3px;
+}
+
+#pr_form .field {
+  margin-bottom: 10px;
+}
+
+#pr_form .indent {
+  margin-left: 30px;
+}
+
+#pr_form .head {
+  font-weight: bold;
+  border-top: 1px solid silver;
+  border-bottom: 1px solid silver;
+  padding: 5px;
+  margin: 1em 0;
+  background: #ddd;
+}
+
+#pr_form fieldset {
+  border: none;
+}
+
+#pr_form .extra {
+  font-style: italic;
+}
+
+#pr_form .extra a {
+  text-decoration: underline;
+}
+
+#pr_form #commit {
+  margin-top: 20px;
+}
+
+#pr_form .linked {
+  display: block;
+  margin-top: 2px;
+  width: 300px;
+}
+
+[% END %]
+
+[% inline_javascript = BLOCK %]
+var pr_inited = false;
+
+function init_listener(id, event, fn) {
+  YAHOO.util.Event.addListener(id, event, fn);
+  bz_fireEvent(document.getElementById(id), event);
+}
+
+function toggle_linked(id, value, suffix) {
+  var el = document.getElementById(id);
+  var show = el.type == 'checkbox' ? el.checked : el.value == value;
+  if (show) {
+    var linked = document.getElementById(id + suffix);
+    YAHOO.util.Dom.addClass(linked, 'linked');
+    YAHOO.util.Dom.removeClass(linked, 'bz_default_hidden');
+    if (pr_inited && linked.nodeName == "INPUT") {
+      linked.focus();
+      linked.select();
+    }
+  }
+  else {
+    YAHOO.util.Dom.addClass(id + suffix, 'bz_default_hidden');
+  }
+}
+
+function init_other(id) {
+  init_listener(id, 'change', function(o) {
+    toggle_linked(id, 'Other:', '_other');
+  });
+}
+
+YAHOO.util.Event.onDOMReady(function() {
+  init_listener('metrica', 'change', function(o) {
+    toggle_linked('metrica', 'Yes', '_extra');
+  });
+  init_listener('budget', 'change', function(o) {
+    toggle_linked('budget', 'Extra', '_extra');
+  });
+  init_listener('proj_mat_online', 'click', function(o) {
+    toggle_linked('proj_mat_online', 0, '_extra');
+  });
+  init_listener('proj_mat_file', 'click', function(o) {
+    toggle_linked('proj_mat_file', 0, '_extra');
+  });
+  init_listener('pr_mat_online', 'click', function(o) {
+    toggle_linked('pr_mat_online', 0, '_extra');
+  });
+  init_listener('pr_mat_file', 'click', function(o) {
+    toggle_linked('pr_mat_file', 0, '_extra');
+  });
+
+  init_other('pr_owner');
+  init_other('group_focus');
+  init_other('project_type');
+  init_other('region');
+  init_other('press_center');
+  init_other('internal_resources');
+  init_other('external_resources');
+  init_other('localization');
+  init_other('audience');
+
+  pr_inited = true;
+});
+
+function validate_other(id, value, suffix) {
+  var el = document.getElementById(id);
+  if (!value) value = 'Other:';
+  if (!suffix) suffix = '_other';
+  if (!el) {
+    console.error("Не удалось найти элемент: " + elem_id);
+    return false;
+  }
+  if (el.type == 'checkbox') {
+    if (!el.checked) return true;
+  }
+  else if (el.value != value) {
+    return true;
+  }
+  return isFilledOut(id + suffix);
+}
+
+function validate_form() {
+  var Dom = YAHOO.util.Dom;
+
+  var old_missing = Dom.getElementsByClassName('missing');
+  for (var i = 0, il = old_missing.length; i < il; i++) {
+    Dom.removeClass(old_missing[i], 'missing');
+  }
+
+  var missing = [];
+  if (!isFilledOut('short_desc'))     missing.push(['short_desc', 'Project Title']);
+  if (!isFilledOut('desc'))           missing.push(['desc', 'Project Description and Scope']);
+
+  if (!isFilledOut('start_date'))     missing.push(['start_date', 'Start Date']);
+  if (!isFilledOut('announce_date'))  missing.push(['announce_date', 'Announcement Date']);
+  if (!isFilledOut('cf_due_date'))    missing.push(['cf_due_date', 'Internal Deadline']);
+
+  if (!isFilledOut('pr_owner'))       missing.push(['pr_owner', 'Project PR Owner']);
+  if (!isFilledOut('owner'))          missing.push(['owner', 'Project Owner']);
+
+  if (!isFilledOut('rasci_a'))        missing.push(['rasci_a', 'RASCI Approver']);
+
+  if (!isFilledOut('tier'))           missing.push(['tier', 'Tier']);
+  if (!isFilledOut('project_type'))   missing.push(['project_type', 'Project Type']);
+  if (!isFilledOut('pr_approach'))    missing.push(['pr_approach', 'PR Approach']);
+  if (!isFilledOut('group_focus'))    missing.push(['group_focus', 'Product Group Focus']);
+  if (!validate_other('group_focus')) missing.push(['group_focus', 'Product Group Focus - Other']);
+  if (!isFilledOut('region'))         missing.push(['region', 'Region']);
+  if (!validate_other('region'))      missing.push(['region', 'Region - Other']);
+
+  if (!isFilledOut('project_goals'))  missing.push(['project_goals', 'Project Goals']);
+  if (!isFilledOut('pr_goals'))       missing.push(['pr_goals', 'PR Goals']);
+  if (!isFilledOut('company_goal'))   missing.push(['company_goal', 'Company Goal']);
+  if (!isOneChecked(document.forms.pr_form.audience))
+    missing.push(['audience_group', 'Audiences']);
+  if (!validate_other('audience'))    missing.push(['audience', 'Audience - Other']);
+  if (!isFilledOut('key_messages'))   missing.push(['key_messages', 'Key Messages']);
+
+  if (Dom.get('proj_mat_online').checked) {
+    if (!isFilledOut('proj_mat_online_desc')) missing.push(['proj_mat_online_desc', 'Project Materials - Online Description']);
+    if (!isFilledOut('proj_mat_online_link')) missing.push(['proj_mat_online_link', 'Project Materials - Online Link']);
+  }
+  if (Dom.get('proj_mat_file').checked) {
+    if (!isFilledOut('proj_mat_file_desc'))   missing.push(['proj_mat_file_desc', 'Project Materials - Upload Description']);
+    if (!isFilledOut('proj_mat_file_attach')) missing.push(['proj_mat_file_attach', 'Project Materials - Upload File']);
+  }
+  if (Dom.get('pr_mat_online').checked) {
+    if (!isFilledOut('pr_mat_online_desc')) missing.push(['pr_mat_online_desc', 'PR Project Materials - Online Description']);
+    if (!isFilledOut('pr_mat_online_link')) missing.push(['pr_mat_online_link', 'PR Project Materials - Online Link']);
+  }
+  if (Dom.get('pr_mat_file').checked) {
+    if (!isFilledOut('pr_mat_file_desc'))   missing.push(['pr_mat_file_desc', 'PR Project Materials - Upload Description']);
+    if (!isFilledOut('pr_mat_file_attach')) missing.push(['pr_mat_file_attach', 'PR Project Materials - Upload File']);
+  }
+
+  if (!validate_other('press_center'))        missing.push(['press_center', 'Press Center Update - Other']);
+  if (!validate_other('internal_resources'))  missing.push(['internal_resources', 'Internal Resources Needed - Other']);
+  if (!validate_other('external_resources'))  missing.push(['external_resources', 'External Resources Needed - Other']);
+  if (!validate_other('localization'))        missing.push(['localization', 'Localization Needed - Other']);
+
+  if (!isFilledOut('budget'))                       missing.push(['budget', 'Budget']);
+  if (!validate_other('budget', 'Extra', '_extra')) missing.push(['budget', 'Budget - Extra']);
+
+  if (missing.length) {
+    var missing_text = [];
+    for (var i = 0, il = missing.length; i < il; i++) {
+      Dom.addClass(missing[i][0], 'missing');
+      missing_text.push(missing[i][1]);
+    }
+    if (missing_text.length == 1) {
+      alert("The field '" + missing_text[0] + "' is required.");
+    }
+    else {
+      alert("Заполните обязательные поля:\n- " + missing_text.join("\n- "));
+    }
+    return false;
+  }
+
+  return true;
+}
+
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Форма PR проекта"
+   generate_api_token = 1
+   style = inline_style
+   javascript = inline_javascript
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js',
+                       'js/field.js' ]
+%]
+
+[% UNLESS user.in_group('pr-private') %]
+  <div id="error_msg" class="throw_error">
+    Эта форма доступна только для членов PR-команды Mozilla.
+  </div>
+  [% PROCESS global/footer.html.tmpl %]
+  [% RETURN %]
+[% END %]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+<form id="pr_form" name="pr_form" method="post" action="[% basepath FILTER none %]post_bug.cgi"
+      enctype="multipart/form-data" onSubmit="return validate_form()">
+<input type="hidden" name="filed_via" value="custom_form">
+<input type="hidden" name="format" value="mozpr">
+<input type="hidden" name="product" value="Mozilla PR">
+<input type="hidden" name="component" value="Projects">
+<input type="hidden" name="rep_platform" value="All">
+<input type="hidden" name="op_sys" value="Other">
+<input type="hidden" name="version" value="unspecified">
+<input type="hidden" name="bug_type" value="task">
+<input type="hidden" name="group" value="pr-private">
+<input type="hidden" name="token" value="[% token FILTER html %]">
+
+<div class="head">
+  Форма PR проекта
+</div>
+
+<div class="field">
+  <label for="short_desc" class="required">Название проекта</label>
+  <input type="text" name="short_desc" id="short_desc" placeholder="Название вашего проекта">
+</div>
+
+<div class="field">
+  <label for="desc" class="required">Описание проекта и масштабы</label>
+  <textarea name="desc" id="desc" placeholder="Краткое описание вашего PR проекта"></textarea>
+</div>
+
+<div class="head">
+  Время
+</div>
+
+<div class="field">
+  <label for="start_date" class="required">Дата начала</label>
+  <input name="start_date" id="start_date" value="" class="calendar"
+    onchange="updateCalendarFromField(this)">
+  <button type="button" class="calendar_button" id="button_calendar_start_date"
+    onclick="showCalendar('start_date')">
+    <span>Календарь</span>
+  </button>
+  <div id="con_calendar_start_date"></div>
+  <script [% script_nonce FILTER none %]>
+    createCalendar('start_date')
+  </script>
+</div>
+
+<div class="field">
+  <label for="announce_date" class="required">Дата объявления</label>
+  <input name="announce_date" id="announce_date" value="" class="calendar"
+    onchange="updateCalendarFromField(this)">
+  <button type="button" class="calendar_button" id="button_calendar_announce_date"
+    onclick="showCalendar('announce_date')">
+    <span>Календарь</span>
+  </button>
+  <div id="con_calendar_announce_date"></div>
+  <script [% script_nonce FILTER none %]>
+    createCalendar('announce_date')
+  </script>
+</div>
+
+<div class="field">
+  <label for="cf_due_date" class="required">Внутренний срок</label>
+  <input name="cf_due_date" id="cf_due_date" value="" class="calendar"
+    onchange="updateCalendarFromField(this)">
+  <button type="button" class="calendar_button" id="button_calendar_cf_due_date"
+    onclick="showCalendar('cf_due_date')">
+    <span>Календарь</span>
+  </button>
+  <div id="con_calendar_cf_due_date"></div>
+  <script [% script_nonce FILTER none %]>
+    createCalendar('cf_due_date')
+  </script>
+</div>
+
+<div class="head">
+  Владельцы
+</div>
+
+<div class="field">
+  <label for="pr_owner" class="required">Владелец проекта PR</label>
+  <select name="pr_owner" id="pr_owner">
+    <option value=""></option>
+    <option value="ahubert@mozilla.com">Аурелин Хьюберт</option>
+    <option value="bhueppe@mozilla.com">Барбара Хюппе</option>
+    <option value="ej@mozilla.com">Эрика Йостедт</option>
+    <option value="jokelly@mozilla.com">Джастин О'Келли</option>
+    <option value="kshaw@mozilla.com">Каролина Шоу</option>
+    <option value="kshaw@mozilla.com">Майк Мэннинг</option>
+    <option value="lnapoli@mozilla.com">Лора Наполи</option>
+    <option value="pjarratt@mozilla.com">Пол Джарратт</option>
+    <option value="tnitot@mozilla.com">Тристан Нитот</option>
+    <option value="vponell@mozilla.com">Валери Понел</option>
+    <option value="Other:">Другое:</option>
+  </select>
+  <input name="pr_owner_other" id="pr_owner_other" class="bz_default_hidden">
+</div>
+
+<div class="field">
+  <label for="owner" class="required">Владелец проекта</label>
+  <input name="owner" id="owner" class="user">
+</div>
+
+<div class="head">
+  Раши
+</div>
+
+<div class="field">
+  <label for="rasci_r">Ответственный</label>
+  <input name="rasci_r" id="rasci_r" class="user">
+</div>
+
+<div class="field">
+  <label for="rasci_a" class="required">Утвердитель</label>
+  <input name="rasci_a" id="rasci_a" class="user">
+</div>
+
+<div class="field">
+  <label for="rasci_s">Сторонник</label>
+  <input name="rasci_s" id="rasci_s" class="user">
+</div>
+
+<div class="field">
+  <label for="rasci_c">Консультант</label>
+  <input name="rasci_c" id="rasci_c" class="user">
+</div>
+
+<div class="field">
+  <label for="rasci_i">информированный</label>
+  <input name="rasci_i" id="rasci_i" class="user">
+</div>
+
+<div class="head">
+  Подробности
+</div>
+
+<div class="field">
+  <label for="tier" class="required">уровень</label>
+  <select name="tier" id="tier">
+    <option value=""></option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="project_type" class="required">Тип проекта</label>
+  <select name="project_type" id="project_type">
+    <option value=""></option>
+    <option>Объявление</option>
+    <option>Разговоры и события</option>
+    <option>Планирование</option>
+    <option>Сообщения и материалы</option>
+    <option>Кампания</option>
+    <option>Другое:</option>
+  </select>
+  <input name="project_type_other" id="project_type_other" class="bz_default_hidden">
+</div>
+
+<div class="field">
+  <label for="pr_approach" class="required">PR-подход</label>
+  <select name="pr_approach" id="pr_approach">
+    <option value=""></option>
+    <option value="Proactive">активный</option>
+    <option value="Reactive">реактивный</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="group_focus" class="required">Группа продуктов Focus</label>
+  <select name="group_focus" id="group_focus">
+    <option value=""></option>
+    <option>Firefox Desktop</option>
+    <option>Firefox для Android</option>
+    <option>Инструменты разработчика</option>
+    <option>облако</option>
+    <option>Корпоративная поддержка / Business Support</option>
+    <option>Другое:</option>
+  </select>
+  <input name="group_focus_other" id="group_focus_other" class="bz_default_hidden">
+</div>
+
+<div class="field">
+  <label for="region" class="required">Регион</label>
+  <select name="region" id="region">
+    <option value=""></option>
+    <option>глобальный</option>
+    <option>США</option>
+    <option>Лат</option>
+    <option>Европа</option>
+    <option>Африка</option>
+    <option>Азия</option>
+    <option>Другое:</option>
+  </select>
+  <input name="region_other" id="region_other" class="bz_default_hidden">
+</div>
+
+<div class="head">
+  Цели, аудитория и сообщения
+</div>
+
+<div class="field">
+  <label for="project_goals" class="required">Цели проекта</label>
+  <textarea name="project_goals" id="project_goals"></textarea>
+</div>
+
+<div class="field">
+  <label for="pr_goals" class="required">PR-цели</label>
+  <textarea name="pr_goals" id="pr_goals"></textarea>
+</div>
+
+<div class="field">
+  <label for="company_goal" class="required">Цель компании</label>
+  <select name="company_goal" id="company_goal">
+    <option value=""></option>
+    <option>Добавление услуг в наши продуктовые линейки</option>
+    <option>Скачать Firefox на траектории роста</option>
+    <option>Инвестируйте в устойчивость</option>
+    <option>Смягчение рисков</option>
+  </select>
+</div>
+
+<div class="field" id="audience_group">
+  <label class="required">Зрители</label>
+  <input type="checkbox" name="audience" id="audience_business" value="Business Press">
+  <label for="audience_business" class="normal">Пресс-центр Business Press</label><br>
+  <input type="checkbox" name="audience" id="audience_con_tech" value="Consumer Tech">
+  <label for="audience_con_tech" class="normal">Потребительские технологии</label><br>
+  <input type="checkbox" name="audience" id="audience_con" value="Consumer">
+  <label for="audience_con" class="normal">Потребитель</label><br>
+  <input type="checkbox" name="audience" id="audience_dev" value="Developer">
+  <label for="audience_dev" class="normal">разработчик</label><br>
+  <input type="checkbox" name="audience" id="audience" value="Other:">
+  <label for="audience" class="normal">Другое:</label><br>
+  <input name="audience_other" id="audience_other" class="bz_default_hidden indent">
+</div>
+
+<div class="field">
+  <label for="key_messages" class="required">Ключевые сообщения</label>
+  <textarea name="key_messages" id="key_messages" placeholder="Основные сообщения (проект) о том, что мы хотели бы получить, чтобы нажать на этот проект."></textarea>
+</div>
+
+<div class="head">
+  материалы
+</div>
+
+<div class="field">
+  <label>Проектные материалы</label>
+  <div>
+    <input type="checkbox" name="proj_mat_online" id="proj_mat_online">
+    <label class="normal" for="proj_mat_online">
+      Онлайн-документация (например). WAVE Dashboard
+    </label>
+    <div id="proj_mat_online_extra" class="bz_default_hidden indent">
+      <label for="proj_mat_online_desc" class="required">Описание материала</label>
+      <input type="text" name="proj_mat_online_desc" id="proj_mat_online_desc">
+      <label for="proj_mat_online_link" class="required">Ссылка на материал</label>
+      <input type="text" name="proj_mat_online_link" id="proj_mat_online_link">
+    </div>
+  </div>
+  <div>
+    <input type="checkbox" name="proj_mat_file" id="proj_mat_file">
+    <label class="normal" for="proj_mat_file">
+      Скачать файл
+    </label>
+    <div id="proj_mat_file_extra" class="bz_default_hidden indent">
+      <label for="proj_mat_file_desc" class="required">Описание файла</label>
+      <input type="text" name="proj_mat_file_desc" id="proj_mat_file_desc">
+      <label for="proj_mat_file_attach" class="required">Загрузить файл</label>
+      <input type="file" name="proj_mat_file_attach" id="proj_mat_file_attach">
+    </div>
+  </div>
+</div>
+
+<div class="field">
+  <label>Материалы PR проекта</label>
+  <div>
+    <input type="checkbox" name="pr_mat_online" id="pr_mat_online">
+    <label class="normal" for="pr_mat_online">
+      Онлайн-документация (например, план связи)
+    </label>
+    <div id="pr_mat_online_extra" class="bz_default_hidden indent">
+      <label for="pr_mat_online_desc" class="required">Описание материала</label>
+      <input type="text" name="pr_mat_online_desc" id="pr_mat_online_desc">
+      <label for="pr_mat_online_link" class="required">Ссылка на материал</label>
+      <input type="text" name="pr_mat_online_link" id="pr_mat_online_link">
+    </div>
+  </div>
+  <div>
+    <input type="checkbox" name="pr_mat_file" id="pr_mat_file">
+    <label class="normal" for="pr_mat_file">
+      Скачать файл
+    </label>
+    <div id="pr_mat_file_extra" class="bz_default_hidden indent">
+      <label for="pr_mat_file_desc" class="required">Описание файла</label>
+      <input type="text" name="pr_mat_file_desc" id="pr_mat_file_desc">
+      <label for="pr_mat_file_attach" class="required">Загрузить файл</label>
+      <input type="file" name="pr_mat_file_attach" id="pr_mat_file_attach">
+    </div>
+  </div>
+</div>
+
+<div class="head">
+  Требования
+</div>
+
+<div class="field">
+  <label for="metrica">Сфера охвата отчетности Metrica</label>
+  <select name="metrica" id="metrica">
+    <option>Нет</option>
+    <option>Да</option>
+  </select>
+  <div id="metrica_extra" class="bz_default_hidden extra">
+    Пожалуйста, заполните
+    <a href="https://basecamp.com/2256351/projects/2980983/messages/12008835" target="_blank" rel="noopener noreferrer">Метричная форма</a>
+    Подать заявку в Metrica не позднее, чем за неделю до начала проекта.
+  </div>
+</div>
+
+<div class="field" id="press_center_group">
+  <label>Пресс-центр Обновление</label>
+  <input type="checkbox" name="press_center" id="press_center_post" value="Post on press pages">
+  <label for="press_center_post" class="normal">Пост на страницах прессы</label><br>
+  <input type="checkbox" name="press_center" id="press_center_library" value="Media Library update">
+  <label for="press_center_library" class="normal">Обновление медиа-библиотеки</label><br>
+  <input type="checkbox" name="press_center" id="press_center" value="Other:">
+  <label for="press_center" class="normal">Другое:</label><br>
+  <input name="press_center_other" id="press_center_other" class="bz_default_hidden indent">
+</div>
+
+<div class="field" id="internal_resources_group">
+  <label>Нужны внутренние ресурсы</label>
+  <input type="text" name="resources" id="resources">
+  <input type="checkbox" name="internal_resources" id="internal_resources_spokesperson" value="Spokesperson">
+  <label for="internal_resources_spokesperson" class="normal">Пресс-секретарь</label><br>
+  <input type="checkbox" name="internal_resources" id="internal_resources_staff" value="Demo Staff">
+  <label for="internal_resources_staff" class="normal">Демонстрационный штаб</label><br>
+  <input type="checkbox" name="internal_resources" id="internal_resources_support" value="Creative Support">
+  <label for="internal_resources_support" class="normal">Творческая поддержка</label><br>
+  <input type="checkbox" name="internal_resources" id="internal_resources" value="Other:">
+  <label for="internal_resources" class="normal">Другое:</label><br>
+  <input name="internal_resources_other" id="internal_resources_other" class="bz_default_hidden indent">
+</div>
+
+<div class="field" id="external_resources_group">
+  <label>Необходимы внешние ресурсы</label>
+  <input type="checkbox" name="external_resources" id="external_resources_pr" value="PR Agency Support">
+  <label for="external_resources_pr" class="normal">Поддержка PR-агентства</label><br>
+  <input type="checkbox" name="external_resources" id="external_resources_design" value="Design Support">
+  <label for="external_resources_design" class="normal">Дизайнерская поддержка</label><br>
+  <input type="checkbox" name="external_resources" id="external_resources_community" value="Community Support">
+  <label for="external_resources_community" class="normal">Поддержка сообщества</label><br>
+  <input type="checkbox" name="external_resources" id="external_resources" value="Other:">
+  <label for="external_resources" class="normal">Другое:</label><br>
+  <input name="external_resources_other" id="external_resources_other" class="bz_default_hidden indent">
+</div>
+
+<div class="field">
+  <label for="localization">Нужна локализация</label>
+  <select name="localization" id="localization">
+    <option>Нет</option>
+    <option>Да, локализация агентства</option>
+    <option>Да, локализация сообщества</option>
+    <option>Другое:</option>
+  </select>
+  <input name="localization_other" id="localization_other" class="bz_default_hidden">
+</div>
+
+<div class="head">
+  Бюджет
+</div>
+
+<div class="field">
+  <label for="budget" class="required">Бюджет</label>
+  <select name="budget" id="budget">
+    <option value=""></option>
+    <option value="Covered">Покрывается в бюджете</option>
+    <option value="Extra">Требуется дополнительный бюджет:</option>
+  </select>
+  <input name="budget_extra" id="budget_extra" class="bz_default_hidden">
+</div>
+
+<input type="submit" id="commit" value="Отправить">
+
+<p>
+  [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+</p>
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

@@ -1,0 +1,20 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+<tr>
+  <th>Запрос по умолчанию:</th>
+  <td>
+    Если флаг специально запрашивается, этот пользователь будет введен в поле запроса по умолчанию, если пользователь не изменит его.<br>
+    [% INCLUDE global/userselect.html.tmpl
+       name    => 'default_requestee'
+       id      => 'default_requestee'
+       value   => type.default_requestee.login
+       classes => ['requestee']
+     %]
+  </td>
+</tr>

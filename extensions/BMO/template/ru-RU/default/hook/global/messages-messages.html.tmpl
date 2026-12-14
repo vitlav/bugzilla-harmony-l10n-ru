@@ -1,0 +1,15 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF message_tag == "employee_incident_creation_failed" %]
+   [% terms.bug %] Создан успешно, но зависимый Случай работника [% terms.bug %] Создание провалилось. Ошибка была зарегистрирована, и в настоящее время никаких дальнейших действий не требуется.
+
+[% ELSIF message_tag == "dev_engagement_creation_failed" %]
+   [% terms.bug %] Создан успешно, но зависимая дискуссия [% terms.bug %] Создание провалилось. Ошибка была зарегистрирована, и в настоящее время никаких дальнейших действий не требуется.
+
+[% END %]

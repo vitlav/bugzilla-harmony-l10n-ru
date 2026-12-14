@@ -1,0 +1,203 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+#engagement_form {
+  padding: 10px;
+}
+#engagement_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#engagement_form .field_label {
+  font-weight: bold;
+}
+#engagement_form .field_desc {
+  padding-bottom: 3px;
+}
+#engagement_form .field_desc,
+#engagement_form .head_desc {
+  width: 600px;
+  word-wrap: normal;
+}
+#engagement_form .head_desc {
+  padding-top: 5px;
+  padding-bottom: 12px;
+}
+#engagement_form .form_section {
+  margin-bottom: 10px;
+}
+.yui-calcontainer {
+  z-index: 2;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+function validateAndSubmit() {
+  var alert_text = '';
+  if (!isFilledOut('goals')) alert_text += "Укажите цели проекта.\n";
+  if (!isFilledOut('short_desc')) alert_text += "Укажите название проекта.\n";
+  if (!isFilledOut('audience')) alert_text += "Укажите, на какую аудиторию рассчитан проект.\n";
+  if (!isFilledOut('timing_date')) alert_text += "Укажите сроки проекта.\n";
+  if (!isFilledOut('localization')) alert_text += "Опишите требования к локализации проекта.\n";
+  if (!isFilledOut('success')) alert_text += "Укажите критерии успеха проекта.\n";
+  if (!isFilledOut('bug_file_loc')) alert_text += "Укажите URL страницы проекта.\n";
+  if (!isFilledOut('mozilla_goal')) alert_text += "Укажите цель Mozilla.\n";
+  if (alert_text != '') {
+    alert(alert_text);
+    return false;
+  }
+  return true;
+}
+function toggleGoalOther() {
+  var goal_select = YAHOO.util.Dom.get('goal');
+  if (goal_select.options[goal_select.selectedIndex].value == 'Other') {
+    YAHOO.util.Dom.removeClass('goal_other','bz_default_hidden');
+  }
+  else {
+    YAHOO.util.Dom.addClass('goal_other','bz_default_hidden');
+  }
+}
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Форма взаимодействия с пользователем"
+   generate_api_token = 1
+   style = inline_style
+   javascript = inline_javascript
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js',
+                       'js/field.js' ]
+%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+<form id="engagement_form" method="post" action="[% basepath FILTER none %]post_bug.cgi" enctype="multipart/form-data"
+      onSubmit="return validateAndSubmit();">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="format" value="user-engagement">
+  <input type="hidden" name="product" value="Marketing">
+  <input type="hidden" name="component" value="User Engagement">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+<img title="Форма взаимодействия с пользователем" src="[% basepath FILTER none %]extensions/BMO/web/images/user-engagement.png">
+
+<div class="head_desc">
+  Есть ли что-то, о чем, по вашему мнению, должны знать наши пользователи? Есть ли кампания, которая, по вашему мнению, может быть полезна для продвижения на каналах взаимодействия с пользователями Mozilla?<br>
+  <br>
+  Пожалуйста, используйте эту форму, чтобы помочь нам понять цели вашего проекта или кампании. Мы будем использовать эти данные, чтобы рекомендовать рекламный план, который будет соответствовать вашим потребностям.
+</div>
+
+<div class="form_section">
+  <label for="short_desc" class="field_label required">Название проекта / Запрос</label>
+  <div class="field_desc">
+    Пожалуйста, расскажите нам о вашей просьбе в нескольких словах.
+  </div>
+  <input type="text" name="short_desc" id="short_desc" size="80">
+</div>
+
+<div class="form_section">
+  <label for="goals" class="field_label required">Цели проекта</label>
+  <div class="field_desc">
+    Здесь вы расскажете нам все сочные детали, особенно ваши цели для этого проекта. Пожалуйста, скажите нам: «Я хочу достичь этой удивительной цели» (т.е. увеличить количество подписчиков на эту инициативу, привлечь 1 миллион пользователей для X и т.д.), а не «Я хочу продвижение по этому конкретному каналу».
+  </div>
+  <textarea id="goals" name="goals" cols="80" rows="5"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="audience" class="field_label required">Кого ты пытаешься достучаться?</label>
+  <div class="field_desc">
+    Используйте этот раздел, чтобы объяснить тип пользователя, на которого вы ориентируетесь. Кто является аудиторией? Потребители? Ранние усыновители? Разработчики? Будьте конкретны.
+  </div>
+  <textarea id="audience" name="audience" cols="80" rows="5"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="localization" class="field_label required">Локализация</label>
+  <div class="field_desc">
+    Пожалуйста, сообщите нам, если ваш контент должен быть локализован и на каких языках. Локализована ли целевая страница?
+  </div>
+  <input type="text" name="localization" id="localization" size="80">
+</div>
+
+<div class="form_section">
+  <label for="bug_file_loc" class="field_label required">Место назначения URL</label>
+  <div class="field_desc">
+    Куда будет отправлен пользователь, когда он нажмет на рекламную акцию?
+  </div>
+  <input type="text" name="bug_file_loc" id="bug_file_loc" size="80" placeholder="https://">
+</div>
+
+<div class="form_section">
+  <label for="timing_date" class="field_label required">Срок</label>
+  <div class="field_desc">
+    Вот где вы можете сказать нам, когда будет запущена инициатива. Календарь контента определяется по крайней мере за 6 недель (для размещения локализации и т. д.), поэтому чем больше у нас будет уведомлений, тем лучше мы сможем помочь вам достичь ваших целей.
+  </div>
+  <input name="timing_date" size="20" id="timing_date" value=""
+         onchange="updateCalendarFromField(this)">
+  <button type="button" class="calendar_button"
+          id="button_calendar_timing_date"
+          onclick="showCalendar('timing_date')">
+    <span>Календарь</span>
+  </button>
+  <div id="con_calendar_timing_date"></div>
+  <script [% script_nonce FILTER none %]>
+    createCalendar('timing_date')
+  </script>
+</div>
+
+<div class="form_section">
+  <label for="success" class="field_label required">Успех</label>
+  <div class="field_desc">
+    В нескольких словах, расскажите нам, как вы будете определять успех от продвижения до наших потребителей? (пример: Успех 1000 человек, нажав на эту ссылку.)
+  </div>
+  <textarea id="success" name="success" cols="80" rows="5"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="mozilla_goal" class="field_label required">Цель Mozilla</label>
+  <div class="field_desc">
+    Какая цель Mozilla на высоком уровне достигается?
+  </div>
+  <input type="text" name="mozilla_goal" id="mozilla_goal" size="80">
+</div>
+
+<div class="form_section">
+  <label for="cc" class="field_label">Точки соприкосновения</label>
+  <div class="field_desc">
+    Кто должен быть в этом [% terms.bug %] И быть в курсе обновлений?
+  </div>
+  [% INCLUDE global/userselect.html.tmpl
+     id       => "cc"
+     name     => "cc"
+     value    => ""
+     size     => 80
+     classes  => ["bz_userfield"]
+     multiple => 5
+  %]
+</div>
+
+<div class="head_desc">
+  После того, как ваша форма была отправлена, отслеживание [% terms.bug %] будут созданы. Затем мы обратимся к дополнительной информации и следующим шагам. Спасибо!
+</div>
+
+<input type="submit" id="commit" value="Отправить">
+
+<p>
+  [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+</p>
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

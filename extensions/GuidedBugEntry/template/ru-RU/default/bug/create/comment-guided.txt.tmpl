@@ -1,0 +1,26 @@
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+Пользовательский агент: [% cgi.param('user_agent') %]
+[% IF cgi.param('firefox_for_android') %]
+Firefox для Android
+[% END %]
+
+[% IF cgi.param('bug_steps') %]
+Шаги для воспроизведения:
+
+[%+ cgi.param('bug_steps') %]
+[% END %]
+
+[% IF cgi.param('actual') %]
+
+Фактические результаты:
+
+[%+ cgi.param('actual') %]
+[% END %]
+
+[% IF cgi.param('expected') %]
+
+Ожидаемые результаты:
+
+[%+ cgi.param('expected') %]
+[% END %]

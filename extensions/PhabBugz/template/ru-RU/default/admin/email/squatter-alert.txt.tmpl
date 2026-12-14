@@ -1,0 +1,34 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+From: [% Param('mailfrom') %]
+To: phabricator-admin@mozilla.com
+Subject: Возможное имя пользователя Phabricator Squatter Alert
+Date: [% date %]
+X-Bugzilla-Type: squatter-alert
+
+Возможное имя пользователя Squatter:
+
+Счет Фабрикатора
+
+login: [% phab_user_login %]
+Настоящее имя: [% phab_user_realname %]
+
+Учетная запись Bugzilla Matching Phabricator
+
+Пользователь id: [% bugzilla_userid %]
+login: [% bugzilla_login %]
+Настоящее имя: [% bugzilla_realname %]
+
+Возможный аккаунт Bugzilla на приседании
+
+Пользователь id: [% squat_userid %]
+login: [% squat_login %]
+Настоящее имя: [% squat_realname %]

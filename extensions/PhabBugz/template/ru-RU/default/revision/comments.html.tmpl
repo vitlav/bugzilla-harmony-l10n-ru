@@ -1,0 +1,11 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF message == "invalid_bug_id" %]
+Пересмотр проводится в закрытом режиме из-за недействительной [% terms.bug %] Идентификатор или автор не имеют доступа к [% terms.bug %]. Либо удалить [% terms.bug %] ID, автоматически обнародующий исправление или введите правильное [% terms.bug %] Идентификатор для этого пересмотра.
+[% END %]

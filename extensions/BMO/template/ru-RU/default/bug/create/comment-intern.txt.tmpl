@@ -1,0 +1,73 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Менеджер по найму:
+[%+ cgi.param('hiring_manager_name') %]
+
+Команда:
+[%+ cgi.param('team_name') %]
+
+Центр затрат:
+[%+ cgi.param('cost_center') %]
+
+Вице-президент:
+[%+ cgi.param('vp_authority') %]
+
+Производственная линия:
+[%+ cgi.param('product_line') %]
+
+Уровень 1/Уровень 2:
+[%+ cgi.param("level_1_or_2") %]
+
+Калифорния или Торонто:
+[%+ cgi.param("calironto") %]
+
+[% IF cgi.param("other_location") %]
+Другое месторасположение:
+[%+ cgi.param("other_location") %]
+[% END  %]
+
+Наставничество на месте:
+[%+ cgi.param('onsite') %]
+
+[% IF cgi.param("possible_mentor") %]
+Возможный наставник:
+[%+ cgi.param("possible_mentor") %]
+[% END %]
+
+Бизнес-потребность:
+[%+
+  IF cgi.param("business_need") == "Other";
+    cgi.param("business_need_elaborate");
+  ELSE;
+    cgi.param("business_need");
+  END;
+%]
+
+Потенциальный проект:
+[%+ cgi.param("potential_project") %]
+
+Продолжительность:
+[%+ cgi.param("duration") %]
+
+Описание работы:
+[%+ cgi.param("job_description") %]
+
+Нанял бы:
+[%+ cgi.param("would_hire") %]
+
+Хотелось бы еще раз пройти стажировку:
+[%+ cgi.param("would_reintern") %]
+
+[% IF cgi.param("name") %]
+Название:
+[%+ cgi.param("name") %]
+[% END %]

@@ -1,0 +1,85 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+<h2>Отчеты Triage</h2>
+<ul>
+  <li>
+    <strong>
+      <a href="[% basepath FILTER none %]page.cgi?id=triage_reports.html">Неподтвержденный отчет</a>
+    </strong> - Доклад неподтвержденного [% terms.bugs %] Чтобы помочь сортировке.
+  </li>
+  <li>
+    <strong>
+      <a href="[% basepath FILTER none %]page.cgi?id=triage_owners.html">Собственники триады</a>
+    </strong> Отчет о владельцах сортировки на продукт и компонент.
+  </li>
+</ul>
+
+<h2>Другие доклады</h2>
+
+<ul>
+  <li>
+    <strong>
+      <a href="[% basepath FILTER none %]page.cgi?id=user_activity.html">Пользовательские изменения</a>
+    </strong> Показать изменения, внесенные отдельным пользователем.
+  </li>
+  <li>
+    <strong>
+      <a href="[% basepath FILTER none %]page.cgi?id=release_tracking_report.html">Отзывы о Tracking Report</a>
+    </strong> - Для сортировки информации о флаге поезда-отпуска.
+  </li>
+  [% IF user.in_group('editbugs') %]
+    <li>
+      <strong>
+        <a href="[% basepath FILTER none %]page.cgi?id=group_admins.html">Групповые администраторы</a>
+      </strong> Список администраторов каждой группы.
+    </li>
+  [% END %]
+  [% IF user.in_group('editusers') || user.in_group('infrasec') %]
+    <li>
+      <strong>
+        <a href="[% basepath FILTER none %]page.cgi?id=group_membership.html">Отчет о членстве в группе</a>
+      </strong> Список групп, в которых пользователь является членом.
+    </li>
+  [% END %]
+  [% IF user.in_group('editbugs') %]
+    <li>
+      <strong>
+        <a href="[% basepath FILTER none %]page.cgi?id=group_members.html">Доклад Группы</a>
+      </strong> - Список пользователей групп.
+    </li>
+  [% END %]
+  [% IF user.in_group('admin') || user.in_group('infrasec') %]
+    <li>
+      <strong>
+        <a href="[% basepath FILTER none %]page.cgi?id=product_security_report.html">Отчет о безопасности продукции</a>
+      </strong> Показать группу безопасности и видимость каждого продукта по умолчанию.
+    </li>
+  [% END %]
+  [% IF user.in_group('admin') || user.in_group('infra') %]
+    <li>
+      <strong>
+        <a href="[% basepath FILTER none %]view_job_queue.cgi">Электронная почта Queue</a>
+      </strong> - Очередь Шварца
+    </li>
+  [% END %]
+  [% IF user.in_group('hr') %]
+    <li>
+      <strong>
+        <a href="[% basepath FILTER none %]page.cgi?id=recruiting_dashboard.html">Рекрутинг Dashboard</a>
+      </strong> - Панель приборов для открытых запрошенных заявок.
+    </li>
+    <li>
+      <strong>
+        <a href="[% basepath FILTER none %]page.cgi?id=internship_dashboard.html">Панель инструментов для стажировки</a>
+      </strong> - Панель приборов для открытых интернированных заявок.
+    </li>
+
+  [% END %]
+</ul>
+

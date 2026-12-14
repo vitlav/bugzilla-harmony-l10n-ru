@@ -1,0 +1,218 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_css = BLOCK %]
+#shieldStudies .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#shieldStudies h3 {
+  color: rgb(109, 117, 129);
+}
+#shieldStudies .field_label {
+  text-align: left;
+  font-weight: bold;
+  display: block;
+}
+#shieldStudies .field_desc {
+  word-wrap: normal;
+}
+#shieldStudies .form_section {
+  margin-bottom: 1em;
+  padding-left: 1em;
+}
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "ШИЛЬТУРА ФОРМЫ"
+   style = inline_css
+   javascript_urls = [ 'extensions/BMO/web/js/shield_studies.js' ]
+%]
+
+<h2>ШИЛЬТУРА ФОРМЫ</h2>
+
+<p>
+  [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="shieldStudies" class="enter_bug_form" enctype="multipart/form-data">
+<input type="hidden" name="filed_via" value="custom_form">
+<input type="hidden" name="format" id="format" value="shield-studies">
+<input type="hidden" name="product" id="product" value="Shield">
+<input type="hidden" name="component" id="component" value="Shield Study">
+<input type="hidden" name="rep_platform" id="rep_platform" value="All">
+<input type="hidden" name="op_sys" id="op_sys" value="All">
+<input type="hidden" name="bug_type" value="task">
+<input type="hidden" name="version" id="version" value="unspecified">
+<input type="hidden" name="comment" id="comment" value="">
+<input type="hidden" name="status_whiteboard" id="status_whiteboard" value="">
+<input type="hidden" name="short_desc" id="short_desc" value="">
+<input type="hidden" name="token" id="token" value="[% token FILTER html %]">
+
+<h3>Обзор проверки исследования</h3>
+
+<div class="form_section">
+  <label for="hypothesis" class="field_label required">
+    Какова ваша гипотеза?
+  </label>
+  <div class="field_desc">
+    Что ты тестируешь?
+  </div>
+  <input type="text" name="hypothesis" id="hypothesis" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="branches" class="field_label required">
+    Определите отрасли вашего предлагаемого исследования
+  </label>
+  <textarea name="branches" id="branches" rows="10" cols="60" required="true"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="main_effect" class="field_label required">
+    Какой основной эффект вы ищете?
+  </label>
+  <input type="text" name="main_effect" id="main_effect" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="effect_measured" class="field_label required">
+    Как будет измеряться этот эффект?
+  </label>
+  <div class="field_desc">
+    Т.е., что это за приборы?
+  </div>
+  <input type="text" name="effect_measured" id="effect_measured" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="sample_size" class="field_label required">
+    Какой размер выборки необходим?
+  </label>
+  <input type="text" name="sample_size" id="sample_size" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="prior_art" class="field_label">
+    Есть ли предварительные результаты или предыдущие результаты?
+  </label>
+  <div class="field_desc">
+    Т.е. такие как Test Pilot, UserTesting.com, полевые исследования и т.д. Пожалуйста, перечислите это здесь.
+  </div>
+  <textarea name="prior_art" id="prior_art" rows="10" cols="60"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="test_method" class="field_label required">
+    Как вы планируете проверить свое исследование перед запуском?
+  </label>
+  <div class="field_desc">
+    MoCo, только команда и т.д.
+  </div>
+  <input type="text" name="test_method" id="test_method" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="study_length" class="field_label required">
+    Как долго будет продолжаться ваше исследование?
+  </label>
+  <div class="field_desc">
+    Ожидаемые даты кораблей и даты полей.
+  </div>
+  <input type="text" name="study_length" id="study_length" size="60" required="true">
+</div>
+
+<h3>Судоходный статус</h3>
+
+<div class="form_section">
+  <label for="targeted_locales" class="field_label required">
+    Целенаправленные локальные
+  </label>
+  <input type="text" name="targeted_locales" id="targeted_locales" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="sampling_rates" class="field_label required">
+    Показатели отбора проб
+  </label>
+  <input type="text" name="sampling_rates" id="sampling_rates" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="channels" class="field_label required">
+    Channel(s)
+  </label>
+  <input type="text" name="channels" id="channels" size="60" required="true">
+</div>
+
+<h3>Обзор данных</h3>
+
+<div class="form_section">
+  <label for="additional_measurements" class="field_label required">
+    Если у вас есть расширенная телеметрия или пользовательские приборы, почему вы делаете эти дополнительные измерения?
+  </label>
+  <input type="text" name="additional_measurements" id="additional_measurements" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="third_party_data" class="field_label required">
+    Требует ли ваше исследование сбора данных от третьих лиц?
+  </label>
+  <div class="field_desc">
+    То есть Google Analytics, Loggly, любые журналы сервера Apache и т. Д.
+  </div>
+  <input type="text" name="third_party_data" id="third_party_data" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="sample_payload" class="field_label required">
+    Пожалуйста, включите образец полезной нагрузки, который ваше исследование представит через унифицированную телеметрию.
+  </label>
+  <div class="field_desc">
+    Это должно быть в /docs/metrics.md или в каком-либо другом месте (ядро добавочного кода).
+  </div>
+  <textarea name="sample_payload" id="sample_payload" rows="10" cols="60" required="true"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="data_owner" class="field_label required">
+    Кто является владельцем анализа данных для этого исследования?
+  </label>
+  <input type="text" name="data_owner" id="data_owner" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="analysis_plan" class="field_label required">
+    У вашего аналитика данных есть план анализа?
+  </label>
+  <input type="text" name="analysis_plan" id="analysis_plan" size="60" required="true">
+</div>
+
+<h3>Правовой обзор</h3>
+
+<div class="form_section">
+  <label for="consent_form" class="field_label required">
+    Пожалуйста, включите ссылку на форму согласия.
+  </label>
+  <input type="text" name="consent_form" id="consent_form" size="60" required="true">
+</div>
+
+<div class="form_section">
+  <label for="debrief_survey" class="field_label required">
+    Пожалуйста, включите ссылку на опросник.
+  </label>
+  <input type="text" name="debrief_survey" id="debrief_survey" size="60" required="true">
+</div>
+
+<input type="submit" id="commit" value="Отправить запрос">
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

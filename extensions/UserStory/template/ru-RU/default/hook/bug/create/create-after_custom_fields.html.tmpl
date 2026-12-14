@@ -1,0 +1,85 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% RETURN UNLESS default.user_story_visible.0 && default.check_can_change_field('cf_user_story', 0, 1) %]
+
+</tbody>
+<tbody id="cf_user_story_container" class="expert_fields bz_default_hidden">
+  <tr>
+    <th class="field_label">
+      <label for="user_story">Пользовательская история:</label>
+    </th>
+    <td colspan="3">
+      <div id="user_story_header">
+        <span id="user_story_edit">
+          <button type="button" class="minor" aria-label="Редактировать историю пользователя"
+                  id="user_story_edit_action">Изменить</button>
+        </span>
+      </div>
+      <div id="user_story_edit_container" class="bz_default_hidden">
+        [% user_story_default = cloned_bug ? cloned_bug.cf_user_story : default.cf_user_story %]
+        [% INCLUDE global/textarea.html.tmpl
+            name     = 'cf_user_story'
+            id       = 'user_story'
+            minrows  = 10
+            maxrows  = 10
+            cols     = constants.COMMENT_COLS
+            disabled = 1
+            defaultcontent = user_story_default
+        %]
+      </div>
+      <script [% script_nonce FILTER none %]>
+        var user_story_exclude_components = [];
+        [% FOREACH comp = default.user_story_visible.1 %]
+          user_story_exclude_components.push('[% comp FILTER js %]');
+        [% END %]
+        function toggleUserStory() {
+          if (YAHOO.util.Dom.get('user_story').value != '') {
+            hideUserStoryEdit();
+          }
+          if (user_story_exclude_components.length == 0) {
+            YAHOO.util.Dom.removeClass('cf_user_story_container', 'bz_default_hidden');
+            YAHOO.util.Dom.get('user_story').disabled = false;
+            return;
+          }
+          var index = -1;
+          var form = document.Create;
+          if (form.component.type == 'select-one') {
+            index = form.component.selectedIndex;
+          } else if (form.component.type == 'hidden') {
+            // Assume there is only one component in the list
+            index = 0;
+          }
+          if (index != -1) {
+            for (var i = 0, l = user_story_exclude_components.length; i < l; i++) {
+              if (user_story_exclude_components[i] == components[index]) {
+                YAHOO.util.Dom.addClass('cf_user_story_container', 'bz_default_hidden');
+                YAHOO.util.Dom.get('user_story').disabled = true;
+                return;
+              }
+              else {
+                YAHOO.util.Dom.removeClass('cf_user_story_container', 'bz_default_hidden');
+                YAHOO.util.Dom.get('user_story').disabled = false;
+              }
+            }
+          }
+        }
+        function hideUserStoryEdit() {
+          YAHOO.util.Dom.addClass('user_story_edit', 'bz_default_hidden');
+          YAHOO.util.Dom.addClass('user_story_readonly', 'bz_default_hidden');
+          YAHOO.util.Dom.removeClass('user_story_edit_container', 'bz_default_hidden');
+        }
+        YAHOO.util.Event.addListener('component', 'change', toggleUserStory);
+        YAHOO.util.Event.addListener('user_story_edit_action', 'click', function() {
+          hideUserStoryEdit();
+          YAHOO.util.Dom.get('user_story').focus();
+        });
+        toggleUserStory();
+      </script>
+    </td>
+  </tr>

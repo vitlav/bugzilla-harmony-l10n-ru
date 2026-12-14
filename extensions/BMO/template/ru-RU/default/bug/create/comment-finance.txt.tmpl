@@ -1,0 +1,35 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+Тип запроса: [% cgi.param('component') %]
+Краткое описание: [% cgi.param('short_desc') %]
+Приоритет для вашей команды: [% cgi.param('team_priority') %]
+Сроки подписания: [% cgi.param('signature_time') %]
+
+Наименование другой стороны:
+[%+ cgi.param('other_party') %]
+
+Бизнес-цель:
+[%+ cgi.param('business_obj') %]
+
+Что это за покупка?:
+[%+ cgi.param('what_purchase') %]
+
+Зачем нужна эта покупка?:
+[%+ cgi.param('why_purchase') %]
+
+Какова вероятность того, что он не будет куплен?:
+[%+ cgi.param('risk_purchase') %]
+
+Какая альтернатива?:
+[%+ cgi.param('alternative_purchase') %]
+
+Общая стоимость: [% cgi.param('total_cost') %]

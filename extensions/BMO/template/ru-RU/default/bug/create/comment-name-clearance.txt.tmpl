@@ -1,0 +1,42 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+>> Бизнес-подразделение, запрашивающее поиск
+[%+ cgi.param("business_unit") %]
+
+>> Опишите то, что вы называете
+[%+ cgi.param("description") %]
+
+>> Если доступно, ссылку на дополнительную информацию (Google doc, вики-страница и т.д.)
+[%+ cgi.param("more_info_link") || 'None' %]
+
+>> Каков ваш первый выбор названия?
+[%+ cgi.param("name_choice") %]
+
+Каковы ваши 2-й и 3-й варианты, если No 1 недоступен?
+[%+ cgi.param("other_choices") %]
+
+Вовлекалась ли команда бренда в процесс именования?
+[%+ cgi.param("brand_team_involved") %]
+
+Как скоро вам нужны результаты?
+[%+ cgi.param('timeframe') %]
+
+Используют ли другие компании это название?
+[%+ cgi.param("other_company_name") %]
+
+[% IF cgi.param("other_company_name") == "Yes" %]
+Если да, сообщите нам, какие компании и как их использование имени отличается от вашего.
+[%+ cgi.param("other_companies") %]
+
+[% END %]
+Что-нибудь еще, что вы хотите, чтобы мы знали?
+[%+ cgi.param("extra_info") %]

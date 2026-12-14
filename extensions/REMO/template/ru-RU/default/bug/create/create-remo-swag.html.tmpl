@@ -1,0 +1,280 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Mozilla Reps Swag Форма запроса"
+   generate_api_token = 1
+   javascript_urls = [ 'extensions/REMO/web/js/swag.js',
+                       'extensions/REMO/web/js/form_validate.js',
+                       'js/field.js' ]
+   style_urls = [ "extensions/REMO/web/styles/moz_reps.css" ]
+%]
+
+[% IF !user.in_group("mozilla-reps") %]
+  <p>Извините, у вас нет доступа к этой странице.</p>
+  [% RETURN %]
+[% END %]
+
+
+<p>Эти запросы будут видны только лицу, подающему запрос, любым лицам, указанным в строке CC, и уполномоченным членам команды Mozilla Rep.</p>
+
+<script [% script_nonce FILTER none %]>
+function trySubmit() {
+  var eventname = document.getElementById('eventname').value;
+  var shortdesc = 'Swag Request - ' + eventname;
+  document.getElementById('short_desc').value = shortdesc;
+  return true;
+}
+
+function validateAndSubmit() {
+  var alert_text = '';
+  if(!isFilledOut('firstname')) alert_text += "Введите имя.\n";
+  if(!isFilledOut('lastname')) alert_text += "Введите фамилию.\n";
+  if(!isFilledOut('profilepage')) alert_text += "Укажите страницу своего профиля Mozilla Reps.\n";
+  if(!isFilledOut('eventname')) alert_text += "Введите название мероприятия.\n";
+  if(!isFilledOut('eventpage')) alert_text += "Укажите страницу мероприятия.\n";
+  if(!isFilledOut('attendance')) alert_text += "Укажите ожидаемое количество участников.\n";
+  if(!isFilledOut('shiptofirstname')) alert_text += "Введите имя получателя.\n";
+  if(!isFilledOut('shiptolastname')) alert_text += "Введите фамилию получателя.\n";
+  if(!isFilledOut('shiptoaddress1')) alert_text += "Введите адрес доставки.\n";
+  if(!isFilledOut('shiptocity')) alert_text += "Укажите город доставки.\n";
+  if(!isFilledOut('shiptocountry')) alert_text += "Укажите страну доставки.\n";
+  if(!isFilledOut('shiptopcode')) alert_text += "Укажите почтовый индекс доставки.\n";
+  if(!isFilledOut('shiptophone')) alert_text += "Укажите контактный телефон получателя.\n";
+
+  //Everything required is filled out..try to submit the form!
+  if(alert_text == '') {
+    return trySubmit();
+  }
+
+  //alert text, stay here on the page
+  alert(alert_text);
+  return false;
+}
+
+</script>
+
+<h1>Mozilla Reps - форма запроса Swag</h1>
+
+<p>Обзор <a href="https://wiki.mozilla.org/ReMo/SOPs/Swag_Requests" target="_blank" rel="noopener noreferrer">
+  Swag запрашивает SOP</a> Прежде чем вы заполните эту форму.</p>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="swagRequestForm" enctype="multipart/form-data"
+      onSubmit="return validateAndSubmit();">
+
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="format" value="remo-swag">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="product" value="Mozilla Reps">
+  <input type="hidden" name="component" value="Swag Requests">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="short_desc" id="short_desc" value="">
+  <input type="hidden" name="groups" value="mozilla-reps">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+<table id="reps-form">
+
+<tr class="odd">
+  <td><strong>Первое имя: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td>
+    <input type="text" name="firstname" id="firstname" placeholder="Джон" size="40">
+  </td>
+</tr>
+
+<tr class="even">
+  <td><strong>Фамилия: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td>
+    <input type="text" name="lastname" id="lastname" placeholder="Доу" size="40">
+  </td>
+</tr>
+
+<tr class="odd">
+  <td>
+    <strong>Страница профиля Mozilla Reps:
+      <span style="color: red;" title="Обязательно">*</span></strong>
+  </td>
+  <td>
+    <input type="text" name="profilepage" id="profilepage" size="40">
+  </td>
+</tr>
+
+<tr class="even">
+  <td><strong>Название мероприятия: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td>
+    <input type="text" name="eventname" id="eventname" size="40">
+  </td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Страница событий: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td>
+    <input type="text" name="eventpage" id="eventpage" size="40">
+  </td>
+</tr>
+
+<tr class="even">
+  <td><strong>Предполагаемое участие: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td>
+    <select id="attendance" name="attendance">
+      <option value="1-50">1-50</option>
+      <option value="51-200">51-200</option>
+      <option value="201-500">201-500</option>
+      <option value="501-1000+">501-1000+</option>
+    </select>
+  </td>
+</tr>
+
+
+<tr class="odd">
+  <td><!--spacer-->&nbsp;</td>
+  <td><!--spacer-->&nbsp;</td>
+</tr>
+
+<tr class="even">
+  <td colspan="2"><strong>Детали доставки:</strong></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Корабль перед:</strong>
+  <td>
+    [% INCLUDE bug/field.html.tmpl
+       bug      = default,
+       field    = bug_fields.cf_due_date
+       value    = default.cf_due_date,
+       editable = 1,
+       no_tds   = 1
+    %]
+  </td>
+</tr>
+
+<tr class="even">
+  <td><strong>Первое имя: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td><input name="shiptofirstname" id="shiptofirstname" placeholder="Джон" size="40"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Фамилия: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td><input name="shiptolastname" id="shiptolastname" placeholder="Доу" size="40"></td>
+</tr>
+
+<tr class="even">
+  <td><strong>Адресная линия 1: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td><input name="shiptoaddress1" id="shiptoaddress1" placeholder="123 Основная улица." size="40"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Адресная линия 2:</strong></td>
+  <td><input name="shiptoaddress2" id="shiptoaddress2" size="40"></td>
+</tr>
+
+<tr class="even">
+  <td><strong>Город: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td><input name="shiptocity" id="shiptocity" size="40" placeholder="В любом городе"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Государство/регион (если применимо):</strong></td>
+  <td><input name="shiptostate" id="shiptostate" placeholder="КА" size="40"></td>
+</tr>
+
+<tr class="even">
+  <td><strong>Страна: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td><input name="shiptocountry" id="shiptocountry" placeholder="США" size="40"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Почтовый код: <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td><input name="shiptopcode" id="shiptopcode" placeholder="90210" size="40"></td>
+</tr>
+
+<tr class="even">
+  <td><strong>Телефон (включая код страны): <span style="color: red;" title="Обязательно">*</span></strong></td>
+  <td><input name="shiptophone" id="shiptophone" placeholder="919-555-1212" size="40"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Пользовательская ссылка<br>
+    (Финансовый или НДС-номер, если известен):</strong><br><small>(если этого требует ваша страна)</small>
+  </td>
+  <td><input name="shiptoidrut" id="shiptoidrut" size="40"></td>
+</tr>
+
+<tr class="even">
+  <td colspan="2">
+    <strong>Дополнительные сведения для лица, осуществляющего доставку:</strong><br>
+    <textarea id="shipadditional" name="shipadditional" rows="4"></textarea>
+  </td>
+</tr>
+
+<tr class="odd">
+  <td><!--spacer-->&nbsp;</td>
+  <td><!--spacer-->&nbsp;</td>
+</tr>
+
+<tr class="even">
+  <td colspan="2"><strong>Сваг просит:</strong></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Наклейки:</strong></td>
+  <td><input type="checkbox" id="stickers" name="stickers" value="1"></td>
+</tr>
+
+<tr class="even">
+  <td><strong>Кнопки:</strong></td>
+  <td><input type="checkbox" id="buttons" name="buttons" value="1"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Лэньярды:</strong></td>
+  <td><input type="checkbox" id="lanyards" name="lanyards" value="1"></td>
+</tr>
+
+<tr class="even">
+  <td><strong>Футболки:</strong></td>
+  <td><input type="checkbox" id="tshirts" name="tshirts" value="1"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Силиконовый браслет:</strong></td>
+  <td><input type="checkbox" id="wristband" name="wristband" value="1"></td>
+</tr>
+
+<tr class="even">
+  <td><strong>Татуировки Firefox:</strong></td>
+  <td><input type="checkbox" id="tattoos" name="tattoos" value="1"></td>
+</tr>
+
+<tr class="odd">
+  <td><strong>Другое:</strong> (просьба уточнить)</td>
+  <td><input type="text" id="otherswag" name="otherswag" size="40"></td>
+</tr>
+
+<tr class="even">
+  <td>&nbsp;</td>
+  <td align="right">
+    <input type="submit" id="commit" value="Отправить запрос">
+  </td>
+</tr>
+
+</table>
+
+<p>
+  Количество различных запрашиваемых товаров, которые будут фактически отправлены, зависит от наличия запасов и количества участников. Mozilla не может гарантировать, что все запрашиваемые товары будут в наличии во время отгрузки, и вы будете уведомлены, если товар не может быть отправлен. Пожалуйста, закажите подмену не менее чем за 1 месяц до желаемой даты доставки.
+</p>
+
+<p>
+  <strong><span style="color: red;">*</span></strong> - Требуемое поле<br>
+  Спасибо, что связались с нами. Вы будете уведомлены по электронной почте о любом прогрессе, достигнутом в решении вашего запроса.
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

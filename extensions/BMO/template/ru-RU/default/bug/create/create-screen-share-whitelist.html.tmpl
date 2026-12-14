@@ -1,0 +1,174 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+#whitelist_form {
+  padding: 10px;
+}
+#whitelist_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#whitelist_form .field_label {
+  font-weight: bold;
+}
+#whitelist_form .field_desc {
+  padding-bottom: 3px;
+}
+#whitelist_form .field_desc,
+#whitelist_form .head_desc {
+  width: 600px;
+  word-wrap: normal;
+}
+#whitelist_form .head_desc {
+  padding-top: 5px;
+  padding-bottom: 12px;
+}
+#whitelist_form .form_section {
+  margin-bottom: 10px;
+}
+#whitelist_form #comp_description {
+  test-align: left;
+  color: green;
+  padding-left: 1em;
+}
+[% END %]
+[% inline_javascript = BLOCK %]
+function validateAndSubmit() {
+  var alert_text = '';
+  var required_fields = {
+    vendor: "Укажите название поставщика.",
+    contact: "Укажите контактное лицо.",
+    site_urls: "Перечислите URL сайтов, которые нужно добавить в список разрешённых.",
+    notice: "Приведите текст уведомления для пользователей.",
+    compliance_agreement: "Укажите, ознакомились ли вы с правилами и согласны ли с ними.",
+    compliance_usage: "Укажите, соответствует ли использование правилам.",
+  };
+  for (var field in required_fields) {
+    if (!fieldValue(field))
+      alert_text += required_fields[field] + "\n";
+  }
+  if (alert_text != '') {
+    alert(alert_text);
+    return false;
+  }
+  document.getElementById('short_desc').value = fieldValue('vendor');
+  return true;
+}
+function fieldValue(elem_id) {
+    var el = document.getElementById(elem_id);
+    if (!el) return false;
+    if (el.type == 'text' || el.type == 'textarea') {
+      return el.value;
+    }
+    return el.options[el.selectedIndex].value;
+}
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Запрос на разрешение демонстрации экрана в Firefox"
+   style = inline_style
+   javascript = inline_javascript
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js' ]
+%]
+
+<h2>Запрос на разрешение демонстрации экрана в Firefox</h2>
+
+<h3>Описание</h3>
+
+<div class="head_desc">
+  Пожалуйста, предоставьте следующую информацию для новых запросов в белый список для совместного использования экрана
+</div>
+
+<form id="whitelist_form" method="post" action="[% basepath FILTER none %]post_bug.cgi" enctype="multipart/form-data"
+      onSubmit="return validateAndSubmit();">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="format" value="screen-share-whitelist">
+  <input type="hidden" name="product" value="Firefox">
+  <input type="hidden" name="component" value="Screen Sharing Whitelist">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="Trunk">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="short_desc" id="short_desc" value="">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+<div class="form_section">
+  <label for="vendor" class="field_label required">Имя продавца</label>
+  <br>
+  <input type="text" name="vendor" id="vendor" size="80">
+</div>
+
+<div class="form_section">
+  <label for="contact" class="field_label required">Пункт связи</label>
+  <br>
+  <input type="text" name="contact" id="contact" size="80">
+</div>
+
+<div class="form_section">
+  <label for="site_urls" class="field_label required">URL сайта</label>
+  <div class="field_desc">
+    URL-адреса сайта, запрашивающие добавление в Белый список для совместного использования экрана.
+  </div>
+  <textarea name="site_urls" id="site_urls" cols="80" rows="10"></textarea>
+</div>
+
+<h3>Access Request Подробности</h3>
+
+<div class="head_desc">
+  Пожалуйста, ответьте на вопросы ниже и свободно попросите любые необходимые разъяснения. пожалуйста, предоставьте запрошенную информацию.
+</div>
+
+<div class="form_section">
+  <label for="notice" class="field_label required">
+    Предоставляет ли приложение пользователям уведомление и контроль?
+  </label>
+  <div class="field_desc">
+    Пожалуйста, вставьте уведомление о конфиденциальности или ссылку на уведомление о конфиденциальности ниже.
+  </div>
+  <textarea name="notice" id="notice" cols="80" rows="10"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="compliance_agreement" class="field_label required">
+    Пожалуйста, подтвердите, что вы видели и согласны с нашей политикой «белого списка».
+  </label>
+  <div class="field_desc">
+    Больше информации в <a href="https://wiki.mozilla.org/Screensharing">
+    https://wiki.mozilla.org/Screensharing</a> под <strong>Разработчик Screen Sharing Submission Policy</strong>.
+  </div>
+  <select name="compliance_agreement" id="compliance_agreement">
+    <option value="">Выбрать</option>
+    <option value="Yes">Да</option>
+    <option value="No">Нет</option>
+  </select>
+</div>
+
+<div class="form_section">
+  <label for="compliance_usage" class="field_label required">
+    Соответствует ли использование всем рекомендациям в соответствии с Политикой предоставления доступа к экрану разработчика, касающейся не причинения вреда пользователю или Mozilla?
+  </label>
+  <br>
+  <select name="compliance_usage" id="compliance_usage">
+    <option value="">Выбрать</option>
+    <option value="Yes">Да</option>
+    <option value="No">Нет</option>
+  </select>
+</div>
+
+<input type="submit" id="commit" value="Отправить">
+
+<p>
+  [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+</p>
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

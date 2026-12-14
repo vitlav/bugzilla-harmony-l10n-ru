@@ -1,0 +1,23 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF san_tag == "tracking_flags_repair" %]
+    <a href="[% basepath FILTER none %]sanitycheck.cgi?tracking_flags_repair=1&amp;token=
+       [%- issue_hash_token(['sanitycheck']) FILTER uri %]"
+    >Восстановление недействительных значений идентификатора продукта в таблице отслеживания_flags_visibility</a>
+
+[% ELSIF san_tag == "tracking_flags_check" %]
+  Проверка таблицы отслеживания_flags_visibility на наличие плохих значений идентификатора продукта.
+
+[% ELSIF san_tag == "tracking_flags_alert" %]
+  Плохие значения для product_id обнаружены в таблице Tracking_flags_visibility.
+
+[% ELSIF san_tag == "tracking_flags_repairing" %]
+  Хорошо, теперь исправляем плохие значения идентификатора продукта в таблице отслеживания флагов.
+
+[% END %]

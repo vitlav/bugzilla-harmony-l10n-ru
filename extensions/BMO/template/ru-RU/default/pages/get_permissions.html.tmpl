@@ -1,0 +1,40 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/header.html.tmpl
+   title = "Улучшение разрешений"
+%]
+
+<h3>Как подать заявку на улучшенные разрешения</h3>
+
+<p>
+  Если ты хочешь <kbd>canconfirm</kbd>, Вы можете добавить его самостоятельно, используя <a href="[% basepath FILTER none %]page.cgi?id=triage_request.html">Форма запроса сортировки</a>.
+</p>
+
+[% editbugs = basepath _ "enter_bug.cgi?assigned_to=nobody%40mozilla.org&bug_file_loc=http%3A%2F%2F&bug_ignored=0&bug_type=task&bug_severity=--&bug_status=NEW&cf_fx_iteration=---&cf_fx_points=---&component=Editbugs%20Requests&contenttypemethod=autodetect&contenttypeselection=text%2Fplain&defined_groups=1&flag_type-4=X&flag_type-607=X&flag_type-791=X&flag_type-800=X&flag_type-803=X&flag_type-916=X&form_name=enter_bug&maketemplate=Remember%20values%20as%20bookmarkable%20template&op_sys=Unspecified&priority=--&product=bugzilla.mozilla.org&rep_platform=Unspecified&target_milestone=---&version=Production" %]
+
+<p>
+  Если ты хочешь <kbd>editbugs</kbd>, Открой а
+  <a href="[% editbugs FILTER html %]">
+    новый [% terms.bug %] запросить разрешения
+  </a> с любым из них:
+  <ul>
+    <li>
+      URL-адреса двух [% terms.bugs %] к которому вы прикрепили патчи или яички; или
+    </li>
+    <li>
+      URL-адреса соответствующего комментария по трем [% terms.bugs %] Которую вы хотели изменить, но не смогли, и поэтому добавили комментарий.
+    </li>
+  </ul>
+</p>
+
+<p>
+  <kbd>editbugs</kbd> подразумевать <kbd>canconfirm</kbd>; Нет необходимости подавать заявку на оба.
+</p>
+
+[% PROCESS global/footer.html.tmpl %]

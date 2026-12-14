@@ -1,0 +1,47 @@
+  <tr>
+    <th>Безопасность:</th>
+    <td colspan="3">
+      [% IF user.in_group(product.default_security_group) %]
+        [% PROCESS group_checkbox
+                  name = product.default_security_group
+                  desc = "Ограничить доступ к этому " _ terms.bug _ " для членов " _
+                         " \"" _ product.default_security_group_obj.description _ "\" group."
+        %]
+      [% ELSE %]
+        [% PROCESS group_checkbox
+                  name = product.default_security_group
+                  desc = "Многие пользователи могут пострадать от этой проблемы безопасности: " _
+                          "Она должна быть скрыта от общественности до тех пор, пока не будет решена."
+        %]
+      [% END %]
+      [% IF user.in_group('partner-confidential-visible') %]
+        [% PROCESS group_checkbox
+                   name = 'partner-confidential'
+                   desc = "Ограничить видимость этого " _ terms.bug _ " в " _
+                          "Цессионарий, контакт QA и только список CC."
+        %]
+      [% END %]
+      [% IF user.in_group('mozilla-employee-confidential-visible')
+            && !user.in_group('mozilla-employee-confidential') %]
+        [% PROCESS group_checkbox
+                   name = 'mozilla-employee-confidential'
+                   desc = "Ограничить видимость этого " _ terms.bug _ " в " _
+                          "Только сотрудники и подрядчики Mozilla."
+        %]
+      [% END %]
+      <br>
+    </td>
+  </tr>
+
+[% BLOCK group_checkbox %]
+  <input type="checkbox" name="groups"
+         value="[% name FILTER none %]" id="group_[% name FILTER html %]"
+    [% FOREACH group = product.groups_available %]
+      [% IF group.name == name %]
+        [% ' checked="checked"' IF default.groups.contains(group.name) OR group.is_default %]
+        [% LAST %]
+      [% END %]
+    [% END %]
+  >
+  <label for="group_[% name FILTER html %]">[% desc FILTER html %]</label><br>
+[% END %]

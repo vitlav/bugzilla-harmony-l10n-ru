@@ -1,0 +1,706 @@
+diff --git a/extensions/BMO/web/js/dev_engagement.js b/extensions/BMO/web/js/dev_engagement.js
+index 6c9f12503..8089a6df2 100644
+--- a/extensions/BMO/web/js/dev_engagement.js
++++ b/extensions/BMO/web/js/dev_engagement.js
+@@ -73,41 +73,41 @@ var DE = {
+     var alert_text = '';
+     // Required fields check
+     var required_text_fields = {
+-      'name' : 'Please enter your name.',
+-      'email' : 'Please enter your email address.',
+-      'role' : 'Please enter your role.',
+-      'event' : 'Please enter the event name.',
+-      'start_date' : 'Please enter the event start date.',
+-      'end_date' : 'Please enter the event end date.',
+-      'location' : 'Please enter a location description for the event.',
+-      'attendees' : 'Please enter number of expected attendees.',
+-      'audience' : 'Please enter the intended audience for the event.',
+-      'desc' : 'Please enter a description of the event.',
++      'name' : bugzillaUiText('Please enter your name.', "Введите имя."),
++      'email' : bugzillaUiText('Please enter your email address.', "Введите адрес электронной почты."),
++      'role' : bugzillaUiText('Please enter your role.', "Укажите свою роль."),
++      'event' : bugzillaUiText('Please enter the event name.', "Укажите название мероприятия."),
++      'start_date' : bugzillaUiText('Please enter the event start date.', "Укажите дату начала мероприятия."),
++      'end_date' : bugzillaUiText('Please enter the event end date.', "Укажите дату окончания мероприятия."),
++      'location' : bugzillaUiText('Please enter a location description for the event.', "Опишите место проведения мероприятия."),
++      'attendees' : bugzillaUiText('Please enter number of expected attendees.', "Укажите ожидаемое количество участников."),
++      'audience' : bugzillaUiText('Please enter the intended audience for the event.', "Укажите целевую аудиторию мероприятия."),
++      'desc' : bugzillaUiText('Please enter a description of the event.', "Опишите мероприятие."),
+     };
+ 
+     var required_selects = {
+-      'vouched_mozillian' : 'Please select if you are a vouched mozillian.',
+-      'developer_event' : 'Please select if this is a developer event.',
+-      'mozilla_attending' : 'Please select if Mozilla is attending the event.',
+-      'code_of_conduct' : 'Please select if the event has a code of conduct.',
+-      'event_location' : 'Please a location for the event.',
+-      'previous_event' : 'Please select if Mozilla has sponsored this event before.',
++      'vouched_mozillian' : bugzillaUiText('Please select if you are a vouched mozillian.', "Укажите, подтвердил ли кто-либо из участников Mozilla ваш профиль."),
++      'developer_event' : bugzillaUiText('Please select if this is a developer event.', "Укажите, предназначено ли мероприятие для разработчиков."),
++      'mozilla_attending' : bugzillaUiText('Please select if Mozilla is attending the event.', "Укажите, участвует ли Mozilla в мероприятии."),
++      'code_of_conduct' : bugzillaUiText('Please select if the event has a code of conduct.', "Укажите, есть ли у мероприятия кодекс поведения."),
++      'event_location' : bugzillaUiText('Please a location for the event.', "Укажите место проведения мероприятия."),
++      'previous_event' : bugzillaUiText('Please select if Mozilla has sponsored this event before.', "Укажите, финансировала ли Mozilla это мероприятие ранее."),
+     };
+ 
+     if (fieldValue('vouched_mozillian') == 'Yes')
+       required_text_fields['mozillian_profile_url']
+-        = 'Please enter your mozillian profile URL.';
++        = bugzillaUiText('Please enter your mozillian profile URL.', "Укажите URL своего профиля Mozillians.");
+     if (fieldValue('mozilla_attending') == 'Yes')
+       required_text_fields['mozilla_attending_list']
+-        = 'Please enter a list of Mozilla persons attending the event.';
++        = bugzillaUiText('Please enter a list of Mozilla persons attending the event.', "Перечислите сотрудников Mozilla, которые участвуют в мероприятии.");
+     if (fieldValue('code_of_conduct') == 'Yes')
+       required_text_fields['code_of_conduct_url']
+-        = 'Please enter a code of conduct URL.';
++        = bugzillaUiText('Please enter a code of conduct URL.', "Укажите URL кодекса поведения.");
+     if (fieldValue('previous_event') == 'Yes') {
+       required_text_fields['previous_event_year']
+-        = 'Please select a year for the previous sponsored event.';
++        = bugzillaUiText('Please select a year for the previous sponsored event.', "Выберите год проведения предыдущего мероприятия, которое получило поддержку.");
+       required_text_fields['previous_event_name']
+-        = 'Please enter a name for the previous sponsored event.';
++        = bugzillaUiText('Please enter a name for the previous sponsored event.', "Укажите название предыдущего мероприятия, которое получило поддержку.");
+     }
+ 
+     var relevant_products = [
+@@ -126,10 +126,10 @@ var DE = {
+       if (isChecked(relevant_products[i])) found = 1;
+     }
+     if (!found)
+-      alert_text += "Please check one or more relevant products.\n";
++      alert_text += bugzillaUiText("Please check one or more relevant products.\n", "Отметьте хотя бы один подходящий продукт.\n");
+     if (isChecked('product_other'))
+       required_text_fields['product_other_text']
+-        = 'Please enter a value for other relevant product.';
++        = bugzillaUiText('Please enter a value for other relevant product.', "Укажите другой подходящий продукт.");
+ 
+     var request_types = [
+       'request_keynote',
+@@ -143,10 +143,10 @@ var DE = {
+       if (isChecked(request_types[i])) found = 1;
+     }
+     if (!found)
+-      alert_text += "Please check one or more items being requested of Mozilla.\n";
++      alert_text += bugzillaUiText("Please check one or more items being requested of Mozilla.\n", "Отметьте хотя бы один пункт запроса к Mozilla.\n");
+     if (isChecked('request_other'))
+       required_text_fields['request_other_text']
+-        = 'Please enter a value for other item being requested.';
++        = bugzillaUiText('Please enter a value for other item being requested.', "Опишите другой запрос.");
+ 
+     for (field in required_text_fields) {
+       if (!isFilledOut(field))
+diff --git a/extensions/BMO/web/js/release_tracking_report.js b/extensions/BMO/web/js/release_tracking_report.js
+index f31507d51..4e4da3e1a 100644
+--- a/extensions/BMO/web/js/release_tracking_report.js
++++ b/extensions/BMO/web/js/release_tracking_report.js
+@@ -116,7 +116,7 @@ function invertFields() {
+ 
+ function onFormSubmit() {
+   if ($('#is_custom').is(':checked') && (!$('#from').val() || !$('#to').val())) {
+-    alert('You must enter both the start and end dates.');
++    alert(bugzillaUiText('You must enter both the start and end dates.', "Укажите дату начала и дату окончания."));
+     return false;
+   }
+   serializeForm();
+diff --git a/extensions/BMO/web/js/triage_reports.js b/extensions/BMO/web/js/triage_reports.js
+index 855b577d7..6fb6a5281 100644
+--- a/extensions/BMO/web/js/triage_reports.js
++++ b/extensions/BMO/web/js/triage_reports.js
+@@ -38,29 +38,29 @@ function onLastChange() {
+ 
+ function onGenerateReport() {
+   if (Dom.get('product').value == '') {
+-    alert('You must select a product.');
++    alert(bugzillaUiText('You must select a product.', "Выберите продукт."));
+     return false;
+   }
+   if (Dom.get('component').value == '' && !Dom.get('component').options[0].selected) {
+-    alert('You must select at least one component.');
++    alert(bugzillaUiText('You must select at least one component.', "Выберите хотя бы один компонент."));
+     return false;
+   }
+   if (!(Dom.get('filter_commenter').checked || Dom.get('filter_last').checked)) {
+-    alert('You must select at least one comment filter.');
++    alert(bugzillaUiText('You must select at least one comment filter.', "Выберите хотя бы один фильтр комментариев."));
+     return false;
+   }
+   if (Dom.get('filter_commenter').checked
+       && Dom.get('commenter').value == 'is'
+       && Dom.get('commenter_is').value == '')
+   {
+-    alert('You must specify the last commenter\'s email address.');
++    alert(bugzillaUiText('You must specify the last commenter\'s email address.', "Укажите адрес электронной почты автора последнего комментария."));
+     return false;
+   }
+   if (Dom.get('filter_last').checked
+       && Dom.get('last').value == 'is'
+       && Dom.get('last_is').value == '')
+   {
+-    alert('You must specify the "comment is older than" date.');
++    alert(bugzillaUiText('You must specify the "comment is older than" date.', "Укажите дату в поле «Комментарий старше»."));
+     return false;
+   }
+   return true;
+diff --git a/extensions/BugModal/web/bug_modal.js b/extensions/BugModal/web/bug_modal.js
+index ba06a0b6d..06c305630 100644
+--- a/extensions/BugModal/web/bug_modal.js
++++ b/extensions/BugModal/web/bug_modal.js
+@@ -191,13 +191,13 @@ $(function() {
+             event.stopPropagation();
+             if (!that.data('safe')) {
+                 event.preventDefault();
+-                if (confirm('This is considered an unsafe URL and could possibly be harmful. ' +
+-                            'The full URL is:\n\n' + that.attr('href') + '\n\nContinue?'))
++                if (confirm(bugzillaUiText('This is considered an unsafe URL and could possibly be harmful. ', "Этот URL считается небезопасным и может причинить вред. ") +
++                            bugzillaUiText('The full URL is:\n\n', "Полный URL:\n\n") + that.attr('href') + bugzillaUiText('\n\nContinue?', "\n\nПродолжить?")))
+                 {
+                     try {
+                         window.open(that.attr('href'));
+                     } catch(ex) {
+-                        alert('Malformed URL');
++                        alert(bugzillaUiText('Malformed URL', "Некорректный URL"));
+                     }
+                 }
+             }
+@@ -738,7 +738,7 @@ $(function() {
+                 cc_change = { remove: [ BUGZILLA.user.login ] };
+                 cc_count--;
+                 $('#cc-btn')
+-                    .text('Follow')
++                    .text(bugzillaUiText('Follow', "Следить"))
+                     .data('is-cced', '0')
+                     .prop('disabled', true);
+             }
+@@ -746,7 +746,7 @@ $(function() {
+                 cc_change = { add: [ BUGZILLA.user.login ] };
+                 cc_count++;
+                 $('#cc-btn')
+-                    .text('Stop Following')
++                    .text(bugzillaUiText('Stop Following', "Перестать следить"))
+                     .data('is-cced', '1')
+                     .prop('disabled', true);
+             }
+@@ -796,9 +796,9 @@ $(function() {
+                 }
+ 
+                 if (changes.cc.added == BUGZILLA.user.login) {
+-                    $('#cc-btn').text('Stop Following').data('is-cced', '1');
++                    $('#cc-btn').text(bugzillaUiText('Stop Following', "Перестать следить")).data('is-cced', '1');
+                 } else if (changes.cc.removed == BUGZILLA.user.login) {
+-                    $('#cc-btn').text('Follow').data('is-cced', '0');
++                    $('#cc-btn').text(bugzillaUiText('Follow', "Следить")).data('is-cced', '0');
+                 }
+ 
+                 if ($('#cc-latch').data('expanded')) {
+@@ -1447,8 +1447,8 @@ $(function() {
+ 
+       const extract = text.replace(/(?:\r\n|\r|\n)/, ' ').trim().substr(0, 20);
+       const summary = (window.prompt(
+-        `You’re pasting ${lines} lines of text starting with “${extract}”. ` +
+-        'Enter the summary below and click OK to upload it as an attachment. Click Cancel to paste it normally.'
++        bugzillaUiText(`You’re pasting ${lines} lines of text starting with “${extract}”. `, `Вставляемый текст начинается с «${extract}». Число строк: ${lines}. `) +
++        bugzillaUiText('Enter the summary below and click OK to upload it as an attachment. Click Cancel to paste it normally.', "Введите краткое описание и нажмите «ОК», чтобы загрузить текст как вложение. Нажмите «Отмена», чтобы вставить текст в комментарий.")
+       ) || '').trim();
+ 
+       if (!summary) {
+@@ -1470,7 +1470,7 @@ $(function() {
+         // Reload the page once upload is complete
+         location.replace(`${BUGZILLA.config.basepath}show_bug.cgi?id=${BUGZILLA.bug_id}`);
+       } catch ({ message }) {
+-        window.alert(`Couldn’t upload the text as an attachment. Please try again later. Error: ${message}`);
++        window.alert(bugzillaUiText(`Couldn’t upload the text as an attachment. Please try again later. Error: ${message}`, `Не удалось загрузить текст как вложение. Повторите попытку позже. Ошибка: ${message}`));
+       }
+     });
+ 
+@@ -1480,8 +1480,8 @@ $(function() {
+ 
+ function confirmUnsafeURL(url) {
+     return confirm(
+-        'This is considered an unsafe URL and could possibly be harmful.\n' +
+-        'The full URL is:\n\n' + url + '\n\nContinue?');
++        bugzillaUiText('This is considered an unsafe URL and could possibly be harmful.\n', "Этот URL считается небезопасным и может причинить вред.\n") +
++        bugzillaUiText('The full URL is:\n\n', "Полный URL:\n\n") + url + bugzillaUiText('\n\nContinue?', "\n\nПродолжить?"));
+ }
+ 
+ async function show_new_changes_indicator() {
+@@ -1554,7 +1554,7 @@ async function show_new_changes_indicator() {
+ 
+         // Insert a separator
+         $separator.className = 'new-changes-separator';
+-        $separator.innerHTML = '<span>New</span>';
++        $separator.innerHTML = bugzillaUiText('<span>New</span>', "<span>Новое</span>");
+         new_changes[0].insertAdjacentElement('beforebegin', $separator);
+ 
+         // Remove the link once the separator goes into the viewport
+@@ -1622,7 +1622,7 @@ function lb_show(el) {
+         .prop('id', 'lb_close_btn')
+         .prop('type', 'button')
+         .addClass('minor')
+-        .text('Close')
++        .text(bugzillaUiText('Close', "Закрыть"))
+         .appendTo(overlay2);
+     title.text(el.title);
+     overlay.add(overlay2).click(lb_close);
+diff --git a/extensions/BugModal/web/comments.js b/extensions/BugModal/web/comments.js
+index f1123ce12..d570a9de1 100644
+--- a/extensions/BugModal/web/comments.js
++++ b/extensions/BugModal/web/comments.js
+@@ -166,7 +166,7 @@ $(function() {
+             var userids = that.data('userids');
+             if (that.data('hidden') === '0') {
+                 that.data('hidden', '1');
+-                that.text('Show Treeherder Comments');
++                that.text(bugzillaUiText('Show Treeherder Comments', "Показать комментарии Treeherder"));
+                 userids.forEach((id) => {
+                     $('.ca-' + id).each(function() {
+                         toggleChange($(this).find('.default-collapsed .change-spinner').first(), 'hide');
+@@ -175,7 +175,7 @@ $(function() {
+             }
+             else {
+                 that.data('hidden', '0');
+-                that.text('Hide Treeherder Comments');
++                that.text(bugzillaUiText('Hide Treeherder Comments', "Скрыть комментарии Treeherder"));
+                 userids.forEach((id) => {
+                     $('.ca-' + id).each(function() {
+                         toggleChange($(this).find('.default-collapsed .change-spinner').first(), 'show');
+diff --git a/extensions/FlagTypeComment/web/js/ftc.js b/extensions/FlagTypeComment/web/js/ftc.js
+index 39e862001..52ea364aa 100644
+--- a/extensions/FlagTypeComment/web/js/ftc.js
++++ b/extensions/FlagTypeComment/web/js/ftc.js
+@@ -235,7 +235,7 @@ Bugzilla.FlagTypeComment = class FlagTypeComment {
+    * @param {HTMLElement} $fieldset Any `<section>` element.
+    */
+   dismiss_onclick($fieldset) {
+-    if (window.confirm(`Do you really want to remove the ${$fieldset.querySelector('h3').innerText} form?`)) {
++    if (window.confirm(bugzillaUiText(`Do you really want to remove the ${$fieldset.querySelector('h3').innerText} form?`, `Удалить форму «${$fieldset.querySelector('h3').innerText}»?`))) {
+       $fieldset.remove();
+       this.toggle_comment_box();
+     }
+@@ -286,7 +286,7 @@ Bugzilla.FlagTypeComment = class FlagTypeComment {
+         request.send(new FormData(this.$form));
+       });
+     } catch (ex) {
+-      alert('The form could not be submitted. Please try again later.');
++      alert(bugzillaUiText('The form could not be submitted. Please try again later.', "Не удалось отправить форму. Повторите попытку позже."));
+ 
+       // Restore the Submit button
+       this.$submit.disabled = this.submitting = false;
+@@ -323,7 +323,7 @@ Bugzilla.FlagTypeComment = class FlagTypeComment {
+       await Promise.all(requests);
+     } catch (ex) {
+       // Just show an alert, because it's hard to only recover specific flags
+-      alert('One or more flags could not be updated. Please try again later.');
++      alert(bugzillaUiText('One or more flags could not be updated. Please try again later.', "Не удалось обновить некоторые флаги. Повторите попытку позже."));
+     }
+ 
+     this.$status.textContent = 'Redirecting to the bug…';
+diff --git a/extensions/GuidedBugEntry/web/js/guided.js b/extensions/GuidedBugEntry/web/js/guided.js
+index b5127f786..ab36b505d 100644
+--- a/extensions/GuidedBugEntry/web/js/guided.js
++++ b/extensions/GuidedBugEntry/web/js/guided.js
+@@ -231,7 +231,7 @@ var product = {
+       this._loaded = '';
+       product.details = false;
+       bugForm.onProductUpdated();
+-      alert(`Failed to retrieve components for product "${productName}"\n\n${message}`);
++      alert(bugzillaUiText(`Failed to retrieve components for product "${productName}"\n\n${message}`, `Не удалось получить компоненты продукта «${productName}»\n\n${message}`));
+     }
+   }
+ };
+@@ -340,12 +340,12 @@ var dupes = {
+     var button = document.createElement('button');
+     button.setAttribute('type', 'button');
+     if (isCCed) {
+-      button.innerHTML = 'Stop&nbsp;following';
++      button.innerHTML = bugzillaUiText('Stop&nbsp;following', "Перестать&nbsp;следить");
+       button.onclick = function() {
+         dupes.updateFollowing(el, id, bugStatus, button, false); return false;
+       };
+     } else {
+-      button.innerHTML = 'Follow&nbsp;bug';
++      button.innerHTML = bugzillaUiText('Follow&nbsp;bug', "Следить&nbsp;за&nbsp;задачей");
+       button.onclick = function() {
+         dupes.updateFollowing(el, id, bugStatus, button, true); return false;
+       };
+@@ -355,7 +355,7 @@ var dupes = {
+ 
+   updateFollowing: async function(el, bugID, bugStatus, button, follow) {
+     button.disabled = true;
+-    button.innerHTML = 'Updating...';
++    button.innerHTML = bugzillaUiText('Updating...', "Обновление…");
+ 
+     var ccObject;
+     if (follow) {
+@@ -369,7 +369,7 @@ var dupes = {
+       dupes._buildCcHTML(el, bugID, bugStatus, follow);
+     } catch ({ message }) {
+       dupes._buildCcHTML(el, bugID, bugStatus, !follow);
+-      alert(`Update failed:\n\n${message}`);
++      alert(bugzillaUiText(`Update failed:\n\n${message}`, `Не удалось обновить задачу:\n\n${message}`));
+     }
+   },
+ 
+@@ -446,7 +446,7 @@ var dupes = {
+ 
+   _doSearch: async function() {
+     if (dupes.getSummary().length < 4) {
+-      alert('The summary must be at least 4 characters long.');
++      alert(bugzillaUiText('The summary must be at least 4 characters long.', "Введите краткое описание длиной не менее четырёх символов."));
+       return;
+     }
+     dupes._elSummary.blur();
+@@ -825,13 +825,14 @@ var bugForm = {
+ 
+     var missing = bugForm._mandatoryMissing();
+     if (missing.length) {
+-      var message = 'The following field' +
+-        (missing.length == 1 ? ' is' : 's are') + ' required:\n\n';
++      var message = bugzillaUiText(
++        'The following field' + (missing.length == 1 ? ' is' : 's are') + ' required:\n\n',
++        'Заполните обязательные поля:\n\n');
+       for (var i = 0, n = missing.length; i < n; i++ ) {
+         var id = missing[i];
+-        if (id == 'short_desc')       message += '  Summary\n';
+-        if (id == 'component_select') message += '  Component\n';
+-        if (id == 'version_select')   message += '  Version\n';
++        if (id == 'short_desc')       message += bugzillaUiText('  Summary\n', "  Краткое описание\n");
++        if (id == 'component_select') message += bugzillaUiText('  Component\n', "  Компонент\n");
++        if (id == 'version_select')   message += bugzillaUiText('  Version\n', "  Версия\n");
+       }
+       alert(message);
+       return false;
+diff --git a/extensions/InlineHistory/web/inline-history.js b/extensions/InlineHistory/web/inline-history.js
+index ff18b531e..8865e8619 100644
+--- a/extensions/InlineHistory/web/inline-history.js
++++ b/extensions/InlineHistory/web/inline-history.js
+@@ -364,15 +364,15 @@ var inline_history = {
+     a.href = 'javascript:void(0)';
+     a.id = 'ih_toggle_cc';
+     YAHOO.util.Event.addListener(a, 'click', function(e) {
+-      if (Dom.get('ih_toggle_cc').innerHTML == 'Show CC Changes') {
+-        a.innerHTML = 'Hide CC Changes';
++      if (Dom.get('ih_toggle_cc').innerHTML == bugzillaUiText('Show CC Changes', "Показать изменения списка копий")) {
++        a.innerHTML = bugzillaUiText('Hide CC Changes', "Скрыть изменения списка копий");
+         inline_history.showCC();
+       } else {
+-        a.innerHTML = 'Show CC Changes';
++        a.innerHTML = bugzillaUiText('Show CC Changes', "Показать изменения списка копий");
+         inline_history.hideCC();
+       }
+     });
+-    a.innerHTML = 'Show CC Changes';
++    a.innerHTML = bugzillaUiText('Show CC Changes', "Показать изменения списка копий");
+     var li = document.createElement('li');
+     li.appendChild(a);
+     ul.appendChild(li);
+@@ -381,8 +381,8 @@ var inline_history = {
+   confirmUnsafeUrl: function(url) {
+     try {
+         return confirm(
+-        'This is considered an unsafe URL and could possibly be harmful.\n'
+-        + 'The full URL is:\n\n' + url + '\n\nContinue?');
++        bugzillaUiText('This is considered an unsafe URL and could possibly be harmful.\n', "Этот URL считается небезопасным и может причинить вред.\n")
++        + bugzillaUiText('The full URL is:\n\n', "Полный URL:\n\n") + url + bugzillaUiText('\n\nContinue?', "\n\nПродолжить?"));
+     } catch(e) {
+         return false;
+     }
+diff --git a/extensions/MozProjectReview/web/js/moz_project_review.js b/extensions/MozProjectReview/web/js/moz_project_review.js
+index f2a3e25af..6c0284b55 100644
+--- a/extensions/MozProjectReview/web/js/moz_project_review.js
++++ b/extensions/MozProjectReview/web/js/moz_project_review.js
+@@ -10,74 +10,74 @@ $(function() {
+     'use strict';
+     var required_fields = {
+         "initial_questions": {
+-            "comment": "Please enter a value for description in the initial questions section.",
+-            "key_initiative": "Please select a value for key initiative in the initial questions section.",
+-            "contract_type": "Please select a value for contract type in the initial questions section.",
+-            "mozilla_data": "Please select a value for Mozilla data in the initial questions section.",
+-            "vendor_cost": "Please select a value for vendor cost in the initial questions section.",
+-            "timeframe": "Please select a value for timeframe in the initial questions section.",
+-            "contract_priority": "Please select a value for priority in the initial questions section.",
+-            "internal_org": "Please select a value for the internal organization in the initial questions section."
++            "comment": bugzillaUiText("Please enter a value for description in the initial questions section.", "Добавьте описание в разделе «Общие вопросы»."),
++            "key_initiative": bugzillaUiText("Please select a value for key initiative in the initial questions section.", "Выберите ключевую инициативу в разделе «Общие вопросы»."),
++            "contract_type": bugzillaUiText("Please select a value for contract type in the initial questions section.", "В разделе «Общие вопросы» выберите тип договора."),
++            "mozilla_data": bugzillaUiText("Please select a value for Mozilla data in the initial questions section.", "В разделе «Общие вопросы» укажите, потребуется ли доступ к данным Mozilla."),
++            "vendor_cost": bugzillaUiText("Please select a value for vendor cost in the initial questions section.", "Укажите стоимость услуг поставщика в разделе «Общие вопросы»."),
++            "timeframe": bugzillaUiText("Please select a value for timeframe in the initial questions section.", "Укажите сроки в разделе «Общие вопросы»."),
++            "contract_priority": bugzillaUiText("Please select a value for priority in the initial questions section.", "Укажите приоритет в разделе «Общие вопросы»."),
++            "internal_org": bugzillaUiText("Please select a value for the internal organization in the initial questions section.", "Выберите внутреннее подразделение в разделе «Общие вопросы».")
+         },
+         "key_initiative_other": {
+-            "key_initiative_other": "Please enter a value for other key initiative in the initial questions section."
++            "key_initiative_other": bugzillaUiText("Please enter a value for other key initiative in the initial questions section.", "Укажите другую ключевую инициативу в разделе «Общие вопросы».")
+         },
+         "mozilla_data_explain_row": {
+-            "mozilla_data_explain": "Please enter a value for Mozilla data access explanation in the initial questions section."
++            "mozilla_data_explain": bugzillaUiText("Please enter a value for Mozilla data access explanation in the initial questions section.", "В разделе «Общие вопросы» объясните, зачем нужен доступ к данным Mozilla.")
+         },
+         "contract_type_other": {
+-            "contract_type_other": "Please enter a value for other contract type in the initial questions section."
++            "contract_type_other": bugzillaUiText("Please enter a value for other contract type in the initial questions section.", "Укажите другой тип договора в разделе «Общие вопросы».")
+         },
+         "contract_specific_questions": {
+-            "other_party": "Please enter a value for vendor name in the contract specific questions.",
+-            "vendor_services_where": "Please enter a value for the where the services will be provided in the contract specific questions.",
++            "other_party": bugzillaUiText("Please enter a value for vendor name in the contract specific questions.", "Укажите название поставщика в разделе «Условия договора»."),
++            "vendor_services_where": bugzillaUiText("Please enter a value for the where the services will be provided in the contract specific questions.", "В разделе «Условия договора» укажите, где будут оказываться услуги."),
+         },
+         "independent_contractor_questions": {
+-            "independent_contractor_prev_work": "Please select a value for previous work in the independent contractor section.",
+-            "independent_contractor_incorporated": "Please select a value for incorporated in the independent contractor section.",
+-            "independent_contractor_staff_agency": "Please select a value for staffing agency in the independent contractor section.",
+-            "independent_contractor_other_clients": "Please select a value for other clients in the independent contractor section.",
+-            "independent_contractor_dupe_services": "Please select a value for in the independent contractor section.",
+-            "independent_contractor_self_manage": "Please select a value for self management of time in the independent contractor section.",
+-            "independent_contractor_own_equipment": "Please select a value for use of contractors own equipment in the independent contractor section.",
+-            "independent_contractor_mozilla_facility": "Please select a value for use of Mozilla facility in the independent contractor section.",
+-            "independent_contractor_supervising": "Please select a value for contractor supervising Mozilla employees in the independent contractor section.",
++            "independent_contractor_prev_work": bugzillaUiText("Please select a value for previous work in the independent contractor section.", "Укажите, работал ли независимый подрядчик с Mozilla ранее."),
++            "independent_contractor_incorporated": bugzillaUiText("Please select a value for incorporated in the independent contractor section.", "Укажите, зарегистрирован ли независимый подрядчик как юридическое лицо."),
++            "independent_contractor_staff_agency": bugzillaUiText("Please select a value for staffing agency in the independent contractor section.", "Укажите, привлекается ли независимый подрядчик через кадровое агентство."),
++            "independent_contractor_other_clients": bugzillaUiText("Please select a value for other clients in the independent contractor section.", "Укажите, есть ли у независимого подрядчика другие клиенты."),
++            "independent_contractor_dupe_services": bugzillaUiText("Please select a value for in the independent contractor section.", "Укажите, дублирует ли независимый подрядчик существующие услуги."),
++            "independent_contractor_self_manage": bugzillaUiText("Please select a value for self management of time in the independent contractor section.", "Укажите, самостоятельно ли независимый подрядчик определяет рабочий график."),
++            "independent_contractor_own_equipment": bugzillaUiText("Please select a value for use of contractors own equipment in the independent contractor section.", "Укажите, будет ли независимый подрядчик использовать собственное оборудование."),
++            "independent_contractor_mozilla_facility": bugzillaUiText("Please select a value for use of Mozilla facility in the independent contractor section.", "Укажите, будет ли независимый подрядчик работать на территории Mozilla."),
++            "independent_contractor_supervising": bugzillaUiText("Please select a value for contractor supervising Mozilla employees in the independent contractor section.", "Укажите, будет ли независимый подрядчик руководить сотрудниками Mozilla."),
+         },
+         "independent_contractor_prev_work_bug_row": {
+-            "independent_contractor_prev_work_bug": "Please enter a value for previous work bug id in the independent contractor section."
++            "independent_contractor_prev_work_bug": bugzillaUiText("Please enter a value for previous work bug id in the independent contractor section.", "В разделе «Независимый подрядчик» укажите номер задачи по предыдущей работе.")
+         },
+         "independent_contractor_dupe_services_temp_row": {
+-            "independent_contractor_dupe_services_temp": "Please select a value for temporarily need duplicate services in the independent contractor section."
++            "independent_contractor_dupe_services_temp": bugzillaUiText("Please select a value for temporarily need duplicate services in the independent contractor section.", "Укажите, нужно ли временно дублировать услуги независимого подрядчика.")
+         },
+         "sow_details": {
+-            "sow_vendor_address": "Please enter a value for SOW vendor address.",
+-            "sow_vendor_email": "Please enter a value for SOW vendor email for notices.",
+-            "sow_vendor_contact": "Please enter a value for SOW vendor contact and email address.",
+-            "sow_vendor_services": "Please enter a value for SOW vendor services description.",
+-            "sow_vendor_deliverables": "Please enter a value for SOW vendor deliverables description.",
+-            "sow_start_date": "Please enter a value for SOW vendor start date.",
+-            "sow_end_date": "Please enter a value for SOW vendor end date.",
+-            "sow_vendor_payment": "Please enter a value for SOW vendor payment amount.",
+-            "sow_vendor_payment_basis": "Please enter a value for SOW vendor payment basis.",
+-            "sow_vendor_cap_expenses": "Please enter a value for SOW cap on reimbursable expenses.",
+-            "sow_vendor_payment_schedule": "Please enter a value for SOW vendor payment schedule.",
+-            "sow_vendor_total_max": "Please enter a value for SOW vendor maximum total to be paid.",
++            "sow_vendor_address": bugzillaUiText("Please enter a value for SOW vendor address.", "Укажите адрес поставщика."),
++            "sow_vendor_email": bugzillaUiText("Please enter a value for SOW vendor email for notices.", "Укажите адрес поставщика для уведомлений."),
++            "sow_vendor_contact": bugzillaUiText("Please enter a value for SOW vendor contact and email address.", "Укажите контактное лицо поставщика и его адрес электронной почты."),
++            "sow_vendor_services": bugzillaUiText("Please enter a value for SOW vendor services description.", "Опишите услуги поставщика."),
++            "sow_vendor_deliverables": bugzillaUiText("Please enter a value for SOW vendor deliverables description.", "Опишите ожидаемые результаты работы поставщика."),
++            "sow_start_date": bugzillaUiText("Please enter a value for SOW vendor start date.", "Укажите дату начала работ поставщика."),
++            "sow_end_date": bugzillaUiText("Please enter a value for SOW vendor end date.", "Укажите дату окончания работ поставщика."),
++            "sow_vendor_payment": bugzillaUiText("Please enter a value for SOW vendor payment amount.", "Укажите сумму оплаты поставщику."),
++            "sow_vendor_payment_basis": bugzillaUiText("Please enter a value for SOW vendor payment basis.", "Укажите порядок расчёта оплаты поставщику."),
++            "sow_vendor_cap_expenses": bugzillaUiText("Please enter a value for SOW cap on reimbursable expenses.", "Укажите предельную сумму возмещаемых расходов по техническому заданию."),
++            "sow_vendor_payment_schedule": bugzillaUiText("Please enter a value for SOW vendor payment schedule.", "Укажите график оплаты поставщику."),
++            "sow_vendor_total_max": bugzillaUiText("Please enter a value for SOW vendor maximum total to be paid.", "Укажите максимальную общую сумму оплаты поставщику."),
+         },
+         "sow_vendor_mozilla_systems_explain_row": {
+-            "sow_vendor_mozilla_systems_explain": "Please enter a value for SOW vendor explanation for use of Mozilla systems."
++            "sow_vendor_mozilla_systems_explain": bugzillaUiText("Please enter a value for SOW vendor explanation for use of Mozilla systems.", "Объясните, зачем поставщику нужен доступ к системам Mozilla.")
+         },
+         "sow_vendor_onsite_where_row": {
+-            "sow_vendor_onsite_where": "Please enter a value for SOW vendor onsite where and when."
++            "sow_vendor_onsite_where": bugzillaUiText("Please enter a value for SOW vendor onsite where and when.", "Укажите, где и когда поставщик будет работать на месте.")
+         },
+         "finance_questions": {
+-            "finance_purchase_inbudget": "Please enter a value for in budget in the finance questions section.",
+-            "finance_purchase_what": "Please enter a value for what in the finance questions section.",
+-            "finance_purchase_why": "Please enter a value for why in the finance questions section.",
+-            "finance_purchase_risk": "Please enter a value for risk in the finance questions section.",
+-            "finance_purchase_alternative": "Please enter a value for alternative in the finance questions section.",
++            "finance_purchase_inbudget": bugzillaUiText("Please enter a value for in budget in the finance questions section.", "В разделе «Финансы» укажите, предусмотрена ли закупка бюджетом."),
++            "finance_purchase_what": bugzillaUiText("Please enter a value for what in the finance questions section.", "В разделе «Финансы» опишите, что требуется приобрести."),
++            "finance_purchase_why": bugzillaUiText("Please enter a value for why in the finance questions section.", "В разделе «Финансы» объясните, зачем нужна закупка."),
++            "finance_purchase_risk": bugzillaUiText("Please enter a value for risk in the finance questions section.", "В разделе «Финансы» опишите риски."),
++            "finance_purchase_alternative": bugzillaUiText("Please enter a value for alternative in the finance questions section.", "В разделе «Финансы» опишите альтернативу закупке."),
+         },
+         "total_cost_row": {
+-            "total_cost": "Please enter a value for total cost"
++            "total_cost": bugzillaUiText("Please enter a value for total cost", "Укажите общую стоимость.")
+         }
+     };
+ 
+diff --git a/extensions/Push/web/admin.js b/extensions/Push/web/admin.js
+index cf1c69e7d..c235cac4c 100644
+--- a/extensions/Push/web/admin.js
++++ b/extensions/Push/web/admin.js
+@@ -39,6 +39,6 @@ function reset_to_defaults() {
+ $(function() {
+     $('#deleteMessage input[type=submit]')
+         .click(function(event) {
+-            return confirm('Are you sure you want to delete this message forever (a long time)?');
++            return confirm(bugzillaUiText('Are you sure you want to delete this message forever (a long time)?', "Удалить это сообщение без возможности восстановления?"));
+         });
+ });
+diff --git a/extensions/REMO/web/js/moz_csa_discourse.js b/extensions/REMO/web/js/moz_csa_discourse.js
+index a885588f6..75b013364 100644
+--- a/extensions/REMO/web/js/moz_csa_discourse.js
++++ b/extensions/REMO/web/js/moz_csa_discourse.js
+@@ -28,7 +28,7 @@ $(document).ready(function() {
+         });
+ 
+         if (missing) {
+-            errors.push("There are missing required fields");
++            errors.push(bugzillaUiText("There are missing required fields", "Заполните обязательные поля."));
+         }
+ 
+         if (errors.length) {
+diff --git a/extensions/REMO/web/js/moz_reps.js b/extensions/REMO/web/js/moz_reps.js
+index 68fb81590..7e8665282 100644
+--- a/extensions/REMO/web/js/moz_reps.js
++++ b/extensions/REMO/web/js/moz_reps.js
+@@ -75,7 +75,7 @@ $(document).ready(function() {
+             if (id == 'mozillian') {
+                 if (!value.match(mozillian_re)) {
+                     input.addClass("missing");
+-                    errors.push("The people.mozilla.org Profile URL is invalid");
++                    errors.push(bugzillaUiText("The people.mozilla.org Profile URL is invalid", "Некорректный URL профиля на people.mozilla.org."));
+                     event.preventDefault();
+                 }
+                 else {
+@@ -95,7 +95,7 @@ $(document).ready(function() {
+         });
+ 
+         if (missing) {
+-            errors.push("There are missing required fields");
++            errors.push(bugzillaUiText("There are missing required fields", "Заполните обязательные поля."));
+         }
+ 
+         if (errors.length) {
+diff --git a/extensions/REMO/web/js/payment.js b/extensions/REMO/web/js/payment.js
+index 6716c748b..6c1d148d0 100644
+--- a/extensions/REMO/web/js/payment.js
++++ b/extensions/REMO/web/js/payment.js
+@@ -9,13 +9,13 @@ var bug_cache = {};
+ 
+ function validateAndSubmit() {
+     var alert_text = '';
+-    if(!isFilledOut('firstname')) alert_text += "Please enter your first name\n";
+-    if(!isFilledOut('lastname')) alert_text += "Please enter your last name\n";
+-    if(!isFilledOut('wikiprofile')) alert_text += "Please enter a wiki user profile.\n";
+-    if(!isFilledOut('wikipage')) alert_text += "Please enter a wiki page address.\n";
+-    if(!isFilledOut('bug_id')) alert_text += "Please enter a valid bug id to attach this additional information to.\n";
+-    if(!isFilledOut('expenseform')) alert_text += "Please enter an expense form to upload.\n";
+-    if(!isFilledOut('receipts')) alert_text += "Please enter a receipts file to upload.\n";
++    if(!isFilledOut('firstname')) alert_text += bugzillaUiText("Please enter your first name\n", "Введите имя.\n");
++    if(!isFilledOut('lastname')) alert_text += bugzillaUiText("Please enter your last name\n", "Введите фамилию.\n");
++    if(!isFilledOut('wikiprofile')) alert_text += bugzillaUiText("Please enter a wiki user profile.\n", "Укажите профиль пользователя в вики.\n");
++    if(!isFilledOut('wikipage')) alert_text += bugzillaUiText("Please enter a wiki page address.\n", "Укажите адрес страницы вики.\n");
++    if(!isFilledOut('bug_id')) alert_text += bugzillaUiText("Please enter a valid bug id to attach this additional information to.\n", "Укажите номер задачи, к которой нужно добавить эти сведения.\n");
++    if(!isFilledOut('expenseform')) alert_text += bugzillaUiText("Please enter an expense form to upload.\n", "Выберите файл с отчётом о расходах.\n");
++    if(!isFilledOut('receipts')) alert_text += bugzillaUiText("Please enter a receipts file to upload.\n", "Выберите файл с квитанциями.\n");
+ 
+     if (alert_text) {
+         alert(alert_text);
+diff --git a/extensions/Review/web/js/review.js b/extensions/Review/web/js/review.js
+index c8af65a87..a2c27bf62 100644
+--- a/extensions/Review/web/js/review.js
++++ b/extensions/Review/web/js/review.js
+@@ -141,7 +141,7 @@ var REVIEW = {
+                 if (REVIEW.use_error_for) {
+                     _errorFor($('#' + REVIEW.fields[i].flag_name)[0], 'reviewer');
+                 } else {
+-                    alert('You must provide a reviewer for review requests.');
++                    alert(bugzillaUiText('You must provide a reviewer for review requests.', "Укажите рецензента для запроса на проверку."));
+                 }
+                 e.preventDefault();
+             }
+diff --git a/extensions/TrackingFlags/web/js/admin.js b/extensions/TrackingFlags/web/js/admin.js
+index 96cfe6bb4..76faa78a2 100644
+--- a/extensions/TrackingFlags/web/js/admin.js
++++ b/extensions/TrackingFlags/web/js/admin.js
+@@ -252,7 +252,7 @@ function toggle_value_comment(btn, idx) {
+     var row = Dom.get('comment_row_' + idx);
+     if (Dom.hasClass(row, 'bz_default_hidden')) {
+         Dom.removeClass(row, 'bz_default_hidden');
+-        btn.innerHTML = 'Hide Comment';
++        btn.innerHTML = bugzillaUiText('Hide Comment', "Скрыть комментарий");
+         Dom.get('value_comment_' + idx).select();
+         Dom.get('value_comment_' + idx).focus();
+     } else {
+@@ -280,7 +280,7 @@ function update_flag_visibility() {
+     if (!flag_visibility.length) {
+         var row = tbl.insertRow(2);
+         var cell = row.insertCell(0);
+-        cell.innerHTML = '<i class="admin_error_text">missing</i>';
++        cell.innerHTML = bugzillaUiText('<i class="admin_error_text">missing</i>', "<i class=\"admin_error_text\">отсутствует</i>");
+     }
+ 
+     // add all entries
+@@ -303,7 +303,7 @@ function update_flag_visibility() {
+ 
+         // actions
+         cell = row.insertCell(2);
+-        cell.innerHTML = '[ <a href="#" onclick="remove_visibility(' + i + ');return false">Remove</a> ]';
++        cell.innerHTML = '[ <a href="#" onclick="remove_visibility(' + i + bugzillaUiText(');return false">Remove</a> ]', ");return false\">Удалить</a> ]");
+     }
+ }
+ 
+@@ -312,7 +312,7 @@ function add_visibility() {
+     var product = Dom.get('product').value;
+     var component = Dom.get('component').value;
+     if (!product) {
+-        alert('Please select a product.');
++        alert(bugzillaUiText('Please select a product.', "Выберите продукт."));
+         return;
+     }
+ 
+@@ -381,7 +381,7 @@ function tag_missing_value(el) {
+ }
+ 
+ function delete_confirm(flag) {
+-    if (confirm('Are you sure you want to delete the flag ' + flag + ' ?')) {
++    if (confirm(bugzillaUiText('Are you sure you want to delete the flag ', "Удалить флаг ") + flag + ' ?')) {
+         Dom.get('delete').value = 1;
+         return true;
+     }
+@@ -396,7 +396,7 @@ function on_submit() {
+     // let Perl manage most validation errors, because they are clearly marked
+     // the exception is an empty visibility list, so catch that here as well
+     if (!flag_visibility.length) {
+-        alert('You must provide at least one product for visibility.');
++        alert(bugzillaUiText('You must provide at least one product for visibility.', "Укажите хотя бы один продукт, в котором будет виден флаг."));
+         return false;
+     }
+ 
+diff --git a/extensions/TrackingFlags/web/js/flags.js b/extensions/TrackingFlags/web/js/flags.js
+index 0b899676c..552363eb8 100644
+--- a/extensions/TrackingFlags/web/js/flags.js
++++ b/extensions/TrackingFlags/web/js/flags.js
+@@ -52,12 +52,12 @@ function tracking_flag_change(e) {
+         return;
+     }
+     if (!document.getElementById('cr_' + e.id)) {
+-        // create "comment required"
++        // create bugzillaUiText("comment required", "требуется комментарий")
+         var span = document.createElement('span');
+         span.id = 'cr_' + e.id;
+         span.appendChild(document.createTextNode(' ('));
+         var a = document.createElement('a');
+-        a.appendChild(document.createTextNode('comment required'));
++        a.appendChild(document.createTextNode(bugzillaUiText('comment required', "требуется комментарий")));
+         a.href = '#';
+         a.onclick = function(event) {
+             event.preventDefault();
+@@ -81,10 +81,10 @@ function tracking_flag_change(e) {
+         return;
+     if (value == '') {
+         commentEl.value = prefill;
+-        a.innerHTML = 'comment required';
++        a.innerHTML = bugzillaUiText('comment required', "требуется комментарий");
+     } else {
+         commentEl.value = prefill + "\n\n" + value;
+-        a.innerHTML = 'comment updated';
++        a.innerHTML = bugzillaUiText('comment updated', "комментарий обновлён");
+     }
+ }
+ 

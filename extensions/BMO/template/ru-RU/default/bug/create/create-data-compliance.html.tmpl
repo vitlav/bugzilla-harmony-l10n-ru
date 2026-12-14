@@ -1,0 +1,217 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_css = BLOCK %]
+#data_comp_form {
+  width: 60%;
+}
+#data_comp_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#data_comp_form .field_label {
+  text-align: left;
+  font-weight: bold;
+}
+#data_comp_form .field_desc,
+#data_comp_form .head_desc {
+  word-wrap: normal;
+}
+#data_comp_form .head_desc {
+  font-size: var(--font-size-x-large);
+  padding-bottom: .5em;
+}
+#data_comp_form .form_section {
+  margin-bottom: 1em;
+  padding-left: 2em;
+}
+.yui-calcontainer {
+  z-index: 2;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+  function validateAndSubmit() {
+    var alert_text = '';
+    var required_labels = YAHOO.util.Selector.query('label.required');
+    if (required_labels.length) {
+      required_labels.forEach(function (label) {
+        var id = label.getAttribute('for');
+        if (id && !isFilledOut(id)) {
+          var desc = label.textContent || id;
+          alert_text += "Выберите или введите значение поля:" +
+                        desc.replace(/[\r\n]+/, "").replace(/\s+/g, " ") +
+                        "\n";
+        }
+      });
+    }
+    if (alert_text != '') {
+      alert(alert_text);
+      return false;
+    }
+    return true;
+  }
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Форма соответствия данных"
+   generate_api_token = 1
+   style = inline_css
+   style_urls = [ 'skins/standard/enter_bug.css' ]
+   javascript = inline_javascript
+   javascript_urls = [ 'js/field.js',
+                       'extensions/BMO/web/js/form_validate.js' ]
+%]
+
+<h1>Форма соответствия данных</h1>
+
+<form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="data_comp_form"
+      class="enter_bug_form" enctype="multipart/form-data"
+      onSubmit="return validateAndSubmit();">
+<input type="hidden" name="filed_via" value="custom_form">
+<input type="hidden" name="format" value="data-compliance">
+<input type="hidden" name="product" value="Data Compliance">
+<input type="hidden" name="component" value="General">
+<input type="hidden" name="rep_platform" value="All">
+<input type="hidden" name="op_sys" value="All">
+<input type="hidden" name="bug_type" value="task">
+<input type="hidden" name="version" value="unspecified">
+<input type="hidden" name="comment" id="comment" value="">
+<input type="hidden" name="status_whiteboard" id="status_whiteboard" value="">
+<input type="hidden" name="bug_file_loc" id="bug_file_loc" value="">
+<input type="hidden" name="groups" id="groups" value="mozilla-confidential">
+<input type="hidden" name="token" value="[% token FILTER html %]">
+
+<div class="head_desc">
+  Стремясь внести изменения в сбор и обработку ваших данных, запросить изменения в практике обработки данных вашего подразделения или запросить и документировать исключения из этой практики или поднять более широкие проблемы сбора данных с командой по соблюдению требований к данным? Пожалуйста, заполните эту форму.
+</div>
+
+<div class="form_section">
+  <label for="request_type" class="field_label required">
+    Тип запроса
+  </label>
+  <br>
+  <select id="request_type" name="request_type">
+    <option value="">-- Select --</option>
+    <option value="General">Генерал</option>
+    <option value="Data Compliance">Соблюдение данных</option>
+    <option value="Vendor Review">Обзор поставщика</option>
+    <option value="Privacy Policy">Политика конфиденциальности</option>
+    <option value="Other">Другое</option>
+  </select>
+</div>
+
+<div class="form_section">
+  <label for="area" class="field_label required">
+    район
+  </label>
+  <br>
+  <select id="area" name="area">
+    <option value="">-- Select --</option>
+    <option value="Firefox">Firefox</option>
+    <option value="Cloud Services">Облачные сервисы</option>
+    <option value="Foundation">Фонд</option>
+    <option value="Engagement">Вовлечение</option>
+    <option value="IT">Это</option>
+    <option value="Content Services">Контент-услуги</option>
+    <option value="Platform">Платформа</option>
+    <option value="Other">Другое</option>
+  </select>
+</div>
+
+<div class="form_section">
+  <label for="short_desc" class="field_label required">
+    Краткое описание
+  </label>
+  <div class="field_desc">
+    Опишите проблему в одном предложении.
+  </div>
+  <input type="text" name="short_desc" id="short_desc" size="40" class="wide">
+</div>
+
+<div class="form_section">
+  <label for="desc" class="field_label required">
+    Описание
+  </label>
+  <div class="field_desc">
+    Если ваш запрос включает в себя изменения или дополнительный сбор данных, пожалуйста, опишите этот сбор, включая конкретные поля, где будут храниться данные, как долго они будут храниться и кто будет иметь доступ к данным.
+  </div>
+  <textarea name="desc" id="desc" rows="10" cols="60" class="wide"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="cf_due_date" class="field_label required">
+    Когда
+  </label>
+  <div class="field_desc">
+    Опишите сроки или срок.
+  </div>
+  [% INCLUDE bug/field.html.tmpl
+     bug      = default
+     field    = bug_fields.cf_due_date
+     editable = 1
+     no_tds   = 1
+     value    = default.cf_due_date
+   %]
+</div>
+
+<div class="form_section">
+  <label for="bug_severity" class="field_label required">
+    срочность
+  </label>
+  <br>
+  [% INCLUDE bug/field.html.tmpl
+     bug      = default
+     field    = bug_fields.bug_severity
+     editable = 1
+     no_tds   = 1
+     value    = default.bug_severity
+   %]
+</div>
+
+<div class="form_section">
+  <label for="handling_change" class="field_label required">
+    Включает ли этот запрос изменения в сборе данных или обработке?
+  </label>
+  <br>
+  <select id="handling_change" name="handling_change">
+    <option value="">-- Select --</option>
+    <option value="Yes">Да</option>
+    <option value="No">Нет</option>
+  </select>
+</div>
+
+<div class="form_section">
+  <label for="practice_change" class="field_label required">
+    Предусматривает ли этот запрос изменение практики обработки данных бизнес-единицы?
+  </label>
+  <br>
+  <select id="practice_change" name="practice_change">
+    <option value="">-- Select --</option>
+    <option value="Yes">Да</option>
+    <option value="No">Нет</option>
+  </select>
+</div>
+
+<div class="form_section">
+  <label for="other" class="field_label">
+    Другое
+  </label>
+  <div class="field_desc">
+    Пожалуйста, включите любую дополнительную информацию, включая ссылки на соответствующие материалы, подробную информацию о преимуществах пользователя и т. Д.
+  </div>
+  <textarea name="other" id="other" rows="10" cols="60" class="wide"></textarea>
+</div>
+
+<input type="submit" id="commit" value="Отправить запрос">
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

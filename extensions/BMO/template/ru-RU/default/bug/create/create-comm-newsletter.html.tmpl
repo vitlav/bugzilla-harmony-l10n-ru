@@ -1,0 +1,230 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+#newsletter_form {
+  padding: 10px;
+}
+#newsletter_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#newsletter_form .field_label {
+  font-weight: bold;
+}
+#newsletter_form .field_desc {
+  padding-bottom: 3px;
+}
+#newsletter_form .field_desc,
+#newsletter_form .head_desc {
+  width: 600px;
+  word-wrap: normal;
+}
+#newsletter_form .head_desc {
+  padding-top: 5px;
+  padding-bottom: 12px;
+}
+#newsletter_form .form_section {
+  margin-bottom: 10px;
+}
+.yui-calcontainer {
+  z-index: 2;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+function validateAndSubmit() {
+  var alert_text = '';
+  if (!isFilledOut('short_desc')) alert_text += "Укажите название возможности для участия.\n";
+  if (!isFilledOut('description')) alert_text += "Введите описание.\n";
+  if (!isFilledOut('time_required')) alert_text += "Укажите, сколько времени потребуется.\n";
+  if (!isFilledOut('primary_contact')) alert_text += "Укажите контактный адрес электронной почты.\n";
+  if (!isFilledOut('timeframe')) alert_text += "Укажите сроки.\n";
+  if (YAHOO.util.Dom.get('area_other').checked == true
+      && !isFilledOut('area_other_text'))
+  {
+    alert_text += "Укажите другое направление работы.\n";
+  }
+  if (alert_text != '') {
+    alert(alert_text);
+    return false;
+  }
+  return true;
+}
+function toggleAreaOther() {
+  var area_other_cb = document.getElementById('area_other');
+  if (area_other_cb.checked == true) {
+    YAHOO.util.Dom.removeClass('area_other_text', 'bz_default_hidden');
+  }
+  else {
+    YAHOO.util.Dom.addClass('area_other_text', 'bz_default_hidden');
+  }
+}
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Предоставление возможностей спонсора"
+   style = inline_style
+   javascript = inline_javascript
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js' ]
+%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+<form id="newsletter_form" method="post" action="[% basepath FILTER none %]post_bug.cgi" enctype="multipart/form-data"
+      onSubmit="return validateAndSubmit();">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="format" value="comm-newsletter">
+  <input type="hidden" name="product" value="Marketing">
+  <input type="hidden" name="component" value="Community">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="Other">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+<h1>Предоставление возможностей спонсора</h1>
+
+<div class="head_desc">
+  У меня есть возможность внести свой вклад, который я хотел бы продвигать для использования в новостной рассылке Mozilla Communities и за ее пределами!
+</div>
+
+<p>
+  [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+</p>
+
+<div class="form_section">
+  <label for="short_desc" class="field_label required">Заголовок Возможности</label>
+  <div class="field_desc">
+    Как называется эта возможность?
+  </div>
+  <input type="text" name="short_desc" id="short_desc" size="80">
+</div>
+
+<div class="form_section">
+  <label for="recurring" class="field_label">
+   Ваша возможность один раз или повторяется?
+  </label>
+  <div class="field_desc">
+    Могут ли участники сделать это только один раз или вы ищете долгосрочных участников?
+  </div>
+  <input type="radio" name="recurring" id="recurring" value="One time">Один раз<br>
+  <input type="radio" name="recurring" id="recurring" value="Recurring">повторяющийся
+</div>
+
+<div class="form_section">
+  <label for="description" class="field_label required">
+    Опишите возможность, цель проекта и то, что получат участники от участия в вашем проекте. Поддерживает ли этот проект миссию Mozilla или цели на 2014 год?
+  </label>
+  <div class="field_desc">
+    Пожалуйста, опишите, как участники могут помочь или принять участие и как вы можете признать их участие. Пожалуйста, также включите любую информацию о том, как она вписывается в миссию или цели Mozilla на 2014 год.
+  </div>
+  <textarea id="description" name="description" cols="80" rows="5"></textarea>
+</div>
+
+<div class="form_section">
+  <label for="time_required" class="field_label required">
+    Требуемое время
+  </label>
+  <div class="field_desc">
+    Примерно сколько времени на одного волонтера займет эта задача?
+  </div>
+  <input type="text" name="time_required" id="time_required" size="80">
+</div>
+
+<div class="form_section">
+  <label for="primary_contact" class="field_label required">
+    Адрес электронной почты для связи (при необходимости)
+  </label>
+  <div class="field_desc">
+    Ваша контактная информация
+  </div>
+  <input type="text" name="primary_contact" id="primary_contact" size="80">
+</div>
+
+<div class="form_section">
+  <label for="backup_contact" class="field_label">
+    Резервный человек или группа, чтобы связаться с ним, если это необходимо
+  </label>
+  <div class="field_desc">
+    Есть ли кто-то еще, к кому мы можем обратиться за информацией об этом проекте?
+  </div>
+  <input type="text" name="backup_contact" id="backup_contact" size="80">
+</div>
+
+<div class="form_section">
+  <label for="functional_area" class="field_label">
+    Функциональная область или зона продукта
+  </label>
+  <div class="field_desc">
+    С каким продуктом или функциональной областью связана эта возможность? Нажмите на несколько областей, если они применяются (например, безопасность и UX).
+  </div>
+  <input type="checkbox" name="area_coding" id="area_coding" value="Coding">кодирование<br>
+  <input type="checkbox" name="area_community_building"
+         id="area_community_building" value="Community Building">Общественное здание<br>
+  <input type="checkbox" name="area_education"
+         id="area_education" value="Education">Образование<br>
+  <input type="checkbox" name="area_badges"
+         id="area_badges" value="Badges">значки<br>
+  <input type="checkbox" name="area_ux"
+         id="area_ux" value="UX">UX<br>
+  <input type="checkbox" name="area_design"
+         id="area_design" value="Design">Дизайн<br>
+  <input type="checkbox" name="area_marketing"
+         id="area_marketing" value="Marketing">Маркетинг<br>
+  <input type="checkbox" name="area_engagement"
+         id="area_engagement" value="Engagement">Вовлечение<br>
+  <input type="checkbox" name="area_firefox_desktop"
+         id="area_firefox_desktop" value="Firefox Desktop">Firefox Desktop<br>
+  <input type="checkbox" name="area_firefox_android"
+         id="area_firefox_android" value="Firefox for Android">Firefox для Android<br>
+  <input type="checkbox" name="area_user_research"
+         id="area_user_research" value="User Research">Пользовательское исследование<br>
+  <input type="checkbox" name="area_security"
+         id="area_security" value="Security">Безопасность<br>
+  <input type="checkbox" name="area_support"
+         id="area_support" value="Support">Поддержка<br>
+  <input type="checkbox" name="area_public_policy"
+         id="area_public_policy" value="Public Policy">Государственная политика<br>
+  <input type="checkbox" name="area_privacy"
+         id="area_privacy" value="Privacy">Конфиденциальность<br>
+  <input type="checkbox" name="area_other"
+         id="area_other" value="Other"
+         onchange="toggleAreaOther();">Другое:<br>
+  <input class="bz_default_hidden" type="text"
+         name="area_other_text" id="area_other_text" size="80">
+</div>
+
+<div class="form_section">
+  <label for="timeframe" class="field_label required">
+    Таймфрейм
+  </label>
+  <div class="field_desc">
+    Пожалуйста, укажите конкретные сроки для этой возможности. Это может продолжаться, но информационный бюллетень особенно ориентирован на чувствительный ко времени вклад.
+  </div>
+  <input type="text" name="timeframe" id="timeframe" size="80">
+</div>
+
+<div class="form_section">
+  <label for="background_url" class="field_label">
+    Пожалуйста, предоставьте URL-адрес, который предоставляет полную информацию и инструкции по этой возможности вклада.
+  </label>
+  <div class="field_desc">
+    Мы особенно ценим URL-адреса mozilla.org, так как мы можем легко подсчитывать их ответы, но мы также принимаем другие.
+  </div>
+  <input type="text" name="background_url" id="background_url" size="80">
+</div>
+
+<input type="submit" id="commit" value="Отправить">
+
+</form>
+
+[% PROCESS global/footer.html.tmpl %]

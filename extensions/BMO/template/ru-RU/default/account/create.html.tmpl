@@ -1,0 +1,194 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Netscape Communications
+  # Corporation. Portions created by Netscape are
+  # Copyright (C) 1998 Netscape Communications Corporation. All
+  # Rights Reserved.
+  #
+  # Contributor(s): Gervase Markham <gerv@gerv.net>
+  #                 Byron Jones <glob@mozilla.com>
+  #                 Emma Humphries <emma@mozilla.com>
+  #%]
+
+[%# INTERFACE
+  # none
+  #
+  # Param("maintainer") is used to display the maintainer's email.
+  # Param("emailsuffix") is used to pre-fill the email field.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% title = BLOCK %]
+  Создать новый [% terms.Bugzilla %] счет
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = title
+   style_urls = [ 'extensions/BMO/web/styles/create_account.css' ]
+%]
+
+<script [% script_nonce FILTER none %]>
+function onSubmit() {
+  var email = document.getElementById('login').value;
+  var agreed = document.getElementById('etiquette').checked;
+  if (email == '') {
+    alert('Вы должны ввести свой адрес электронной почты.');
+    return false;
+  }
+  var isValid =
+    email.match(/@/)
+    && email.match(/@.+\./)
+    && !email.match(/\.$/)
+    && !email.match(/[\\()&<>,'"\[\]]/)
+  ;
+  if (!isValid) {
+    alert(
+      "The e-mail address doesn't pass our syntax checking for a legal " +
+      "email address.\n\nA legal address must contain exactly one '@', and " +
+      "at least one '.' after the @.\n\nIt must also not contain any of " +
+      "these special characters: \ ( ) & < > , ; : \" [ ], or any whitespace."
+    );
+    return false;
+  }
+  if (!agreed) {
+    alert(
+      "Вы должны согласиться следовать [% terms.Bugzilla %] Этикет, " +
+      "Руководство по участию сообщества Mozilla."
+    );
+    return false;
+  }
+  return true;
+}
+</script>
+
+<table border="0" id="create-account">
+<tr>
+
+<td width="50%" id="create-account-left" valign="top">
+
+  <h2 class="column-header">Мне нужна помощь в использовании продукта Mozilla.</h2>
+
+  <table border="0" id="product-list">
+  [% INCLUDE product
+      icon = "firefox"
+      name = "Firefox Support"
+      url = "https://support.mozilla.org/"
+      desc = "Поддержка веб-браузера Firefox."
+  %]
+  [% INCLUDE product
+      icon = "thunderbird"
+      name = "Thunderbird Support"
+      url = "https://support.mozilla.org/products/thunderbird"
+      desc = "Поддержка почтового клиента Thunderbird."
+  %]
+  </table>
+
+  <h2>Ненадлежащее использование [% terms.Bugzilla %]</h2>
+
+  <div id="left-blurb">
+    <p><strong>Ненадлежащее использование этой услуги приведет к тому, что ваша учетная запись будет заблокирована, а ваше учреждение заблокировано.</strong></p>
+    <ul>
+      <li>создавать [% terms.bugs %] как часть школьного задания.</li>
+      <li>Пытаться [% terms.Bugzilla %] Чтобы узнать, соответствует ли он вашим потребностям или тестирует какую-то часть [% terms.Bugzilla %] Для правильной функциональности.</li>
+    </ul>
+    <p>Вместо этого идите к <a href="https://bugzilla-dev.allizom.org">bugzilla-dev.allizom.org</a>, и войти в систему с помощью учетной записи GitHub.</p>
+    <p>Примечание: Вы также можете создать свой собственный экземпляр [% terms.Bugzilla %] для оценки или обучения в классе, следуя<br>
+      направления <a href="https://github.com/mozilla-bteam/bmo/">Репозиторий нашего проекта</a>.</p>
+  </div>
+
+</td>
+
+<td width="50%" id="create-account-right" valign="top">
+
+  <h2 class="column-header">Я хочу помочь</h2>
+
+  <div id="right-blurb">
+    <p>
+      Отлично! Есть несколько вещей, которые нужно знать и делать:
+    </p>
+    <ol>
+    <li>
+      Пожалуйста, прочтите наш
+      <a href="https://developer.mozilla.org/docs/Mozilla/QA/Bug_writing_guidelines" target="_blank" rel="noopener noreferrer">[% terms.Bug %] Написание руководящих принципов</a>.
+    </li>
+    <li>
+      [% terms.Bugzilla %] Это общественное место. Ваши комментарии и другие действия [% terms.bugs %] Как правило, ваш адрес электронной почты будет доступен через общедоступные API и будет виден всем зарегистрированным пользователям. [% terms.Bugzilla %]. Некоторые люди используют
+      <a href="https://www.lifewire.com/top-free-email-services-1171481"
+      target="_blank">Альтернативный адрес электронной почты</a> По этой причине. Посмотреть Mozilla's <a href="https://www.mozilla.org/privacy/websites/"
+      target="_blank">Веб-сайты, коммуникации и Cookies Уведомление о конфиденциальности</a> Для получения дополнительной информации о нашей политике конфиденциальности.
+    </li>
+    <li>
+      При использовании [% terms.Bugzilla %] Для отправки исправлений, комментариев, кода и любого другого контента вы соглашаетесь с нашими политиками в отношении лицензирования с открытым исходным кодом и предоставления контента. Посмотреть Mozilla's
+      <a href="https://www.mozilla.org/about/legal/terms/mozilla/" target="_blank">Веб-сайты и условия использования коммуникаций</a> Для получения дополнительной информации.
+    </li>
+    <li>
+      Вы понимаете, что ваше поведение на этом сайте зависит от обеих сторон. <a href="[% basepath FILTER none %]page.cgi?id=etiquette.html">[% terms.Bugzilla %] Этикет</a>, И это <a href="https://www.mozilla.org/about/governance/policies/participation/">Руководящие принципы участия сообщества Mozilla</a>. Создавая учетную запись, вы соглашаетесь соблюдать их.
+    </li>
+    <li>
+      Пожалуйста, дайте нам адрес электронной почты, который вы хотите использовать. Как только мы подтвердим, что он работает, вам будет предложено установить пароль, а затем вы можете начать подавать заявку. [% terms.bugs %] И помочь им исправиться.
+    </li>
+    </ol>
+  </div>
+
+  <h2 class="column-header">Создать аккаунт</h2>
+
+  <form method="post" action="[% basepath FILTER none %]createaccount.cgi" onsubmit="return onSubmit()">
+    <table id="create-account-form">
+    <tr>
+    <td class="label">Электронная почта:</td>
+    <td>
+      <input size="35" id="login" name="login" placeholder="you@example.com">[% Param('emailsuffix') FILTER html %]
+    </td>
+    </tr>
+    <tr>
+    <td colspan="2">
+      <input type="checkbox" id="etiquette" value="agreed">
+      <label for="etiquette">
+      Я читал <a href="[% basepath FILTER none %]page.cgi?id=etiquette.html">[% terms.Bugzilla %] Этикет</a>
+      и тот <a href="https://www.mozilla.org/about/governance/policies/participation/">Руководящие принципы участия сообщества Mozilla</a>
+      и соглашаются соблюдать их.
+      </label>
+    </td>
+    </tr>
+    <tr>
+    <td colspan="2">
+      <input type="hidden" id="token" name="token" value="[% issue_hash_token(['create_account']) FILTER html %]">
+      <input type="submit" value="Создать аккаунт">
+    </td>
+    </tr>
+    </table>
+  </form>
+
+  [% Hook.process('additional_methods') %]
+
+</td>
+
+</tr>
+</table>
+
+[% PROCESS global/footer.html.tmpl %]
+
+[% BLOCK product %]
+  <tr>
+  <td valign="top">
+    <a href="[% url FILTER none %]"><img
+    src="[% basepath FILTER none %]extensions/BMO/web/producticons/[% icon FILTER uri %].png"
+    border="0" width="64" height="64"></a>
+  </td>
+  <td valign="top">
+    <h3><a href="[% url FILTER none %]">[% name FILTER html %]</a></h3>
+    <div>[% desc FILTER html %]</div>
+  </td>
+  </tr>
+[% END %]

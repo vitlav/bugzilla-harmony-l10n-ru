@@ -1,0 +1,30 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "github_missing_code" %]
+  [% title = "Пропавший код GitHub Auth" %]
+  Ожидаемый a <em>код</em> параметр в обратном вызове GitHub OAuth2.
+
+[% ELSIF error == "github_bad_response" %]
+  [% title = "Плохой ответ от GitHub" %]
+  Получил неожиданный ответ от GitHub: [% message FILTER html %]
+
+[% ELSIF error == "github_error" %]
+  [% title = "Ошибка GitHub" %]
+  GitHub исправил ошибку: [% response.message FILTER html %]
+
+[% ELSIF error == "github_invalid_target" %]
+  [% terms.Bugzilla %] Вы не можете войти на внешний сайт через GitHub.
+
+[% ELSIF error == "github_insecure_referer" %]
+  [% terms.Bugzilla %] Предотвращение входа на страницу, содержащую личную информацию.
+
+[% ELSIF error == "github_invalid_request" %]
+  Недействительный журнал GitHub в попытке (причина: [% reason FILTER html %])
+
+[% END %]

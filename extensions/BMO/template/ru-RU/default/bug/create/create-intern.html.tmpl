@@ -1,0 +1,285 @@
+[%# 1.0@bugzilla.org %]
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Mozilla Corporation.
+  # Portions created by Mozilla are Copyright (C) 2008 Mozilla
+  # Corporation. All Rights Reserved.
+  #
+  # Contributor(s): Mark Smith <mark@mozilla.com>
+  #                 Reed Loden <reed@mozilla.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+p {
+  max-width: 40%;
+}
+label.required:before {
+  content: "* ";
+  color: var(--required-label-color);
+}
+.required_star {
+  color: var(--required-label-color);
+}
+.row label {
+  display: block;
+}
+.row {
+  padding-bottom: 10px;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+$(document).ready(function() {
+  $("#calironto").change(function() {
+    var v = $(this).val();
+    if (v == "" || v == "Yes") {
+      $("#other_location").removeAttr("required");
+      $("label[for='other_location']").removeClass("required");
+      $("#other_location_row").hide();
+    }
+    else {
+      $("#other_location").attr("required", true);
+      $("label[for='other_location']").addClass("required");
+      $("#other_location_row").show();
+    }
+  }).change();
+  $("#business_need").change(function() {
+    var v = $(this).val();
+    if (v === "Other") {
+      $("#business_need_elaborate").prop("disabled", false).show();
+    }
+    else {
+      $("#business_need_elaborate").prop("disabled", true).hide();
+    }
+  });
+  $("#internForm").on("submit", function() {
+    var name = $("#name").val();
+    $("#short_desc").val("Intern Request: " + encodeURIComponent(name));
+  });
+});
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title              = "Компания Mozilla запрашивает стажеров"
+   generate_api_token = 1
+   style_urls         = [ 'skins/standard/attachment.css' ]
+   javascript_urls    = []
+   style              = inline_style
+   javascript         = inline_javascript
+%]
+
+[% IF !user.in_group("mozilla-employee-confidential")
+      && !user.in_group("mozilla-messaging-confidential")
+      && !user.in_group("mozilla-foundation-confidential") %]
+  <p>Извините, у вас нет доступа к этой странице.</p>
+  [% RETURN %]
+[% END %]
+
+<h1>Запросы интернов</h1>
+<div>
+  <p>
+    Заявки на 2016 год стажеры сейчас принимаются. Если вы хотите запросить стажера на 2016 год, крайний срок подачи заявки - 28 августа 2015 года, поскольку набор персонала начинается в сентябре 2015 года. <em>Пожалуйста, представьте [% terms.bug %] Для каждого отдельного стажера вы хотели бы, чтобы описания были одинаковыми.</em>. Подача заявки на стажировку не является гарантией того, что вам будет предоставлен стажер в этот раз. Все заявки будут рассмотрены и рассмотрены Университетской командой, вашим бизнес-партнером по персоналу и в конечном итоге одобрены на уровне вице-президента.
+  </p>
+
+  <p>
+    Стажеры будут выделены в зависимости от потребности в росте уровня 1 и 2 для вашей команды, потребностей бизнеса, бюджета и поддержки местоположения.
+  </p>
+
+  <form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="internForm">
+    <input type="hidden" name="filed_via" value="custom_form">
+    <input type="hidden" id="short_desc" name="short_desc" value="">
+    <input type="hidden" name="product" value="Recruiting">
+    <input type="hidden" name="component" value="Intern">
+    <input type="hidden" name="rep_platform" value="All">
+    <input type="hidden" name="op_sys" value="Other">
+    <input type="hidden" name="version" value="unspecified">
+    <input type="hidden" name="bug_type" value="task">
+    <input type="hidden" name="format" value="intern">
+    <input type="hidden" name="created-format" value="intern">
+    <input type="hidden" name="token" value="[% token FILTER html %]">
+    <input type="hidden" id="description" name="description" value="Job Description">
+    <input type="hidden" name="contenttypemethod" value="autodetect">
+    [% IF user.in_group('canconfirm') %]
+      <input type="hidden" name="bug_status" value="NEW">
+    [% END %]
+
+    <div class="row">
+      <label class="required" for="hiring_manager_name">Имя менеджера по найму</label>
+      <input required name="hiring_manager_name" id="hiring_manager_name" size="60">
+    </div>
+
+    <div class="row">
+      <label class="required" for="team_name">Команда</label>
+      <input required name="team_name" id="team_name" size="60">
+    </div>
+
+    <div class="row">
+      <label class="required" for="cost_center">Центр затрат</label>
+      [% PROCESS "bug/create/cost-centers.none.tmpl" %]
+      <select required id="cost_center" name="cost_center">
+        <option value="">Select..</option>
+        [% FOREACH cost_center IN cost_centers %]
+          <option value="[% cost_center FILTER html %]">[% cost_center FILTER html %]</option>
+        [% END %]
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="required" for="vp_authority">Вице-президент</label>
+      <select required id="vp_authority" name="vp_authority">
+        <option value="">Select..</option>
+        [% INCLUDE "bug/create/vp-authority.html.tmpl" %]
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="required" for="product_line">Производственная линия</label>
+      <select required id="product_line" name="product_line">
+        <option value="">Select..</option>
+        <option value="Firefox">Firefox</option>
+        <option value="Firefox for Android">Firefox для Android</option>
+        <option value="Content Services">Контент-услуги</option>
+        <option value="Cloud Services">Облачные сервисы</option>
+        <option value="Legal">Юридический</option>
+        <option value="Engagement">Вовлечение</option>
+        <option value="IT">Это</option>
+        <option value="Office of the CTO">Офис CTO</option>
+        <option value="Platform">Платформа</option>
+        <option value="Product Management">Управление продуктами</option>
+        <option value="Other">Другое</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="required" for="level_1_or_2">
+        У вас есть потребность в найме уровня 1 или уровня 2 (уровень входа / новый град / роль JR) для вашей команды в следующем году?
+      </label>
+      [% INCLUDE yesno name = "level_1_or_2" %]
+    </div>
+
+    <div class="row">
+      <label class="required" for="calironto">
+        Вы находитесь в офисе в Калифорнии или Торонто?
+      </label>
+      [% INCLUDE yesno name = "calironto" %]
+    </div>
+
+    <div class="row" id="other_location_row">
+      <label class="required" for="other_location">
+        Если нет, то где вы находитесь?
+      </label>
+      <input required name="other_location" id="other_location" size="60">
+    </div>
+
+    <div class="row">
+      <label class="required" for="onsite">
+        Будете ли вы иметь наставничество на месте для вашего стажера в 2016 году?
+      </label>
+      [% INCLUDE yesno name = "onsite" %]
+    </div>
+    <div class="row">
+      <label for="possible_mentor">
+        Возможный наставник?
+      </label>
+      <input name="possible_mentor" id="possible_mentor" size="60">
+    </div>
+
+    <div class="row">
+      <label class="required" for="business_need">
+        Нужен бизнес?
+      </label>
+      <select required id="business_need" name="business_need">
+        <option value="">Select..</option>
+        <option value="I have a need for a level 1 or 2 hire in the next year">
+          У меня есть потребность в найме уровня 1 или 2 в следующем году.</option>
+        <option value="I have a short term project-based need that can wait until next Summer">
+          У меня есть краткосрочный проект, который может подождать до следующего лета.</option>
+        <option value="Other">Ни один из них не подходит, и я могу разработать</option>
+      </select>
+      <br>
+      <textarea required disabled name="business_need_elaborate"
+                id="business_need_elaborate" cols="80" rows="10"
+                style="display:none;" placeholder="Разработайте свои бизнес-потребности"></textarea>
+    </div>
+
+    <div class="row">
+      <label class="required" for="potential_project">
+        Опишите свой потенциальный проект
+      </label>
+      <input required name="potential_project" id="potential_project" size="60">
+    </div>
+
+    <div class="row">
+      <label class="required" for="duration">
+        Какова продолжительность стажировки?
+      </label>
+      <select required id="duration" name="duration">
+        <option value="">Select..</option>
+        <option value="3 months">3 месяца</option>
+        <option value="6 months">6 месяцев</option>
+        <option value="> 6 months">&gt; 6 месяцев</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="required" for="job_description">
+        Описание работы (<a target="_blank" rel="noopener noreferrer" href="https://mana.mozilla.org/wiki/display/globalstaffing/Intern+Job+Descriptions">Больше информации</a>)
+      </label>
+      <textarea required name="job_description"
+                id="job_description" cols="80"  rows="10"
+                placeholder="Пожалуйста, добавьте ссылку на Mana или скопируйте и вставьте JD. (если вы ищете несколько типов стажеров, пожалуйста, включите описание работы для каждого)"></textarea>
+    </div>
+
+    <div class="row">
+      <label class="required" for="would_hire">
+        Если мой стажер делает исключительную работу, я был бы готов использовать штат сотрудников, чтобы нанять их.
+      </label>
+      [% INCLUDE yesno name = "would_hire" %]
+    </div>
+
+    <div class="row">
+      <label class="required" for="would_reintern">
+        Я хотел бы, чтобы мой бывший стажер вернулся на другую стажировку.
+      </label>
+      [% INCLUDE yesno name = "would_reintern" %]
+    </div>
+
+    <div class="row">
+      <label for="name">
+        Название
+      </label>
+      <input name="name" id="name" size="60">
+    </div>
+
+    <input type="submit" id="commit" value="Отправить запрос">
+    <p>
+      [ <span class="required_star">*</span> <span class="required_explanation">
+      Обязательное поле</span> ]
+    </p>
+  </form>
+
+  <p>Спасибо, что связались с нами. Вы будете уведомлены по электронной почте о любом прогрессе, достигнутом в решении вашего запроса.</p>
+</div>
+
+[% PROCESS global/footer.html.tmpl %]
+
+[% BLOCK yesno %]
+    <select required id="[% name FILTER html %]" name="[% name FILTER html %]">
+      <option value="">Select..</option>
+      <option value="Yes">Да</option>
+      <option value="No">Нет</option>
+    </select>
+[% END %]

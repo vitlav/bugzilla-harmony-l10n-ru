@@ -1,0 +1,157 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the BMO Extension
+  #
+  # The Initial Developer of the Original Code is the Mozilla Foundation
+  # Portions created by the Initial Developers are Copyright (C) 2011 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #   Byron Jones <bjones@mozilla.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% INCLUDE global/header.html.tmpl
+  title = "Собственники триады"
+  javascript_urls = [ "js/field.js", "js/productform.js",
+                      "extensions/BMO/web/js/triage_owners.js" ]
+  style_urls = [ "skins/standard/buglist.css",
+                 "extensions/BMO/web/styles/triage_reports.css" ]
+  generate_api_token = 1
+%]
+
+<noscript>
+<h2>Для использования этого отчета требуется JavaScript.</h2>
+</noscript>
+
+[% PROCESS "global/field-descs.none.tmpl" %]
+
+<form id="triageOwners" name="triageOwners" action="[% basepath FILTER none %]page.cgi" method="GET">
+  <input type="hidden" name="id" value="triage_owners.html">
+  <input type="hidden" name="json_data" id="json_data" data-json_data="[% json_data FILTER html %]">
+
+  <h3>Показать владельцев Triage</h3>
+
+  <table id="triage_owners_form">
+  <tr>
+    <th>Продукт:</th>
+    <td>
+      <select name="product" id="product">
+        <option value="">Основные продукты, связанные с Firefox</option>
+        [% FOREACH p = user.get_selectable_products %]
+          <option value="[% p.name FILTER html %]"
+            [% " selected" IF product == p.name %]>
+            [% p.name FILTER html %]
+          </option>
+        [% END %]
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Компонент:</th>
+    <td>
+      <select name="component" id="component" multiple size="5"></select>
+    </td>
+  </tr>
+  <tr>
+    <th>Владелец:</th>
+    <td>
+      [% INCLUDE global/userselect.html.tmpl
+         id       = "owner"
+         name     = "owner"
+         value    = owner
+         size     = 40
+         classes  = ["bz_userfield"]
+         multiple = 5
+      %]
+    </td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>
+      <input type="submit" value="Генерировать отчет">
+    </td>
+  </tr>
+  </table>
+</form>
+
+[% IF NOT product %]
+  <p>Отображение компонентов из списка продуктов по умолчанию.</p>
+[% END %]
+
+[% IF results.size > 0 %]
+  <p>
+    <small>Каждый владелец сортировки ссылается на список всех открытых [% terms.bugs %], начиная с 2016-06-01 гг., без отложенной информации, где приоритетом является «-».</small>
+  </p>
+  [% current_product = "" %]
+  <table id="report" class="standard">
+    [% FOREACH r = results %]
+      [% count = loop.count() %]
+      [% IF current_product != r.product %]
+        [% current_product = r.product %]
+        <thead>
+          <tr>
+            <th>[% r.product FILTER html %]</th>
+            <th>владелец</th>
+            [% FOREACH count IN r.bug_counts %]
+              <th class="count">
+                [% IF count.key == "total"%]
+                  Итого
+                [% ELSE %]
+                  <span class="bug-type-label iconic" title="[% count.key FILTER html %]"
+                        aria-label="[% count.key FILTER html %]" data-type="[% count.key FILTER html %]">
+                    <span class="icon" aria-hidden="true"></span>
+                  </span>
+                [% END %]
+              </th>
+            [% END %]
+          </tr>
+        </thead>
+        <tbody>
+      [% END %]
+      <tr class="bz_bugitem [% count % 2 == 1 ? "bz_row_odd" : "bz_row_even" %]">
+        <td>
+          [% r.component FILTER html %]
+        </td>
+        <td>
+          [% IF r.owner.id %]
+            [% INCLUDE global/user.html.tmpl who = r.owner %]
+          [% ELSE %]
+            <em>Нет</em>
+          [% END %]
+        </td>
+        [% FOREACH count IN r.bug_counts %]
+          <td class="count">
+            [% IF count.value %]
+              <a href="[% basepath FILTER none %]buglist.cgi?product=
+              [%~ r.product FILTER uri %]&amp;component=[% r.component FILTER uri %]
+              [%~ IF count.key != "total" %]&amp;bug_type=[% count.key FILTER html; END %]&amp;
+              [%~ r.buglist_url FILTER html %]">
+            [% END %]
+              [%~ count.value FILTER html ~%]
+            [% IF count.value %]
+              </a>
+            [% END %]
+          </td>
+        [% END %]
+      </tr>
+    [% END %]
+    </tbody>
+  </table>
+  <p>
+    Найден [% results.size %] компонент[% 's' IF results.size != 1 %]:
+  </p>
+[% ELSE %]
+  <p>Компонентов не найдено.</p>
+[% END %]
+
+[% INCLUDE global/footer.html.tmpl %]

@@ -1,0 +1,247 @@
+[%# 1.0@bugzilla.org %]
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the Bugzilla Bug Tracking System.
+  #
+  # The Initial Developer of the Original Code is Mozilla Corporation.
+  # Portions created by Mozilla are Copyright (C) 2008 Mozilla
+  # Corporation. All Rights Reserved.
+  #
+  # Contributor(s): Mark Smith <mark@mozilla.com>
+  #                 Reed Loden <reed@mozilla.com>
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+.required:before {
+  content: "* ";
+  color: var(--required-label-color);
+}
+.required_star {
+  color: var(--required-label-color);
+}
+p {
+  max-width: 40%;
+}
+.row {
+  padding-bottom: 10px;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+$(document).ready(function() {
+  $('#crmForm').submit(function() {
+    $('#short_desc').val($('#short_desc').val() + ': ' + $('#program_name').val());
+  });
+  $('#new_program_request').change(function() {
+    if ($('#new_program_request').val() == 'Yes') {
+      $('.new_program_request_row').show();
+      $('.new_program_request_row').find('textarea').each(function() {
+        $(this).attr('required', true);
+      });
+    }
+    else {
+      $('.new_program_request_row').hide();
+      $('.new_program_request_row').find('textarea').each(function() {
+        $(this).removeAttr('required');
+      });
+    }
+  });
+});
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title              = "CRM/Email маркетинговый запрос"
+   generate_api_token = 1
+   style_urls         = [ "skins/standard/attachment.css",
+                          "js/jquery/plugins/datetimepicker/datetimepicker.css" ]
+   style              = inline_style
+   javascript         = inline_javascript
+   javascript_urls    = [ "js/field.js" ]
+   jquery             = [ "datetimepicker" ]
+%]
+
+<h1>CRM / Email маркетинговые запросы</h1>
+<div>
+  <p>Mozilla продолжает создавать наше ядро, расширять свое влияние и создавать прототипы будущего. Установление связей и развитие отношений имеет решающее значение для того, чтобы помочь людям узнать наши бренды, программы и продукты, а также принять меры с нами.</p>
+
+  <p>У тебя есть? <strong>C</strong>Институты, <strong>C</strong>учредителями или
+    <strong>C</strong>Потребители, чьи <strong>R</strong>Вы хотите помочь в воспитании и управлении?</p>
+
+  <p>Расскажите нам больше, а затем присоединитесь к нашей еженедельной встрече для следующих шагов (мы отправим вам подробную информацию о приглашении после того, как вы представите нам свои предложения). [% terms.bug %]):</p>
+
+  <form method="post" action="[% basepath FILTER none %]post_bug.cgi" id="crmForm">
+    <input type="hidden" name="filed_via" value="custom_form">
+    <input type="hidden" id="short_desc" name="short_desc" value="CRM/Email Marketing Request">
+    <input type="hidden" name="product" value="Marketing">
+    <input type="hidden" name="component" value="Email">
+    <input type="hidden" name="rep_platform" value="All">
+    <input type="hidden" name="op_sys" value="Other">
+    <input type="hidden" name="version" value="unspecified">
+    <input type="hidden" name="bug_type" value="task">
+    <input type="hidden" name="format" value="crm">
+    <input type="hidden" name="token" value="[% token FILTER html %]">
+    [% IF user.in_group('canconfirm') %]
+      <input type="hidden" name="bug_status" value="NEW">
+    [% END %]
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="program_name">
+          <strong>Название программы:</strong>
+        </label>
+      </div>
+      <input type="text" required name="program_name" id="program_name" size="80">
+    </div>
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="mozilla_team_dept">
+          <strong>Mozilla Team/Департамент</strong>
+        </label>
+      </div>
+      <input type="text" required name="mozilla_team_dept" id="mozilla_team_dept" size="80">
+    </div>
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="relationship_development">
+          <strong>Какие отношения вы хотите развивать?</strong>
+        </label>
+      </div>
+      <textarea required name="relationship_development" id="business_need_elaborate" cols="80" rows="10"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="relationship_goal">
+          <strong>Как вы будете развивать эти отношения?</strong>
+        </label>
+      </div>
+      <textarea required name="relationship_goal"  id="relationship_goal" cols="80" rows="10"
+                placeholder="коммуникационная стратегия, темы, примеры действий"></textarea>
+    </div>
+
+     <div class="row">
+      <div class="row_desc">
+        <label class="required" for="new_program_request">
+          <strong>Это новый запрос на программу?</strong>
+        </label>
+      </div>
+      <select required name="new_program_request" id="new_program_request">
+        <option value="">-- Select --</option>
+        <option value="Yes">Да</option>
+        <option value="No">Нет</option>
+      </select>
+    </div>
+
+    [% WRAPPER program_request_row
+       name        = "way_to_solve"
+       placeholder = "Если да, то какие шаги вы предпринимаете для выполнения этой задачи сегодня?" %]
+    Есть ли у вас в настоящее время способ решить эту проблему?
+    [% END %]
+
+    [% WRAPPER program_request_row
+       name = "pain_points" %]
+    Каковы болевые точки в текущем процессе?
+    [% END %]
+
+    [% WRAPPER program_request_row
+       name = "perceived_benefits" %]
+    Каковы предполагаемые преимущества изменения процесса?
+    [% END %]
+
+    [% WRAPPER program_request_row
+       name        = "data_size"
+       placeholder = "#контакты, поля и т.д." %]
+    Насколько велик набор данных?
+    [% END %]
+
+    [% WRAPPER program_request_row
+       name        = "how_many_train_people"
+       placeholder = "Кто они и каковы их роли?" %]
+    Сколько людей в вашей команде нуждаются в доступе или обучении?
+    [% END %]
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="kpis">
+          <strong>Как будет измеряться успех?</strong>
+        </label>
+      </div>
+      <textarea required name="kpis" id="kpis" cols="80" rows="10" placeholder="КПЭ"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="risk">
+          <strong>Каков риск не делать этого?</strong>
+        </label>
+      </div>
+      <textarea required name="risk" id="risk" cols="80" rows="10"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="timeline_for_launch">
+          <strong>Каков срок запуска?</strong>
+        </label>
+      </div>
+      <textarea required name="timeline_for_launch" id="timeline_for_launch" cols="80" rows="10"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="row_desc">
+        <label class="required" for="cf_due_date">
+          <strong>Кто должен быть в этом [% terms.bug %] И быть в курсе обновлений?</strong>
+        </label>
+      </div>
+      [% INCLUDE global/userselect.html.tmpl
+         id       = "cc"
+         name     = "cc"
+         value    = cc
+         size     = 80
+         multiple = 5
+       %]
+    </div>
+
+    <div class="row">
+      <div class="row_desc">
+        <label for="other_info">
+          <strong>Есть ли другая информация, которую мы должны знать?</strong>
+        </label>
+      </div>
+      <textarea name="other_info" id="other_info" cols="80" rows="10"
+                placeholder="Ссылки на рекламные кампании или программные брифинги"></textarea>
+    </div>
+
+    <input type="submit" id="commit" value="Отправить запрос">
+    <p>
+      [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+    </p>
+  </form>
+</div>
+
+[% PROCESS global/footer.html.tmpl %]
+
+[% BLOCK program_request_row %]
+  <div class="row new_program_request_row" style="display:none;">
+    <div class="row_desc">
+      <label for="[% name FILTER html %]" class="required">
+        <strong>[% content FILTER html %]</strong>
+      </label>
+    </div>
+    <textarea name="[% name FILTER html %]" id="[% name FILTER html %]"
+              cols="80" rows="10" placeholder="[% placeholder FILTER html %]"></textarea>
+  </div>
+[% END %]

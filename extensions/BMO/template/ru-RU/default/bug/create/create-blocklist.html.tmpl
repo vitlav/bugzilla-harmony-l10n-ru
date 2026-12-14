@@ -1,0 +1,242 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% PROCESS global/variables.none.tmpl %]
+
+[% inline_style = BLOCK %]
+#blocklist_form h1 {
+  margin-bottom: 0;
+}
+#blocklist_form .required:after {
+  content: " *";
+  color: var(--required-label-color);
+}
+#blocklist_form .field_label {
+  font-weight: bold;
+}
+#blocklist_form .field_desc {
+  padding-bottom: 3px;
+}
+#blocklist_form .field_desc,
+#blocklist_form .head_desc {
+  width: 600px;
+  word-wrap: normal;
+}
+#blocklist_form .head_desc {
+  padding-top: 5px;
+  padding-bottom: 12px;
+}
+#blocklist_form .form_section {
+  margin-bottom: 10px;
+}
+#blocklist_form textarea {
+  margin: 0 !important;
+}
+
+#blocklist_form.noscript {
+  display: none;
+}
+
+#standard_link {
+  margin-top: 2em;
+}
+
+#standard_link img {
+  vertical-align: middle;
+}
+
+#standard_link a {
+  cursor: pointer;
+}
+[% END %]
+
+[% inline_javascript = BLOCK %]
+function compileDescription() {
+  function backtick(str) {
+    return str.replace(/^\s*```/mg, "").trim();
+  }
+  function unlink(str) {
+    return str.replace(/http(s?):\/\/(?![a-zA-Z0-9_.-]+\.mozilla\.org(\/|$))/g, "hxxp$1://");
+  }
+  function table(arr) {
+    function escapeTable(str) {
+      return str.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+    }
+    return "| | |\n|-|-|\n|" + arr.map(function(row) {
+      return row.map(escapeTable).join("|")
+    }).join("|\n|") + "|\n";
+  }
+
+  let severity = document.querySelector("input[name='blocklist_severity']:checked").value;
+  let name = document.getElementById("blocklist_name").value;
+  let versions = document.getElementById("blocklist_versions").value || "<all versions>";
+  let platformVersions = document.getElementById("blocklist_platform_versions").value || "<all platforms>";
+  let reason = document.getElementById("blocklist_reason").value;
+  let guids = document.getElementById("blocklist_guids").value;
+  let additionalInfo = document.getElementById("blocklist_moreinfo").value;
+
+  let descr = table([
+    ["Extension name", name],
+    ["Extension versions affected", versions],
+    ["Platforms affected", platformVersions],
+    ["Block severity", severity]
+  ]);
+
+  descr += "\n### Reason\n" + unlink(reason);
+  descr += "\n\n### Extension IDs\n```\n" + backtick(guids) + "\n```";
+
+  if (additionalInfo) {
+    descr += "\n\n### Additional Information\n" + unlink(additionalInfo.trim());
+  }
+
+  return descr;
+
+}
+
+function validateAndSubmit() {
+  let name = document.getElementById("blocklist_name").value;
+
+  document.getElementById("short_desc").value = `Extension Block Request: ${name}`
+  document.getElementById("comment").value = compileDescription();
+  return true;
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+  document.getElementById("blocklist_form").classList.remove("noscript");
+
+  const canonical_path = `${BUGZILLA.config.basepath}form.blocklist`;
+
+  if (location.pathname !== canonical_path) {
+    history.replaceState(null, document.title, canonical_path);
+  }
+});
+
+[% END %]
+
+[% PROCESS global/header.html.tmpl
+   title = "Форма запроса Blocklist Policy"
+   generate_api_token = 1
+   style = inline_style
+   javascript = inline_javascript
+   javascript_urls = [ 'extensions/BMO/web/js/form_validate.js',
+                       'js/field.js' ]
+%]
+
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+<form id="blocklist_form" method="post" action="[% basepath FILTER none %]post_bug.cgi" enctype="multipart/form-data" class="noscript" onSubmit="return validateAndSubmit()">
+  <input type="hidden" name="filed_via" value="custom_form">
+  <input type="hidden" name="product" value="Toolkit">
+  <input type="hidden" name="component" value="Blocklist Policy Requests">
+  <input type="hidden" name="rep_platform" value="All">
+  <input type="hidden" name="op_sys" value="All">
+  <input type="hidden" name="bug_type" value="task">
+  <input type="hidden" name="version" value="unspecified">
+  <input type="hidden" name="short_desc" id="short_desc" value="Extension block request">
+  <input type="hidden" name="groups" value="blocklist-requests">
+  <input type="hidden" name="comment" id="comment" value="It seems JavaScript is disabled. Please fill in the details again.">
+  <input type="hidden" name="token" value="[% token FILTER html %]">
+
+  <h1>Форма запроса Blocklist Policy</h1>
+
+  <div class="head_desc">
+    <p>
+      Пожалуйста, заполните и отправьте эту форму, чтобы сообщить о вредоносном расширении, которое необходимо заблокировать. Перед подачей этого отчета, пожалуйста, убедитесь, что ваш запрос соответствует
+      <a href="https://wiki.mozilla.org/Blocklisting">Политика блокировки</a>.
+    </p>
+    <p>
+      Чтобы помочь нам четко определить расширение (расширения), которое должно быть заблокировано, пожалуйста, предоставьте как можно больше информации.
+    </p>
+    <p>
+      Спасибо, что помогаете нашим усилиям сохранить экосистему надстроек безопасной для пользователей!
+    </p>
+  </div>
+
+  <div class="form_section">
+    <label for="blocklist_name" class="field_label required">
+      Имя расширения
+    </label>
+    <div class="field_desc">
+      Имя расширения будет заблокировано. Если несколько расширений должны быть заблокированы, пожалуйста, упомяните общую черту (например, несколько загрузчиков YouTube).
+    </div>
+    <input type="text" name="blocklist_name" id="blocklist_name" size="80" required>
+  </div>
+
+  <div class="form_section">
+    <label for="blocklist_reason" class="field_label required">Причина</label>
+    <div class="field_desc">
+      Причина блокировки. Пожалуйста, убедитесь, что причина соответствует
+      <a href="https://wiki.mozilla.org/Blocklisting">Наши руководящие принципы</a>. Ссылки будут автоматически заменены на <code>hxxp</code> Чтобы избежать случайного нажатия вредоносных ссылок.
+    </div>
+    <textarea name="blocklist_reason" id="blocklist_reason" cols="80" rows="5" required></textarea>
+  </div>
+
+  <div class="form_section">
+    <label class="field_label required">Тяжесть блока</label>
+    <div class="field_desc">
+      Тяжесть блока. Жесткие блоки используются для вредоносных расширений.
+    </div>
+    <input type="radio" name="blocklist_severity" id="blocklist_severity_hard" value="hard" checked="checked">
+    <label for="blocklist_severity_extension">Жесткий</label>
+
+    <input type="radio" name="blocklist_severity" id="blocklist_severity_soft" value="soft">
+    <label for="blocklist_severity_extension">мягкий</label>
+  </div>
+
+
+  <div class="form_section">
+    <label for="blocklist_guids" class="field_label">Идентификатор(ы) расширения</label>
+    <div class="field_desc">
+      Идентификатор(ы) расширения(ов), подлежащих блокировке. Если расширение установлено, идентификатор можно найти по адресу:support. Он также может быть частью файла манифеста расширения. Если это не указано в манифесте, пожалуйста, приложите файл расширения или предоставьте другие формы идентификации расширения в поле дополнительной информации.
+    </div>
+    <textarea name="blocklist_guids" id="blocklist_guids" cols="80" rows="10"></textarea>
+  </div>
+
+  <div class="form_section">
+    <label for="blocklist_versions" class="field_label">Версия</label>
+    <div class="field_desc">
+      Версия расширения будет заблокирована. Можно оставить пустым, если все версии будут заблокированы.
+    </div>
+    <input type="text" name="blocklist_versions" id="blocklist_versions" size="80" placeholder="<All Versions>">
+  </div>
+
+  <div class="form_section">
+    <label for="blocklist_platform_versions" class="field_label">Платформы</label>
+    <div class="field_desc">
+      Приложения, версии приложений и платформа расширения должны быть заблокированы. Может быть оставлена пустой, если это [% terms.bug %] Это касается всех версий Firefox на всех платформах.
+    </div>
+    <input type="text" name="blocklist_platform_versions" id="blocklist_platform_versions" size="80" placeholder="<All Platforms>">
+  </div>
+
+  <div class="form_section">
+    <label for="blocklist_moreinfo" class="field_label">Дополнительные сведения</label>
+    <div class="field_desc">
+      Дополнительная информация, такая как страница, на которой было найдено расширение, страница листинга AMO или другие ссылки. Ссылки будут автоматически заменены на <code>hxxp</code> Чтобы избежать случайного нажатия вредоносных ссылок.
+    </div>
+    <textarea name="blocklist_moreinfo" id="blocklist_moreinfo" cols="80" rows="10"></textarea>
+  </div>
+
+  <input type="submit" id="commit" value="Отправить">
+
+  <p>
+    [ <span class="required_star">*</span> <span class="required_explanation">Обязательное поле</span> ]
+  </p>
+</form>
+<noscript>
+  Эта форма требует, чтобы JavaScript был включен.
+</noscript>
+
+<div id="standard_link">
+  <a href="[% basepath FILTER none %]enter_bug.cgi?product=Toolkit&amp;component=Blocklist%20Policy%20Requests&amp;format=__standard__">
+    <img src="[% basepath FILTER none %]extensions/BMO/web/images/advanced.png" width="16" height="16" border="0">
+    Переключение на стандарт [% terms.bug %] форма въезда</a>
+  </a>
+</div>
+
+[% PROCESS global/footer.html.tmpl %]

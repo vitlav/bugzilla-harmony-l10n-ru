@@ -1,0 +1,56 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% IF error == "tracking_flags_change_denied" %]
+  [% title = "Модификация флага отклоняется" %]
+  Вы пытались обновить статус следящего флага.[% flag.name FILTER html %]'
+  [% IF value %] to '[% value FILTER html %]'[% END %]. Только пользователь с необходимыми разрешениями может внести это изменение.
+
+[% ELSIF error == "tracking_flags_missing_mandatory" %]
+  [% IF fields.size == 1 %]
+    [% title = "Недостающее обязательное поле" %]
+    Поле "[% fields.first FILTER html %]" является обязательным и должен быть предусмотрен.
+  [% ELSE %]
+    [% title = "Пропавшие обязательные поля" %]
+    Следующие поля являются обязательными и должны быть предоставлены:
+    [%+ fields.join(', ') FILTER html %]
+  [% END %]
+
+[% ELSIF error == "tracking_flags_cf_prefix" %]
+  [% title = "Недействительное название флага" %]
+  Флаг должен начинаться с «cf_».
+
+[% ELSIF error == "tracking_flags_missing_values" %]
+  [% title = "Недостающие ценности" %]
+  Вы должны предоставить хотя бы одно значение.
+
+[% ELSIF error == "tracking_flags_missing_value" %]
+  [% title = "Недостающая ценность" %]
+  Вы должны обеспечить ценность для всех ценностей.
+
+[% ELSIF error == "tracking_flags_duplicate_value" %]
+  [% title = "Дублирующая ценность" %]
+  Значение "[% value FILTER html %]"предоставлено более одного раза.
+
+[% ELSIF error == "tracking_flags_missing_visibility" %]
+  [% title = "Отсутствие видимости" %]
+  Вы должны предоставить по крайней мере один продукт для видимости.
+
+[% ELSIF error == "tracking_flags_duplicate_visibility" %]
+  [% title = "Двойная видимость" %]
+  Видимость '[% name FILTER html %]Предоставляется более одного раза.
+
+[% ELSIF error == "tracking_flags_invalid_flag_type" %]
+  [% title = "Недействительный флаг" %]
+  Флаг типа '[% type FILTER html %]Это недействительно.
+
+[% ELSIF error == "tracking_flag_has_contents" %]
+  [% title = "Флаг отслеживания имеет содержимое" %]
+  Флаг отслеживания[% flag.name FILTER html %]не может быть удалена, так как по крайней мере один [% terms.bug %] имеет непустое значение для данного поля.
+
+[% END %]

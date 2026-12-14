@@ -1,0 +1,57 @@
+[%# The contents of this file are subject to the Mozilla Public
+  # License Version 1.1 (the "License"); you may not use this file
+  # except in compliance with the License. You may obtain a copy of
+  # the License at http://www.mozilla.org/MPL/
+  #
+  # Software distributed under the License is distributed on an "AS
+  # IS" basis, WITHOUT WARRANTY OF ANY KIND, either express or
+  # implied. See the License for the specific language governing
+  # rights and limitations under the License.
+  #
+  # The Original Code is the BMO Bugzilla Extension.
+  #
+  # The Initial Developer of the Original Code is the Mozilla Foundation
+  # Portions created by the Initial Developers are Copyright (C) 2011 the
+  # Initial Developer. All Rights Reserved.
+  #
+  # Contributor(s):
+  #   David Lawrence <dkl@mozilla.com>
+  #%]
+[% USE Bugzilla %]
+[% cgi = Bugzilla.cgi %]
+
+[% IF cgi.param('incident_type') == 'stolen' %]
+[% IF original_reporter -%]
+Автор: [% original_reporter.identity FILTER none %]
+[%- END -%]
+
+  [% IF cgi.param('display_action') %]
+    [% IF cgi.param('display_action') == 'ldap' %]
+Необходимые действия: Пожалуйста, немедленно сбросьте пароль LDAP для этого пользователя.
+    [% ELSIF cgi.param('display_action') == 'ssh' %]
+Необходимые действия: Пожалуйста, немедленно отключите SSH-ключ для этого пользователя.
+    [% END %]
+
+Пользователь сообщил, что его мобильное или портативное устройство было потеряно или украдено.
+Этот билет был автоматически сгенерирован из сообщения сотрудника об инциденте.
+форма. Для InfraSec был подан дополнительный билет (см. задачи блокировщика).
+Проанализируйте влияние этого потерянного устройства.
+  [% END %]
+
+Тип устройства: [% cgi.param('device') %]
+Было ли устройство зашифровано?: [% cgi.param('encrypted') %]
+Любые пользовательские данные на устройстве: [% cgi.param('userdata') %]
+  [% IF cgi.param('userdata') == 'Yes' %]
+Чувствительные данные на устройстве:
+[%+ cgi.param('sensitivedata') %]
+  [% END %]
+Браузер, настроенный для запоминания паролей: [% cgi.param('rememberpasswords') %]
+  [% IF cgi.param('rememberpasswords') == 'Yes' %]
+Критические сайты:
+[%+ cgi.param('criticalsites') %]
+  [% END %]
+[% END %]
+[% IF cgi.param('comment') %]
+Дополнительные примечания:
+[%+ cgi.param('comment') %]
+[% END %]
