@@ -484,7 +484,7 @@ function showGear() {
     text += item.quantity + ' x (' + item.type + ') ' + item.name + "\n";
   }
   if (!count)
-    html += '<tr><td><i>No gear selected.</i></td></tr>';
+    html += '<tr><td><i>Ничего не выбрано.</i></td></tr>';
   html += '</table>';
   Dom.get('gear_container').innerHTML = html;
   Dom.get('items').value = text;
@@ -504,7 +504,7 @@ function showGear() {
 <h1>Mozilla Gear</h1>
 
 <p>
-  Хочешь снаряжение? Выполните следующие действия и нажмите Submit Request.
+  Чтобы заказать сувениры, заполните форму и нажмите кнопку отправки.
 </p>
 <p>
   Запросы рассматриваются и обрабатываются в понедельник утром (США/Тихий океан). Любые запросы, полученные после 9 утра понедельника, будут обработаны на следующей неделе.
