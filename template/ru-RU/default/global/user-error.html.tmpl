@@ -953,27 +953,26 @@
         [% bug_id = bug_id.truncate(40).upper().replace("\\W+", "", "g") %]
     [% END %]
     [% IF bug_id %]
-      Прости, я не могу найти "<em>[% bug_id FILTER html %]</em>". Не похоже, чтобы [% terms.bug %] номер
+      Не удалось найти задачу по значению «<em>[% bug_id FILTER html %]</em>». Укажите номер задачи
       [% IF Param("usebugaliases") %]
-        Ни одного псевдонима для [% terms.abug %]
+        или её псевдоним
       [% END %].
     [% ELSE %]
       [% IF field %]
         Поле '[% field_descs.$field FILTER html %]' должно быть заполнено.
       [% END %]
-      Вы должны ввести действительный [% terms.bug %] Номер!
+      Введите действительный номер задачи.
     [% END %]
 
   [% ELSIF error == "invalid_changedsince" %]
-    [% title = "Недействительный «изменился с тех пор»" %]
-    «Измененная с тех пор» стоимость,[% changedsince FILTER html %]', must be an
-    integer >= 0.
+    [% title = "Неверное значение параметра changedsince" %]
+    Параметр changedsince должен быть целым неотрицательным числом. Указано: «[% changedsince FILTER html %]».
 
   [% ELSIF error == "invalid_content_type" %]
-    [% title = "Неправильный MIME тип приложения" %]
-    Неправильный тип <em>[% contenttype FILTER html %]</em> . MIME - тип должен быть в виде <em>foo/bar</em> , где <em>хулиган</em>
-    один из <em>[% constants.LEGAL_CONTENT_TYPES.join(', ') FILTER html %]</em>
-    , а <em>бар</em> не должен содержать никаких специальных символов (таких как "=", "?", ...).
+    [% title = "Неверный тип содержимого" %]
+    Значение <em>[% contenttype FILTER html %]</em> не является допустимым MIME-типом.
+    Используйте формат <em>тип/подтип</em>. Допустимые типы: <em>[% constants.LEGAL_CONTENT_TYPES.join(', ') FILTER html %]</em>.
+    Подтип не должен содержать специальных символов, например «=» или «?».
 
   [% ELSIF error == "invalid_context" %]
     [% title = "Недопустимый контекст" %]

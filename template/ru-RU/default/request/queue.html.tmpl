@@ -51,7 +51,7 @@
 </script>
 
 [% BLOCK js_comp %]
-  cpts[править править код][% n %]'] = [
+  cpts['[% n %]'] = [
     [%- FOREACH comp = prod.components %]'[% comp.name FILTER js %]'[% ", " UNLESS loop.last %] [%- END -%]];
   [% n = n+1 %]
 [% END %]
