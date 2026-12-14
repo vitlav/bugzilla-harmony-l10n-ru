@@ -44,9 +44,9 @@
 [% END %]
 
 [% IF milestone.name && !no_edit_milestone_link %]
-  Веха редактирования <a
-  title="Edit Milestone[править править код][% milestone.name FILTER html %]&#x27; продукта &#x27;
-         [%- product.name FILTER html %]'"
+  Редактировать веху <a
+  title="Редактировать веху «[% milestone.name FILTER html %]» продукта «
+         [%- product.name FILTER html %]»"
   href="[% basepath FILTER none %]editmilestones.cgi?action=edit&amp;product=
         [%- product.name FILTER uri %]&amp;milestone=
         [%- milestone.name FILTER uri %]">

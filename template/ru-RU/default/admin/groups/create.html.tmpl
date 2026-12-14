@@ -82,9 +82,7 @@
   <input type="hidden" name="token" value="[% token FILTER html %]">
 </form>
 
-<p><b>Имя</b> это то, что использует функция B<!-- blah -->ugzilla->user->in_group()
-function in any customized cgi files you write that use a given group.
-It can also be used by people submitting [% terms.bugs %] по электронной почте, чтобы ограничить доступ к [% terms.abug %] Для определенного набора групп.</p>
+<p><b>Имя</b> группы передают функции B<!-- blah -->ugzilla->user->in_group() в пользовательских CGI-скриптах. При создании задачи по электронной почте это имя позволяет ограничить доступ к задаче участниками указанных групп.</p>
 
 <p><b>Описание</b> Это то, что будет показано в [% terms.bug %] Сообщает членам группы, где они могут выбрать: [% terms.bug %] Они будут ограничены другими членами той же группы.</p>
 

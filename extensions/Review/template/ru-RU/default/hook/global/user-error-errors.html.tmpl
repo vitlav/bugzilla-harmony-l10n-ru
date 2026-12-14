@@ -8,31 +8,24 @@
 
 [% IF error == "reviewer_required" %]
   [% title = "Требуется рецензент" %]
-  Вы должны предоставить рецензента для запросов на рецензию.
-
+  Укажите, кому отправить запрос на проверку.
 [% ELSIF error == "reviewer_inactive" %]
   [% title = "Рецензент неактивен" %]
-  Ты не можешь спросить <em>[% reviewer.identity FILTER html %]</em> Для обзора, потому что они не вошли в [% terms.Bugzilla %] В пределах последней
-  [%+ timeout FILTER none %] days.
-
+  Нельзя отправить запрос пользователю <em>[% reviewer.identity FILTER html %]</em>.
+  За последние [% timeout FILTER none %] дн. пользователь не входил в [% terms.Bugzilla %].
 [% ELSIF error == "reviewer_suggestions_param_required" %]
-  [% title = "Необходимый параметр" %]
-  Вы должны предоставить либо bug_id, либо продукт (и необязательно компонент).
-
+  [% title = "Не указан параметр" %]
+  Укажите bug_id или продукт. Вместе с продуктом можно указать компонент.
 [% ELSIF error == "invalid_flag_type_id" %]
-  [% title = "Недействительный тип флага" %]
-  Флаг типа id [% type_id FILTER html %] Это недействительно.
-
+  [% title = "Недопустимый идентификатор типа флага" %]
+  Идентификатор типа флага [% type_id FILTER html %] недопустим.
 [% ELSIF error == "flag_activity_parameters_required" %]
-  [% title = "Необходимые параметры" %]
-  Вы не можете искать активность государства флага без каких-либо условий поиска.
-
+  [% title = "Не заданы условия поиска" %]
+  Укажите хотя бы одно условие для поиска изменений состояния флага.
 [% ELSIF error == "reviews_blocked" %]
   [% title = "Запрос заблокирован" %]
-  [% requestee.identity FILTER html %] В настоящее время он не принимает[% flagtype FILTER html %]Запросы.
-
+  Пользователь [% requestee.identity FILTER html %] сейчас не принимает запросы по флагу «[% flagtype FILTER html %]».
 [% ELSIF error == "mentor_limit_exceeded" %]
   [% title = "Слишком много наставников" %]
-  Нельзя добавить больше, чем [% limit FILTER html %] Наставники в a [% terms.bug %].
-
+  Предельное число наставников в одной задаче: [% limit FILTER html %].
 [% END %]

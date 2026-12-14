@@ -59,7 +59,7 @@
         Удалить
       </th>
       <th>
-        Показать в Search Bar
+        Показывать на панели поиска
       </th>
       [% may_share = user.in_group(Param('querysharegroup')) && queryshare_groups.size %]
       [% IF may_share %]
@@ -139,7 +139,7 @@
                      %]class="bz_default_hidden"[% END %]>
                 <input type="checkbox" id="force_[% q.id FILTER html %]"
                        name="force_[% q.id FILTER html %]" value="1">
-                <label for="force_[% q.id FILTER html %]">Добавить в Search Bar</label>
+                <label for="force_[% q.id FILTER html %]">Добавить на панель поиска</label>
               </span>
             [% END %]
             [% IF q.shared_with_users %]
@@ -180,7 +180,7 @@
         Изменить
       </th>
       <th>
-        Показать в Search Bar
+        Показывать на панели поиска
       </th>
     </tr>
   </thead>

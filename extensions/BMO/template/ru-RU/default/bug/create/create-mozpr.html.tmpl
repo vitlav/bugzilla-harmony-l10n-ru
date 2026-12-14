@@ -249,7 +249,7 @@ function validate_form() {
       missing_text.push(missing[i][1]);
     }
     if (missing_text.length == 1) {
-      alert("The field '" + missing_text[0] + "' is required.");
+      alert("Заполните обязательное поле «" + missing_text[0] + "».");
     }
     else {
       alert("Заполните обязательные поля:\n- " + missing_text.join("\n- "));

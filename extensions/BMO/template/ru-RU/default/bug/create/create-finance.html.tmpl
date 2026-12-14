@@ -27,29 +27,29 @@
   function onSubmit() {
     var alert_text = '';
     if (!isFilledOut('component'))
-      alert_text += "Please select a value for request type.\n";
+      alert_text += "Выберите тип запроса.\n";
     if (!isFilledOut('short_desc'))
-      alert_text += "Please enter a value for the summary.\n";
+      alert_text += "Введите краткое описание.\n";
     if (!isFilledOut('team_priority'))
-      alert_text += "Please select a value for team priority.\n";
+      alert_text += "Выберите приоритет для команды.\n";
     if (!isFilledOut('signature_time'))
-      alert_text += "Please enter a value for signature timeframe.\n";
+      alert_text += "Укажите срок подписания.\n";
     if (!isFilledOut('other_party'))
-      alert_text += "Please enter a value for the name of other party.\n";
+      alert_text += "Укажите название другой стороны.\n";
     if (!isFilledOut('business_obj'))
-      alert_text += "Please enter a value for business objective.\n";
+      alert_text += "Укажите цель покупки.\n";
     if (!isFilledOut('what_purchase'))
-      alert_text += "Please enter a value for what you are purchasing.\n";
+      alert_text += "Укажите, что вы приобретаете.\n";
     if (!isFilledOut('why_purchase'))
-      alert_text += "Please enter a value for why the purchase is needed.\n";
+      alert_text += "Укажите причину покупки.\n";
     if (!isFilledOut('risk_purchase'))
-      alert_text += "Please enter a value for the risk if not purchased.\n";
+      alert_text += "Опишите последствия отказа от покупки.\n";
     if (!isFilledOut('alternative_purchase'))
-      alert_text += "Please enter a value for the purchase alternative.\n";
+      alert_text += "Укажите альтернативу покупке.\n";
     if (!isFilledOut('total_cost'))
-      alert_text += "Please enter a value for total cost.\n";
+      alert_text += "Введите полную стоимость.\n";
     if (!isFilledOut('attachment'))
-      alert_text += "Please enter an attachment.\n";
+      alert_text += "Приложите файл.\n";
 
     if (alert_text != '') {
       alert(alert_text);

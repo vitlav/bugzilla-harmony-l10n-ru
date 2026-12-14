@@ -291,15 +291,15 @@ function validateAndSubmit() {
     var f = fields[i];
     if (f.mandatory && !isFilledOut(f.id))
       if (f.field.nodeName == 'SELECT') {
-        alert_text += 'Please select the ' + f.caption + ".\n";
+        alert_text += 'Выберите значение поля: ' + f.caption + ".\n";
       } else {
-        alert_text += 'Please enter the ' + f.caption + ".\n";
+        alert_text += 'Заполните поле: ' + f.caption + ".\n";
       }
   }
   if (isFilledOut('email') && !isValidEmail(Dom.get('email').value))
-    alert_text += "Please enter a valid Email Address.\n";
+    alert_text += "Введите корректный адрес электронной почты.\n";
   if (isFilledOut('shiptoemail') && !isValidEmail(Dom.get('shiptoemail').value))
-    alert_text += "Please enter a valid Shipping Email Address.\n";
+    alert_text += "Введите корректный адрес электронной почты получателя.\n";
 
   if (alert_text != '') {
     alert(alert_text);

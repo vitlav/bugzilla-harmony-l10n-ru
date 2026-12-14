@@ -329,14 +329,13 @@
 
 <ul>
   <li><strong>[% terms.Bugs %]:</strong> Пользователи без привилегий editbugs больше не могут удалять других пользователей из списка CC. [% terms.bugs %].</li>
-  <li><strong>[% terms.Bugs %]:</strong> местный [% terms.bug %] Идентификаторы теперь действительны в поле See Also. Добавление такого идентификатора также добавит взаимную ссылку в другой. [% terms.bug %].</li>
+  <li><strong>[% terms.Bugs %]:</strong> местный [% terms.bug %] Идентификаторы теперь действительны в поле «См. также». Добавление такого идентификатора также добавит взаимную ссылку в другой. [% terms.bug %].</li>
   <li><strong>[% terms.Bugs %]:</strong> После редактирования [% terms.abug %] или вложения, URL автоматически изменяется на <kbd>show_bug.cgi</kbd>
     вместо того, чтобы <kbd>post_bug.cgi</kbd>, <kbd>process_bug.cgi</kbd> или
     <kbd>attachment.cgi</kbd> Таким образом, перезагрузка страницы (например, при перезапуске веб-браузера) отображает правильную страницу. Эта функция поддерживается Firefox, Chrome и Safari, но не Internet Explorer 9.</li>
   <li><strong>[% terms.Bugs %]:</strong> Неактивные учетные записи больше не отображаются в полях пользователей, когда включено автоматическое завершение пользователя.</li>
   <li><strong>[% terms.Bugs %]:</strong> Пользовательское автозаполнение теперь намного быстрее на установках со многими учетными записями пользователей.</li>
-  <li><strong>[% terms.Bugs %]:</strong> The See Also field now accepts URLs
-    pointing to MantisBT, Trac, JIRA and the sourceforge.net b[%%]ug trackers.</li>
+  <li><strong>[% terms.Bugs %]:</strong> В поле «См. также» теперь можно указывать ссылки на задачи в MantisBT, Trac, JIRA и на sourceforge.net.</li>
   <li><strong>[% terms.Bugs %]:</strong> отображение [% terms.abug %] В настоящее время многие зависимости становятся намного быстрее.</li>
   <li><strong>Вложения:</strong> Кодирование текстовых файлов может быть автоматически обнаружено при их загрузке в качестве вложений.</li>
   <li><strong>Вложения:</strong> Удаление кликов может произойти на странице вложений, если пользователь прикрепил специально отформатированный HTML-файл. Чтобы исправить эту потенциальную проблему, страница «Деталь» всегда отображает источник HTML, и пользователи могут видеть визуализированную страницу, нажав на View.</li>
@@ -759,11 +758,11 @@
 <ul>
   <li><a href="#v40_feat_dup">Автоматическое обнаружение дубликатов при подаче
     [%+ terms.Bugs %]</a></li>
-  <li><a href="#v40_feat_search_ui">Новый Advanced Search UI</a></li>
+  <li><a href="#v40_feat_search_ui">Новый интерфейс расширенного поиска</a></li>
   <li><a href="#v40_feat_attach_ui">Новые подробности о UI</a></li>
   <li><a href="#v40_feat_autocomplete">Автозаполнение для пользователей и ключевых слов</a></li>
   <li><a href="#v40_feat_ui">Общие улучшения юзабилити</a></li>
-  <li><a href="#v40_feat_workflow">Новый рабочий процесс Default Status</a></li>
+  <li><a href="#v40_feat_workflow">Новая стандартная схема переходов между статусами</a></li>
   <li><a href="#v40_feat_lists">«Последний поиск» теперь запоминает несколько поисков</a></li>
   <li><a href="#v40_feat_jsonp">Междоменные веб-сервисы с JSONP</a></li>
   <li><a href="#v40_feat_ws">Основные улучшения WebService</a></li>
@@ -783,7 +782,7 @@
 
 <p>Для того, чтобы эта функция работала, все предпосылки для поддержки JSON-RPC должны быть установлены на вашем компьютере. [% terms.Bugzilla %]. Это будет намного быстрее на установках, которые работают под mod_perl, чем на других установках.</p>
 
-<h3 id="v40_feat_search_ui">Новый Advanced Search UI</h3>
+<h3 id="v40_feat_search_ui">Новый интерфейс расширенного поиска</h3>
 
 <p>Благодаря работе UI <a href="https://guy-pyrzak.blogspot.com/">Гай Пирзак</a>, UI расширенного поиска был полностью переработан. Теперь он намного проще и гораздо более доступен для новых пользователей, сохраняя при этом все функции, к которым привыкли пользователи.</p>
 
@@ -809,7 +808,7 @@
   пользовательский интерфейс. Перечень конкретных улучшений, которые были значительными, см. <a href="#v40_feat_other">Прочие улучшения и изменения</a>
   section.</p>
 
-<h3 id="v40_feat_workflow">Новый рабочий процесс Default Status</h3>
+<h3 id="v40_feat_workflow">Новая стандартная схема переходов между статусами</h3>
 
 <p>Для новых установок [% terms.Bugzilla %], по умолчанию набор статусов теперь будет:</p>
 
@@ -823,9 +822,7 @@
 
 <p>И неподтвержденный статус будет включен по умолчанию во всех продуктах.</p>
 
-<p>При обновлении существующие установки не будут затронуты - вы сохраните свой существующий рабочий процесс. Тем не менее, мы настоятельно рекомендуем вам обновить существующий рабочий процесс до нового, используя специальный инструмент, который мы включили, <kbd>contrib/convert-workflow.pl</kbd>, которые можно использовать после использования <kbd>checksetup.pl</kbd> Чтобы обновить. The
-  <kbd>whineatnews.pl</kbd> и <kbd>bugzilla-submit</kbd> Скрипты, вероятно, не будут работать должным образом, если вы продолжите использовать старый рабочий процесс (хотя большинство других частей этого процесса не работают). [% terms.Bugzilla %] will still function
-  normally).</p>
+<p>При обновлении сохраняется действующая схема переходов между статусами. Чтобы перейти на новую схему, после <kbd>checksetup.pl</kbd> запустите <kbd>contrib/convert-workflow.pl</kbd>. Со старой схемой скрипты <kbd>whineatnews.pl</kbd> и <kbd>bugzilla-submit</kbd> могут работать некорректно. Остальные функции [% terms.Bugzilla %] в основном сохранят работоспособность.</p>
 
 <p>Для получения дополнительной информации о рабочем процессе и нашем обосновании его изменения см.
   <a href="https://bugzillaupdate.wordpress.com/2010/07/06/bugzilla-4-0-has-a-new-default-status-workflow/">Пост в блоге об этом</a> и тот
@@ -898,7 +895,7 @@
   <li><strong>[% terms.Bugs %]:</strong> Если добавить часы работы в [% terms.abug %], Вы больше не обязаны комментировать.</li>
   <li><strong>[% terms.Bugs %]:</strong> В настоящее время пользователь предпочитает, чтобы поле комментариев отображалось выше или ниже существующих комментариев.</li>
   <li><strong>[% terms.Bugs %]:</strong> [% terms.Bugzilla %] Теперь вы будете отправлять электронное письмо для каждого комментария, который вы пометите или не пометите как частный. [% terms.Bugzilla %] не отправляли пользователям электронные письма об этом изменении.) Состояние комментариев, сделанных конфиденциально, также теперь хранится в [% terms.abug %]История.</li>
-  <li><strong>[% terms.Bugs %]:</strong> Коробка "Добавить" [% terms.Bug %] URL-адреса в поле See Also теперь скрыты за ссылкой «(добавить)», которую вы должны нажать, чтобы увидеть окно.</li>
+  <li><strong>[% terms.Bugs %]:</strong> Коробка "Добавить" [% terms.Bug %] URL-адреса в поле «См. также» теперь скрыты за ссылкой «(добавить)», которую вы должны нажать, чтобы увидеть окно.</li>
 
   <li><strong>Поисковые запросы:</strong> Теперь вы можете правильно искать значения поля, которые имеют запятые в своем имени, при использовании формы Advanced Search.</li>
   <li><strong>Поисковые запросы:</strong> Поле «URL» теперь может отображаться в виде столбца в результатах поиска.</li>
@@ -921,7 +918,7 @@
   <li>[% terms.Bugzilla %] Internet Explorer 8, а затем попытка отобразить
     <kbd>text/plain</kbd> Вложения как HTML.</li>
   <li>Если вы получите пустую почту Whine, то теперь будет короткое сообщение, объясняющее, что ваш поиск не нашел результатов.</li>
-  <li> <a href="[% basepath FILTER none %]page.cgi?id=fields.html">Страница Field Help Page</a> Теперь содержит описание каждого отдельного поля, которое может быть
+  <li> <a href="[% basepath FILTER none %]page.cgi?id=fields.html">Страница справки по полям</a> Теперь содержит описание каждого отдельного поля, которое может быть
     [%+ terms.abug %] в [% terms.Bugzilla %].</li>
 </ul>
 
@@ -982,10 +979,9 @@
   <li>Теперь вы можете добавить вложения [% terms.bugs %] используя
     <a href="[% docs_urlbase FILTER html %]api/Bugzilla/WebService/Bug.html#add_attachment">B[% %]ug.add_attachment</a>
     function.</li>
-  <li> <kbd>B[% %]ug.get</kbd> function now returns all of [% terms.abug %]Информация, кроме комментариев и вложений.</li>
+  <li> <kbd>B[% %]ug.get</kbd> теперь возвращает все сведения о задаче, кроме комментариев и вложений.</li>
   <li><kbd>B[% %]ug.get</kbd> больше не возвращает <kbd>internals</kbd> hash.</li>
-  <li> <kbd>B[% %]ug.attachments</kbd> function now also returns attachment
-    data.</li>
+  <li> <kbd>B[% %]ug.attachments</kbd> теперь возвращает также содержимое вложений.</li>
   <li>Следующие функции теперь поддерживают <kbd>include_fields</kbd>
     и <kbd>exclude_fields</kbd> arguments: <kbd>B[% %]ug.get</kbd>,
     <kbd>B[% %]ug.search</kbd>, и <kbd>B[% %]ug.attachments</kbd>. Кроме того, производительность веб-службы на стороне сервера фактически увеличивается при использовании этих аргументов. [% terms.Bugzilla %] Вы больше не будете получать данные из базы данных для полей, которые вы не просили.</li>
@@ -995,12 +991,8 @@
     <a href="[% docs_urlbase FILTER html %]api/Bugzilla/WebService/Bug.html#create">B[% %]ug.create</a>
     (Это также означает, что вы можете указать группы при подаче заявки)
     [%+ terms.abug %] через email_in.pl.)</li>
-  <li> <kbd>User.get</kbd> function now accepts <kbd>groups</kbd>
-    и <kbd>group_ids</kbd> аргументы, ограничивающие возвращаемые значения только пользователям в указанных группах.</li>
-  <li>There is a new, undocumented B[% %]ug.possible_duplicates
-    function that helps implement the automatic duplicate detection
-    system. Because this function is not documented, its API may change
-    between releases of [% terms.Bugzilla %].</li>
+  <li> <kbd>User.get</kbd> теперь принимает аргументы <kbd>groups</kbd> и <kbd>group_ids</kbd> для отбора пользователей из указанных групп.</li>
+  <li>Для автоматического поиска дубликатов добавлена функция B[% %]ug.possible_duplicates. Она не документирована, и её интерфейс может меняться от выпуска к выпуску [% terms.Bugzilla %].</li>
   <li>Вы больше не можете искать с помощью <kbd>votes</kbd> аргументация в
     <kbd>B[% %]ug.search</kbd>.</li>
   <li><kbd>B[% %]ug.attachments</kbd> теперь возвращает описание вложения с использованием имени «резюме» вместо названия «описание», чтобы соответствовать тому факту, что [% terms.bug %] Резюме называют «резюме». Ценность остается <em>также</em> Для обратной совместимости, но эта обратная совместимость уйдет в прошлое. [% terms.Bugzilla %] 5.0.</li>
@@ -1088,8 +1080,7 @@
   <li>Для отправки изменений о [% terms.bugs %], В настоящее время существует метод, называемый <kbd>send_changes</kbd> которую вы можете призвать Bugzilla::Bug
     объекты. В качестве примера его использования см. <kbd>process_bug.cgi</kbd>.</li>
   <li> <kbd>Bugzilla::Search</kbd> Класс был рефакторирован, и теперь его легче настроить.</li>
-  <li> <kbd>Bugzilla::Util::lsearch</kbd> function is gone. Use
-    <kbd>firstidx</kbd> из <kbd>List::MoreUtils</kbd>, Вместо этого.</li>
+  <li> Функция <kbd>Bugzilla::Util::lsearch</kbd> удалена. Используйте <kbd>firstidx</kbd> из <kbd>List::MoreUtils</kbd>.</li>
   <li>[% terms.Bugzilla %] Включает в себя YUI 2.8.2.</li>
   <li><kbd>long_list.cgi</kbd>, <kbd>showattachment.cgi</kbd> и
     <kbd>xml.cgi</kbd> Это устаревшие скрипты, которые больше не используются. [% terms.Bugzilla %] 2.19. Эти тексты будут удалены в
@@ -1098,7 +1089,7 @@
 
 <h2 id="v40_previous">Выпуск заметок для предыдущих версий</h2>
 
-<p><a href="[% basepath FILTER none %]page.cgi?id=release-notes3.html">Скачать Notes for
+<p><a href="[% basepath FILTER none %]page.cgi?id=release-notes3.html">Примечания к выпускам
   [%+ terms.Bugzilla %] 3.x и более ранние</a></p>
 
 [% INCLUDE global/footer.html.tmpl %]

@@ -46,7 +46,7 @@
       <a href="[% release.data.url FILTER html %]">[% release.data.url FILTER html %]</a>.<br>
       Дата выхода: [% release.data.date FILTER html %]</p>
 
-      <p class="notice">Это сообщение отображается только для входа в систему пользователей с Admin Privs. Вы можете настроить это уведомление из
+      <p class="notice">Это сообщение отображается только для входа в систему пользователей с правами администратора. Вы можете настроить это уведомление из
       <a href="editparams.cgi?section=general#upgrade_notification_desc">Параметры</a> page.</p>
     [% ELSIF release.error == "cannot_download" %]
       <p>Удаленный файл <a href="[% constants.REMOTE_FILE FILTER html %]">

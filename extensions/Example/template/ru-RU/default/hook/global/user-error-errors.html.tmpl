@@ -7,9 +7,9 @@
   # Bugzilla or other extensions.
   #%]
 [% IF error == "example_my_error" %]
-   [% title = "Пример ошибки Название" %]
+   [% title = "Пример ошибки" %]
    Это сообщение об ошибке! Содержит <em>немного html</em>.
 [% ELSIF error == "example_short_desc_invalid" %]
   [% title = "Недопустимое краткое описание" %]
-  Резюме должно содержать слово «пример».
+  Краткое описание должно содержать слово «example».
 [% END %]

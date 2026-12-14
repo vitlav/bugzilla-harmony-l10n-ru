@@ -25,7 +25,7 @@
                       "attach_summary", "created", "category"] %]
 
 [% IF requests.size == 0 %]
-No requests.
+Запросов нет.
 [% ELSE %]
   [% FOREACH column = display_columns %]
     [% column_headers.$column FILTER csv %][% ',' IF NOT loop.last() %]

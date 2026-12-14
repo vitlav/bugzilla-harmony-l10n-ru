@@ -42,7 +42,7 @@ function validateAndSubmit() {
   if(!isFilledOut('event_goals')) alert_text += "Перечислите цели мероприятия и укажите, как оцените их достижение.\n";
   if(!isFilledOut('budget_reason')) alert_text += "Объясните, зачем нужно финансирование.\n";
   if(!isFilledOut('agenda_link')) alert_text += "Укажите ссылку на программу мероприятия с описанием вашей роли.\n";
-  if(!isFilledOut('mentoremail')) alert_text += "Please enter a valid [% terms.Bugzilla %] email for mentor.\n";
+  if(!isFilledOut('mentoremail')) alert_text += "Введите адрес наставника, зарегистрированный в [% terms.Bugzilla %].\n";
   if(!isFilledOut('country')) alert_text += "Укажите страну.\n";
   if(!isFilledOut('budgettotal')) alert_text += "Укажите общий бюджет мероприятия.\n";
   if(!isFilledOut('service1') || !isFilledOut('cost1')) alert_text += "Укажите хотя бы одну услугу и её стоимость.\n";

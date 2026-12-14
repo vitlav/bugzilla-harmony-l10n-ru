@@ -109,10 +109,10 @@
   </tr>
   [% IF otheruser.bounce_count %]
   <tr>
-    <th><label for="reset_bounce">Скачать Bounce Count</label></th>
+    <th><label for="reset_bounce">Сбросить счётчик недоставленных писем</label></th>
     <td>
       <input type="checkbox" name="reset_bounce" id="reset_bounce" value="1">
-      (<a href="/bounced_emails/[% otheruser.id FILTER uri %]" title="View Bounce История электронной почты">
+      (<a href="/bounced_emails/[% otheruser.id FILTER uri %]" title="Посмотреть историю недоставленных писем">
         [% otheruser.bounce_count FILTER html %]</a>)
     </td>
   </tr>

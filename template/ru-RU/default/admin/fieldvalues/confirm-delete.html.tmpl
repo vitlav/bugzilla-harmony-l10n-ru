@@ -101,7 +101,7 @@
     [% END %]
 
     [% IF value_count == 1 %]
-      <li>'[% value.name FILTER html %]Это последнее значение для[%- field.description FILTER html %]', and so it can not be deleted.
+      <li>«[% value.name FILTER html %]» — последнее значение поля «[% field.description FILTER html %]». Его нельзя удалить.
       </li>
     [% END %]
 
