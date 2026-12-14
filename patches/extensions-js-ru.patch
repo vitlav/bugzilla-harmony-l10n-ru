@@ -139,6 +139,15 @@
    return true;
 --- a/extensions/BugModal/web/bug_modal.js
 +++ b/extensions/BugModal/web/bug_modal.js
+@@ -180,7 +180,7 @@
+     $('#attachments-obsolete-btn')
+         .click(function(event) {
+             event.preventDefault();
+-            $(event.target).text(($('#attachments tr:hidden').length ? 'Hide Obsolete' : 'Show Obsolete'));
++            $(event.target).text(($('#attachments tr:hidden').length ? bugzillaUiText('Hide Obsolete', 'Скрыть устаревшие вложения') : bugzillaUiText('Show Obsolete', 'Показать устаревшие вложения')));
+             $('#attachments tr.attach-obsolete').toggle();
+         });
+ 
 @@ -191,13 +191,13 @@
              event.stopPropagation();
              if (!that.data('safe')) {
@@ -156,6 +165,24 @@
                      }
                  }
              }
+@@ -306,7 +306,7 @@
+ 
+     function ccListLoading() {
+         $('#cc-list').html(
+-            `<img src="${BUGZILLA.config.basepath}extensions/BugModal/web/throbber.gif" width="16" height="11"> Loading...`
++            `<img src="${BUGZILLA.config.basepath}extensions/BugModal/web/throbber.gif" width="16" height="11"> ${bugzillaUiText("Loading...", "Загрузка…")}`
+         );
+     }
+ 
+@@ -421,7 +421,7 @@
+                     $('#clip-container').show();
+                     $('#clip').val(text).select();
+                     $('#floating-message-text')
+-                        .text(document.execCommand("copy") ? 'Bug summary copied!' : 'Couldn’t copy bug summary');
++                        .text(document.execCommand("copy") ? bugzillaUiText('Bug summary copied!', 'Краткое описание скопировано') : bugzillaUiText('Couldn’t copy bug summary', 'Не удалось скопировать краткое описание'));
+                     $('#floating-message').fadeIn(250).delay(2500).fadeOut();
+                     $('#clip-container').hide();
+                 });
 @@ -738,7 +738,7 @@
                  cc_change = { remove: [ BUGZILLA.user.login ] };
                  cc_count--;
@@ -174,6 +201,28 @@
                      .data('is-cced', '1')
                      .prop('disabled', true);
              }
+@@ -755,10 +755,10 @@
+             // update visible count
+             $('#cc-summary').data('count', cc_count);
+             if (cc_count == 1) {
+-                $('#cc-summary').text(is_cced ? 'Just you' : '1 person');
++                $('#cc-summary').text(is_cced ? bugzillaUiText('Just you', 'Только вы') : bugzillaUiText('1 person', 'Один человек'));
+             }
+             else {
+-                $('#cc-summary').text(`${cc_count} people${is_cced ? ' including you' : ''}`);
++                $('#cc-summary').text(bugzillaUiText(`${cc_count} people${is_cced ? ' including you' : ''}`, `Подписчиков: ${cc_count}${is_cced ? ", включая вас" : ""}`));
+             }
+ 
+             // clear/update user list
+@@ -768,7 +768,7 @@
+ 
+             // show message
+             $('#floating-message-text')
+-                .text(is_cced ? 'You are now following this bug' : 'You are no longer following this bug');
++                .text(is_cced ? bugzillaUiText('You are now following this bug', 'Вы подписались на задачу') : bugzillaUiText('You are no longer following this bug', 'Вы отписались от задачи'));
+             $('#floating-message')
+                 .fadeIn(250)
+                 .delay(2500)
 @@ -796,9 +796,9 @@
                  }
  
@@ -186,6 +235,39 @@
                  }
  
                  if ($('#cc-latch').data('expanded')) {
+@@ -951,7 +951,7 @@
+             var comment_no = $(event.target).data('no');
+             var comment_author = $(event.target).data('reply-name');
+ 
+-            var prefix = "(In reply to " + comment_author + " from comment #" + comment_no + ")\n";
++            var prefix = bugzillaUiText("(In reply to " + comment_author + " from comment #" + comment_no + ")\n", "(В ответ на комментарий №" + comment_no + " пользователя " + comment_author + ")\n");
+             var reply_text = "";
+ 
+             var quoteMarkdown = async $comment => {
+@@ -1077,7 +1077,7 @@
+     $('#user-story-reply-btn')
+         .click(function(event) {
+             event.preventDefault();
+-            var text = "(Commenting on User Story)\n" + wrapReplyText($('#cf_user_story').val());
++            var text = bugzillaUiText("(Commenting on User Story)\n", "(Комментарий к пользовательской истории)\n") + wrapReplyText($('#cf_user_story').val());
+             var current = $('#comment').val();
+             if (current != text) {
+                 $('#comment').val(current + text);
+@@ -1316,12 +1316,12 @@
+         })
+         .on('pcs:no_results', function(event) {
+             $('#product-search-error')
+-                .prop('title', 'No components found')
++                .prop('title', bugzillaUiText('No components found', 'Компоненты не найдены'))
+                 .show();
+         })
+         .on('pcs:too_many_results', function(event, el) {
+             $('#product-search-error')
+-                .prop('title', 'Results limited to ' + el.data('max_results') + ' components')
++                .prop('title', bugzillaUiText('Results limited to ' + el.data('max_results') + ' components', 'Максимальное число компонентов в результатах: ' + el.data('max_results')))
+                 .show();
+         })
+         .on('pcs:error', function(event, message) {
 @@ -1447,8 +1447,8 @@
  
        const extract = text.replace(/(?:\r\n|\r|\n)/, ' ').trim().substr(0, 20);
@@ -226,6 +308,15 @@
          new_changes[0].insertAdjacentElement('beforebegin', $separator);
  
          // Remove the link once the separator goes into the viewport
+@@ -1611,7 +1611,7 @@
+     var img = $('<img>')
+         .prop('id', 'lb_img')
+         .prop('src', el.href)
+-        .prop('alt', 'Loading...')
++        .prop('alt', bugzillaUiText('Loading...', 'Загрузка…'))
+         .css({ opacity: 0 })
+         .appendTo(overlay2)
+         .click(function(event) {
 @@ -1622,7 +1622,7 @@
          .prop('id', 'lb_close_btn')
          .prop('type', 'button')
