@@ -1,0 +1,31 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[%
+  RETURN UNLESS bug.defined;
+  RETURN UNLESS user.can_edit_comments();
+
+  # Expose strings used in JavaScript
+  js_BUGZILLA.string.InlineCommentEditor = {
+    cancel => 'Отмена',
+    cancel_tooltip => 'Отменить изменения',
+    edit => 'Изменить',
+    edited => 'Изменено',
+    fetch_error => 'Не удалось загрузить исходный текст комментария. Повторите попытку позже.',
+    hide_revision => 'Скрыть эту версию',
+    loading => 'Загрузка…',
+    preview => 'Предпросмотр',
+    preview_error = 'Не удалось загрузить предпросмотр. Повторите попытку позже.',
+    revision_count => [ 'Версий: %d', 'Версий: %d' ],
+    save => 'Сохранить комментарий',
+    save_error => 'Не удалось сохранить изменённый комментарий.',
+    save_tooltip => 'Сохранить изменения',
+    saving => 'Сохранение…',
+    toolbar => 'Панель редактирования комментария',
+  };
+%]

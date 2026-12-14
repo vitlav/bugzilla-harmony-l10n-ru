@@ -1,0 +1,28 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #
+  # This Source Code Form is "Incompatible With Secondary Licenses", as
+  # defined by the Mozilla Public License, v. 2.0.
+  #%]
+
+[% RETURN UNLESS flag && flag.type.name == 'needinfo' && flag.status == '?' %]
+---
+--- В [% terms.Bugzilla %], системе отслеживания задач Mozilla и Firefox, у вас запросили дополнительную информацию.
+---
+--- Откройте задачу и ответьте на вопрос ниже:
+--- [% urlbase %]show_bug.cgi?id=[% bug.bug_id %]
+[% IF flag.requestee.login_name == bug.reporter.login_name %]
+---
+--- Вы зарегистрировали эту задачу. Чтобы разобраться в ней и продолжить работу, разработчикам нужны уточнения.
+[% ELSE %]
+---
+--- Войдите в [% terms.Bugzilla %] и ответьте при первой возможности, чтобы разработчики могли продолжить работу.
+[% END %]
+---
+--- Подробнее о том, как отвечать на запросы needinfo:
+--- https://wiki.mozilla.org/BMO/UserGuide#Needinfo_Flag.
+---
+--- Спасибо!
+---
+---
