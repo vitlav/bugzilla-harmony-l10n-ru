@@ -1,0 +1,239 @@
+--- a/extensions/BMO/web/js/release_tracking_report.js
++++ b/extensions/BMO/web/js/release_tracking_report.js
+@@ -116,7 +116,7 @@
+ 
+ function onFormSubmit() {
+   if ($('#is_custom').is(':checked') && (!$('#from').val() || !$('#to').val())) {
+-    alert('You must enter both the start and end dates.');
++    alert(bugzillaUiText('You must enter both the start and end dates.', "Укажите начальную и конечную даты."));
+     return false;
+   }
+   serializeForm();
+--- a/extensions/BMO/web/js/triage_reports.js
++++ b/extensions/BMO/web/js/triage_reports.js
+@@ -38,29 +38,29 @@
+ 
+ function onGenerateReport() {
+   if (Dom.get('product').value == '') {
+-    alert('You must select a product.');
++    alert(bugzillaUiText('You must select a product.', "Выберите продукт."));
+     return false;
+   }
+   if (Dom.get('component').value == '' && !Dom.get('component').options[0].selected) {
+-    alert('You must select at least one component.');
++    alert(bugzillaUiText('You must select at least one component.', "Выберите хотя бы один компонент."));
+     return false;
+   }
+   if (!(Dom.get('filter_commenter').checked || Dom.get('filter_last').checked)) {
+-    alert('You must select at least one comment filter.');
++    alert(bugzillaUiText('You must select at least one comment filter.', "Выберите хотя бы один фильтр комментариев."));
+     return false;
+   }
+   if (Dom.get('filter_commenter').checked
+       && Dom.get('commenter').value == 'is'
+       && Dom.get('commenter_is').value == '')
+   {
+-    alert('You must specify the last commenter\'s email address.');
++    alert(bugzillaUiText('You must specify the last commenter\'s email address.', "Укажите адрес автора последнего комментария."));
+     return false;
+   }
+   if (Dom.get('filter_last').checked
+       && Dom.get('last').value == 'is'
+       && Dom.get('last_is').value == '')
+   {
+-    alert('You must specify the "comment is older than" date.');
++    alert(bugzillaUiText('You must specify the "comment is older than" date.', "Укажите дату, до которой был оставлен комментарий."));
+     return false;
+   }
+   return true;
+--- a/extensions/BugModal/web/bug_modal.js
++++ b/extensions/BugModal/web/bug_modal.js
+@@ -191,13 +191,13 @@
+             event.stopPropagation();
+             if (!that.data('safe')) {
+                 event.preventDefault();
+-                if (confirm('This is considered an unsafe URL and could possibly be harmful. ' +
+-                            'The full URL is:\n\n' + that.attr('href') + '\n\nContinue?'))
++                if (confirm(bugzillaUiText('This is considered an unsafe URL and could possibly be harmful. ' +
++                            'The full URL is:\n\n' + that.attr('href') + '\n\nContinue?', `Ссылка может быть небезопасна. Полный адрес:\n\n${that.attr('href')}\n\nПерейти по ссылке?`)))
+                 {
+                     try {
+                         window.open(that.attr('href'));
+                     } catch(ex) {
+-                        alert('Malformed URL');
++                        alert(bugzillaUiText('Malformed URL', "Некорректный URL"));
+                     }
+                 }
+             }
+@@ -1447,8 +1447,8 @@
+ 
+       const extract = text.replace(/(?:\r\n|\r|\n)/, ' ').trim().substr(0, 20);
+       const summary = (window.prompt(
+-        `You’re pasting ${lines} lines of text starting with “${extract}”. ` +
+-        'Enter the summary below and click OK to upload it as an attachment. Click Cancel to paste it normally.'
++        bugzillaUiText(`You’re pasting ${lines} lines of text starting with “${extract}”. ` +
++        'Enter the summary below and click OK to upload it as an attachment. Click Cancel to paste it normally.', `Число вставляемых строк: ${lines}. Начало текста: «${extract}». Введите описание и нажмите OK, чтобы загрузить текст как вложение. Нажмите «Отмена», чтобы вставить текст в комментарий.`)
+       ) || '').trim();
+ 
+       if (!summary) {
+@@ -1470,7 +1470,7 @@
+         // Reload the page once upload is complete
+         location.replace(`${BUGZILLA.config.basepath}show_bug.cgi?id=${BUGZILLA.bug_id}`);
+       } catch ({ message }) {
+-        window.alert(`Couldn’t upload the text as an attachment. Please try again later. Error: ${message}`);
++        window.alert(bugzillaUiText(`Couldn’t upload the text as an attachment. Please try again later. Error: ${message}`, `Не удалось загрузить текст как вложение. Повторите попытку позже. Ошибка: ${message}`));
+       }
+     });
+ 
+@@ -1480,8 +1480,8 @@
+ 
+ function confirmUnsafeURL(url) {
+     return confirm(
+-        'This is considered an unsafe URL and could possibly be harmful.\n' +
+-        'The full URL is:\n\n' + url + '\n\nContinue?');
++        bugzillaUiText('This is considered an unsafe URL and could possibly be harmful.\n' +
++        'The full URL is:\n\n' + url + '\n\nContinue?', `Ссылка может быть небезопасна. Полный адрес:\n\n${url}\n\nПерейти по ссылке?`));
+ }
+ 
+ async function show_new_changes_indicator() {
+--- a/extensions/FlagTypeComment/web/js/ftc.js
++++ b/extensions/FlagTypeComment/web/js/ftc.js
+@@ -235,7 +235,7 @@
+    * @param {HTMLElement} $fieldset Any `<section>` element.
+    */
+   dismiss_onclick($fieldset) {
+-    if (window.confirm(`Do you really want to remove the ${$fieldset.querySelector('h3').innerText} form?`)) {
++    if (window.confirm(bugzillaUiText(`Do you really want to remove the ${$fieldset.querySelector('h3').innerText} form?`, `Удалить форму «${$fieldset.querySelector('h3').innerText}»?`))) {
+       $fieldset.remove();
+       this.toggle_comment_box();
+     }
+@@ -286,7 +286,7 @@
+         request.send(new FormData(this.$form));
+       });
+     } catch (ex) {
+-      alert('The form could not be submitted. Please try again later.');
++      alert(bugzillaUiText('The form could not be submitted. Please try again later.', "Не удалось отправить форму. Повторите попытку позже."));
+ 
+       // Restore the Submit button
+       this.$submit.disabled = this.submitting = false;
+@@ -323,7 +323,7 @@
+       await Promise.all(requests);
+     } catch (ex) {
+       // Just show an alert, because it's hard to only recover specific flags
+-      alert('One or more flags could not be updated. Please try again later.');
++      alert(bugzillaUiText('One or more flags could not be updated. Please try again later.', "Не удалось обновить один или несколько флагов. Повторите попытку позже."));
+     }
+ 
+     this.$status.textContent = 'Redirecting to the bug…';
+--- a/extensions/GuidedBugEntry/web/js/guided.js
++++ b/extensions/GuidedBugEntry/web/js/guided.js
+@@ -231,7 +231,7 @@
+       this._loaded = '';
+       product.details = false;
+       bugForm.onProductUpdated();
+-      alert(`Failed to retrieve components for product "${productName}"\n\n${message}`);
++      alert(bugzillaUiText(`Failed to retrieve components for product "${productName}"\n\n${message}`, `Не удалось получить компоненты продукта «${productName}».\n\n${message}`));
+     }
+   }
+ };
+@@ -369,7 +369,7 @@
+       dupes._buildCcHTML(el, bugID, bugStatus, follow);
+     } catch ({ message }) {
+       dupes._buildCcHTML(el, bugID, bugStatus, !follow);
+-      alert(`Update failed:\n\n${message}`);
++      alert(bugzillaUiText(`Update failed:\n\n${message}`, `Не удалось сохранить изменения:\n\n${message}`));
+     }
+   },
+ 
+@@ -446,7 +446,7 @@
+ 
+   _doSearch: async function() {
+     if (dupes.getSummary().length < 4) {
+-      alert('The summary must be at least 4 characters long.');
++      alert(bugzillaUiText('The summary must be at least 4 characters long.', "Введите не меньше четырёх символов в кратком описании."));
+       return;
+     }
+     dupes._elSummary.blur();
+--- a/extensions/InlineHistory/web/inline-history.js
++++ b/extensions/InlineHistory/web/inline-history.js
+@@ -364,15 +364,15 @@
+     a.href = 'javascript:void(0)';
+     a.id = 'ih_toggle_cc';
+     YAHOO.util.Event.addListener(a, 'click', function(e) {
+-      if (Dom.get('ih_toggle_cc').innerHTML == 'Show CC Changes') {
+-        a.innerHTML = 'Hide CC Changes';
++      if (Dom.get('ih_toggle_cc').innerHTML == bugzillaUiText('Show CC Changes', "Показать изменения списка копий")) {
++        a.innerHTML = bugzillaUiText('Hide CC Changes', "Скрыть изменения списка копий");
+         inline_history.showCC();
+       } else {
+-        a.innerHTML = 'Show CC Changes';
++        a.innerHTML = bugzillaUiText('Show CC Changes', "Показать изменения списка копий");
+         inline_history.hideCC();
+       }
+     });
+-    a.innerHTML = 'Show CC Changes';
++    a.innerHTML = bugzillaUiText('Show CC Changes', "Показать изменения списка копий");
+     var li = document.createElement('li');
+     li.appendChild(a);
+     ul.appendChild(li);
+@@ -381,8 +381,8 @@
+   confirmUnsafeUrl: function(url) {
+     try {
+         return confirm(
+-        'This is considered an unsafe URL and could possibly be harmful.\n'
+-        + 'The full URL is:\n\n' + url + '\n\nContinue?');
++        bugzillaUiText('This is considered an unsafe URL and could possibly be harmful.\n'
++        + 'The full URL is:\n\n' + url + '\n\nContinue?', `Ссылка может быть небезопасна. Полный адрес:\n\n${url}\n\nПерейти по ссылке?`));
+     } catch(e) {
+         return false;
+     }
+--- a/extensions/Push/web/admin.js
++++ b/extensions/Push/web/admin.js
+@@ -39,6 +39,6 @@
+ $(function() {
+     $('#deleteMessage input[type=submit]')
+         .click(function(event) {
+-            return confirm('Are you sure you want to delete this message forever (a long time)?');
++            return confirm(bugzillaUiText('Are you sure you want to delete this message forever (a long time)?', "Удалить сообщение без возможности восстановления?"));
+         });
+ });
+--- a/extensions/Review/web/js/review.js
++++ b/extensions/Review/web/js/review.js
+@@ -141,7 +141,7 @@
+                 if (REVIEW.use_error_for) {
+                     _errorFor($('#' + REVIEW.fields[i].flag_name)[0], 'reviewer');
+                 } else {
+-                    alert('You must provide a reviewer for review requests.');
++                    alert(bugzillaUiText('You must provide a reviewer for review requests.', "Укажите рецензента для запроса на проверку."));
+                 }
+                 e.preventDefault();
+             }
+--- a/extensions/TrackingFlags/web/js/admin.js
++++ b/extensions/TrackingFlags/web/js/admin.js
+@@ -312,7 +312,7 @@
+     var product = Dom.get('product').value;
+     var component = Dom.get('component').value;
+     if (!product) {
+-        alert('Please select a product.');
++        alert(bugzillaUiText('Please select a product.', "Выберите продукт."));
+         return;
+     }
+ 
+@@ -381,7 +381,7 @@
+ }
+ 
+ function delete_confirm(flag) {
+-    if (confirm('Are you sure you want to delete the flag ' + flag + ' ?')) {
++    if (confirm(bugzillaUiText('Are you sure you want to delete the flag ' + flag + ' ?', `Удалить флаг «${flag}»?`))) {
+         Dom.get('delete').value = 1;
+         return true;
+     }
+@@ -396,7 +396,7 @@
+     // let Perl manage most validation errors, because they are clearly marked
+     // the exception is an empty visibility list, so catch that here as well
+     if (!flag_visibility.length) {
+-        alert('You must provide at least one product for visibility.');
++        alert(bugzillaUiText('You must provide at least one product for visibility.', "Выберите хотя бы один продукт, в котором будет виден флаг."));
+         return false;
+     }
+ 
