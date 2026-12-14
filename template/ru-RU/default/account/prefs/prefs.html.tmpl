@@ -100,10 +100,18 @@
   ];
   Hook.process('tabs');
 
+  tab_labels = {
+    bugmail_filter  => "Фильтрация писем о задачах",
+    component_watch => "Наблюдение за компонентами",
+    request_nagging => "Напоминания о запросах",
+    securemail      => "Защищённая почта",
+    webhooks        => "Вебхуки",
+  };
   FOREACH tab IN tabs;
-    IF tab.name == current_tab_name;
+    tab_name = tab.name;
+    tab.label = tab_labels.$tab_name OR tab.label;
+    IF tab_name == current_tab_name;
       current_tab = tab;
-      LAST;
     END;
   END;
 %]
