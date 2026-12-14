@@ -7,7 +7,7 @@
   #%]
 
 [% INCLUDE global/header.html.tmpl
-  title = "Предлагаемые рецензенты Отчет"
+  title = "Отчёт по рекомендуемым рецензентам"
   style_urls = [ "extensions/BMO/web/styles/reports.css",
                  "extensions/Review/web/styles/reports.css" ]
 %]
@@ -29,7 +29,7 @@
 <thead>
 <tr>
   <th>Product/Component</th>
-  <th>Предлагаемые рецензенты</th>
+  <th>Рекомендуемые рецензенты</th>
 </tr>
 </thead>
 <tbody>
@@ -59,7 +59,7 @@
   [% END %]
   [% IF product.reviewers.size %]
     <tr class="[% row_class FILTER none %]">
-      <td class="other_components">Все [% product.components.size ? "other" : "" %] компоненты</td>
+      <td class="other_components">Все [% product.components.size ? "остальные" : "" %] компоненты</td>
       <td class="reviewers">
         [% FOREACH reviewer = product.reviewers %]
           <span title="[% reviewer.name FILTER html %]">

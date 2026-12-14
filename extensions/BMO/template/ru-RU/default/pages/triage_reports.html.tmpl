@@ -39,7 +39,7 @@ var selected_components = [
 [% END %]
 
 [% INCLUDE global/header.html.tmpl
-  title = "Неподтвержденные сообщения"
+  title = "Отчёт по неподтверждённым задачам"
   generate_api_token = 1
   javascript = js_data
   javascript_urls = [ "js/field.js", "js/productform.js",
@@ -59,7 +59,7 @@ var selected_components = [
 <input type="hidden" name="id" value="triage_reports.html">
 <input type="hidden" name="action" value="run">
 
-Показать неподтвержденный [% terms.bugs %] with:
+Показать неподтверждённые задачи, соответствующие условиям:
 <table id="triage_form">
 
 <tr>
@@ -80,9 +80,9 @@ var selected_components = [
 
     <input type="checkbox" name="filter_commenter" id="filter_commenter" value="1"
     [% 'checked' IF input.filter_commenter %]>
-    <label for="filter_commenter">где последний комментатор</label>
+    <label for="filter_commenter">кто оставил последний комментарий</label>
     <select name="commenter" id="commenter" onChange="onCommenterChange()">
-      <option value="reporter" [% 'selected' IF input.commenter == 'reporter' %]>Является репортером</option>
+      <option value="reporter" [% 'selected' IF input.commenter == 'reporter' %]>автор задачи</option>
       <option value="noconfirm" [% 'selected' IF input.commenter == 'noconfirm' %]>не может подтвердить</option>
       <option value="is" [% 'selected' IF input.commenter == 'is' %]></option>
     </select>
@@ -130,7 +130,7 @@ var selected_components = [
 <tr>
   <td>&nbsp;</td>
   <td>
-    <input type="submit" value="Генерировать отчет">
+    <input type="submit" value="Сформировать отчёт">
   </td>
 </tr>
 
@@ -145,15 +145,15 @@ var selected_components = [
 <hr>
 [% IF bugs.size > 0 %]
   <p>
-    Найден [% bugs.size %] [%+ terms.bug %][% 's' IF bugs.size != 1 %]:
+    Найдено задач: [% bugs.size %].
   </p>
   <table id="report" class="standard">
   <thead>
     <tr>
       <th>[% terms.Bug %] / Дата</th>
       <th>Краткое описание</th>
-      <th>Репортер / Комментатор</th>
-      <th>Комментарий Дата</th>
+      <th>Автор задачи / Автор комментария</th>
+      <th>Дата комментария</th>
       <th>Последний комментарий</th>
     </tr>
   </thead>
@@ -188,12 +188,12 @@ var selected_components = [
   <p>
     <a href="[% basepath FILTER none %]buglist.cgi?bug_id=
     [%- FOREACH bug = bugs %][% bug.id FILTER uri %],[% END -%]
-    ">Показать как [% terms.Bug %] Список</a>
+    ">Показать как список задач</a>
   </p>
 
 [% ELSE %]
   <p>
-    Нет [% terms.bugs %] found.
+    Задач не найдено.
   </p>
 [% END %]
 
