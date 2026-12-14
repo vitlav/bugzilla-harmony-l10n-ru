@@ -158,7 +158,7 @@ extensions/BugModal/template/en/default/bug_modal/field.html.tmpl	extensions/Bug
 extensions/BugModal/template/en/default/bug_modal/flags.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/flags.html.tmpl	Russian overlay; review rare conditional text
 extensions/BugModal/template/en/default/bug_modal/groups.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/groups.html.tmpl	Russian overlay; review rare conditional text
 extensions/BugModal/template/en/default/bug_modal/header.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
-extensions/BugModal/template/en/default/bug_modal/module.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/BugModal/template/en/default/bug_modal/module.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/module.html.tmpl	Manually reviewed labels
 extensions/BugModal/template/en/default/bug_modal/navigate.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/navigate.html.tmpl	Russian overlay; review rare conditional text
 extensions/BugModal/template/en/default/bug_modal/new_comment.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/new_comment.html.tmpl	Russian overlay; review rare conditional text
 extensions/BugModal/template/en/default/bug_modal/new_product_groups.html.tmpl	extensions/BugModal/template/ru-RU/default/bug_modal/new_product_groups.html.tmpl	Russian overlay; review rare conditional text
@@ -267,7 +267,7 @@ extensions/OldBugMove/template/en/default/hook/global/user-error-auth_failure_ac
 extensions/OldBugMove/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/OldBugMove/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
 extensions/OldBugMove/template/en/default/hook/list/edit-multiple-after_groups.html.tmpl	extensions/OldBugMove/template/ru-RU/default/hook/list/edit-multiple-after_groups.html.tmpl	Russian overlay; review rare conditional text
 extensions/OpenGraph/template/en/default/admin/params/opengraph.html.tmpl	extensions/OpenGraph/template/ru-RU/default/admin/params/opengraph.html.tmpl	Russian overlay; review rare conditional text
-extensions/OpenGraph/template/en/default/hook/global/header-start.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/OpenGraph/template/en/default/hook/global/header-start.html.tmpl	extensions/OpenGraph/template/ru-RU/default/hook/global/header-start.html.tmpl	Manually reviewed labels
 extensions/OpenGraph/template/en/default/hook/robots-end.txt.tmpl	extensions/OpenGraph/template/ru-RU/default/hook/robots-end.txt.tmpl	Russian overlay; review rare conditional text
 extensions/OrangeFactor/template/en/default/hook/bug/edit-after_custom_fields.html.tmpl	extensions/OrangeFactor/template/ru-RU/default/hook/bug/edit-after_custom_fields.html.tmpl	Russian overlay; review rare conditional text
 extensions/OrangeFactor/template/en/default/hook/bug/show-header-end.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
@@ -358,7 +358,7 @@ extensions/SecureMail/template/en/default/hook/admin/groups/edit-field.html.tmpl
 extensions/SecureMail/template/en/default/hook/admin/users/userdata-end.html.tmpl	extensions/SecureMail/template/ru-RU/default/hook/admin/users/userdata-end.html.tmpl	Russian overlay; review rare conditional text
 extensions/SecureMail/template/en/default/hook/global/user-error-errors.html.tmpl	extensions/SecureMail/template/ru-RU/default/hook/global/user-error-errors.html.tmpl	Russian overlay; review rare conditional text
 extensions/SecureMail/template/en/default/pages/securemail/help.html.tmpl	extensions/SecureMail/template/ru-RU/default/pages/securemail/help.html.tmpl	Russian overlay; review rare conditional text
-extensions/ShadowBugs/template/en/default/hook/bug/comments-aftercomments.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
+extensions/ShadowBugs/template/en/default/hook/bug/comments-aftercomments.html.tmpl	extensions/ShadowBugs/template/ru-RU/default/hook/bug/comments-aftercomments.html.tmpl	Manually reviewed labels
 extensions/ShadowBugs/template/en/default/hook/bug/edit-after_comment_textarea.html.tmpl	extensions/ShadowBugs/template/ru-RU/default/hook/bug/edit-after_comment_textarea.html.tmpl	Russian overlay; review rare conditional text
 extensions/ShadowBugs/template/en/default/hook/bug/edit-after_custom_fields.html.tmpl		English fallback; conditional logic, data, assets or untranslated text
 extensions/ShadowBugs/template/en/default/hook/bug/edit-custom_field.html.tmpl		English fallback; conditional logic, data, assets or untranslated text

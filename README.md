@@ -3,8 +3,8 @@
 This preview targets Bugzilla Harmony commit
 [3da95cc44](https://github.com/bugzilla/harmony/commit/3da95cc44f0c0c3bcef6be1f3d6a57d1db6ee267).
 This combined review package extends the published core translation at
-`4ff603c` with 350 extension templates. It contains 278 core templates,
-350 extension templates and all 105 installation messages. Template coverage
+`4ff603c` with 353 extension templates. It contains 278 core templates,
+353 extension templates and all 105 installation messages. Template coverage
 by extension and English fallback paths are listed in
 [EXTENSION-COVERAGE.tsv](EXTENSION-COVERAGE.tsv). Some conditional text is
 still English or machine-assisted. The user manual is a separate project.
