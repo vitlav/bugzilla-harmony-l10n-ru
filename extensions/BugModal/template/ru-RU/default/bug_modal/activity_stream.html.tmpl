@@ -10,11 +10,11 @@
   [% IF user.id && user.settings.comment_box_position.value == 'after_comments' %]
     <button type="button" id="add-comment-btn" class="secondary" aria-label="Добавить комментарий">Добавить комментарий &darr;</button>
   [% ELSE %]
-    <button type="button" id="bottom-btn" class="secondary" aria-label="Перейти на страницу вниз">Нижняя часть &darr;</button>
+    <button type="button" id="bottom-btn" class="secondary" aria-label="Перейти в конец страницы">В конец &darr;</button>
   [% END %]
   <div class="dropdown">
-    <button type="button" id="comment-tags-btn" aria-haspopup="true" aria-label="Тэги"
-      aria-expanded="false" aria-controls="comment-tags-menu" class="dropdown-button minor">Тэги &#9662;</button>
+    <button type="button" id="comment-tags-btn" aria-haspopup="true" aria-label="Метки"
+      aria-expanded="false" aria-controls="comment-tags-menu" class="dropdown-button minor">Метки &#9662;</button>
     <ul id="comment-tags-menu" role="menu" tabindex="0" class="dropdown-content left" style="display:none">
       <li role="presentation">
         <a role="menuitem" tabindex="-1" data-comment-tag="">Сбросить</a>
@@ -22,26 +22,26 @@
     </ul>
   </div>
   <div class="dropdown">
-    <button type="button" id="view-menu-btn" aria-haspopup="true" aria-label="временные рамки"
-      aria-expanded="false" aria-controls="view-menu" class="dropdown-button minor">временные рамки &#9662;</button>
+    <button type="button" id="view-menu-btn" aria-haspopup="true" aria-label="История изменений"
+      aria-expanded="false" aria-controls="view-menu" class="dropdown-button minor">История изменений &#9662;</button>
     <ul id="view-menu" role="menu" tabindex="0" class="dropdown-content left" style="display:none">
       <li role="presentation">
         <a id="view-reset" role="menuitem" tabindex="-1">Сбросить</a>
       </li>
       <li role="separator"></li>
       <li role="presentation">
-        <a id="view-collapse-all" role="menuitem" tabindex="-1">Крах всех</a>
+        <a id="view-collapse-all" role="menuitem" tabindex="-1">Свернуть все</a>
       </li>
       <li role="presentation">
         <a id="view-expand-all" role="menuitem" tabindex="-1">Развернуть все</a>
       </li>
       <li role="presentation">
-        <a id="view-comments-only" role="menuitem" tabindex="-1">Комментарии Только</a>
+        <a id="view-comments-only" role="menuitem" tabindex="-1">Только комментарии</a>
       </li>
       [% IF treeherder_user_ids.size %]
         <li role="separator"></li>
         <li role="presentation">
-          <a id="view-toggle-treeherder" role="menuitem" data-userids="[[% treeherder_user_ids.join(',') FILTER none %]]">Обсуждение Treeherder Comments</a>
+          <a id="view-toggle-treeherder" role="menuitem" data-userids="[[% treeherder_user_ids.join(',') FILTER none %]]">Комментарии Treeherder</a>
         </li>
       [% END %]
     </ul>
@@ -86,10 +86,10 @@
       maxlength="[% constants.MAX_COMMENT_TAG_LENGTH FILTER html %]">
     <button type="button" id="ctag-save" class="minor">Сохранить</button>
     <button type="button" id="ctag-cancel" class="minor">Отмена</button>
-    <a href="https://wiki.mozilla.org/BMO/comment_tagging" target="_blank" rel="noopener noreferrer" title="Оставить комментарий Tagging">Справка</a>
+    <a href="https://wiki.mozilla.org/BMO/comment_tagging" target="_blank" rel="noopener noreferrer" title="Справка по меткам комментариев">Справка</a>
   </div>
   <div id="ctag-error" style="display:none">
-    <a href="#" class="close-btn" data-for="ctag-error" aria-label="Увольнение">×</a>
+    <a href="#" class="close-btn" data-for="ctag-error" aria-label="Закрыть">×</a>
     <span id="ctag-error-message"></span>
   </div>
 [% END %]
@@ -131,13 +131,13 @@
               <input type="checkbox" name="isprivate_[% comment.id FILTER none %]"
                   id="is-private-[% comment.id FILTER none %]"
                   class="is-private" value="1" [%= "checked" IF comment.is_private %]>
-              <label for="is-private-[% comment.id FILTER none %]" aria-label="Марк - рядовой">частный</label>
+              <label for="is-private-[% comment.id FILTER none %]" aria-label="Сделать комментарий закрытым">частный</label>
             </div>
           [% END %]
           [% Hook.process('comment_action', 'bug_modal/activity_stream.html.tmpl') %]
           [% IF user.id %]
             [% IF user.can_tag_comments %]
-              <button type="button" class="tag-btn minor iconic" aria-label="Тэг"
+              <button type="button" class="tag-btn minor iconic" aria-label="Метка"
                       data-id="[% comment.id FILTER none %]" data-no="[% comment.count FILTER none %]">
                 <span class="icon" aria-hidden="true"></span>
               </button>
@@ -149,7 +149,7 @@
             </button>
           [% END %]
           <button type="button" class="change-spinner minor iconic" id="cs-[% comment.count FILTER none %]"
-                  aria-label="обрушение" aria-expanded="true"
+                  aria-label="Свернуть" aria-expanded="true"
                   data-strings='{ "collapse_label": "Collapse", "expand_label": "Expanded" }'>
             <span class="icon" aria-hidden="true"></span>
           </button>
@@ -193,7 +193,7 @@
             [% ELSE %]
             title="[% comment.author.nick FILTER html %] [[% comment.creation_ts FILTER time_duration FILTER html %]]">
             [% END %]
-            Комментарий скрытый[% comment.collapsed_reason FILTER html %])
+            Комментарий скрыт ([% comment.collapsed_reason FILTER html %])
         </td>
         <td class="comment-actions">
           <button type="button" class="change-spinner minor iconic" id="ccs-[% comment.count FILTER none %]"
@@ -232,7 +232,7 @@
         </td>
         <td rowspan="2" class="comment-actions"><div role="group">
           <button type="button" class="change-spinner minor iconic" id="as-[% id FILTER none %]"
-                  aria-label="обрушение" aria-expanded="true"
+                  aria-label="Свернуть" aria-expanded="true"
                   data-strings='{ "collapse_label": "Collapse", "expand_label": "Expanded" }'>
             <span class="icon" aria-hidden="true"></span>
           </button>
@@ -292,14 +292,14 @@
   [% IF comment.body || comment.count == 0 %]
     <[% comment_tag FILTER none %]
         class="comment-text [%= "markdown-body" IF comment.is_markdown %] [%= "bz_private" IF comment.is_private %]
-               [% "пустой" IF comment.body == "" %]"
+               [% "empty" IF comment.body == "" %]"
         id="ct-[% comment.count FILTER none %]" data-comment-id="[% comment.id FILTER none %]"
-        [% IF comment.is_markdown +%] data-ismarkdown = «правда» [% END ~%]
+        [% IF comment.is_markdown +%] data-ismarkdown="true" [% END ~%]
         [% IF comment.collapsed +%] style="display:none"[% END ~%]>
       [%~ IF comment.body != "" ~%]
         [%~ comment.body_full({ exclude_attachment => 1 }) FILTER renderMarkdown(bug, comment) ~%]
       [%~ ELSE ~%]
-        <em>Никакого описания.</em>
+        <em>Описание отсутствует.</em>
       [%~ END ~%]
     </[% comment_tag FILTER none %]>
   [% END %]

@@ -92,7 +92,7 @@
       <td class="attach-actions">
         <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">Подробности</a>
         [% IF attachment.ispatch %]
-          | <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=diff">дифф</a>
+          | <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=diff">Различия</a>
         [% END %]
         [% Hook.process("action", "attachment/list.html.tmpl") %]
     </tr>
@@ -108,7 +108,7 @@
       </a>
     [% END %]
     [% IF obsolete_attachments %]
-      <button type="button" id="attachments-obsolete-btn" class="secondary">Показать Устаревший</button>
+      <button type="button" id="attachments-obsolete-btn" class="secondary">Показать устаревшие вложения</button>
     [% END %]
   </div>
   [%# BMO - attachment related warnings %]

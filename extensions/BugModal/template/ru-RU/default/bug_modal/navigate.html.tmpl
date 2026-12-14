@@ -15,13 +15,13 @@
 %]
 
 <nav id="search-nav" aria-labelledby="search-nav-label">
-  <a id="search-nav-label" href="[% basepath FILTER none %]buglist.cgi?regetlastlist=[% search.id FILTER uri %]">[% terms.Bug %] Список</a>
+  <a id="search-nav-label" href="[% basepath FILTER none %]buglist.cgi?regetlastlist=[% search.id FILTER uri %]">Список задач</a>
   ([% this_bug_idx + 1 %] из [% last_bug_list.size %])
   [% INCLUDE nav_link text="&#10096;&#10096; Первая" bug_id=last_bug_list.first %]
   [% IF this_bug_idx > 0 %]
-    [% INCLUDE nav_link text="&#10096; Прежний" bug_id=last_bug_list.item(this_bug_idx - 1) %]
+    [% INCLUDE nav_link text="&#10096; Назад" bug_id=last_bug_list.item(this_bug_idx - 1) %]
   [% ELSE %]
-    [% INCLUDE nav_link text="&#10096; Прежний" bug_id="" %]
+    [% INCLUDE nav_link text="&#10096; Назад" bug_id="" %]
   [% END %]
   [% IF this_bug_idx + 1 < last_bug_list.size %]
     [% INCLUDE nav_link text="Далее &#10097;" bug_id=last_bug_list.item(this_bug_idx + 1) %]

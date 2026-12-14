@@ -15,18 +15,18 @@
 
   [% IF !bug.check_can_change_field('longdesc', 0, 1) %]
     <div id="new-comment-notice">
-      Вам не разрешается делать дополнительные комментарии по этому вопросу. [% terms.bug %].
+      Вы не можете добавлять комментарии к этой задаче.
     </div>
     [% RETURN %]
   [% END %]
 
   [% IF user.is_insider %]
     <div id="add-comment-private"
-      title="Сделайте комментарий видимым только для членов группы.[% Param('insidergroup') FILTER html %]Группа"
+      title="Разрешить просмотр комментария только участникам группы «[% Param('insidergroup') FILTER html %]»"
     >
       <input type="checkbox" name="comment_is_private" id="add-comment-private-cb"
           value="1" comment_id="[% comment.count FILTER none %]">
-      <label for="add-comment-private-cb" aria-label="Марк - рядовой">частный</label>
+      <label for="add-comment-private-cb" aria-label="Сделать комментарий закрытым">частный</label>
     </div>
   [% END %]
 
@@ -57,13 +57,13 @@
     [% IF Param('use_markdown') %]
       <div id="comment-markdown-tip">
         <img src="extensions/BMO/web/images/notice.png" width="16" height="16">
-        <a href="https://guides.github.com/features/mastering-markdown/" target="_blank">Маркдаун стиль теперь поддерживается</a>
+        <a href="https://guides.github.com/features/mastering-markdown/" target="_blank">Поддерживается разметка Markdown</a>
       </div>
     [% END %]
 
     <div id="bugzilla-etiquette">
       <a href="page.cgi?id=etiquette.html" target="_blank" tabindex="-1">
-        Комментарии в соответствии с Руководящими принципами этикета и вкладчиков</a>
+        Правила общения и участия в проекте</a>
     </div>
   </div>
 
@@ -98,7 +98,7 @@
             [%= "checked" IF check_add_self %]>
         </td>
         <td>
-          <label for="add-self-cc">Добавить меня в список CC (следуйте этому) [% terms.bug %])</label>
+          <label for="add-self-cc">Добавить меня в копию и следить за задачей</label>
         </td>
       </tr>
     </table>
@@ -110,8 +110,8 @@
             [%= "checked" IF user.is_bug_ignored(bug.id) %]>
         </td>
         <td>
-          <label for="bug-ignored" title="Вы по-прежнему будете получать электронные письма с запросами флага, направленными на вас.">
-            Никогда не пишите мне об этом [% terms.bug %]
+          <label for="bug-ignored" title="Вы по-прежнему будете получать адресованные вам запросы по флагам.">
+            Отключить почтовые уведомления об этой задаче
           </label>
         </td>
       </tr>
