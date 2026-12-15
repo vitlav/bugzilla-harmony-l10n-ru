@@ -242,7 +242,7 @@
           приманка
         </span>
       </button>
-      <button type="submit" id="commit-btn" class="save-btn primary" style="display:none">Сохранить изменения</button>
+      <button type="submit" id="commit-btn" class="save-btn primary" style="display:none">Сохранить</button>
     [% END %]
   </div>
 </div>
@@ -452,14 +452,14 @@
       [% INCLUDE bug_modal/field.html.tmpl
           field = bug_fields.rep_platform
           field_type = constants.FIELD_TYPE_SINGLE_SELECT
-          aria_label = bug_fields.rep_platform.description
+          aria_label = field_descs.rep_platform
           inline = 1
           no_indent = 1
       %]
       [% INCLUDE bug_modal/field.html.tmpl
           field = bug_fields.op_sys
           field_type = constants.FIELD_TYPE_SINGLE_SELECT
-          aria_label = bug_fields.op_sys.description
+          aria_label = field_descs.op_sys
           inline = 1
       %]
       [% WRAPPER bug_modal/field.html.tmpl
@@ -497,7 +497,7 @@
       [% WRAPPER bug_modal/field.html.tmpl
           field = bug_fields.priority
           field_type = constants.FIELD_TYPE_SINGLE_SELECT
-          aria_label = bug_fields.priority.description
+          aria_label = field_descs.priority
           no_indent = 1
           inline = 1
       %]
@@ -510,9 +510,9 @@
       [% INCLUDE bug_modal/field.html.tmpl
           field = bug_fields.bug_severity
           field_type = constants.FIELD_TYPE_SINGLE_SELECT
-          aria_label = bug_fields.bug_severity.description
+          aria_label = field_descs.bug_severity
           inline = 1
-          label = "Серьёзность"
+          label = "Серьезность"
           help = "https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_severity"
       %]
       [% UNLESS cf_hidden_in_product('cf_rank', bug.product, bug.component, bug) %]
@@ -563,12 +563,12 @@
       [% WRAPPER bug_modal/field.html.tmpl
           name         = "status-view"
           container    = 1
-          label        = "Статус"
+          label        = "Состояние"
           hide_on_edit = 1
           help         = "https://wiki.mozilla.org/BMO/UserGuide/BugStatuses"
       %]
-        [% bug.bug_status FILTER html %]
-        [%+ bug.resolution FILTER html IF bug.resolution %]
+        [% display_value("bug_status", bug.bug_status) FILTER html %]
+        [%+ display_value("resolution", bug.resolution) FILTER html IF bug.resolution %]
         [% IF bug.dup_id %]
           из [% terms.bug _ " $bug.dup_id" FILTER bug_link(bug.dup_id) FILTER none %]
         [% END %]
@@ -579,7 +579,7 @@
     [% WRAPPER bug_modal/field.html.tmpl
         name         = "status-edit"
         container    = 1
-        label        = "Статус"
+        label        = "Состояние"
         hide_on_view = bug.assigned_to.id != user.id
         help         = "https://wiki.mozilla.org/BMO/UserGuide/BugStatuses"
     %]
@@ -590,7 +590,7 @@
     [% INCLUDE bug_modal/field.html.tmpl
         field = bug_fields.target_milestone
         field_type = constants.FIELD_TYPE_SINGLE_SELECT
-        label = "Этап"
+        label = "Запланировано"
         hide_on_view = bug.target_milestone == "---"
         help = "https://wiki.mozilla.org/BMO/UserGuide/BugFields#target_milestone"
     %]
@@ -666,7 +666,7 @@
       prefix = prefix
       field  = bug_fields.bug_status
       field_type = constants.FIELD_TYPE_SINGLE_SELECT
-      aria_label = bug_fields.bug_status.description
+      aria_label = field_descs.bug_status
       editable = bug.choices.bug_status.size > 1
       values = bug.choices.bug_status
       inline = 1
@@ -677,7 +677,7 @@
       prefix = prefix
       field  = bug_fields.resolution
       field_type = constants.FIELD_TYPE_SINGLE_SELECT
-      aria_label = bug_fields.resolution.description
+      aria_label = field_descs.resolution
       editable = bug.choices.resolution.size > (bug.resolution == "" ? 0 : 1)
       values = bug.choices.resolution
       inline = 1
@@ -857,7 +857,7 @@
     [%# cc %]
     [% WRAPPER bug_modal/field.html.tmpl
         container = 1
-        label = "Копия"
+        label = "Подписчики"
         hide_on_view = bug.cc.size == 0
         help = "https://wiki.mozilla.org/BMO/UserGuide/BugFields#cc"
     %]
@@ -1267,7 +1267,7 @@
       %]
       [% current_estimate = PROCESS formattimeunit time_unit = (bug.actual_time + bug.remaining_time) %]
       [% INCLUDE bug_modal/field.html.tmpl
-         label = "Текущий Est"
+         label = "Текущая оценка"
          value = current_estimate
          view_only = 1
          help = "https://wiki.mozilla.org/BMO/UserGuide/BugFields#current_estimate"
@@ -1275,7 +1275,7 @@
       [% hours_worked = PROCESS formattimeunit time_unit = bug.actual_time %]
       [% WRAPPER bug_modal/field.html.tmpl
          field_type  = constants.FIELD_TYPE_FREETEXT
-         label       = "Часы работали"
+         label       = "Отработано времени"
          name        = "work_time"
          value       = '0.0'
          short_width = 1
@@ -1296,14 +1296,14 @@
     [% WRAPPER fields_rhs %]
       [% percentage_complete = PROCESS calculatepercentage act = bug.actual_time rem = bug.remaining_time %]
       [% INCLUDE bug_modal/field.html.tmpl
-         label     = "% завершено"
+         label     = "% выполнения"
          value     = percentage_complete
          view_only = 1
          help = "https://wiki.mozilla.org/BMO/UserGuide/BugFields#percentage_complete"
       %]
       [% time_gain = PROCESS formattimeunit  time_unit = bug.estimated_time - (bug.actual_time + bug.remaining_time) %]
       [% INCLUDE bug_modal/field.html.tmpl
-         label = "Прибыль"
+         label = "Выигрыш во времени"
          value = time_gain
          view_only = 1
          help = "https://wiki.mozilla.org/BMO/UserGuide/BugFields#gain"
@@ -1343,7 +1343,7 @@
     END;
   %]
   [% WRAPPER bug_modal/module.html.tmpl
-      title = "Вложения"
+      title = "Приложения"
       subtitle = sub
   %]
     [% INCLUDE bug_modal/attachments.html.tmpl
@@ -1364,7 +1364,7 @@
 [% IF user.id %]
   <div id="top-actions">
     [%+ Hook.process('top_actions') %]
-    <button type="submit" class="save-btn primary" id="top-save-btn" style="display:none">Сохранить изменения</button>
+    <button type="submit" class="save-btn primary" id="top-save-btn" style="display:none">Сохранить</button>
   </div>
 [% END %]
 
@@ -1417,7 +1417,7 @@
   [%# === comment actions === %]
   [% IF user.id %]
     <div id="new-comment-actions">
-      <button type="submit" class="save-btn primary" id="bottom-save-btn">Сохранить изменения</button>
+      <button type="submit" class="save-btn primary" id="bottom-save-btn">Сохранить</button>
       <div id="resolve-as">
         [%
           IF bug.resolution == "";
@@ -1426,17 +1426,18 @@
               NEXT UNLESS bug.choices.resolution.only("name", resolution).size;
               IF NOT seen_header;
                 seen_header = 1;
-                " Resolve as ";
+                 " Решение: ";
               END;
               %] <button type="button" class="secondary resolution-btn"
-                    aria-label="[% 'Resolve as ' _ resolution FILTER html %]">[% resolution FILTER html %]</button> [%
+                    title="[% display_value('resolution', resolution) FILTER html %]"
+                    aria-label="[% resolution FILTER html %] — [% display_value('resolution', resolution) FILTER html %]">[% resolution FILTER html %]</button> [%
             END;
           ELSE;
             IF bug.choices.bug_status.only("name", "VERIFIED").size && bug.bug_status != "VERIFIED";
-              %] <button type="button" class="secondary status-btn" data-status="VERIFIED">ВЕРИФИЯ</button> [%
+              %] <button type="button" class="secondary status-btn" data-status="VERIFIED">Принять</button> [%
             END;
             IF bug.choices.bug_status.only("name", "REOPENED").size;
-              %] <button type="button" class="secondary status-btn" data-status="REOPENED">Открытый</button> [%
+              %] <button type="button" class="secondary status-btn" data-status="REOPENED">Открыть повторно</button> [%
             END;
           END;
         %]

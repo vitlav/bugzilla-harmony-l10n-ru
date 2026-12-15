@@ -38,8 +38,8 @@
     [% IF bug.reporter_accessible || bug.cclist_accessible %]
       <b>Задача всегда видна участникам со следующими ролями:</b>
       <ul>
-        [% IF bug.reporter_accessible %]<li>Автор</li>[% END %]
-        [% IF bug.cclist_accessible %]<li>Список копий</li>[% END %]
+        [% IF bug.reporter_accessible %]<li>Инициатор</li>[% END %]
+        [% IF bug.cclist_accessible %]<li>Подписчики</li>[% END %]
       </ul>
     [% END %]
   [% ELSE %]
@@ -95,7 +95,7 @@
              name="reporter_accessible" id="reporter_accessible"
              [% " checked" IF bug.reporter_accessible %]
              [% " disabled=\"disabled\"" UNLESS user_can_edit_accessible %]>
-      <label for="reporter_accessible">Автор</label>
+      <label for="reporter_accessible">Инициатор</label>
     </div>
     <div>
       [% user_can_edit_accessible = bug.check_can_change_field("cclist_accessible", 0, 1) %]
@@ -106,7 +106,7 @@
              name="cclist_accessible" id="cclist_accessible"
              [% " checked" IF bug.cclist_accessible %]
              [% " disabled=\"disabled\"" UNLESS user_can_edit_accessible %]>
-      <label for="cclist_accessible">Список копий</label>
+      <label for="cclist_accessible">Подписчики</label>
     </div>
     Исполнитель[% IF (Param('useqacontact')) %], ответственный за проверку[% END %]
     и ответственный за разбор всегда имеют доступ. Эти настройки действуют, только если доступ ограничен хотя бы одной группой.

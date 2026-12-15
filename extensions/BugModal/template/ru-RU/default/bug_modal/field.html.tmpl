@@ -237,10 +237,10 @@ END;
                 <option value="[% v.name FILTER html %]"
                         id="v[% v.id FILTER html %]_[% name FILTER html %]"
                         [% " selected" IF value.contains(v.name).size %]
-                >[% v.name FILTER html %]</option>
+                >[% display_value(field.name, v.name) FILTER html %]</option>
               [% END %]
             [% ELSE %]
-              <option value="[% value FILTER html %]" selected>[% value FILTER html %]</option>
+              <option value="[% value FILTER html %]" selected>[% display_value(field.name, value) FILTER html %]</option>
             [% END %]
           </select>
           [% END %]
