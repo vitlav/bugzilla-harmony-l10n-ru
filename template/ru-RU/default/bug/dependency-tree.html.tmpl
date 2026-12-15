@@ -98,7 +98,7 @@
     [% ELSE %]
       <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]">рассматривать как [% terms.bug %] список</a>
       [% IF user.in_group('editbugs') && ids.size > 1 %]
-        | <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]&amp;tweak=1">изменить несколько</a>
+        | <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]&amp;tweak=1">Групповое редактирование</a>
       [% END %]
     [% END %]
 

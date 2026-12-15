@@ -38,8 +38,8 @@
       <div>
         <textarea hidden id="att-data" name="data_base64" aria-hidden="true"></textarea>
         <textarea id="att-textarea" name="attach_text" cols="80" rows="10"
-                  aria-label="Содержимое вложения" aria-invalid="false" aria-errormessage="att-error-message"
-                  aria-description="Вставьте текст, ссылку или изображение для добавления во вложение"></textarea>
+                  aria-label="Содержимое приложения" aria-invalid="false" aria-errormessage="att-error-message"
+                  aria-description="Вставьте текст, ссылку или изображение для добавления во приложение"></textarea>
         <div hidden id="att-preview">
           <figure role="img" aria-labelledby="att-preview-name" itemscope itemtype="http://schema.org/MediaObject">
             <meta itemprop="encodingFormat">
@@ -48,7 +48,7 @@
             <figcaption id="att-preview-name" itemprop="name"></figcaption>
             <span class="icon" aria-hidden="true"></span>
           </figure>
-          <span id="att-remove-button" tabindex="0" role="button" aria-label="Удалить вложение">
+          <span id="att-remove-button" tabindex="0" role="button" aria-label="Удалить приложение">
             <span class="icon" aria-hidden="true"></span>
           </span>
         </div>
@@ -60,12 +60,12 @@
 <tr>
   <th class="required"><label for="att-description">Описание</label>:</th>
   <td>
-    <em>Кратко опишите вложение.</em><br>
+    <em>Кратко опишите приложение.</em><br>
     <input id="att-description" class="required" type="text" name="description" size="60" maxlength="200">
   </td>
 </tr>
 <tr[% ' class="expert_fields"' UNLESS bug.id %]>
-  <th>Тип вложения:</th>
+  <th>Тип приложения:</th>
   <td>
     <em>Если вы прикладываете патч, установите флажок ниже.</em><br>
     [% Hook.process("patch_notes") %]

@@ -17,7 +17,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% INCLUDE global/header.html.tmpl
-   title = "Редактировать Workflow"
+   title = "Переходы между состояниями"
    style_urls = ['skins/standard/admin.css']
 %]
 
@@ -33,9 +33,11 @@
 </script>
 
 <p>
-  Эта страница позволяет вам определить, какие переходы статуса действительны в вашем рабочем процессе. Совместимость со старыми версиями [% terms.Bugzilla %], вновь открывающийся [% terms.abug %]
-  Отображается только то, [% display_value("bug_status", "UNCONFIRMED") FILTER html %] или
-  [%+ display_value("bug_status", "REOPENED") FILTER html %] (если это разрешено вашим рабочим процессом), но не обоими. Решение зависит от того, будет ли [% terms.bug %] Он когда-либо подтверждался или нет. Так что это хорошая идея, чтобы разрешить оба перехода и позволить [% terms.Bugzilla %] Выберите правильный.
+  Здесь можно задать допустимые переходы между состояниями задачи.
+  При повторном открытии задачи [% terms.Bugzilla %] предлагает только одно из двух состояний:
+  «[% display_value("bug_status", "UNCONFIRMED") FILTER html %]» или
+  «[% display_value("bug_status", "REOPENED") FILTER html %]».
+  Рекомендуется разрешить оба перехода. Выбор зависит от того, была ли задача когда-либо подтверждена.
 </p>
 
 <form id="workflow_form" method="POST" action="[% basepath FILTER none %]editworkflow.cgi">
@@ -68,7 +70,7 @@
           [% checked = workflow.${status.id}.${new_status.id}.defined ? 1 : 0 %]
           [% mandatory = (status.id && new_status.name == Param("duplicate_or_move_bug_status")) ? 1 : 0 %]
           <td align="center" class="checkbox-cell[% " checked" IF checked || mandatory %]"
-              title="Из [% status.name FILTER html %] в [% new_status.name FILTER html %]">
+              title="Из «[% display_value('bug_status', status.name) FILTER html %]» в «[% display_value('bug_status', new_status.name) FILTER html %]»">
             <input type="checkbox" name="w_[% status.id %]_[% new_status.id %]"
                    id="w_[% status.id %]_[% new_status.id %]" onclick="toggle_cell(this)"
                    [%+ "checked='checked'" IF checked || mandatory %]
@@ -83,11 +85,12 @@
 </table>
 
 <p>
-  Когда [% terms.abug %] помечается как дубликат другой или переносится на другую установку, [% terms.bug %] Статус устанавливается автоматически
-  <b>[% display_value("bug_status", Param("duplicate_or_move_bug_status")) FILTER html %]</b>. Все переходы к этому [% terms.bug %] Статус должен быть действительным (это причина, по которой вы не можете отредактировать их выше).<br>
-  Примечание: вы можете изменить эту настройку, посетив
-  <a href="[% basepath FILTER none %]editparams.cgi?section=bugchange#duplicate_or_move_bug_status">Параметры</a>
-  Страница и редактирование <i>duplicate_or_move_bug_status</i> parameter.
+  Если задачу помечают как дубликат или переносят в другую установку, она автоматически переходит в состояние
+  <b>[% display_value("bug_status", Param("duplicate_or_move_bug_status")) FILTER html %]</b>.
+  Переходы в это состояние обязательны, поэтому изменить их в таблице нельзя.<br>
+  Выбрать другое состояние можно на странице
+  <a href="[% basepath FILTER none %]editparams.cgi?section=bugchange#duplicate_or_move_bug_status">настроек системы</a>
+  с помощью параметра <i>duplicate_or_move_bug_status</i>.
 </p>
 
 <p align="center">
@@ -95,7 +98,7 @@
   <input type="hidden" name="token" value="[% token FILTER html %]">
   <input type="submit" id="update_workflow" value="Сохранить изменения"> -
   <a href="[% basepath FILTER none %]editworkflow.cgi">Отменить изменения</a> -
-  <a href="[% basepath FILTER none %]editworkflow.cgi?action=edit_comment">Комментарии, необходимые для перехода статуса</a>
+  <a href="[% basepath FILTER none %]editworkflow.cgi?action=edit_comment">Обязательные комментарии при смене состояния</a>
 </p>
 
 </form>

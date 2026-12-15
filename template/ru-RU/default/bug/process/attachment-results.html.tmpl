@@ -34,12 +34,12 @@
   <dt>
     [% IF type == 'created' %]
         <a title="[% attachment.description FILTER html %]"
-           href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">Вложение №[% attachment.id FILTER none %]</a>
+           href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">Приложение №[% attachment.id FILTER none %]</a>
         в [% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] создано
     [% ELSE %]
         Изменения в
         <a title="[% attachment.description FILTER html %]"
-           href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">вложение [% attachment.id FILTER none %]</a>
+           href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">приложение [% attachment.id FILTER none %]</a>
         из [% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] представленный
     [% END %]
   </dt>
@@ -51,7 +51,7 @@
     [% IF content_type_method == 'autodetect' %]
       <p>
         <b>Примечание:</b> [% terms.Bugzilla %] автоматически определила тип
-        <em>[% attachment.contenttype FILTER html %]</em> Для этой привязанности. Если это неправильно, исправьте значение, отредактировав вложение
+        <em>[% attachment.contenttype FILTER html %]</em> Для этой привязанности. Если это неправильно, исправьте значение, отредактировав приложение
         <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">детали</a>.
       </p>
     [% END %]

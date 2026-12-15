@@ -58,7 +58,7 @@
      },
      {
        name => "default_bug_type"
-       heading => "По умолчанию $terms.Bug Тип"
+       heading => "Тип задачи по умолчанию"
      },
      {
        name => "initialowner"
@@ -66,7 +66,7 @@
      },
      {
        name => "triage_owner"
-       heading => "Владелец триады"
+       heading => "Ответственный за разбор"
      },
    ]
 %]
@@ -75,7 +75,7 @@
 
   [% columns.push({
        name => 'initialqacontact'
-       heading => 'Ответственный за проверку'
+       heading => 'Приемка'
      }) %]
 
 [% END %]

@@ -28,7 +28,7 @@
              value="[%- comp.name FILTER html %]"></td>
 </tr>
 <tr>
-  <th class="field_label"><label for="[% desc_name FILTER html %]">Описание:</label></th>
+  <th class="field_label"><label for="[% desc_name FILTER html %]">Описание компонента:</label></th>
   <td>
     [% INCLUDE global/textarea.html.tmpl
       name           = 'description'
@@ -48,7 +48,7 @@
   </td>
 </tr>
 <tr>
-  <th class="field_label"><label for="default_bug_type">По умолчанию [% terms.Bug %] Тип:</label></th>
+  <th class="field_label"><label for="default_bug_type">Тип задачи по умолчанию:</label></th>
   <td>
     [% INCLUDE admin/default_select.html.tmpl
         field_name   = 'default_bug_type'
@@ -83,7 +83,7 @@
   </tr>
 [% END %]
 <tr>
-  <td class="field_label"><label for="triage_owner">Владелец триады:</label></th>
+  <td class="field_label"><label for="triage_owner">Ответственный за разбор:</label></th>
    <td>
       [% INCLUDE global/userselect.html.tmpl
          name    => "triage_owner"
@@ -95,7 +95,7 @@
     </td>
 </tr>
 <tr>
-  <th class="field_label"><label for="initialcc">Подписать пользователей:</label></th>
+  <th class="field_label"><label for="initialcc">Список подписчиков:</label></th>
   <td>
     [% INCLUDE global/userselect.html.tmpl
        name     => "initialcc"

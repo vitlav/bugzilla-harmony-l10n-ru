@@ -34,12 +34,12 @@
 [% END %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Изменения сохранены: вложение $attachment.id, $terms.Bug $attachment.bug_id"
+  title = "Изменения сохранены: приложение $attachment.id, $terms.Bug $attachment.bug_id"
 %]
 
 <dl>
   <dt>Сохранены изменения во
-    <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">вложении [% attachment.id %]</a>
+    <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">приложении [% attachment.id %]</a>
     ([% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %])
   </dt>
   <dd>

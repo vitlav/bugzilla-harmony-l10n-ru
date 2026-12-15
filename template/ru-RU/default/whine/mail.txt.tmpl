@@ -51,13 +51,13 @@
   [%+ urlbase %]show_bug.cgi?id=[% bug.bug_id +%]
       Тип: [%+ display_value("bug_type", bug.bug_type) -%]
   Приоритет: [%+ display_value("priority", bug.priority) -%]
-  Серьёзность: [%+ display_value("bug_severity", bug.bug_severity) -%]
+  Серьезность: [%+ display_value("bug_severity", bug.bug_severity) -%]
   Платформа: [%+ display_value("rep_platform", bug.rep_platform) %]
   Исполнитель: [%+ bug.assigned_to %]
-    Статус: [%+ display_value("bug_status", bug.bug_status) %]
+    Состояние: [%+ display_value("bug_status", bug.bug_status) %]
             [%- IF bug.resolution -%] Решение: [% display_value("resolution", bug.resolution) -%]
             [%- END %]
-   Краткое описание: [% bug.short_desc %]
+   Аннотация: [% bug.short_desc %]
 
    [% END %]
 

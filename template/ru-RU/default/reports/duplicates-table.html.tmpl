@@ -42,9 +42,9 @@
 
 [% SET columns = [
     { name => "id", description => "$terms.Bug #" },
-    { name => "count", description => "Дурачок<br>Граф" },
+    { name => "count", description => "Кол-во<br>дублей" },
     { name => "delta",
-      description => "Перемены в последний<br>$changedsince day(s)" },
+      description => "Изменения за<br>$changedsince дн." },
     { name => "component", description => field_descs.component },
     { name => "bug_type", description => field_descs.bug_type },
     { name => "bug_severity", description => field_descs.bug_severity },
