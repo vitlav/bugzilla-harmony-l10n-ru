@@ -24,11 +24,11 @@
 
 [%# Define strings that will serve as the title and header of this page %]
 [% title = BLOCK %]
-  Вложение [% attachment.id %] Подробности для [% terms.Bug %] [%+ attachment.bug_id %]
+  Приложение [% attachment.id %] Подробности для [% terms.Bug %] [%+ attachment.bug_id %]
   &ndash; [% attachment.description FILTER html %]
 [% END %]
 [% header = BLOCK %]
-  Вложение [% attachment.id %] Подробности для
+  Приложение [% attachment.id %] Подробности для
   [%+ "$terms.Bug ${attachment.bug_id}" FILTER bug_link(attachment.bug_id) FILTER none %]
 [% END %]
 [% subheader = BLOCK %][% attachment.bug.short_desc FILTER html %][% END %]
@@ -169,7 +169,7 @@
               Приложение недоступно для просмотра в целях безопасности согласно ограничениям установленным администратором [% terms.Bugzilla %] .
             </b></p>
             <p><b>
-              Для того, чтобы увидеть вложение, вы сначала должны
+              Для того, чтобы увидеть приложение, вы сначала должны
               <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]">скачать</a>.
             </b></p>
           </div>
@@ -216,8 +216,8 @@
               [% ELSE %]
                 <iframe id="viewFrame" src="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]
                   [%- "&amp;content_type=text/plain" IF attachment.contenttype.match('^text/x-') %]" sandbox>
-                  <b>Вы не можете просматривать вложение при просмотре его деталей, потому что ваш браузер не поддерживает IFRAME.
-                  <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]">Посмотреть вложение на отдельной странице</a>.</b>
+                  <b>Вы не можете просматривать приложение при просмотре его деталей, потому что ваш браузер не поддерживает IFRAME.
+                  <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]">Посмотреть приложение на отдельной странице</a>.</b>
                 </iframe>
               [% END %]
               <script [% script_nonce FILTER none %]>
@@ -230,7 +230,7 @@
                     document.write('<iframe id="viewDiffFrame" class="bz_default_hidden"><\/iframe>');
                   [% END %]
                   [% IF user.id %]
-                    document.write('<button type="button" id="editButton" onclick="editAsComment(patchviewerinstalled);">Редактировать вложение как комментарий<\/button>');
+                    document.write('<button type="button" id="editButton" onclick="editAsComment(patchviewerinstalled);">Редактировать приложение как комментарий<\/button>');
                     document.write('<button type="button" id="undoEditButton" onclick="undoEditAsComment(patchviewerinstalled);" class="bz_default_hidden">Отменить редактирование как комментария<\/button>');
                     document.write('<button type="button" id="redoEditButton" onclick="redoEditAsComment(patchviewerinstalled);" class="bz_default_hidden">Повторить редактирование как комментария<\/button>');
                     var editFrame = document.getElementById('editFrame');
@@ -239,9 +239,9 @@
                     }
                   [% END %]
                   [% IF use_patchviewer %]
-                    document.write('<button type="button" id="viewDiffButton" onclick="viewDiff(attachment_id, patchviewerinstalled);">Показать изменения во вложении<\/button>');
+                    document.write('<button type="button" id="viewDiffButton" onclick="viewDiff(attachment_id, patchviewerinstalled);">Показать изменения во приложении<\/button>');
                   [% END %]
-                  document.write('<button type="button" id="viewRawButton" onclick="viewRaw(patchviewerinstalled);" class="bz_default_hidden">Показать исходное содержимое вложения<\/button>');
+                  document.write('<button type="button" id="viewRawButton" onclick="viewRaw(patchviewerinstalled);" class="bz_default_hidden">Показать исходное содержимое приложения<\/button>');
                 }
                 //-->
               </script>

@@ -21,20 +21,20 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-   title = "Поиск вложения",
+   title = "Поиск приложения",
    onload = "document.forms['choose-id'].id.focus()"
  %]
 
 <form name="choose-id" method="get" action="[% basepath FILTER none %]attachment.cgi">
-  <p>Открыть вложение по номеру:</p>
-  <p>Номер вложения: <input name="id" size="6">
+  <p>Открыть приложение по номеру:</p>
+  <p>Номер приложения: <input name="id" size="6">
   <button name="action" value="edit" id="edit">Изменить</button>
   <button name="action" value="view" id="view">Перейти</button>
   </p>
 </form>
 
 <form method="get" action="[% basepath FILTER none %]show_bug.cgi">
-  <p>Чтобы посмотреть все вложения задачи, укажите её номер:</p>
+  <p>Чтобы посмотреть все приложения задачи, укажите её номер:</p>
   <p>Номер задачи: <input name="id" size="6">
   <input type="submit" name="action" value="Перейти" id="action">
   </p>

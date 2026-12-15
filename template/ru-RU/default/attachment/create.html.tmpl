@@ -24,8 +24,8 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [%# Define strings that will serve as the title and header of this page %]
-[% title = BLOCK %]Новое вложение к задаче №[% bug.bug_id %][% END %]
-[% header = BLOCK %]Новое вложение к задаче
+[% title = BLOCK %]Новое приложение к задаче №[% bug.bug_id %][% END %]
+[% header = BLOCK %]Новое приложение к задаче
   [%+ "$terms.Bug $bug.bug_id" FILTER bug_link(bug) FILTER none %][% END %]
 [% subheader = BLOCK %][% bug.short_desc FILTER html %][% END %]
 
@@ -53,7 +53,7 @@
     <tr>
       <th>Заменяет:</th>
       <td>
-        <em>Отметьте прежние вложения, которые заменяет новое.</em><br>
+        <em>Отметьте прежние приложения, которые заменяет новое.</em><br>
         [% IF attachments.size %]
           [% FOREACH attachment = attachments %]
             [% IF ((attachment.isprivate == 0) || user.is_insider) %]
@@ -63,7 +63,7 @@
             [% END %]
           [% END %]
         [% ELSE %]
-            Нет вложений, которые можно отметить как устаревшие.
+            Нет приложений, которые можно отметить как устаревшие.
         [% END %]
       </td>
     </tr>
@@ -100,7 +100,7 @@
     <tr>
       <th><label for="comment">Комментарий:</label></th>
       <td>
-        <em>Здесь можно добавить к задаче комментарий о вложении.</em><br>
+        <em>Здесь можно добавить к задаче комментарий о приложении.</em><br>
         [% INCLUDE bug/comment.html.tmpl
            minrows = 6
            maxrows = 15
@@ -116,7 +116,7 @@
           <input type="checkbox" name="isprivate" id="isprivate"
           value="1" onClick="updateCommentPrivacy(this)">
           <label for="isprivate">
-            Сделать вложение и комментарий конфиденциальными (видимыми только членам группы <strong>[% Param('insidergroup') FILTER html %]</strong>
+            Сделать приложение и комментарий конфиденциальными (видимыми только членам группы <strong>[% Param('insidergroup') FILTER html %]</strong>
             )
           </label>
         </td>

@@ -66,7 +66,7 @@
       [% IF change.blocker %]
         [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug %] [%+ change.blocker.id %], у которой изменился статус.
 
-[%+ terms.Bug %] [%+ change.blocker.id %] Краткое описание: [% change.blocker.short_desc %]
+[%+ terms.Bug %] [%+ change.blocker.id %] Аннотация: [% change.blocker.short_desc %]
 [%+ urlbase %]show_bug.cgi?id=[% change.blocker.id %]
       [% ELSE %]
         [%~ changer.identity %] changed:

@@ -217,7 +217,7 @@
     Группа [% group FILTER html %]не существует. Проверьте значение параметра $webservergroup в [% constants.bz_locations.localconfig FILTER html %].
 
   [% ELSIF error == "mismatched_bug_ids_on_obsolete" %]
-    Вложение [% attach_id FILTER html %] прикрепляется к другому [% terms.bug %], Но вы пытались пометить его как устаревший, создавая новую привязанность к нему.
+    Приложение [% attach_id FILTER html %] прикрепляется к другому [% terms.bug %], Но вы пытались пометить его как устаревший, создавая новую привязанность к нему.
     [%+ terms.bug %] [%+ my_bug_id FILTER html %].
 
   [% ELSIF error == "feature_disabled" %]
@@ -241,7 +241,7 @@
     Вид согласования [% type FILTER html %] запрещен, согласования этого вида не выполняются.
 
   [% ELSIF error == "flag_type_target_type_invalid" %]
-    Целевой тип не был <em>[% terms.bug %]</em> ни <em>вложение</em>
+    Целевой тип не был <em>[% terms.bug %]</em> ни <em>приложение</em>
     скорее, <em>[% target_type FILTER html %]</em>.
 
   [% ELSIF error == "invalid_field_name" %]
@@ -372,11 +372,11 @@
     [%+ ELSE %]ось отчета[% END %] field.
 
   [% ELSIF error == "s3_add_failed" %]
-    Не удалось добавить ID вложения [% attach_id FILTER html %] В S3:
+    Не удалось добавить ID приложения [% attach_id FILTER html %] В S3:
     [%+ reason FILTER html %]
 
   [% ELSIF error == "s3_get_failed" %]
-    Не удалось получить ID вложения [% attach_id FILTER html %] Из S3:
+    Не удалось получить ID приложения [% attach_id FILTER html %] Из S3:
     [%+ reason FILTER html %]
 
   [% ELSIF error == "search_cp_without_op" %]

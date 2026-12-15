@@ -387,7 +387,7 @@
 [% BLOCK section_status %]
   <tr>
     <th class="field_label">
-      <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Статус</a>:
+      <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Состояние</a>:
     </th>
     <td id="bz_field_status">
       <span id="static_bug_status">
@@ -805,7 +805,7 @@
                  name="reporter_accessible" id="reporter_accessible"
                  [% " checked" IF bug.reporter_accessible %]
                  [% " disabled=\"disabled\"" UNLESS user_can_edit_accessible %]>
-          <label for="reporter_accessible">Автор</label>
+          <label for="reporter_accessible">Инициатор</label>
         </div>
         <div>
           [% user_can_edit_accessible =
@@ -818,7 +818,7 @@
                  name="cclist_accessible" id="cclist_accessible"
                  [% " checked" IF bug.cclist_accessible %]
                  [% " disabled=\"disabled\"" UNLESS user_can_edit_accessible %]>
-          <label for="cclist_accessible">Список копий</label>
+          <label for="cclist_accessible">Подписчики</label>
         </div>
         <p class="instructions">
           цессионарий
@@ -839,20 +839,20 @@
 [% BLOCK section_dates %]
   <tr>
     <th class="field_label">
-      Создана:
+      Зарегистрирована:
     </th>
     <td>
-     [% bug.creation_ts FILTER time("%Y-%m-%d %H:%M %Z") %] через [% INCLUDE global/user.html.tmpl who = bug.reporter %]
+     [% bug.creation_ts FILTER time("%Y-%m-%d %H:%M %Z") %] пользователем [% INCLUDE global/user.html.tmpl who = bug.reporter %]
     </td>
   </tr>
 
   <tr>
     <th class="field_label">
-      Обновлена:
+      Изменена:
     </th>
     <td>
       [% bug.delta_ts FILTER time("%Y-%m-%d %H:%M %Z") %]
-      (<a href="[% basepath FILTER none %]show_activity.cgi?id=[% bug.bug_id %]">[%# terms.Bug %]История</a>)
+      (<a href="[% basepath FILTER none %]show_activity.cgi?id=[% bug.bug_id %]">[%# terms.Bug %]История изменений</a>)
     </td>
 
   </tr>
@@ -864,7 +864,7 @@
 [% BLOCK section_cclist %]
     <tr>
       <th class="field_label">
-        <label for="newcc" accesskey="a">Список копий:</label>
+        <label for="newcc" accesskey="a">Подписчики:</label>
       </th>
       <td>
         [% IF user.id %]
@@ -879,7 +879,7 @@
                    IF user.settings.state_addselfcc.value == 'always'
                       || (!has_role
                           && user.settings.state_addselfcc.value == 'cc_unless_role') %]>
-            <label for="addselfcc">Добавить в список CC</label>
+            <label for="addselfcc">Добавить себя</label>
             <br>
           [% END %]
         [% END %]
@@ -910,7 +910,7 @@
         <div id="cc_edit_area">
           [% IF user.id %]
             <div>
-              <div><label for="cc"><b>Добавить</b></label></div>
+              <div><label for="cc"><b>Подписать</b></label></div>
               [% INCLUDE global/userselect.html.tmpl
                   id => "newcc"
                   name => "newcc"
@@ -937,9 +937,9 @@
               <input type="checkbox" id="removecc" name="removecc">
               <label for="removecc">
                 [% IF bug.user.canedit %]
-                  Удалить выбранные CC
+                  Удалить выбранных подписчиков
                 [% ELSE %]
-                  Удалите меня из списка CC
+                  Отписаться
                 [% END %]
               </label>
               <br>
@@ -1254,7 +1254,7 @@
                class="status" cellspacing="0" cellpadding="0">
           <tr>
             <th class="field_label">
-              <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Статус</a>:
+              <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_status">Состояние</a>:
             </th>
             <td>
               [% PROCESS bug/knob.html.tmpl %]
@@ -1352,7 +1352,7 @@
 [% BLOCK commit_button %]
   [% IF user.id %]
     <div class="knob-buttons">
-      <input type="submit" value="Сохранить изменения"
+      <input type="submit" value="Сохранить"
              id="commit[% id FILTER css_class_quote %]">
     </div>
   [% END %]

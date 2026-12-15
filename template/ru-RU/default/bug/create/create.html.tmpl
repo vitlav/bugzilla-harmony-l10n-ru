@@ -589,17 +589,17 @@ TUI_hide_default('expert_fields');
 </tbody>
 
   <tr>
-    <th>Вложение:</th>
+    <th>Приложение:</th>
     <td colspan="3">
       <div id="attachment_false" class="bz_default_hidden">
-        <input type="button" value="Добавить вложение" onClick="handleWantsAttachment(true)">
+        <input type="button" value="Добавить приложение" onClick="handleWantsAttachment(true)">
       </div>
 
       <div id="attachment_true">
-        <input type="button" id="btn_no_attachment" value="Не добавляйте вложения"
+        <input type="button" id="btn_no_attachment" value="Не добавлять приложение"
                class="bz_default_hidden"  onClick="handleWantsAttachment(false)">
         <fieldset>
-          <legend>Добавить вложение</legend>
+          <legend>Добавить приложение</legend>
           <table role="none" class="attachment_entry">
             [% PROCESS attachment/createformcontents.html.tmpl
                        flag_types = product.flag_types.attachment
