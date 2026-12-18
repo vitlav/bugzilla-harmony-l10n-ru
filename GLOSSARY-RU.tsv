@@ -1,0 +1,151 @@
+Ключ	Перевод	Источник
+bug	задача	5.2 global/variables
+bugs	задачи	5.2 global/variables
+Bug	Задача	5.2 global/variables
+Bugs	Задачи	5.2 global/variables
+bug_gen	задачи	5.2 global/variables
+bug_dat	задаче	5.2 global/variables
+bug_acc	задачу	5.2 global/variables
+bug_abl	задачей	5.2 global/variables
+bug_obj	задаче	5.2 global/variables
+Bug_gen	Задачи	5.2 global/variables
+Bug_dat	Задаче	5.2 global/variables
+Bug_acc	Задачу	5.2 global/variables
+Bug_abl	Задачей	5.2 global/variables
+Bug_obj	Задаче	5.2 global/variables
+bugs_gen	задач	5.2 global/variables
+bugs_dat	задачам	5.2 global/variables
+bugs_acc	задачи	5.2 global/variables
+bugs_abl	задачами	5.2 global/variables
+bugs_obj	задачах	5.2 global/variables
+Bugs_gen	Задач	5.2 global/variables
+Bugs_dat	Задачам	5.2 global/variables
+Bugs_acc	Задачи	5.2 global/variables
+Bugs_abl	Задачами	5.2 global/variables
+Bugs_obj	Задачах	5.2, исправлен предложный падеж
+field.equals	равно	5.2 global/field-descs
+field.notequals	не равно	5.2 global/field-descs
+field.anyexact	равно любой из строк	5.2 global/field-descs
+field.substring	содержит текст в любом регистре	5.2 global/field-descs
+field.casesubstring	содержит текст в точности	5.2 global/field-descs
+field.notsubstring	не содержит текста	5.2 global/field-descs
+field.anywordssubstr	содержит любое из слов (строк)	5.2 global/field-descs
+field.allwordssubstr	содержит все слова (строки)	5.2 global/field-descs
+field.nowordssubstr	не содержит ни одного из слов	5.2 global/field-descs
+field.regexp	содержит регулярное выражение	5.2 global/field-descs
+field.notregexp	не содержит регулярного выражения	5.2 global/field-descs
+field.lessthan	меньше	5.2 global/field-descs
+field.lessthaneq	меньше или равно	5.2 global/field-descs
+field.greaterthan	больше	5.2 global/field-descs
+field.greaterthaneq	больше или равно	5.2 global/field-descs
+field.anywords	содержит любое из этих слов	5.2 global/field-descs
+field.allwords	содержит все эти слова	5.2 global/field-descs
+field.nowords	не содержит ни одного из этих слов	5.2 global/field-descs
+field.changedbefore	изменено до	5.2 global/field-descs
+field.changedafter	изменено после	5.2 global/field-descs
+field.changedfrom	изменено с	5.2 global/field-descs
+field.changedto	изменено на	5.2 global/field-descs
+field.changedby	изменено пользователем	5.2 global/field-descs
+field.matches	соответствует регулярному выражению	5.2 global/field-descs
+field.notmatches	не соответствует регулярному выражению	5.2 global/field-descs
+field.isempty	пусто	5.2 global/field-descs
+field.isnotempty	не пусто	5.2 global/field-descs
+field.actual_time	Трудозатраты	5.2 global/field-descs
+field.alias	Имя	5.2 global/field-descs
+field.assigned_to	Исполнитель	5.2 global/field-descs
+field.assigned_to_realname	Полное имя исполнителя	5.2 global/field-descs
+field.attach_data.thedata	Данные приложения	5.2 global/field-descs
+field.attachments.description	Описание приложения	5.2 global/field-descs
+field.attachments.filename	Имя файла приложения	5.2 global/field-descs
+field.attachments.mimetype	Тип MIME приложения	5.2 global/field-descs
+field.attachments.ispatch	Приложение является патчем	5.2 global/field-descs
+field.attachments.isobsolete	Приложение неактуально	5.2 global/field-descs
+field.attachments.isprivate	Приложение конфиденциально	5.2 global/field-descs
+field.attachments.submitter	Создатель приложения	5.2 global/field-descs
+field.blocked	Блокирует	5.2 global/field-descs
+field.bug_group	Группа	5.2 global/field-descs
+field.bug_severity	Серьезность	5.2 global/field-descs
+field.bug_status	Состояние	5.2 global/field-descs
+field.changeddate	Дата последнего изменения	5.2 global/field-descs
+field.cc	Подписчики	5.2 global/field-descs
+field.classification	Раздел	5.2 global/field-descs
+field.cclist_accessible	Список подписчиков?	5.2 global/field-descs
+field.commenter	Участник обсуждения	5.2 global/field-descs
+field.component_id	Код компонента	5.2 global/field-descs
+field.component	Компонент	5.2 global/field-descs
+field.content	Текст	5.2 global/field-descs
+field.creation_ts	Дата регистрации	5.2 global/field-descs
+field.deadline	Срок	5.2 global/field-descs
+field.delta_ts	Время последнего изменения	5.2 global/field-descs
+field.dependson	Зависимости	5.2 global/field-descs
+field.dup_id	Повторная	5.2 global/field-descs
+field.estimated_time	Оценка времени	5.2 global/field-descs
+field.everconfirmed	Подтверждена?	5.2 global/field-descs
+field.flagtypes.name	Согласования	5.2 global/field-descs
+field.keywords	Ключевые слова	5.2 global/field-descs
+field.last_visit_ts	Последнее посещение	5.2 global/field-descs
+field.longdesc	Комментарий	5.2 global/field-descs
+field.longdescs.count	Число комментариев	5.2 global/field-descs
+field.longdescs.isprivate	Комментарий конфиденциален	5.2 global/field-descs
+field.newcc	Подписчики	5.2 global/field-descs
+field.op_sys	ОС	5.2 global/field-descs
+field.opendate	Дата открытия	5.2 global/field-descs
+field.owner_idle_time	Время бездействия исполнителя	5.2 global/field-descs
+field.priority	Приоритет	5.2 global/field-descs
+field.product_id	Код продукта	5.2 global/field-descs
+field.product	Продукт	5.2 global/field-descs
+field.qa_contact	Приемка	5.2 global/field-descs
+field.qa_contact_realname	Полное имя приемщика	5.2 global/field-descs
+field.remaining_time	Осталось времени	5.2 global/field-descs
+field.rep_platform	Платформа	5.2 global/field-descs
+field.reporter	Инициатор	5.2 global/field-descs
+field.reporter_accessible	Инициатор доступен?	5.2 global/field-descs
+field.reporter_realname	Полное имя инициатора	5.2 global/field-descs
+field.requestees.login_name	Инициатор согласования	5.2 global/field-descs
+field.resolution	Решение	5.2 global/field-descs
+field.see_also	Ссылки	5.2 global/field-descs
+field.setters.login_name	Исполнитель согласования	5.2 global/field-descs
+field.setting	Настройка	5.2 global/field-descs
+field.settings	Настройки	5.2 global/field-descs
+field.short_desc	Аннотация	5.2 global/field-descs
+field.short_short_desc	Аннотация	5.2 global/field-descs
+field.status_whiteboard	Заметки	5.2 global/field-descs
+field.tag	Условия отбора	5.2 global/field-descs
+field.target_milestone	Запланировано	5.2 global/field-descs
+field.version	Версия	5.2 global/field-descs
+field.work_time	Отработано времени	5.2 global/field-descs
+bug_status.UNCONFIRMED	Неподтвержденная	5.2
+bug_status.NEW	Новая	5.2
+bug_status.CONFIRMED	Подтвержденная	5.2
+bug_status.ASSIGNED	Назначена	5.2
+bug_status.REOPENED	Повторная	5.2
+bug_status.DEFERRED	Отложена	5.2
+bug_status.IN_PROGRESS	Решается	5.2
+bug_status.RESOLVED	Решена	5.2
+bug_status.VERIFIED	Принята	5.2
+bug_status.CLOSED	Закрыта	5.2
+resolution.(пусто)	---	5.2
+resolution.FIXED	Исправлена	5.2
+resolution.INVALID	Аннулирована	5.2
+resolution.WONTFIX	Отказано	5.2
+resolution.DUPLICATE	Дублирующая	5.2
+resolution.WORKSFORME	Невоспроизводимая	5.2
+resolution.MOVED	Перемещена	5.2
+resolution.INCOMPLETE	Недостаточно данных	Harmony
+resolution.LATER	Позже	Harmony
+bug_severity.blocker	Чрезвычайная	5.2
+bug_severity.critical	Критическая	5.2
+bug_severity.major	Серьезная	5.2
+bug_severity.normal	Существенная	5.2
+bug_severity.minor	Незначительная	5.2
+bug_severity.trivial	Тривиальная	5.2
+bug_severity.enhancement	Пожелание	5.2
+priority.Highest	Наивысший	5.2
+priority.High	Высокий	5.2
+priority.Normal	Обычный	5.2
+priority.Low	Низкий	5.2
+priority.Lowest	Наинизший	5.2
+op_sys.All	Любая	5.2
+op_sys.Other	Другая	5.2
+rep_platform.All	Любая	5.2
+rep_platform.Other	Другая	5.2
