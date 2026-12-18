@@ -31,7 +31,7 @@
   <h1>Учётная запись отсутствует в [% terms.Bugzilla %]</h1>
 
   [% IF github_emails.size == 1 %]
-    <p>Электронное письмо[% github_emails.0 FILTER html %]"Не найдено в [% terms.Bugzilla %] Для входа в него необходимо будет создать.</p>
+    <p>Электронное письмо [% github_emails.0 FILTER html %]"Не найдено в [% terms.Bugzilla %] Для входа в него необходимо будет создать.</p>
 
     <a href="[% choose_email(github_emails.0) FILTER html %]">Создать аккаунт</a>
   [% ELSE %]

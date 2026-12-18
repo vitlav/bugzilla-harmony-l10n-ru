@@ -8,7 +8,7 @@
 
 [% IF error == "tracking_flags_invalid_product" %]
   [% title = "Недействительный продукт" %]
-  Продукт под названием[% product FILTER html %]Не существует.
+  Продукт под названием [% product FILTER html %] Не существует.
 
 [% ELSIF error == "tracking_flags_invalid_component" %]
   [% title = "Недействительный компонент" %]
@@ -16,10 +16,10 @@
 
 [% ELSIF error == "tracking_flags_invalid_item_id" %]
   [% title = "недействительный " _ item _ " ID" %]
-  недействительный [% item FILTER html %] Идентификатор[% id FILTER html %]).
+  недействительный [% item FILTER html %] Идентификатор [% id FILTER html %]).
 
 [% ELSIF error == "tracking_flags_invalid_param" %]
   [% title = "Недействительный параметр" %]
-  Неверный параметр.[% value FILTER html %]Для[% name FILTER html %]"Было предоставлено".
+  Неверный параметр.[% value FILTER html %] Для [% name FILTER html %]"Было предоставлено".
 
 [% END %]

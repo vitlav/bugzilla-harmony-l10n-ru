@@ -9,7 +9,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Моя приборная панель"
+  title = "Моя панель"
   generate_api_token = 1
   style_urls = [ "skins/yui3.css",
                  "extensions/MyDashboard/web/styles/mydashboard.css",
@@ -29,7 +29,7 @@
 [% END %]
 
 <script id="last-changes-stub" type="text/x-handlebars-template">
-  <div id="last_changes_stub_{{bug_id}}">Loading...</div>
+  <div id="last_changes_stub_{{bug_id}}">Загрузка…</div>
 </script>
 <script id="last-changes-template" type="text/x-handlebars-template">
   <div id="last_changes_{{bug_id}}">
@@ -94,32 +94,32 @@
       <div id="query_list_container">
         Выберите запрос:
         <select id="query" name="query">
-          <optgroup id="standard_queries" label="Стандарт">
+          <optgroup id="standard_queries" label="Стандартные отборы">
             [% FOREACH r = standard_queries %]
               <option value="[% r.name FILTER html %]">[% r.heading || r.name FILTER html %]</option>
             [% END%]
           </optgroup>
-          <optgroup id="saved_queries" label="Спасенный">
+          <optgroup id="saved_queries" label="Сохранённые отборы">
             [% FOREACH r = saved_queries %]
               <option value="[% r.name FILTER html %]">[% r.heading || r.name FILTER html %]</option>
             [% END %]
           </optgroup>
         </select>
         <small>
-          (<a href="[% basepath FILTER none %]userprefs.cgi?tab=saved-searches">Добавлять или удалять сохраненные поисковые запросы</a>)
+          (<a href="[% basepath FILTER none %]userprefs.cgi?tab=saved-searches">Изменить сохранённые отборы</a>)
         </small>
       </div>
 
       <div id="query_container">
         <h2 class="query_heading"></h2>
         <div class="query_description"></div>
-        <span id="query_loading" class="items_found">Loading...</span>
+        <span id="query_loading" class="items_found">Загрузка…</span>
         <span id="query_count_refresh" class="bz_default_hidden">
-          <span class="items_found" id="query_bugs_found">0 [% terms.bugs %] найденный</span>
-          | <a class="refresh"     href="javascript:void(0);" id="query_refresh">освежить</a>
+          <span class="items_found" id="query_bugs_found">Найдено [% terms.bugs_gen %]: 0</span>
+          | <a class="refresh"     href="javascript:void(0);" id="query_refresh">Обновить</a>
           <span id="bar_markread">|</span> <a class="markread" href="javascript:void(0);" id="query_markread">none</a>
             <span class="markread bz_default_hidden" id="query_markread_text">none</span>
-          | <a class="buglist"     href="javascript:void(0);" id="query_buglist">Буглист</a>
+          | <a class="buglist"     href="javascript:void(0);" id="query_buglist">Список задач</a>
         </span>
         <div id="query_pagination_top"></div>
         <div id="query_table"></div>
@@ -129,7 +129,7 @@
     <div id="right">
       <div id="prod_comp_search_main">
         [% PROCESS prodcompsearch/form.html.tmpl
-           input_label = "File a $terms.Bug:"
+           input_label = "Создать $terms.bug_acc:"
            script_name = "enter_bug.cgi"
            new_tab     = 1
         %]
@@ -144,11 +144,11 @@
       [% BLOCK requests_table %]
         <div id="[% name FILTER html %]_container" class="requests">
           <h2 class="query_heading">[% title FILTER html_light %]</h2>
-          <span id="[% name FILTER html %]_loading" class="items_found">Loading...</span>
+          <span id="[% name FILTER html %]_loading" class="items_found">Загрузка…</span>
           <span id="[% name FILTER html %]_count_refresh" class="bz_default_hidden">
           <span class="items_found" id="[% name FILTER html %]_flags_found">0 запросов найдено</span>
-          | <a class="refresh" href="javascript:void(0);" id="[% name FILTER html %]_refresh">освежить</a>
-          | <a class="buglist" href="javascript:void(0);" id="[% name FILTER html %]_buglist">Буглист</a>
+          | <a class="refresh" href="javascript:void(0);" id="[% name FILTER html %]_refresh">Обновить</a>
+          | <a class="buglist" href="javascript:void(0);" id="[% name FILTER html %]_buglist">Список задач</a>
           </span>
           <div id="[% name FILTER html %]_table"></div>
         </div>
@@ -169,7 +169,7 @@
         <ul>
           [% IF user.showmybugslink %][% filtered_username = user.login FILTER uri %]
             <li><a href="[% basepath FILTER none %][% Param('mybugstemplate').replace('%userid%', filtered_username) %]">
-                Мои [% terms.Bugs %]</a></li>
+                Мои [% terms.bugs %]</a></li>
           [% END %]
           [% FOREACH q = user.queries %][% IF q.link_in_footer %]
             <li><a href="[% basepath FILTER none %]buglist.cgi?cmdtype=runnamed&amp;namedcmd=[% q.name FILTER uri %]">

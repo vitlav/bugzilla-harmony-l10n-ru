@@ -24,7 +24,7 @@
 
 [% ELSIF error == "report_invalid_date" %]
     [% title = "Недействительная дата" %]
-    Дата '[% date FILTER html %]Это недействительно.
+    Дата '[% date FILTER html %] Это недействительно.
 
 [% ELSIF error == "report_invalid_parameter" %]
     [% title = "Недопустимый параметр" %]
@@ -43,7 +43,7 @@
 
 [% ELSIF error == "bug_status_unassigned" %]
   [% title = "Недействительный статус задачи" %]
-  Вы не можете установить это [% terms.bug %]Назначены потому, что
+  Вы не можете установить это [% terms.bug %] Назначены потому, что
   [%+ terms.bug %] не присваивается человеку.
 
 [% ELSIF error == "product_version_pronouns_unavailable" %]

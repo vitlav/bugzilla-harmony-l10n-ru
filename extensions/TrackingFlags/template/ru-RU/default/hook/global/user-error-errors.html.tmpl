@@ -43,14 +43,14 @@
 
 [% ELSIF error == "tracking_flags_duplicate_visibility" %]
   [% title = "Двойная видимость" %]
-  Видимость '[% name FILTER html %]Предоставляется более одного раза.
+  Видимость '[% name FILTER html %] Предоставляется более одного раза.
 
 [% ELSIF error == "tracking_flags_invalid_flag_type" %]
   [% title = "Недействительный флаг" %]
-  Флаг типа '[% type FILTER html %]Это недействительно.
+  Флаг типа '[% type FILTER html %] Это недействительно.
 
 [% ELSIF error == "tracking_flag_has_contents" %]
   [% title = "Флаг отслеживания имеет содержимое" %]
-  Флаг отслеживания[% flag.name FILTER html %]не может быть удалена, так как по крайней мере один [% terms.bug %] имеет непустое значение для данного поля.
+  Флаг отслеживания [% flag.name FILTER html %] не может быть удалена, так как по крайней мере один [% terms.bug %] имеет непустое значение для данного поля.
 
 [% END %]

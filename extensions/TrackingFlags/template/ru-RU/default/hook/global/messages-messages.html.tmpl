@@ -7,12 +7,12 @@
   #%]
 
 [% IF message_tag == 'tracking_flag_created' %]
-  Флаг отслеживания[% flag.name FILTER html %]Он был создан.
+  Флаг отслеживания [% flag.name FILTER html %] Он был создан.
 
 [% ELSIF message_tag == 'tracking_flag_updated' %]
-  Флаг отслеживания[% flag.name FILTER html %]Обновлено.
+  Флаг отслеживания [% flag.name FILTER html %] Обновлено.
 
 [% ELSIF message_tag == "tracking_flag_deleted" %]
-  Флаг отслеживания[% flag.name FILTER html %]' была удалена.
+  Флаг отслеживания [% flag.name FILTER html %]' была удалена.
 
 [% END %]

@@ -8,5 +8,5 @@
 
 [% IF error == "illegal_request_method" %]
   [% title = "Незаконный метод запроса" %]
-  Метод запроса "[% method FILTER html %]Не допускается. Правовые методы являются[% accepted.join(', ') FILTER html %]'.
+  Метод запроса "[% method FILTER html %] Не допускается. Правовые методы являются[% accepted.join(', ') FILTER html %]'.
 [% END %]

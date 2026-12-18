@@ -9,16 +9,16 @@
 [%
   PROCESS global/variables.none.tmpl;
   PROCESS global/header.html.tmpl
-    title           = "$terms.Bug $bug.id Комментарий $comment.count Редактировать историю"
+    title           = "История комментария №$comment.count к $terms.bug_dat №$bug.id"
     style_urls      = ['extensions/EditComments/web/styles/revisions.css']
     javascript_urls = (user.is_edit_comments_admin ? ['extensions/EditComments/web/js/revisions.js'] : [])
     generate_api_token = 1
 %]
 
-<h2>[% "$terms.Bug $bug.id Комментарий $comment.count" FILTER none %] Редактировать историю</h2>
+<h2>[% "История комментария №$comment.count к $terms.bug_dat №$bug.id" FILTER none %]</h2>
 
 <p>
-  <strong>Замечание</strong>: Редактированный комментарий в The [% terms.bug %] На странице просмотра всегда будет отображаться имя оригинального комментатора и оригинальная метка времени.
+  <strong>Замечание</strong>: На странице [% terms.bug_gen %] после редактирования комментария сохраняются имя автора и время публикации.
 </p>
 
 [% SET rev_count = 0 %]
@@ -26,9 +26,9 @@
   <article class="revision" data-comment-id="[% comment.id FILTER html %]" data-revised-time="[% a.revised_time FILTER html %]">
     <header>
       <div class="metadata">
-        [% rev_count == 0 ? "Original comment" : "Revision $rev_count" FILTER html %]
-        через [% INCLUDE bug_modal/user.html.tmpl u=a.author %]
-        on <time datetime="[% a.created_time FILTER html %]">[% a.created_time FILTER time %]</time>
+        [% rev_count == 0 ? "Исходный комментарий" : "Редакция $rev_count" FILTER html %]
+        — [% INCLUDE bug_modal/user.html.tmpl u=a.author %]
+        — <time datetime="[% a.created_time FILTER html %]">[% a.created_time FILTER time %]</time>
       </div>
       [% IF user.is_edit_comments_admin && a.revised_time %]
         <div class="actions">
@@ -53,7 +53,7 @@
   <p><em>Никаких изменений в этот комментарий не было внесено.</em></p>
 [% END %]
 
-<p>[% "Вернуться к $terms.Bug $bug.id Комментарий $comment.count"
+<p>[% "Вернуться к комментарию №$comment.count в $terms.bug_obj №$bug.id"
       FILTER bug_link(bug, { comment_num => comment.count }) FILTER none %]</p>
 
 [% PROCESS global/footer.html.tmpl %]
