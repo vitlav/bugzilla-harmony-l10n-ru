@@ -12,20 +12,20 @@
 [% isnew = bug.lastdiffed ? 0 : 1 %]
 
 [% IF !to_user.in_group('editbugs') %]
-Не отвечайте на это электронное письмо. Вы можете добавить комментарии к этому [% terms.bug %] по адресу
+Не отвечайте на это письмо. Оставить комментарий можно в задаче:
 [% END %]
 [%+ PROCESS generate_diffs -%]
 
 [% FOREACH comment = new_comments %]
 
 [%- IF comment.count %]
---- Comment #[% comment.count %] from [% comment.author.identity %] [%+ comment.creation_ts FILTER time(undef, to_user.timezone) %] ---
+--- Комментарий №[% comment.count %] от [% comment.author.identity %] [%+ comment.creation_ts FILTER time(undef, to_user.timezone) %] ---
 [% END %]
 [%+ comment.body_full({ is_bugmail => 1, wrap => 1 }) %]
 [% END %]
 [% IF referenced_bugs.size %]
 
-Упомянуто [% terms.Bugs %]:
+Упомянутые задачи:
 
 [% FOREACH ref = referenced_bugs %]
 [%+ urlbase %]show_bug.cgi?id=[% ref.id %]
@@ -34,18 +34,18 @@
 [% END %]
 
 -- [%# Protect the trailing space of the signature marker %]
-Настроить [% terms.bug %]mail: [% urlbase %]userprefs.cgi?tab=email
+Настройки уведомлений: [% urlbase %]userprefs.cgi?tab=email
 
 -------------------------------
 Продукт/компонент: [%+ bug.product +%] :: [%+ bug.component %]
-[%+ "Вы наставник по этой задаче " _ terms.bug IF bug.is_mentor(to_user) %]
+[%+ "Вы наставник по этой задаче." IF bug.is_mentor(to_user) %]
 
 [% seen_header = 0 %]
 [% FOREACH flag = tracking_flags %]
   [% NEXT IF bug.${flag.name} == "---" %]
   [% IF !seen_header %]
     [% seen_header = 1 %]
-------- Tracking Flags: -------
+------- Флаги отслеживания: -------
   [% END %]
 [%+ flag.description %]:[% bug.${flag.name} %]
 [% END %]
@@ -71,16 +71,16 @@
     [% IF !isnew && changer.id != last_changer %]
       [% last_changer = changer.id %]
       [% IF change.blocker %]
-        [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug %] [%+ change.blocker.id %], у которой изменился статус.
+        [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug_gen %] [%+ change.blocker.id %], у которой изменился статус.
 
-[%+ terms.Bug %] [%+ change.blocker.id %] Краткое описание: [% change.blocker.short_desc %]
+[%+ terms.Bug %] [%+ change.blocker.id %] Аннотация: [% change.blocker.short_desc %]
 [%+ urlbase %]show_bug.cgi?id=[% change.blocker.id %]
       [% ELSE %]
-        [%~ changer.identity %] changed:
+Автор изменений: [% changer.identity %]
       [% END %]
 
-           Что такое Removed |Added
-----------------------------------------------------------------------------
+[%+ format_columns(3, "Что", "Удалено", "Добавлено") -%]
+-----------------------------------------------------------------------------
 [%+ END %][%# End of IF. This indentation is intentional! ~%]
     [% PROCESS "email/bugmail-common.txt.tmpl"%]
     [%~ IF isnew %]

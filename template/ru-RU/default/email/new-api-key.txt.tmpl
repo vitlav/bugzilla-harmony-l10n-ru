@@ -24,8 +24,8 @@ X-Bugzilla-Type: admin
 
 [%+ urlbase %]userprefs.cgi?tab=apikey
 
-[% IF new_key.app_id == Param('phabricator_app_id') %]
-Этот ключ API автоматически создал Phabricator Mozilla. Если вы недавно не входили
+[% IF new_key.app_id.length && new_key.app_id == Param('phabricator_app_id') %]
+Этот ключ API автоматически создан для Phabricator. Если вы недавно не входили
 в Phabricator, отключите ключ по ссылке выше и сразу смените пароль.
 [% ELSE %]
 ВАЖНО: если вы не запрашивали новый ключ, кто-то мог получить доступ к вашей учётной

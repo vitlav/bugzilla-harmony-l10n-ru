@@ -25,36 +25,19 @@
 [% bugidsummary = bug.bug_id _ ': ' _ bug.short_desc %]
 [% attidsummary = attachment.id _ ': ' _ attachment.description %]
 [% flagtype_name = flag ? flag.type.name : old_flag.type.name %]
-[% statuses = { '+' => "granted" , '-' => 'not granted' , 'X' => "canceled" , '?' => "asked" } %]
-
-[% to_identity = "" %]
-[% on_behalf_of = 0 %]
+[% statuses = { '+' => 'запрос одобрен', '-' => 'запрос отклонён', 'X' => 'запрос отменён', '?' => 'новый запрос' } %]
 [% action = flag.status || 'X' %]
-
+[% reassigned = flag && action == '?' && flag.setter_id != user.id %]
+[% subject_status = reassigned ? 'запрос переназначен' : statuses.$action %]
 [%
   attach_url = { title => "", href => "" };
   Hook.process("start");
 %]
-
-[% IF flag && flag.status == '?' %]
-  [% subject_status = "requested" %]
-  [% IF flag.setter_id == user.id %]
-    [% to_identity = flag.requestee.identity _ " for" %]
-  [% ELSE %]
-    [% on_behalf_of = 1 %]
-    [% IF flag.requestee %][% to_identity = " to " _ flag.requestee.identity %][% END %]
-  [% END %]
-[% ELSE %]
-  [% IF old_flag && old_flag.status == '?' %]
-    [% to_identity = old_flag.setter.identity _ "'s request for" %]
-  [% END %]
-  [% subject_status = statuses.$action %]
-[% END %]
 From: [% Param('mailfrom') %]
 To: [% to %]
 Subject: [% flagtype_name %] [%+ subject_status %]: [[% terms.Bug %] [%+ bug.bug_id %]] [% bug.short_desc %]
 [%- IF attachment %] :
-  [Приложение [% attachment.id %]] [% attachment.description FILTER clean_text %][% END %]
+  [Вложение [% attachment.id %]] [% attachment.description FILTER clean_text %][% END %]
 Date: [% date %]
 X-Bugzilla-Type: request
 [%- IF flag.requestee %]
@@ -66,11 +49,15 @@ X-Bugzilla-Flag-Requestee: [% flag.requestee.email %]
 [%+ USE wrap -%]
 [%- FILTER bullet = wrap(80) -%]
 
-[% IF on_behalf_of %]
-[% user.identity %] переназначил запрос [% flag.setter.identity %]"Просьба о [% flagtype_name %]
-[% to_identity %]:
-[% ELSE %]
-[% user.identity %] имеет [% statuses.$action %] [%+ to_identity %] [%+ flagtype_name %]:
+[%+ flagtype_name %] — [%+ subject_status %].
+Действие выполнил пользователь [% user.identity %].
+[% IF reassigned %]
+Автор запроса: [% flag.setter.identity %].
+[% ELSIF old_flag && old_flag.status == '?' %]
+Автор запроса: [% old_flag.setter.identity %].
+[% END %]
+[% IF action == '?' && flag.requestee %]
+Кому адресован запрос: [% flag.requestee.identity %].
 [% END %]
 
 [% terms.Bug %] [%+ bugidsummary %]
@@ -79,7 +66,7 @@ X-Bugzilla-Flag-Requestee: [% flag.requestee.email %]
 [% IF attachment %]
 
 [% FILTER bullet = wrap(80) %]
-Приложение [% attidsummary %]
+Вложение [% attidsummary %]
 [%- END %]
 [% IF attach_url.href %]
 [%+ attach_url.title _ ": " _ attach_url.href %]
@@ -94,9 +81,9 @@ X-Bugzilla-Flag-Requestee: [% flag.requestee.email %]
 [% FOREACH comment = new_comments %]
 
 [%- IF comment.count %]
---- Comment #[% comment.count %] from [% comment.author.identity %] ---
+--- Комментарий №[% comment.count %] от [% comment.author.identity %] ---
 [% ELSE %]
---- Description ---
+--- Описание ---
 [% END %]
 [%+ comment.body_full({ is_bugmail => 1, wrap => 1 }) FILTER strip_control_chars %]
 [% END %]

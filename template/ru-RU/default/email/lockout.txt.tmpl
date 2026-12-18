@@ -25,14 +25,12 @@ To: [% Param('maintainer') %]
 Subject: [[% terms.Bugzilla %]] Учётная запись заблокирована: [% locked_user.login %] ([% address %])
 X-Bugzilla-Type: admin
 
-С адреса [% address %] было произведено слишком много неудачных попыток входа (
-[%- constants.MAX_LOGIN_ATTEMPTS +%]) в учётную запись [% locked_user.login %].
+С адреса [% address %] слишком много раз подряд пытались войти в учётную
+запись [% locked_user.login %]. Число неудачных попыток: [% constants.MAX_LOGIN_ATTEMPTS %].
 
-Попытки входа были произведены в следующее время:
-
+Время попыток входа:
 [% FOREACH login = attempts %]
   [%+ login.login_time FILTER time %]
 [% END %]
 
-Этот IP сможет снова войти в эту учётную запись в
-[%+ unlock_at FILTER time %].
+Войти с этого адреса снова можно будет после [% unlock_at FILTER time %].

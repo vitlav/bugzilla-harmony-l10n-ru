@@ -17,7 +17,7 @@
 <html>
 
 <head>
-  <title>[[% terms.Bugzilla %] Ваши просроченные запросы</title>
+  <title>[[% terms.Bugzilla %]] Ваши просроченные запросы</title>
 </head>
 
 <body bgcolor="#ffffff">
@@ -29,13 +29,13 @@
 [% BLOCK requests %]
   [% FOREACH type IN types.item(report) %]
     <h3>
-      [% type FILTER upper FILTER html %] просьбы
+      Запросы [% type FILTER upper FILTER html %]
       <span style="font-size: x-small; font-weight: normal">
         (<a href="[% urlbase FILTER none %]buglist.cgi?bug_id=
           [% FOREACH request IN requests.item(type) %]
             [% request.bug.id FILTER none %]
             [% "%2C" UNLESS loop.last %]
-          [% END %]">баглист</a>)
+          [% END %]">список задач</a>)
       </span>
     </h3>
 
@@ -48,11 +48,11 @@
           </a><br>
           <b>[%+ request.flag.age FILTER html %]</b>
             [% IF report == "requestee" %]
-              из [% request.setter.realname || request.setter.login FILTER html %]
+              от [% request.setter.realname || request.setter.login FILTER html %]
             [% ELSIF request.requestee %]
-              в [% request.requestee.realname || request.setter.login FILTER html %]
+              для [% request.requestee.realname || request.requestee.login FILTER html %]
             [% ELSE %]
-              в <i>любой</i>
+              для <i>любого участника</i>
             [% END %]
             <br>
           [% IF report == "requestee" %]
@@ -60,12 +60,12 @@
               [% IF request.attachment %]
                 <a href="[% urlbase FILTER none %]attachment.cgi?id=[% request.attachment.id FILTER none %]&amp;action=edit">Подробности</a>
                 [% IF request.attachment.ispatch %]
-                  | <a href="[% urlbase FILTER none %]attachment.cgi?id=[% request.attachment.id FILTER none %]&amp;action=diff">дифф</a>
-                  | <a href="[% urlbase FILTER none %]review?bug=[% request.bug.id FILTER none %]&amp;attachment=[% request.attachment.id FILTER none %]">Обзор</a>
+                  | <a href="[% urlbase FILTER none %]attachment.cgi?id=[% request.attachment.id FILTER none %]&amp;action=diff">изменения</a>
+                  | <a href="[% urlbase FILTER none %]review?bug=[% request.bug.id FILTER none %]&amp;attachment=[% request.attachment.id FILTER none %]">Проверить патч</a>
                 [% END %]
                 |
               [% END %]
-              <a href="[% urlbase FILTER none %]request_defer?flag=[% request.flag.id FILTER none %]">Защитник</a>
+              <a href="[% urlbase FILTER none %]request_defer?flag=[% request.flag.id FILTER none %]">Отложить</a>
             </div>
           [% END %]
           <br>
@@ -79,14 +79,14 @@
   <hr style="border: 1px dashed #969696">
   [% IF requestee.item('review').size || requestee.item('feedback').size %]
     <a href="https://wiki.mozilla.org/BMO/Handling_Requests">
-      Руководящие указания по обработке запросов
+      Как работать с запросами
     </a><br>
   [% END %]
   <a href="[% urlbase FILTER none %]request.cgi?action=queue&amp;requestee=[% recipient.login FILTER uri %]&amp;group=type">
     Посмотреть все ваши просроченные запросы
   </a><br>
   <a href="[% urlbase FILTER none %]userprefs.cgi?tab=request_nagging">
-    Откажитесь от этих электронных писем
+    Отключить эти уведомления
   </a><br>
 </div>
 

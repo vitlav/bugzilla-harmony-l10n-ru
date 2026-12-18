@@ -20,21 +20,21 @@
 
 [% BLOCK requests %]
 [% FOREACH type IN types.item(report) %]
-:: [% type FILTER upper FILTER html %] просьбы
+:: Запросы [% type FILTER upper FILTER html %]
 
 [% FOREACH request IN request_list.item(type) %]
 [[% terms.Bug %] [%+ request.bug.id %]] [% request.bug.short_desc %]
   [% IF report == "requestee" %]
-  [%+ request.flag.age %] из [% request.setter.realname || request.setter.login %]
+  [%+ request.flag.age %] от [% request.setter.realname || request.setter.login %]
   [% ELSE %]
-  [%+ request.flag.age %] в [% request.requestee.realname || request.requestee.login %]
+  [%+ request.flag.age %] для [% request.requestee.realname || request.requestee.login %]
   [% END %]
   [%+ urlbase %]show_bug.cgi?id=[% request.bug.id +%]
   [% IF request.attachment && request.attachment.ispatch %]
-  Обзор: [% urlbase %]Обсуждение?Задание[% request.bug.id %]&attachment=[% request.attachment.id %]
+  Проверить патч: [% urlbase %]review?bug=[% request.bug.id %]&attachment=[% request.attachment.id %]
   [% END %]
   [% IF report == "requestee" %]
-  Защитник: [% urlbase %]Запрос_defer?flag[% request.flag.id %]
+  Отложить: [% urlbase %]request_defer?flag=[% request.flag.id %]
   [% END %]
 
 [% END %]
@@ -44,14 +44,14 @@
 ::
 
 [% IF requestee.item('review').size || requestee.item('feedback').size %]
-Руководящие указания по обработке запросов:
+Как работать с запросами:
   https://wiki.mozilla.org/BMO/Handling_Requests
 [% END %]
 
-Смотрите все ваши просроченные запросы:
+Все ваши просроченные запросы:
   [%+ urlbase %]request.cgi?action=queue&requestee=[% recipient.login FILTER uri %]&group=type
 
-Выберите из этих писем:
+Отключить эти уведомления:
   [%+ urlbase %]userprefs.cgi?tab=request_nagging
 
 --

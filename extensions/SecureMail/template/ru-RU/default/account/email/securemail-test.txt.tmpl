@@ -10,14 +10,13 @@
 
 From: [% Param('mailfrom') %]
 To: [% to_user %]
-Subject: [% terms.Bugzilla %] Тест SecureMail на электронную почту
+Subject: [% terms.Bugzilla %] — проверка защищённой почты
 X-Bugzilla-Type: securemail-test
 
-Поздравляю! Если вы можете прочитать это, то ваше шифрование SecureMail
-Ключ, загруженный в [% terms.Bugzilla %] Работает правильно.
+Если вы читаете это письмо, загруженный в [% terms.Bugzilla %] ключ
+шифрования SecureMail работает правильно.
 
-Чтобы в любое время обновить настройки SecureMail, пожалуйста, перейдите по ссылке:
+Настройки защищённой почты:
 [%+ urlbase %]userprefs.cgi?tab=securemail
 
-Искренне,
-Твой дружный [% terms.Bugzilla %] Администратор
+Администратор [% terms.Bugzilla %]

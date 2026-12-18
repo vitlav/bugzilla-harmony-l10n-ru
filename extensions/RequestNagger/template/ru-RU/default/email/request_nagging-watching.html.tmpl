@@ -12,13 +12,13 @@
 <html>
 
 <head>
-  <title>[[% terms.Bugzilla %]] Доклад о просроченных просьбах</title>
+  <title>[[% terms.Bugzilla %]] Отчёт о просроченных запросах</title>
 </head>
 
 <body bgcolor="#ffffff">
 
 <p>
-  Ниже приведен список людей, за которыми вы наблюдаете, которые участвуют в просроченных запросах.
+  У пользователей, за которыми вы следите, есть просроченные запросы.
 </p>
 
 [% FOREACH login = requests.keys.sort %]
@@ -35,14 +35,14 @@
   <ul>
     [% IF requestee.size %]
       <li>
-        Запрошено: [% summary.requestee FILTER html %]
-        (<a href="[% urlbase FILTER none %]buglist.cgi?bug_id=[% bug_ids.requestee.join(",") FILTER uri %]">баглист</a>)
+        Требуют ответа пользователя: [% summary.requestee FILTER html %]
+        (<a href="[% urlbase FILTER none %]buglist.cgi?bug_id=[% bug_ids.requestee.join(",") FILTER uri %]">список задач</a>)
       </li>
     [% END %]
     [% IF setter.size %]
       <li>
-        Подождите: [% summary.setter FILTER html %]
-        (<a href="[% urlbase FILTER none %]buglist.cgi?bug_id=[% bug_ids.setter.join(",") FILTER uri %]">баглист</a>)
+        Ожидают ответа на свои запросы: [% summary.setter FILTER html %]
+        (<a href="[% urlbase FILTER none %]buglist.cgi?bug_id=[% bug_ids.setter.join(",") FILTER uri %]">список задач</a>)
       </li>
     [% END %]
     </li>
@@ -72,7 +72,7 @@
 <div>
   <hr style="border: 1px dashed #969696">
   <a href="[% urlbase FILTER none %]userprefs.cgi?tab=request_nagging">
-    Измените того, кого вы смотрите
+    Изменить список отслеживаемых пользователей
   </a>
 </div>
 
@@ -80,7 +80,7 @@
   <hr style="border: 1px dashed #969696">
   <b>Вы получили это сообщение, потому что:</b>
   <ul>
-    <li>Вы наблюдаете за кем-то с просроченными запросами.</li>
+    <li>Вы следите за пользователями, у которых есть просроченные запросы.</li>
   </ul>
 </div>
 @@body-headers@@
@@ -106,14 +106,14 @@
 
           <b>[% request.flag.age FILTER html %]</b>
           [% IF report == "requestee" %]
-            из [% request.setter.realname || request.setter.login FILTER html %]
+            от [% request.setter.realname || request.setter.login FILTER html %]
           [% ELSE %]
-            в [% request.requestee.realname || request.requestee.login FILTER html %]
+            для [% request.requestee.realname || request.requestee.login FILTER html %]
           [% END %]
 
           [% IF request.flag.deferred %]
             <br>
-            Отсрочка до [%+ request.flag.deferred.ymd FILTER html %]<br>
+            Отложено до [%+ request.flag.deferred.ymd FILTER html %]<br>
           [% END %]
         </li>
       [% END %]

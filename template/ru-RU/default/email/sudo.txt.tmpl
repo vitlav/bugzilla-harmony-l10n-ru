@@ -23,21 +23,22 @@
 Content-Type: text/plain
 From: [% Param('mailfrom') %]
 To: [% user.email %]
-Subject: [[% terms.Bugzilla %]] Ваш счет [% user.login -%]
- Олицетворяется
+Subject: [[% terms.Bugzilla %]] Вход от вашего имени ([% user.login %])
 X-Bugzilla-Type: admin
 
-    [%+ sudoer.identity %] использовал доступ в
-[%+ terms.Bugzilla %] от вашего имени.
+Пользователь [% sudoer.identity %] вошёл в [% terms.Bugzilla %] от вашего имени
+с помощью функции sudo.
 
 [% IF reason %]
-    [%+ sudoer.identity %] указал следующую причину обращения:
+Указанная причина:
 
 [% reason FILTER wrap_comment %]
 [% ELSE %]
-    [%+ sudoer.identity %] не указал причины обращения.
+Причина входа не указана.
 [% END %]
 
-    Если вы считаете, что это действие было неуместным, пожалуйста, свяжитесь с нами.
-[%+ Param("maintainer") %]. Для получения дополнительной информации об этой функции,
-Посетить[% urlbase %]page.cgi?id=sudo.html>.
+Если вы считаете, что этот доступ неправомерен, сообщите администратору
+по адресу [% Param("maintainer") %].
+
+Подробнее о входе от имени другого пользователя:
+[%+ urlbase %]page.cgi?id=sudo.html

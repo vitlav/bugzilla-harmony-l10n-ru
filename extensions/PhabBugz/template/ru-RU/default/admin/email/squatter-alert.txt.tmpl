@@ -10,25 +10,25 @@
 
 From: [% Param('mailfrom') %]
 To: phabricator-admin@mozilla.com
-Subject: Возможное имя пользователя Phabricator Squatter Alert
+Subject: Возможное присвоение имени пользователя Phabricator
 Date: [% date %]
 X-Bugzilla-Type: squatter-alert
 
-Возможное имя пользователя Squatter:
+Проверьте, кому принадлежит имя пользователя.
 
-Счет Фабрикатора
+Учётная запись Phabricator
 
-login: [% phab_user_login %]
+Имя пользователя: [% phab_user_login %]
 Настоящее имя: [% phab_user_realname %]
 
-Учетная запись Bugzilla Matching Phabricator
+Соответствующая учётная запись Bugzilla
 
-Пользователь id: [% bugzilla_userid %]
-login: [% bugzilla_login %]
+Идентификатор пользователя: [% bugzilla_userid %]
+Имя пользователя: [% bugzilla_login %]
 Настоящее имя: [% bugzilla_realname %]
 
-Возможный аккаунт Bugzilla на приседании
+Учётная запись Bugzilla, которая могла занять чужое имя
 
-Пользователь id: [% squat_userid %]
-login: [% squat_login %]
+Идентификатор пользователя: [% squat_userid %]
+Имя пользователя: [% squat_login %]
 Настоящее имя: [% squat_realname %]

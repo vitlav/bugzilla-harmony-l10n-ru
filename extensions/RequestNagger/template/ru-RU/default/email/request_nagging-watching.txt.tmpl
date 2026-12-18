@@ -20,10 +20,10 @@
 ::
 :: [% target.identity %]
 [% IF requestee.size %]
-:: Запрошено: [% summary.requestee %]
+:: Требуют ответа пользователя: [% summary.requestee %]
 [% END %]
 [% IF setter.size %]
-:: Ожидание: [% summary.setter %]
+:: Ожидают ответа на свои запросы: [% summary.setter %]
 [% END %]
 ::
 
@@ -35,12 +35,11 @@
 
 ::
 
-Измените того, кого вы смотрите
+Изменить список отслеживаемых пользователей
   [%+ urlbase %]userprefs.cgi?tab=request_nagging
 
 --
-Вы получаете это письмо, потому что: вы наблюдаете за кем-то с просроченным временем.
-requests.
+Вы получили письмо, потому что следите за пользователями с просроченными запросами.
 
 @@body-headers@@
 
@@ -53,13 +52,13 @@ requests.
 [% FOREACH request IN request_list.item(type) %]
 [[% terms.Bug %] [%+ request.bug.id %]] [% request.bug.short_desc %]
   [% IF report == "requestee" %]
-  [%+ request.flag.age %] из [% request.setter.realname || request.setter.login %]
+  [%+ request.flag.age %] от [% request.setter.realname || request.setter.login %]
   [% ELSE %]
-  [%+ request.flag.age %] в [% request.requestee.realname || request.requestee.login %]
+  [%+ request.flag.age %] для [% request.requestee.realname || request.requestee.login %]
   [% END %]
   [%+ urlbase %]show_bug.cgi?id=[% request.bug.id +%]
   [% IF request.flag.deferred %]
-  Отсрочка до [%+ request.flag.deferred.ymd %]
+  Отложено до [%+ request.flag.deferred.ymd %]
   [% END %]
 
 [% END %]

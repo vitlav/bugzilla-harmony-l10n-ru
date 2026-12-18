@@ -48,7 +48,7 @@
       [% IF author.login == recipient.login %]
         <a href="[%+ urlbase FILTER html %]editwhines.cgi">Настройка оповещений</a>
       [% ELSE %]
-        Оповещение установлено пользователем [% author.login FILTER html %].
+        Оповещение настроил пользователь [% author.login FILTER html %].
       [% END %]
     </p>
 
@@ -88,7 +88,7 @@
   [% END %]
 [% ELSE %]
 
-  <h3>Ни одной [% terms.bugs %] подходящей под поисковый запрос не найдено.</h3>
+  <h3>По этому запросу задач не найдено.</h3>
 [% END %]
   </body>
 </html>

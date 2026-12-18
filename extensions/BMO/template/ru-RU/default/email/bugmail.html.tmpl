@@ -18,7 +18,7 @@
 
   [% IF !to_user.in_group('editbugs') %]
     <div id="noreply" style="font-size: 90%; color: #666666">
-      Не отвечайте на это электронное письмо. Вы можете добавить комментарии к этому [% terms.bug %] по адресу
+      Не отвечайте на это письмо. Оставить комментарий можно в задаче:
       [%# using the bug_link filter here causes a weird template error %]
       <a href="[% urlbase FILTER html %]show_bug.cgi?id=[% bug.id FILTER none %]">
       [% urlbase FILTER html %]show_bug.cgi?id=[% bug.id FILTER none %]</a>
@@ -40,11 +40,11 @@
           [% IF comment.count %]
             [% comment_anchor = "#c$comment.count" %]
             <b>
-              [% "Комментировать # ${comment.count}"
+              [% "Комментарий №${comment.count}"
                 FILTER bug_link(bug, { comment_num => comment.count, full_url => 1 }) FILTER none %]
-              on [% "$terms.Bug $bug.id" FILTER bug_link(bug, { full_url => 1 }) FILTER none %]
-              из [% INCLUDE global/user.html.tmpl user = to_user, who = comment.author %]
-              по адресу [% comment.creation_ts FILTER time(undef, to_user.timezone) %]
+              к [% "$terms.bug_dat $bug.id" FILTER bug_link(bug, { full_url => 1 }) FILTER none %]
+              от [% INCLUDE global/user.html.tmpl user = to_user, who = comment.author %]
+              · [% comment.creation_ts FILTER time(undef, to_user.timezone) %]
             </b>
           [% END %]
           [% IF comment.is_markdown AND Param('use_markdown') %]
@@ -64,7 +64,7 @@
   [% IF referenced_bugs.size %]
     <div id="referenced">
       <hr style="border: 1px dashed #969696">
-      <b>Упомянуто [% terms.Bugs %]:</b>
+      <b>Упомянутые задачи:</b>
       <ul>
         [% FOREACH ref = referenced_bugs %]
           <li>
@@ -80,7 +80,7 @@
   <div id="bug_details" style="font-size: 90%; color: #666666">
     <hr style="border: 1px dashed #969696">
     Продукт/компонент: [% bug.product FILTER html %] :: [% bug.component FILTER html %]<br>
-    [% "Вы наставник по этой задаче " _ terms.bug IF bug.is_mentor(to_user) %]
+    [% "Вы наставник по этой задаче." IF bug.is_mentor(to_user) %]
   </div>
 
   [% seen_header = 0 %]
@@ -90,7 +90,7 @@
       [% seen_header = 1 %]
       <div id="tracking" style="font-size: 90%; color: #666666">
         <hr style="border: 1px dashed #969696">
-        <b>Отслеживание флагов:</b>
+        <b>Флаги отслеживания:</b>
         <ul>
     [% END %]
     <li>[% flag.description FILTER html %]:[% bug.${flag.name} FILTER html %]</li>
@@ -115,7 +115,7 @@
         [% END %]
       [% END %]
     </ul>
-    Настройка настроек электронной почты в
+    Настройки уведомлений:
     <a href="[% urlbase FILTER none %]userprefs.cgi?tab=email">[% urlbase FILTER none %]userprefs.cgi?tab=email</a>.
   </div>
 
@@ -123,9 +123,9 @@
     <div itemprop="action" itemscope itemtype="http://schema.org/ViewAction">
       [%# Filtering of the URL param is not required & would break the URL when the comment anchor is set %]
       <link itemprop="url" href="[% urlbase FILTER html %]show_bug.cgi?id=[% "$bug.id$comment_anchor" FILTER none %]">
-      <meta itemprop="name" content="View [% terms.bug %]">
+      <meta itemprop="name" content="Открыть задачу">
     </div>
-    <meta itemprop="description" content="[% terms.Bugzilla %] [%+ terms.bug %] update notification">
+    <meta itemprop="description" content="Уведомление об изменении задачи в [% terms.Bugzilla %]">
   </div>
   @@body-headers@@
 </body>
@@ -171,11 +171,11 @@
           [% "${terms.Bug} ${bug.id}" FILTER bug_link(bug, full_url => 1) FILTER none %]
           зависит от
           <a href="[% urlbase FILTER html %]show_bug.cgi?id=[% change.blocker.id FILTER none %]">
-          [% terms.Bug %]&nbsp;[% change.blocker.id FILTER none %]</a>, у которой изменился статус.<br>
+          [% terms.bug_gen %]&nbsp;[% change.blocker.id FILTER none %]</a>, у которой изменился статус.<br>
         [% ELSE %]
-          [% INCLUDE global/user.html.tmpl user = to_user, who = changer %] изменил
-          [%+ "${terms.Bug} ${bug.id}" FILTER bug_link(bug, full_url => 1) FILTER none %]
-          по адресу [% change.bug_when FILTER time(undef, to_user.timezone) %]</b>:<br>
+          [% INCLUDE global/user.html.tmpl user = to_user, who = changer %] изменил(а)
+          [%+ "${terms.bug_acc} ${bug.id}" FILTER bug_link(bug, full_url => 1) FILTER none %]
+          · [% change.bug_when FILTER time(undef, to_user.timezone) %]:<br>
         [% END %]
       </b>
 
@@ -216,4 +216,3 @@
     <br>
   [% END %]
 [% END %]
-

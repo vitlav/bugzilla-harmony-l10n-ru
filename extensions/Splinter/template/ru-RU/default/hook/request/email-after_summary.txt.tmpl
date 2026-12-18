@@ -3,7 +3,6 @@
       && (flag.type.name == 'review' || flag.type.name == 'feedback')
       && attachment && attachment.ispatch %]
 
-Обзор
+Проверить патч
 [%+ Bugzilla.splinter_review_url(bug.bug_id, attachment.id, 1) FILTER none %]
 [%- END %]
-

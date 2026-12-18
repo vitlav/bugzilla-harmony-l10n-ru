@@ -22,34 +22,24 @@
 
 From: [% Param('mailfrom') %]
 To: [% to %]
-Subject: [% terms.Bug %] [%+ bugid %] Некоторые или все ваши голоса были удалены.
+Subject: [% terms.Bug %] [%+ bugid %] — ваши голоса сняты
 X-Bugzilla-Type: voteremoved
 
-Некоторые или все ваши голоса были удалены. [% terms.bug %] [%+ bugid %].
-
-У тебя был [% votesold FILTER html %] [%+ IF votesold == 1 %]голосовать[% ELSE %]голоса[% END
-%] об этом [% terms.bug %], Но [% votesremoved FILTER html %] Они были удалены.
-
+За задачу №[% bugid %] вы отдали [% votesold FILTER html %] [%+ numeral(votesold, "голос", "голоса", "голосов") %].
+Снято голосов: [% votesremoved FILTER html %].
 [% IF votesnew %]
-У тебя все еще есть [% votesnew FILTER html %] [%+ IF votesnew == 1 %]голосовать[% ELSE %]голоса[% END %] об этом [% terms.bug %].
+Осталось голосов: [% votesnew FILTER html %].
 [% ELSE %]
-У вас больше не осталось голосов по этому вопросу. [% terms.bug %].
+У вас больше нет голосов за эту задачу.
 [% END %]
 
-Причина:
 [% IF reason == "votes_bug_moved" %]
-  Эта [% terms.bug %] Он был перемещен на другой продукт.
-
+Задачу перенесли в другой продукт.
 [% ELSIF reason == "votes_too_many_per_bug" %]
-  Изменились правила голосования по данному товару;
-  У вас было слишком много голосов для одного человека. [% terms.bug %].
-
+Правила голосования изменились. Превышен лимит голосов за одну задачу.
 [% ELSIF reason == "votes_too_many_per_user" %]
-  Правила голосования по данному товару изменились; у вас были
-  Слишком много голосов, поэтому все голоса были удалены.
+Правила голосования изменились. Вы превысили общий лимит голосов
+для этого продукта, поэтому все ваши голоса сняты.
 [% END %]
 
-
-
-[% urlbase %]show_bug.cgi?id=[% bugid %]
-
+[%+ urlbase %]show_bug.cgi?id=[% bugid %]

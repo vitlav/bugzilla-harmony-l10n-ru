@@ -17,13 +17,13 @@
 
 From: [% Param('mailfrom') %]
 To: [% Param('maintainer') %]
-Subject: [% terms.Bugzilla %]: SES Жалоба: [% email %]: [% reason %]
+Subject: [% terms.Bugzilla %]: Жалоба SES на доставку письма: [% email %]: [% reason %]
 X-Bugzilla-Type: admin
 
 Жалоба, полученная на [% email %]: [% reason %]
 
 [% IF user %]
-[% urlbase %]/editusers.cgi?action=edit&userid=[% user.id %]
+[%+ urlbase %]editusers.cgi?action=edit&userid=[% user.id %]
 [% ELSE %]
 Не удалось найти соответствующего пользователя в Bugzilla.
 [% END %]

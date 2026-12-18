@@ -11,25 +11,25 @@
 <!doctype html>
 <html>
 <head>
-  <title>Безопасность [% terms.Bugs %] Отчет за неделю [% report_week FILTER html %]</title>
+  <title>Отчёт по безопасности за неделю [% report_week FILTER html %]</title>
   <base href="[% urlbase FILTER txt %]">
 </head>
 <body>
 
-<h3>Sec-Critical + Sec-High (недоступная ссылка) [% terms.Bugs %] Команда</h3>
+<h3>Задачи sec-critical и sec-high по командам</h3>
 <table style="border-spacing: 0">
   <tr>
     <th style="padding: 0px 15px 10px 0px;">Команда</th>
     <th style="padding: 0px 15px 10px 0px; text-align: right;">
-        Открыть<br>[% results.reverse.0.date.strftime('%m/%d') FILTER html %]
+        Открыто на<br>[% results.reverse.0.date.strftime('%m/%d') FILTER html %]
     </th>
-    <th style="padding: 0px 15px 10px 0px; text-align: right;">Закрыто<br />Прошлая неделя</th>
-    <th style="padding: 0px 15px 10px 0px; text-align: right; border-right: 1px solid grey;">Добавлено<br />Прошлая неделя</th>
+    <th style="padding: 0px 15px 10px 0px; text-align: right;">Закрыто<br />за прошлую неделю</th>
+    <th style="padding: 0px 15px 10px 0px; text-align: right; border-right: 1px solid grey;">Добавлено<br />за прошлую неделю</th>
     [% FOREACH result IN results.reverse %]
       [% NEXT IF loop.count < 2 %]
       [% LAST IF loop.count > 4 %]
       <th style="padding: 0px 15px 10px [% IF loop.count == 2 %] 10px [% ELSE %] 0px [% END %]; text-align: right; [% IF loop.count == 1 %] border-right: 1px solid grey; [% END %]">
-        Открыть<br>[% result.date.strftime('%m/%d') FILTER html %]
+        Открыто на<br>[% result.date.strftime('%m/%d') FILTER html %]
       </th>
     [% END %]
   </tr>
@@ -84,23 +84,23 @@
 </table>
 <br/>
 
-<h3>[% terms.Bugs %] Степень тяжести</h3>
+<h3>Задачи по уровню риска</h3>
 <table style="border-spacing: 0">
   <tr>
     <th style="padding: 0px 15px 10px 0px;">Категория</th>
     <th style="padding: 0px 15px 10px 0px; text-align: right;">
-        Открыть<br>[% results.reverse.0.date.strftime('%m/%d') FILTER html %]
+        Открыто на<br>[% results.reverse.0.date.strftime('%m/%d') FILTER html %]
     </th>
-    <th style="padding: 0px 15px 10px 0px; text-align: right;">Закрыто<br />Прошлая неделя</th>
-    <th style="padding: 0px 15px 10px 0px; text-align: right;">Добавлено<br />Прошлая неделя</th>
+    <th style="padding: 0px 15px 10px 0px; text-align: right;">Закрыто<br />за прошлую неделю</th>
+    <th style="padding: 0px 15px 10px 0px; text-align: right;">Добавлено<br />за прошлую неделю</th>
     <th style="padding: 0px 15px 10px 0px; text-align: right; border-right: 1px solid grey;">
-      старше, чем <br> [% very_old_days FILTER html %] Дни<br>
+      Открыты более<br> [% very_old_days FILTER html %] дн.<br>
     </th>
     [% FOREACH result IN results.reverse %]
       [% NEXT IF loop.count < 2 %]
       [% LAST IF loop.count > 4 %]
       <th style="padding: 0px 15px 10px [% IF loop.count == 2 %] 10px [% ELSE %] 0px [% END %]; text-align: right;  [% IF loop.count == 1 %] border-right: 1px solid grey; [% END %]">
-        Открыть<br>[% result.date.strftime('%m/%d') FILTER html %]
+        Открыто на<br>[% result.date.strftime('%m/%d') FILTER html %]
       </th>
     [% END %]
   </tr>
@@ -163,24 +163,27 @@
 </table>
 
 <p>
-Чтобы сузить открытую [% terms.bugs %] Нажмите на ссылку и в нижней части результатов поиска используйте функцию «Редактировать поиск» для фильтрации по компонентам и так далее. Отфильтровать будут только открытые [% terms.bugs %]
-Включено в отчет (если вы не изменяете текст).[% terms.Bugs %] нумерованный раздел поиска. Имейте в виду, что вы сможете видеть только [% terms.bugs %] Что вам разрешено видеть. Также имейте в виду, что этот отчет рассматривает маркировку [% terms.bug %] «Закрыть» — то же самое, что и закрыть.
+Чтобы отобрать открытые задачи по компоненту или другим условиям,
+перейдите по ссылке и выберите «Редактировать поиск» внизу страницы.
+Если не менять список номеров задач, поиск охватит только открытые задачи
+из отчёта. Вы увидите лишь те задачи, к которым у вас есть доступ.
+При подсчёте статистики задачи с пометкой «stalled» считаются закрытыми.
 </p>
 
-<p>К этому электронному письму прикреплены некоторые графики со статистикой за последние 12 месяцев.</p>
+<p>К письму приложены графики за последние 12 месяцев.</p>
 
-<p>Этот отчет был создан на примере Bugzilla. В редких случаях статистика может отличаться от предыдущих отчетов. [% terms.bugs %] Они были реклассифицированы после подготовки этих докладов.</p>
+<p>Отчёт сформирован по текущим данным Bugzilla. Если категорию задачи изменили задним числом, статистика за прошлые периоды может отличаться от предыдущих отчётов.</p>
 
 [% IF missing_products.size %]
-  <p>Следующие продукты, запрошенные в этом отчете, больше не активны в БМО:&nbsp;
+  <p>В BMO отключены следующие продукты из отчёта:&nbsp;
   [% FOREACH missing_product IN missing_products %]
     [% missing_product FILTER html %][% ", " FILTER html IF not loop.last %]
   [% END %]
-  <p>
+  </p>
 [% END %]
 
 [% IF missing_components.size %]
-  <p>Следующие компоненты, запрошенные в настоящем докладе, больше не являются активными в БМО:&nbsp;
+  <p>В BMO отключены следующие компоненты из отчёта:&nbsp;
   [% FOREACH missing_component IN missing_components %]
     [% missing_component FILTER html %][% ", " FILTER html IF not loop.last %]
   [% END %]
@@ -188,7 +191,7 @@
 [% END %]
 
 [% IF missing_products.size || missing_components.size %]
-  <p>Пожалуйста, подайте [% terms.bug %] В bugzilla.mozilla.org::Administration Обновить список команд.</p>
+  <p>Чтобы обновить список команд, создайте задачу в компоненте bugzilla.mozilla.org :: Administration.</p>
 [% END %]
 
 </body>

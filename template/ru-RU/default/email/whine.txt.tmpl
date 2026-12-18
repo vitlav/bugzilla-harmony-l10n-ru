@@ -21,7 +21,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 From: [% Param("mailfrom") %]
 To: [% email %][% Param("emailsuffix") %]
-Subject: Твой [% terms.Bugzilla %] [%+ terms.bug %] Список требует внимания.
+Subject: [[% terms.Bugzilla %]] Назначенные вам задачи требуют внимания
 X-Bugzilla-Type: whine
 
 [Данное сообщение сгенерировано автоматически.]
@@ -36,11 +36,11 @@ X-Bugzilla-Type: whine
    Если исполнитель неизвестен, проверьте компонент и выберите исполнителя по умолчанию.
 3. Если вы берёте [% terms.bug_acc %] в работу, установите статус «[% display_value("bug_status", "IN_PROGRESS") %]».
 
-Список назначенных вам [% terms.bugs_gen %] со статусом «[% display_value("bug_status", "CONFIRMED") %]»
-[% urlbase %]buglist.cgi?bug_status=CONFIRMED&assigned_to=[% email %]
+Список назначенных вам [% terms.bugs_gen %] со статусом «[% display_value("bug_status", "CONFIRMED") %]»:
+[%+ urlbase %]buglist.cgi?bug_status=CONFIRMED&assigned_to=[% email FILTER uri %]
 
-Поиск [% terms.bugs_gen %]
-[% urlbase %]query.cgi
+Поиск [% terms.bugs_gen %]:
+[%+ urlbase %]query.cgi
 
 Напоминание будет приходить ежедневно, пока перечисленные ниже [% terms.bugs %] остаются без изменений.
 
