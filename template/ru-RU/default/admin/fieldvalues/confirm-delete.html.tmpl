@@ -45,7 +45,7 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF value.bug_count %]
-  <a title="Список [% terms.bugs %] где
+  <a title="Список [% terms.bugs_gen %] где
             [%- field.description FILTER html %]Это так.
             [%- value.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=
@@ -65,11 +65,11 @@
       || value.controlled_values_array.size
 %]
 
-  <p>Извините, но "[% value.name FILTER html %]"Значение не может быть исключено из"[% field.description FILTER html %]поле по следующей причине(ам):</p>
+  <p>Извините, но "[% value.name FILTER html %]"Значение не может быть исключено из"[% field.description FILTER html %] поле по следующей причине(ам):</p>
 
   <ul class="warningmessages">
     [% IF value.is_default %]
-      <li>'[% value.name FILTER html %]'является значением по умолчанию для '[% field.description FILTER html %]Поле.
+      <li>'[% value.name FILTER html %]'является значением по умолчанию для '[% field.description FILTER html %] Поле.
         [% IF user.in_group('tweakparams') %]
           Сначала ты должен <a href="[% basepath FILTER none %]editparams.cgi?section=bugfields">Изменить значение по умолчанию</a> Для этого поля, прежде чем вы можете удалить это значение.
         [% END %]
@@ -78,25 +78,8 @@
 
     [% IF value.bug_count %]
       <li>
-        [% IF value.bug_count > 1 %]
-          Существуют [% value.bug_count FILTER html %] [%+ terms.bugs %]
-          с этой полевой ценностью.
-        [% ELSE %]
-          Существует 1 [% terms.bug %] с этой полевой ценностью.
-        [% END %]
-        Вы должны изменить значение поля на
-          <a title="Список [% terms.bugs %] где
-                    [%- field.description FILTER html %]Это так.
-                    [%- value.name FILTER html %]'"
-             href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=
-                   [%- value.name FILTER uri %]">
-            [% IF value.bug_count > 1 %]
-              тех, [% terms.bugs %]
-            [% ELSE %]
-              это [% terms.bug %]
-            [% END %]
-          </a>
-          Выберите другое значение, прежде чем вы сможете удалить это значение.
+        Перед удалением измените значение поля «[% field.description FILTER html %]» в следующих задачах:
+        <a href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=[%- value.name FILTER uri %]">[% value.bug_count FILTER html %] [%+ numeral(value.bug_count, terms.bug, terms.bug_gen, terms.bugs_gen) FILTER html %]</a>.
       </li>
     [% END %]
 

@@ -31,10 +31,10 @@
 <html>
   [% IF product.size %]
     [% title = BLOCK %]
-      Наиболее частые [% terms.Bugs %] продукта [% product.join(', ') FILTER html %]
+      Часто повторяющиеся [% terms.bugs %] продукта [% product.join(', ') FILTER html %]
     [% END %]
   [% ELSE %]
-    [% title = "Наиболее частые $terms.Bugs" %]
+    [% title = "Часто повторяющиеся $terms.bugs" %]
   [% END%]
 
   <head>

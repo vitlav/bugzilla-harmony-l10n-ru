@@ -115,7 +115,7 @@
   <h3>Подтвердить [% terms.Bug %] Группа</h3>
 
   [% IF old_groups.size %]
-    <p>Эти группы не являются законными для[% product.name FILTER html %]продукт или вам не разрешается ограничивать [% terms.bugs %] для этих групп.<br>
+    <p>Эти группы не являются законными для [% product.name FILTER html %] продукт или вам не разрешается ограничивать [% terms.bugs %] для этих групп.<br>
     <b>[%+ terms.Bugs %] больше не будет ограничена этими группами и может стать публичной, если ни одна другая группа не применяется:</b><br>
     [% FOREACH group = old_groups %]
       <input type="checkbox" id="group_[% group.id FILTER html %]"

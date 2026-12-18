@@ -40,7 +40,7 @@
   </script>
 [% END %]
 
-<p>Сохраненные условия отбора:</p>
+<p>Сохранённые отборы:</p>
 
 <blockquote>
   <table class="standard">
@@ -72,7 +72,7 @@
   </thead>
   <tbody>
     <tr>
-      <td>Мои [% terms.Bugs %]</td>
+      <td>Мои [% terms.bugs %]</td>
       <td>
         [% filtered_username = user.login FILTER uri %]
         <a href="[% basepath FILTER none %][% Param('mybugstemplate').replace('%userid%', filtered_username) %]">Беги.</a>
@@ -143,8 +143,7 @@
               </span>
             [% END %]
             [% IF q.shared_with_users %]
-              (совместно с [% q.shared_with_users FILTER html %]
-              [%+ q.shared_with_users > 1 ? "users" : "user" %])
+              (доступ есть у [% q.shared_with_users FILTER html %] [%+ numeral(q.shared_with_users, 'пользователя', 'пользователей', 'пользователей') FILTER html %])
             [% END %]
           </td>
         [% END %]

@@ -38,7 +38,7 @@
 <p>
 
 [% UNLESS no_add_milestone_link %]
-  <a title="Добавьте веху в продукт[% product.name FILTER html %]'"
+  <a title="Добавьте веху в продукт [% product.name FILTER html %]'"
      href="[% basepath FILTER none %]editmilestones.cgi?action=add&amp;product=
           [%- product.name FILTER uri %]">Добавить</a> Веха в истории.
 [% END %]

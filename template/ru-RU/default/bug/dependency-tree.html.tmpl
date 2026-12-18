@@ -25,9 +25,9 @@
 
 [% filtered_desc = blocked_tree.$bugid.short_desc FILTER html %]
 [% PROCESS global/header.html.tmpl
-   title           = "Дерево зависимости для $terms.Bug $bugid"
-   header          = "Дерево зависимости для
-                      <a href=\"${basepath}show_bug.cgi?id=$bugid\">$terms.Bug $bugid</a>"
+   title           = "Дерево зависимостей для $terms.bug_gen $bugid"
+   header          = "Дерево зависимостей для
+                      <a href=\"${basepath}show_bug.cgi?id=$bugid\">$terms.bug_gen $bugid</a>"
    javascript_urls = ["js/dependency-tree.js"]
    style_urls      = ["skins/standard/dependency-tree.css"]
    subheader      = filtered_desc
@@ -64,20 +64,25 @@
         [% IF ids.size %]
             зависит от
         [% ELSE %]
-            не зависит от какого-либо [% 'открытый ' IF hide_resolved %][% terms.bugs %].
+            не зависит от других [% 'открытых ' IF hide_resolved %][% terms.bugs_gen %].
         [% END %]
     [% ELSIF type == 2 %]
         [% tree_name = "blocked_tree" %]
         [% IF ids.size %]
-            блокировка
+            блокирует
         [% ELSE %]
-            не блокирует ни один [% 'открытый ' IF hide_resolved %][% terms.bugs %].
+            не блокирует другие [% 'открытые ' IF hide_resolved %][% terms.bugs_acc %].
         [% END %]
     [% END %]
     [% IF ids.size %]
-        [%+ (ids.size == 1) ? "one" : ids.size %]
-        [%+ IF hide_resolved %]открытый[% END %]
-        [%+ (ids.size == 1) ? terms.bug : terms.bugs %]:
+        [%+ ids.size %]
+        [% IF type == 1 %]
+          [% IF hide_resolved %] [%+ numeral(ids.size, 'открытой', 'открытых', 'открытых') FILTER html %][% END %]
+          [%+ numeral(ids.size, terms.bug_gen, terms.bugs_gen, terms.bugs_gen) FILTER html %]:
+        [% ELSE %]
+          [% IF hide_resolved %] [%+ numeral(ids.size, 'открытую', 'открытые', 'открытых') FILTER html %][% END %]
+          [%+ numeral(ids.size, terms.bug_acc, terms.bug_gen, terms.bugs_gen) FILTER html %]:
+        [% END %]
     [% END %]
   </h3>
   [% IF ids.size %]
@@ -88,15 +93,15 @@
       <input type="hidden" name="bug_id" value="[% ids.join(",") %]">
     [% END %]
 
-    [% IF maxdepth -%]Вплоть до [% maxdepth %] уровень[% "s" IF maxdepth > 1 %] Глубокий [% END -%]
+    [% IF maxdepth -%]Максимальная глубина: [% maxdepth %]. [% END -%]
     [% IF use_post %]
-      <button>рассматривать как [% terms.bug %] список</button>
+      <button>Показать список [% terms.bugs_gen %]</button>
       [% IF user.in_group('editbugs') && ids.size > 1 %]
         | <button type="submit" name="tweak" value="1">Групповое редактирование</button>
       [% END %]
       </form>
     [% ELSE %]
-      <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]">рассматривать как [% terms.bug %] список</a>
+      <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]">Показать список [% terms.bugs_gen %]</a>
       [% IF user.in_group('editbugs') && ids.size > 1 %]
         | <a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% ids.join(",") %]&amp;tweak=1">Групповое редактирование</a>
       [% END %]
@@ -154,7 +159,7 @@
     <span class="summ_info">[[% INCLUDE buginfo %]]</span>
   </a>
   <a class="tree-link iconic" href="[% basepath FILTER none %]showdependencytree.cgi?id=[% bugid FILTER uri %]"
-      title="См. дерево зависимости для [% terms.Bug %] [%+ bugid FILTER html %]">
+      title="Дерево зависимостей для [% terms.bug_gen %] [%+ bugid FILTER html %]">
     <span class="icon" aria-hidden="true"></span>
   </a>
 [% END %]
@@ -183,7 +188,7 @@
      [% END %]
      <input type="hidden" name="hide_resolved" value="[% hide_resolved ? 0 : 1 %]">
      <input type="submit" id="toggle_visibility"
-            value="[% IF hide_resolved %]Показать[% ELSE %]Скрыть[% END %] решенный">
+            value="[% IF hide_resolved %]Показать[% ELSE %]Скрыть[% END %] решённые задачи">
    </form>
    </td>
 

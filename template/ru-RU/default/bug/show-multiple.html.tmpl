@@ -26,7 +26,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Полный текст $terms.Bug Перечень"
+  title = "Полные описания $terms.bugs_gen"
   h1 = ""
   style_urls = ["skins/standard/show_multiple.css",
                 "skins/standard/buglist.css"]
@@ -76,10 +76,10 @@
     <tr>
       <td class="error">
         [% IF bug.error == "InvalidBugId" %]
-          '[%+ bug.bug_id FILTER html %]не является действительным [% terms.bug %] номер
+          '[%+ bug.bug_id FILTER html %] не является действительным [% terms.bug %] номер
           [%- IF Param("usebugaliases") %] Неизвестный [% terms.bug %] псевдоним[% END %].
         [% ELSIF bug.error == "NotPermitted" %]
-          Вам не разрешается просматривать это [% terms.bug %].
+          Вам не разрешается просматривать эту [% terms.bug_acc %].
         [% ELSIF bug.error == "NotFound" %]
           Эта [% terms.bug %] Не может быть найден.
         [% ELSE %]
@@ -232,7 +232,7 @@
               <th>[% field_descs.work_time FILTER html %]</th>
               <th>[% field_descs.remaining_time FILTER html %]</th>
               <th>[% field_descs.percentage_complete FILTER html %]</th>
-              <th>Прибыль</th>
+              <th>Экономия времени</th>
             </tr>
             <tr>
               <td>

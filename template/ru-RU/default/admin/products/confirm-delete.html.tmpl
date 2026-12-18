@@ -91,7 +91,7 @@
   [% END %]
 
   <tr>
-    <td>Закрыт для [% terms.bugs %]:</td>
+    <td>Закрыт для [% terms.bugs_gen %]:</td>
     <td>
       [% IF product.is_active %]
         открыт
@@ -105,7 +105,7 @@
     <td>
       [% IF product.components.size > 0 %]
         <a href="[% basepath FILTER none %]editcomponents.cgi?product=[% product.name FILTER uri %]"
-           title="Редактировать компоненты для продукта[% product.name FILTER html %]'">
+           title="Редактировать компоненты для продукта [% product.name FILTER html %]'">
           Компоненты:
         </a>
       [% ELSE %]
@@ -185,7 +185,7 @@
     <td>
       [% IF product.bug_count %]
         <a href="[% basepath FILTER none %]buglist.cgi?product=[% product.name FILTER uri %]"
-           title="Список [% terms.bugs %] Для продукта[% product.name FILTER html %]'">
+           title="Список [% terms.bugs_gen %] Для продукта [% product.name FILTER html %]'">
           [% product.bug_count FILTER html %]
         </a>
       [% ELSE %]

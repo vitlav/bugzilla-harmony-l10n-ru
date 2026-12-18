@@ -29,13 +29,11 @@
 %]
 
 <p>
-  [% IF keyword.bug_count == 1 %]
-    Есть один [% terms.bug %] С помощью этого ключевого слова.
-  [% ELSIF keyword.bug_count > 1 %]
-    Существуют [% keyword.bug_count FILTER html %] [%+ terms.bugs %] С помощью этого ключевого слова.
+  [% IF keyword.bug_count %]
+    С этим ключевым словом [% keyword.bug_count FILTER html %] [%+ numeral(keyword.bug_count, terms.bug, terms.bug_gen, terms.bugs_gen) FILTER html %].
   [% END %]
 
-  Вы <b>уверены</b> , что хотите удалить ключевое слово <code>[% keyword.name FILTER html %]</code> Ключевое слово?
+  Удалить ключевое слово <code>[% keyword.name FILTER html %]</code>?
 </p>
 
 <form method="post" action="[% basepath FILTER none %]editkeywords.cgi">

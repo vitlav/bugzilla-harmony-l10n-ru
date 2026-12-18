@@ -272,9 +272,7 @@
             <td>
               <label
                 for="alias"
-                title="Имя для которого
-                       [% terms.bug %] который может быть использован вместо его идентификационного номера,
-                       [%%] Например, при добавлении его в список зависимостей."
+                title="Короткое имя [% terms.bug_gen %], которое можно использовать вместо номера, например в списке зависимостей."
                 >Псевдоним</label>:</td><td>
           [% ELSIF bug.alias %]
             <td colspan="2">(
@@ -395,7 +393,7 @@
         [% IF bug.resolution %]
           [%+ display_value("resolution", bug.resolution) FILTER html %]
           [% IF bug.dup_id %]
-            из [% "${terms.bug} ${bug.dup_id}" FILTER bug_link(bug.dup_id) FILTER none %]
+            — [% "${terms.bug} ${bug.dup_id}" FILTER bug_link(bug.dup_id) FILTER none %]
           [% END %]
         [% END %]
         [% IF bug.user.canedit || bug.user.isreporter %]
@@ -421,7 +419,7 @@
     <tr>
       <th class="field_label">
         <label for="keywords" accesskey="k">
-          <a href="[% basepath FILTER none %]describekeywords.cgi"><u>K</u>глаголы</a></label>:
+          <a href="[% basepath FILTER none %]describekeywords.cgi"><u>К</u>лючевые слова</a></label>:
       </th>
       <td class="field_value" colspan="2">
         [% INCLUDE bug/field.html.tmpl
@@ -459,7 +457,7 @@
     <tr>
       <th class="field_label">
         <label for="priority" accesskey="i">
-          <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#importance"><u>I</u>важность</a></label>
+          <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#importance">Важность</a></label>
       </th>
       <td>
        [% INCLUDE bug/field.html.tmpl
@@ -479,7 +477,7 @@
         <th class="field_label">
           <label for="target_milestone">
             <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#target_milestone">
-            Цель&nbsp;Этап</a></label>:
+            Запланировано</a></label>:
         </th>
         [% PROCESS select selname = "target_milestone" %]
       </tr>
@@ -505,7 +503,7 @@
               (<a href="#" id="bz_assignee_edit_action">изменить</a>)
               [% IF bug.assigned_to.id != user.id %]
                 (<a title="Переназначьте себя"
-                    href="#" id="bz_assignee_take_action">брать</a>)
+                    href="#" id="bz_assignee_take_action">взять на себя</a>)
               [% END %]
             </span>
           </div>
@@ -544,7 +542,7 @@
     [% IF Param('useqacontact') %]
     <tr>
       <th class="field_label">
-        <label for="qa_contact" accesskey="q"><u>Q</u>Контакт</label>:
+        <label for="qa_contact" accesskey="q">[% field_descs.qa_contact FILTER html %]</label>:
       </th>
       <td>
         [% IF bug.check_can_change_field("qa_contact", 0, 1) %]
@@ -554,7 +552,7 @@
               (<a href="#" id="bz_qa_contact_edit_action">изменить</a>)
               [% IF bug.qa_contact.id != user.id %]
                 (<a title="Измените QA-контакт для себя"
-                    href="#" id="bz_qa_contact_take_action">брать</a>)
+                    href="#" id="bz_qa_contact_take_action">взять на себя</a>)
               [% END %]
             </span>
           </div>
@@ -596,7 +594,7 @@
       <th class="field_label">
         <label for="triage_owner">
         <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#triage_owner">
-        Сортировка&nbsp;владелец</a></label>:
+        Ответственный за разбор</a></label>:
       </th>
       <td>
         [% INCLUDE global/user.html.tmpl who = bug.component_obj.triage_owner %]
@@ -633,7 +631,7 @@
               onclick="
                 try {
                   return confirm('Это считается небезопасным URL-адресом и может быть вредным. ' +
-                    'Полный URL-адрес:\n\n[% bug.bug_file_loc FILTER js FILTER html %]\n\nПродолжай?');
+                    'Полный URL-адрес:\n\n[% bug.bug_file_loc FILTER js FILTER html %]\n\nПродолжить?');
                 } catch(e) {
                   return false;
                 }
@@ -689,7 +687,7 @@
         [% END %]
       </span>
       (<a href="[% basepath FILTER none %]buglist.cgi?bug_id=[% bug.duplicate_ids.join(",") FILTER html %]">
-       [%-%]рассматривать как [% terms.bug %] список</a>)
+       [%-%]Показать список [% terms.bugs_gen %]</a>)
     </td>
   </tr>
 [% END %]
@@ -712,7 +710,7 @@
     <th>&nbsp;</th>
 
     <td colspan="2" align="left" id="show_dependency_tree_or_graph">
-      Показать зависимость <a href="[% basepath FILTER none %]showdependencytree.cgi?id=[% bug.bug_id %]&amp;hide_resolved=1">дерево</a>
+      Зависимости: <a href="[% basepath FILTER none %]showdependencytree.cgi?id=[% bug.bug_id %]&amp;hide_resolved=1">дерево</a>
 
       [% IF Param('webdotbase') %]
         /&nbsp;<a href="[% basepath FILTER none %]showdependencygraph.cgi?id=[% bug.bug_id %]">граф</a>
@@ -761,10 +759,9 @@
       [% IF NOT emitted_description %]
         [% emitted_description = 1 %]
           <div id="bz_restrict_group_visibility_help">
-            <b>Только пользователи во всех выбранных группах могут просмотреть это.
-              [%+ terms.bug %]:</b>
+            <b>Эту [% terms.bug_acc %] видят только участники всех выбранных групп:</b>
              <p class="instructions">
-               Проверка всех коробок делает это более публичным. [% terms.bug %].
+               Чтобы открыть доступ всем, снимите все флажки.
              </p>
           </div>
       [% END %]
@@ -785,13 +782,13 @@
 
     [% IF emitted_description %]
       [% IF NOT inallgroups %]
-        <p class="instructions">Только члены группы могут изменить видимость. [% terms.abug %] для этой группы.</p>
+        <p class="instructions">Только участники группы могут менять доступ к [% terms.bug_dat %] для этой группы.</p>
       [% END %]
     [% END %]
 
     [% IF inagroup %]
       <div id="bz_enable_role_visibility_help">
-        <b>Пользователи в ролях, выбранных ниже, всегда могут увидеть это. [% terms.bug %]:</b>
+        <b>Эту [% terms.bug_acc %] всегда видят пользователи с отмеченными ролями:</b>
       </div>
       <div id="bz_enable_role_visibility">
         <div>
@@ -821,11 +818,7 @@
           <label for="cclist_accessible">Подписчики</label>
         </div>
         <p class="instructions">
-          цессионарий
-          [% IF (Param('useqacontact')) %]
-             Контакты QA
-          [% END %]
-          Всегда можно увидеть [% terms.abug %], и этот раздел не вступает в силу, если [% terms.bug %] ограничивается по меньшей мере одной группой.
+          Доступ всегда есть у исполнителя[% IF Param('useqacontact') %] и у ответственного за приёмку[% END %]. Эти настройки действуют, только если выбрана хотя бы одна группа.
         </p>
       </div>
     [% END %]
@@ -966,8 +959,8 @@
   [% IF user.id %]
     <tr>
       <th class="field_label">
-        <label for="bug_ignored" title="Игнорируйте все электронные письма для этого [% terms.bug %]">
-          Игнорировать [% terms.Bug %] Почта:
+        <label for="bug_ignored" title="Не получать уведомления об этой [% terms.bug_obj %]">
+          Уведомления:
         </label>
       </th>
       <td>
@@ -975,7 +968,7 @@
         <span title="Вы по-прежнему будете получать электронные письма с запросами флага, направленными на вас.">
           <input type="checkbox" name="bug_ignored" id="bug_ignored" value="1"
                  [% ' checked="checked"' IF user.is_bug_ignored(bug.id) %]>
-          (Никогда не пишите мне об этом) [% terms.bug %])
+          (Не уведомлять об этой [% terms.bug_obj %])
         </span>
       </td>
     </tr>
@@ -1153,10 +1146,10 @@
         <label for="remaining_time">Осталось часов</label>
       </th>
       <th>
-        % Полный
+        Выполнено, %
       </th>
       <th>
-        Прибыль
+        Экономия времени
       </th>
       <th>
         <label for="deadline">Срок</label>
@@ -1201,8 +1194,7 @@
     <tr>
       <td colspan="7" class="bz_summarize_time">
         <a href="[% basepath FILTER none %]summarize_time.cgi?id=[% bug.bug_id %]&amp;do_depends=1">
-        Обобщение времени (включая время для [% terms.bugs %]
-        блокировать это [% terms.bug %])</a>
+        Затраты времени с учётом [% terms.bugs_gen %], от которых зависит эта [% terms.bug %]</a>
       </td>
     </tr>
   </table>
@@ -1215,16 +1207,14 @@
 [% BLOCK comment_box %]
   <div id="add_comment" class="bz_section_additional_comments">
     [% IF user.id %]
-      <label for="comment" accesskey="c"><b>Дополнительный
-        <u>C</u>омменты</b></label>:
+      <label for="comment" accesskey="c"><b>Новый комментарий</b></label>:
 
       [% IF user.is_insider && bug.check_can_change_field('longdesc', 0, 1) %]
         <input type="checkbox" name="comment_is_private" value="1"
                id="newcommentprivacy"
                onClick="updateCommentTagControl(this, 'comment')">
         <label for="newcommentprivacy">
-          Комментировать лично (видимо только для членов группы)
-          <strong>[% Param('insidergroup') FILTER html %]</strong> группа
+          Показывать комментарий только участникам группы <strong>[% Param('insidergroup') FILTER html %]</strong>
         </label>
       [% END %]
 
@@ -1241,7 +1231,7 @@
           <div id="comment">
             <fieldset>
               <legend>Замечание</legend>
-              Вам не разрешается делать дополнительные комментарии по этому вопросу. [% terms.bug %].
+              Вы не можете комментировать эту [% terms.bug_acc %].
             </fieldset>
           </div>
         [% END %]
@@ -1270,10 +1260,10 @@
           <td>
             <fieldset>
               <legend>Замечание</legend>
-              Тебе нужно
+              Необходимо
               <a href="[% basepath FILTER none %]show_bug.cgi?id=
                       [%- bug.bug_id %]&amp;GoAheadAndLogIn=1">войти</a>
-              Прежде чем вы сможете прокомментировать или внести изменения в это [% terms.bug %].
+              для добавления комментария или изменения этой [% terms.bug_gen %].
             </fieldset>
           </td>
         </tr>

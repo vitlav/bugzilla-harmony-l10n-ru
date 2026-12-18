@@ -30,19 +30,19 @@
 
 [% filtered_desc = bug.short_desc FILTER html %]
 [% PROCESS global/header.html.tmpl
-  title = "Изменения по $terms.bug $bug.bug_id"
-  header = "Журнал активности для $terms.bug $bug.bug_id: $filtered_desc"
+  title = "История изменений $terms.bug_gen $bug.bug_id"
+  header = "История изменений $terms.bug_gen $bug.bug_id: $filtered_desc"
  %]
 
 <p>
-  [% "Вернуться к $terms.bug $bug.bug_id" FILTER bug_link(bug) FILTER none %]
+  [% "Вернуться к $terms.bug_dat $bug.bug_id" FILTER bug_link(bug) FILTER none %]
 </p>
 
 [% PROCESS bug/activity/table.html.tmpl %]
 
 [% IF operations.size > 0 %]
   <p>
-    [% "Вернуться к $terms.bug $bug.bug_id" FILTER bug_link(bug) FILTER none %]
+    [% "Вернуться к $terms.bug_dat $bug.bug_id" FILTER bug_link(bug) FILTER none %]
   </p>
 [% END %]
 

@@ -98,12 +98,12 @@
 
 [% IF editusers || disableusers %]
   <tr>
-    <th><label for="disable_mail">[% terms.Bug %]Почта отключена:</label></th>
+    <th><label for="disable_mail">[% terms.Bug %] Почта отключена:</label></th>
     <td>
       <input type="checkbox" name="disable_mail" id="disable_mail" value="1"
       [% IF otheruser.email_disabled %] checked="checked" [% END %]>
       <label for="disable_mail">
-        (Это влияет на [% terms.bug %]почтовая рассылка и хьюнимейл, а не сброс пароля или другие не-[% terms.bug %]- связанные электронные письма
+        (Это влияет на [% terms.bug %] почтовая рассылка и хьюнимейл, а не сброс пароля или другие не-[% terms.bug %]- связанные электронные письма
       </label>
     </td>
   </tr>

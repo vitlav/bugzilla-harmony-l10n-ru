@@ -20,7 +20,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% title = BLOCK %]
-  Редактировать пользовательское поле[% field.name FILTER html %]' ([% field.description FILTER html %])
+  Редактировать пользовательское поле [% field.name FILTER html %]' ([% field.description FILTER html %])
 [% END %]
 
 [% javascript = BLOCK %]
@@ -57,7 +57,7 @@
                  value="[% field.description FILTER html %]"></td>
 
       <th>
-        <label for="new_bugmail">показанный в [% terms.bug %]Почта для новых [% terms.bugs %]:</label>
+        <label for="new_bugmail">показанный в [% terms.bug %] Почта для новых [% terms.bugs %]:</label>
       </th>
       <td><input type="checkbox" id="new_bugmail" name="new_bugmail" value="1"
                  [%- " checked" IF field.mailhead %]></td>
