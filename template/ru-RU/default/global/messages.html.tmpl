@@ -68,9 +68,9 @@
               ID внешней учетной записи пользователя был изменён.
             [% ELSIF field == 'disable_mail' %]
               [% IF otheruser.email_disabled %]
-                [% terms.Bug %]почта была отключена.
+                Уведомления о задачах отключены.
               [% ELSE %]
-                [% terms.Bug %]Почта была включена.
+                Уведомления о задачах включены.
               [% END %]
             [% ELSIF field == 'bounce_count' %]
               Пересчитанное количество электронной почты было сброшено.
@@ -113,7 +113,7 @@
     [% ELSE %]
       [% title = "Пользователь $otheruser.login не меняться" %]
       Никаких изменений учетной записи
-      [%+ otheruser.login FILTER html %]не указано.
+      [%+ otheruser.login FILTER html %] не указано.
     [% END %]
 
   [% ELSIF message_tag == "account_deleted" %]
@@ -127,7 +127,7 @@
      Задача создана, но приложение добавить не удалось. Воспользуйтесь ссылкой «Добавить приложение» ниже.
 
   [% ELSIF message_tag == "bug_group_description" %]
-    Доступ к [% terms.bugs %] в [% product.name FILTER html %] продукт
+    Доступ к [% terms.bugs_dat %] в [% product.name FILTER html %] продукт
 
   [% ELSIF message_tag == "buglist_adding_field" %]
     [% title = "Добавляем поле в форму поиска..." %]
@@ -247,7 +247,7 @@
         [% END %]
       [% END %]
       [% IF changes.isactive.defined %]
-        <li>[% comp.is_active ? "Enabled" : "Disabled" %] для [% terms.bugs %]</li>
+        <li>[% comp.is_active ? "Доступно" : "Недоступно" %] для [% terms.bugs_gen %]</li>
       [% END %]
       [% Hook.process('component_updated_fields') %]
       </ul>
@@ -391,9 +391,9 @@
             <li>Изменено регулярное выражение.</li>
           [% CASE 'isactive' %]
             [% IF changes.isactive.1 %]
-              <li>Теперь группа будет использоваться для [% terms.bugs %].</li>
+              <li>Теперь группа будет использоваться для [% terms.bugs_gen %].</li>
             [% ELSE %]
-              <li>Группа больше не будет использоваться для [% terms.bugs %].</li>
+              <li>Группа больше не будет использоваться для [% terms.bugs_gen %].</li>
             [% END %]
           [% CASE 'icon_url' %]
             <li>Изменен значок группы.</li>
@@ -545,7 +545,7 @@
           <li>Порядок сортировки изменен на <em>[% milestone.sortkey FILTER html %]</em>
         [% END %]
         [% IF changes.isactive.defined %]
-          <li>[% milestone.is_active ? "Enabled" : "Disabled" %] для [% terms.bugs %]</li>
+          <li>[% milestone.is_active ? "Доступно" : "Недоступно" %] для [% terms.bugs_gen %]</li>
         [% END %]
       </ul>
     [% ELSE %]
@@ -731,7 +731,7 @@
     Переименование таблицы '[% old FILTER html %]' в '[% new FILTER html %]'...
 
   [% ELSIF message_tag == "install_urlbase_default" %]
-    Теперь по окончании установки [% terms.Bugzilla %]перейдите на страницу 'Настройки системы' (по ссылке внизу страницы учетной записи администратора) для проверки значений настроек - в частности, необходимо настроить параметр 'urlbase'.
+    Теперь по окончании установки [% terms.Bugzilla %] перейдите на страницу 'Настройки системы' (по ссылке внизу страницы учетной записи администратора) для проверки значений настроек - в частности, необходимо настроить параметр 'urlbase'.
 
   [% ELSIF message_tag == "install_reset_password" %]
     Укажите пароль для пользователя [% user.login FILTER html %]:
@@ -866,7 +866,7 @@
           <li>Версия переименована в <em>[% version.name FILTER html %]</em></li>
         [% END %]
         [% IF changes.isactive.defined %]
-          <li>[% version.is_active ? "Enabled" : "Disabled" %] для [% terms.bugs %]</li>
+          <li>[% version.is_active ? "Доступно" : "Недоступно" %] для [% terms.bugs_gen %]</li>
         [% END %]
       </ul>
     [% ELSE %]
@@ -889,7 +889,7 @@
 [%# Give sensible error if the message function is used incorrectly. #%]
 [% IF !message %]
   [% message = BLOCK %]
-    Вы используете [% terms.Bugzilla %]Обмен сообщениями работает неправильно. Ты прошел через струну.[% message_tag FILTER html %]'. Правильное использование - пройти в теге и определить этот тег в файле. messages.html.tmpl.<br>
+    Вы используете [% terms.Bugzilla %] Обмен сообщениями работает неправильно. Ты прошел через струну.[% message_tag FILTER html %]'. Правильное использование - пройти в теге и определить этот тег в файле. messages.html.tmpl.<br>
     <br>
     Если вы являетесь a [% terms.Bugzilla %] конечный пользователь, увидев это сообщение, пожалуйста, сохраните эту страницу и отправьте ее на [% Param('maintainer') %].
   [% END %]

@@ -50,7 +50,7 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF version.bug_count %]
-  <a title="Список [% terms.bugs %] Ориентирован на версию
+  <a title="Список [% terms.bugs_gen %] Ориентирован на версию
            [%- version.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?version=[% version.name FILTER uri %]&amp;product=
           [%- product.name FILTER uri %]">
@@ -66,21 +66,7 @@
 
 [% IF version.bug_count %]
   <p>
-  Извините, там
-  [% IF version.bug_count > 1 %]
-     [% version.bug_count FILTER none %] [%+ terms.bugs %]
-  [% ELSE %]
-     [% version.bug_count FILTER none %] [%+ terms.bug %]
-  [% END %]
-
-  Выдающийся для этой версии. Вы должны двигаться
-
-  [% IF version.bug_count > 1 %]
-     тех, [% terms.bugs %]
-  [% ELSE %]
-     это [% terms.bug %]
-  [% END %]
-  В другой версии, прежде чем вы сможете удалить эту.
+  С этой версией [% numeral(version.bug_count, "связана", "связаны", "связано") FILTER html %] [%+ version.bug_count FILTER html %] [%+ numeral(version.bug_count, terms.bug, terms.bug_gen, terms.bugs_gen) FILTER html %]. Перед удалением укажите для них другую версию.
   </p>
 [% ELSE %]
 

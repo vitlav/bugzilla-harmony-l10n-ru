@@ -29,14 +29,14 @@
 <p>
 [% IF changes._group_controls.now_na.size %]
   [% FOREACH g = changes._group_controls.now_na %]
-    Удаление [% terms.bugs %] из группы ''[% g.name FILTER html %]которые больше не применяются к данному продукту.<p>
+    Удаление [% terms.bugs_gen %] из группы ''[% g.name FILTER html %] которые больше не применяются к данному продукту.<p>
     [% g.bug_count FILTER html %] [%+ terms.bugs %] удалять<p>
   [% END %]
 [% END %]
 
 [% IF changes._group_controls.now_mandatory.size %]
   [% FOREACH g = changes._group_controls.now_mandatory %]
-    Добавить [% terms.bugs %] Группой ""[% g.name FILTER html %]Что является обязательным для данного продукта<p>
+    Добавить [% terms.bugs_acc %] Группой ""[% g.name FILTER html %] Что является обязательным для данного продукта<p>
     [% g.bug_count FILTER html %] [%+ terms.bugs %] добавленный<p>
   [% END %]
 [% END %]

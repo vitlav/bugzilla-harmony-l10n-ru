@@ -54,14 +54,14 @@
       Либо удаленный сервер временно недоступен, либо ваш веб-сервер не может получить доступ к сети. Если вы находитесь за прокси-сервером, установите
       <a href="editparams.cgi?section=advanced#proxy_url_desc">proxy_url</a> Параметр правильный.</p>
     [% ELSIF release.error == "no_write" %]
-      <p>Локальный XML-файл[% constants.LOCAL_FILE FILTER html %]Не может быть создано (причина: [% release.reason FILTER html %]).<br>
+      <p>Локальный XML-файл [% constants.LOCAL_FILE FILTER html %] Не может быть создано (причина: [% release.reason FILTER html %]).<br>
       Пожалуйста, убедитесь, что веб-сервер может записывать в этот каталог.
     [% ELSIF release.error == "no_update" %]
-      <p>Локальный XML-файл[% constants.LOCAL_FILE FILTER html %]Не может быть обновлена. Убедитесь, что веб-сервер может редактировать этот файл.</p>
+      <p>Локальный XML-файл [% constants.LOCAL_FILE FILTER html %] Не может быть обновлена. Убедитесь, что веб-сервер может редактировать этот файл.</p>
     [% ELSIF release.error == "no_access" %]
-      <p>Локальный XML-файл[% constants.LOCAL_FILE FILTER html %]Не может быть прочитано. Пожалуйста, убедитесь, что этот файл имеет правильные права на него.</p>
+      <p>Локальный XML-файл [% constants.LOCAL_FILE FILTER html %] Не может быть прочитано. Пожалуйста, убедитесь, что этот файл имеет правильные права на него.</p>
     [% ELSIF release.error == "corrupted" %]
-      <p>Локальный XML-файл[% constants.LOCAL_FILE FILTER html %]Имеет недействительный формат XML. Пожалуйста, удалите его и попробуйте снова получить доступ к этой странице.</p>
+      <p>Локальный XML-файл [% constants.LOCAL_FILE FILTER html %] Имеет недействительный формат XML. Пожалуйста, удалите его и попробуйте снова получить доступ к этой странице.</p>
     [% ELSIF release.error == "unknown_parameter" %]
       <p>'[% Param("upgrade_notification") FILTER html %]не является действительным параметром уведомления. Пожалуйста, проверьте этот параметр в
       <a href="editparams.cgi?section=general#upgrade_notification_desc">Параметры</a> page.</p>
@@ -122,7 +122,7 @@
         <form id="quicksearchForm" name="quicksearchForm" action="[% basepath FILTER none %]buglist.cgi" data-no-csrf>
           <div>
             <input id="quicksearch_main" type="text" name="quicksearch" autofocus
-              placeholder="Введите [% terms.abug %] количество или некоторые поисковые термины"
+              placeholder="Введите номер [% terms.bug_gen %] или текст для поиска"
               aria-labelledby="find"
               title="Быстрый поиск">
             <input id="find" type="submit" value="Быстрый поиск">
@@ -139,10 +139,10 @@
             </ul>
             <ul class="additional_links">
               <li>
-                <a href="[% basepath FILTER none %]page.cgi?id=etiquette.html">[%- terms.Bugzilla %] Этикет</a>
+                <a href="[% basepath FILTER none %]page.cgi?id=etiquette.html">Правила общения в [% terms.Bugzilla %]</a>
               </li>
               <li>
-                | <a href="https://developer.mozilla.org/docs/Mozilla/QA/Bug_writing_guidelines">[%- terms.Bug %] Написание руководящих принципов</a>
+                | <a href="https://developer.mozilla.org/docs/Mozilla/QA/Bug_writing_guidelines">Как описать [% terms.bug_acc %]</a>
               </li>
               [% Hook.process('additional_links') %]
             </ul>

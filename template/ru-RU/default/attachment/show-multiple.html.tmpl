@@ -24,7 +24,7 @@
   [%+ "$terms.Bug $bug.id" FILTER bug_link(bug) FILTER none %][% END %]
 
 [% title = BLOCK %]
-  Посмотреть все приложения для [% terms.Bug %] [%+ bug.bug_id FILTER html %]
+  Посмотреть все приложения для [% terms.bug_gen %] [%+ bug.bug_id FILTER html %]
 [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -35,7 +35,7 @@
 %]
 [% IF hide_obsolete %]
   <div id="hidden_obsolete_message">
-    Устаревшие привязанности скрыты. Просмотреть все приложения (в том числе устаревшие)
+    Устаревшие приложения скрыты. Просмотреть все приложения (в том числе устаревшие)
     <a href="[% basepath FILTER none %]attachment.cgi?bugid=[% bug.id FILTER html %]&amp;action=viewall">нажмите здесь</a>.
   </div>
 [% END %]
@@ -106,7 +106,7 @@
     [% END %]
   [% ELSE %]
     <p><b>
-      Привязанность не может быть просмотрена, потому что ее тип MIME не является текстом / *, изображением / * или приложением / pdf.
+      Предпросмотр доступен только для текста, изображений и PDF.
       <a href="[% basepath FILTER none %]attachment.cgi?id=[% a.id %]">Загрузить приложение</a>.
     </b></p>
   [% END %]

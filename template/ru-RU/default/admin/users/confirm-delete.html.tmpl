@@ -128,18 +128,7 @@
           <li>
             [% otheruser.login FILTER html %]
             <a href="[% basepath FILTER none %]buglist.cgi?emailreporter1=1&amp;emailtype1=exact&amp;email1=
-               [%- otheruser.login FILTER uri %]">Сообщение
-            [% IF reporter == 1 %]
-              один [% terms.bug %]
-            [% ELSE %]
-              [%+ reporter %] [%+ terms.bugs %]
-            [% END %]</a>. Если вы удалите учетную запись пользователя, записи базы данных будут непоследовательными.
-            [% IF reporter == 1 %]
-              это [% terms.bug %]
-            [% ELSE %]
-              эти [% terms.bugs %]
-            [% END %]
-            Не появляясь в [% terms.bug %] Списки больше.
+               [%- otheruser.login FILTER uri %]">[% reporter FILTER html %] [%+ numeral(reporter, terms.bug, terms.bug_gen, terms.bugs_gen) FILTER html %]</a>. После удаления учётной записи нарушится целостность данных. Задачи этого инициатора могут исчезнуть из списков.
           </li>
         [% END %]
         [% IF bugs_activity %]

@@ -38,8 +38,8 @@
 
 [% IF NOT multiple_bugs %]
   [% filtered_desc = short_desc FILTER html %]
-  [% title = "$title для $terms.bug $bug_id"
-     header = "$header для $terms.bug <a href=\"${basepath}show_bug.cgi?id=$bug_id\">$bug_id</a>"
+  [% title = "$title для $terms.bug_gen $bug_id"
+     header = "$header для $terms.bug_gen <a href=\"${basepath}show_bug.cgi?id=$bug_id\">$bug_id</a>"
      subheader = filtered_desc
    %]
 [% END %]
@@ -49,7 +49,7 @@
 [% image_map %]
 
 <p>
-  Незакрытые [% terms.bugs %]обозначены зеленым цветом.
+  Незакрытые [% terms.bugs %] обозначены зеленым цветом.
 </p>
 
 [% IF image_map %]

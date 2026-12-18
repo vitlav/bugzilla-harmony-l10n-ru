@@ -363,7 +363,7 @@ TUI_hide_default('expert_fields');
       </div>
       [% IF !cloned_bug_id %]
         <div class="comment">
-          Обновить <i>платформа</i> поле если это [% terms.bug %] Это применимо к конкретным платформам.<br>
+          Если проблема возникает только на определённой платформе, укажите её в поле «Платформа».<br>
           <span id="rep_hw_os">
             (<a href="javascript:void(0)" role="button" aria-controls="rep_platform op_sys"
                 onclick="$('#rep_platform').val('[% rep_platform FILTER js FILTER html %]');
@@ -557,7 +557,7 @@ TUI_hide_default('expert_fields');
 
       [% defaultcontent = BLOCK %]
         [% IF cloned_bug_id %]
-+++ Это [% terms.bug %] Изначально он был создан как клон [% terms.Bug %] #[% cloned_bug_id %] +++
++++ Эта [% terms.bug %] создана как копия [% terms.bug_gen %] #[% cloned_bug_id %] +++
 
 
         [% END %]
@@ -612,7 +612,7 @@ TUI_hide_default('expert_fields');
                    [% ' checked="checked"' IF comment_is_private %]
                    onClick="updateCommentTagControl(this, 'comment')">
             <label for="comment_is_private">
-              Сделайте эту привязанность и [% terms.bug %] Частное описание (видимое только для членов группы) <strong>[% Param('insidergroup') FILTER html %]</strong> группа
+              Показывать приложение и описание [% terms.bug_gen %] только участникам группы <strong>[% Param('insidergroup') FILTER html %]</strong>
             </label>
           [% END %]
         </fieldset>
@@ -735,15 +735,15 @@ TUI_hide_default('expert_fields');
       <th>Флаги:</th>
       <td colspan="3">
         <div id="bug_flags_false" class="bz_default_hidden">
-          <input type="button" value="Настройка [% terms.bug FILTER html %] флаги" onClick="handleWantsBugFlags(true)">
+          <input type="button" value="Настроить флаги [% terms.bug_gen FILTER html %]" onClick="handleWantsBugFlags(true)">
         </div>
 
         <div id="bug_flags_true">
-          <input type="button" id="btn_no_bug_flags" value="Не устанавливай [% terms.bug %] флаги"
+          <input type="button" id="btn_no_bug_flags" value="Не устанавливать флаги [% terms.bug_gen %]"
                  class="bz_default_hidden"  onClick="handleWantsBugFlags(false)">
 
           <fieldset>
-            <legend>Настройка [% terms.bug %] флаги</legend>
+            <legend>Флаги [% terms.bug_gen %]</legend>
             <table>
               <tr>
                 [% Hook.process('bug_flags') %]
@@ -777,12 +777,11 @@ TUI_hide_default('expert_fields');
     <th>&nbsp;</th>
     <td colspan="3">
         <strong>
-          Только пользователи во всех выбранных группах могут просмотреть это.
-          [%+ terms.bug %]:
+          Эту [% terms.bug_acc %] видят только участники всех выбранных групп:
         </strong>
       <br>
       <font size="-1">
-        (Оставьте все коробки без проверки, чтобы сделать это достоянием общественности) [% terms.bug %].)
+        (Чтобы открыть доступ всем, снимите все флажки.)
       </font>
       <br>
 
@@ -833,9 +832,9 @@ TUI_hide_default('expert_fields');
 <div id="guided">
   <a id="guided_img" href="[% basepath FILTER none %]enter_bug.cgi?format=guided&amp;product=[% product.name FILTER uri %]">
     <img src="[% basepath FILTER none %]extensions/BMO/web/images/guided.png" width="16" height="16" alt="">
-    Переключайтесь на [% terms.Bugzilla %] Помощник
+    Перейти к помощнику [% terms.Bugzilla %]
   </a>
-  | <a href="[% basepath FILTER none %]page.cgi?id=custom_forms.html">обычай [% terms.bug %] формы въезда</a>
+  | <a href="[% basepath FILTER none %]page.cgi?id=custom_forms.html">Специальные формы создания [% terms.bugs_gen %]</a>
 </div>
 
 [% PROCESS global/footer.html.tmpl %]

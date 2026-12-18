@@ -34,11 +34,11 @@
 
 [% IF product.size %]
   [% title = BLOCK %]
-    Наиболее частые [% terms.Bugs %] для
+    Часто повторяющиеся [% terms.bugs %] для
     [%+ product.join(', ') FILTER html %]
   [% END %]
 [% ELSE %]
-  [% title = "Наиболее частые $terms.Bugs" %]
+  [% title = "Часто повторяющиеся $terms.bugs" %]
 [% END%]
 
 [% PROCESS global/header.html.tmpl
@@ -129,42 +129,17 @@
 
 <form method="post" action="[% basepath FILTER none %]buglist.cgi" data-no-csrf>
   <input type="hidden" name="bug_id" value="[% bug_ids_string FILTER html %]">
-  Или сформировать как <input type="submit" id="list" class="secondary"
-                                      value="[% terms.bug %] список">. (Порядок сортировки может измениться.)
+  Показать как <input type="submit" id="list" class="secondary"
+                                      value="список [% terms.bugs_gen %]">. (Порядок сортировки может измениться.)
 </form>
 
 <hr>
 
-<h3 id="explanation">
-  Что такое "Самые частые сообщения [% terms.Bugs %]"?
-</h3>
-
-<p>
-  Самые частые [% terms.Bugs %] Страница списков известных открытых
-  [%+ terms.bugs %] которые чаще всего сообщаются, считая количество прямых и косвенных дубликатов [% terms.bugs %]. Эта информация предоставляется для того, чтобы помочь минимизировать количество дубликатов. [% terms.bugs %] вступивший в [% terms.Bugzilla %], Это экономит время для инженеров по обеспечению качества, которые должны сортировать [% terms.bugs %].
-</p>
-
-<b>Как пользоваться списком?</b>
-
-<ul>
-  <li>Отзывы о самых частых [% terms.bugs %] list.</li>
-  <li>Если проблема упомянута в нем:</li>
-
-  <ul>
-    <li>Кликните на [% terms.bug %] Номер, чтобы подтвердить, что вы нашли то же самое [% terms.bug %], и комментировать, если у вас есть дополнительная информация или продолжить тестирование продукта.
-    </li>
-  </ul>
-
-  <li>Если проблемы нет в списке:</li>
-
-  <ul>
-    <li><a href="[% basepath FILTER none %]query.cgi">Попробуйте найти похожий [% terms.bug %]</a>
-      Это уже было подано.</li>
-    <li>Если ты найдешь свою [% terms.bug %] в [% terms.Bugzilla %], Не стесняйтесь комментировать любые новые или дополнительные данные, которые у вас могут быть.</li>
-    <li>Если вы не можете найти свою проблему, уже задокументированную в
-      [%+ terms.Bugzilla %],
-      <a href="[% basepath FILTER none %]enter_bug.cgi">Файл новый [% terms.bug %]</a>.</li>
-  </ul>
-</ul>
+<h3 id="explanation">Как пользоваться списком?</h3>
+<p>Здесь собраны [% terms.bugs %] с наибольшим числом прямых и косвенных дубликатов.
+Откройте подходящую [% terms.bug_acc %] и сверьте описание. Если проблема та же,
+добавьте новые сведения в комментарий.</p>
+<p>Если в списке нет вашей проблемы, <a href="[% basepath FILTER none %]query.cgi">поищите похожие [% terms.bugs_acc %]</a>.
+Если поиск не дал результатов, <a href="[% basepath FILTER none %]enter_bug.cgi">создайте новую [% terms.bug_acc %]</a>.</p>
 
 [% PROCESS global/footer.html.tmpl %]

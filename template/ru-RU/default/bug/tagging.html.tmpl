@@ -21,16 +21,16 @@
         <input type="hidden" name="bug_ids" value="[% bug.id FILTER none %]">
         <input type="hidden" name="token" value="[% issue_hash_token(['savedsearch']) FILTER html %]">
         <select id="lob_action" name="action">
-          <option value="add">Добавить</option>
+          <option value="add">Добавить эту [% terms.bug_acc %] в список</option>
           [% IF user.tags.size %]
-            <option value="remove">Удалить</option>
+            <option value="remove">Удалить эту [% terms.bug_acc %] из списка</option>
           [% END %]
         </select>
 
         [% IF Param('docs_urlbase') %]
-          <a href="[% docs_urlbase FILTER html %]using/finding.html#individual-bug-lists">именуемый тег</a>
+          <a href="[% docs_urlbase FILTER html %]using/finding.html#individual-bug-lists">по метке</a>
         [% ELSE %]
-          именуемый тег
+          по метке
         [% END %]
 
         [% IF user.tags.size %]
@@ -41,12 +41,11 @@
           </select>
         [% END %]
         <span id="lob_new_query_text">
-          [% " Создать и добавить метку" IF user.tags.size %]
+          [% " или создать метку" IF user.tags.size %]
           <input class="txt" type="text" id="lob_newqueryname"
                  size="20" maxlength="64" name="newqueryname">
         </span>
-        <span id="lob_direction">в</span>
-        это [% terms.bug %]
+        <span id="lob_direction" hidden></span>
         <input type="submit" value="Сохранить" id="commit_list_of_bugs">
       </form>
 [% END %]

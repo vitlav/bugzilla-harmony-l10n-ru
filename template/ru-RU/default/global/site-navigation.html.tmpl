@@ -54,7 +54,7 @@
   [%# *** Saved Searches *** %]
   [% IF user.showmybugslink %]
     [% user_login = user.login FILTER uri %]
-    <link rel="Saved&nbsp;Searches" title="Мои [% terms.Bugs %]"
+    <link rel="Saved&nbsp;Searches" title="Мои [% terms.bugs %]"
           href="[% basepath FILTER none %][% Param('mybugstemplate').replace('%userid%', user_login) %]">
   [% END %]
 

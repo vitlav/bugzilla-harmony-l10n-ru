@@ -91,7 +91,7 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF comp.bug_count %]
-  <a title="Список [% terms.bugs %] для компонента &quot;[% comp.name FILTER html %]'"
+  <a title="Список [% terms.bugs_gen %] для компонента &quot;[% comp.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?component=[% comp.name FILTER uri %]&amp;product=
           [%- product.name FILTER uri %]">[% comp.bug_count %]</a>
 [% ELSE %]
@@ -107,23 +107,7 @@
 
   [% IF !Param("allowbugdeletion") %]
   <p>
-    Извините, там
-
-    [% IF comp.bug_count > 1 %]
-       [% comp.bug_count %]
-    [% ELSE %]
-       [% comp.bug_count %] [%+ terms.bug %]
-    [% END %]
-
-    Выдающийся для этого компонента. Вы должны переназначить
-
-    [% IF comp.bug_count > 1 %]
-       тех, [% terms.bugs %]
-    [% ELSE %]
-       это [% terms.bug %]
-    [% END %]
-
-    Выберите другой компонент, прежде чем вы сможете удалить его.
+    В компоненте [% comp.bug_count %] [%+ numeral(comp.bug_count, terms.bug, terms.bug_gen, terms.bugs_gen) FILTER html %]. Перед удалением компонента перенесите все его задачи в другой компонент.
   </p>
   [% ELSE %]
 

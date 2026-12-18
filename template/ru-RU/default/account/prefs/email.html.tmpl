@@ -80,7 +80,7 @@ document.write('<input type="button" value="Отключить все уведо
         value="1"
         [% " checked"
            IF user.mail_settings.${constants.REL_ANY}.${constants.EVT_FLAG_REQUESTED} %]>
-      <label for="[% prefname %]">Сообщать мне, когда кто-то запрашивает моего согласования</label>
+      <label for="[% prefname %]">Сообщать мне, когда кто-то запрашивает у меня согласование</label>
       <br>
     </td>
   </tr>
@@ -100,7 +100,7 @@ document.write('<input type="button" value="Отключить все уведо
   <tr>
     <td width="150"></td>
     <td>
-      Ты смотришь все [% terms.bugs %]. Чтобы сняться с этой роли, обратитесь
+      Вы наблюдаете за всеми [% terms.bugs_abl %]. Чтобы прекратить наблюдение, напишите администратору
       <a href="mailto:[% Param("maintainer") %]">[% Param("maintainer") %]</a>.
     </td>
   </tr>
@@ -114,34 +114,34 @@ document.write('<input type="button" value="Отключить все уведо
 
 [% events = [
     { id = constants.EVT_ADDED_REMOVED,
-      description = "Меня добавляют или удаляют из этой способности." },
+      description = "Мне назначили эту роль или сняли её" },
     { id = constants.EVT_BUG_CREATED,
-      description = "Новый $terms.bug Создан он был" },
+      description = "Создана новая $terms.bug" },
     { id = constants.EVT_OPENED_CLOSED,
-      description = " $terms.bug Решается или вновь открывается" },
+      description = "$terms.Bug решена или открыта повторно" },
     { id = constants.EVT_COMPONENT,
       description = "Изменился продукт или компонент" },
     { id = constants.EVT_PROJ_MANAGEMENT,
-      description = "Приоритет, статус, серьезность или вехи изменений" },
+      description = "Изменились приоритет, состояние, серьёзность или срок выполнения" },
     { id = constants.EVT_COMMENT,
       description = "Добавлены новые комментарии" },
     { id = constants.EVT_ATTACHMENT,
       description = "Добавлены новые приложения" },
     { id = constants.EVT_ATTACHMENT_DATA,
-      description = "Некоторые изменения данных приложений" },
+      description = "Изменились сведения о приложении" },
     { id = constants.EVT_KEYWORD,
       description = "Поле ключевых слов изменяется" },
     { id = constants.EVT_CC,
-      description = "Поле CC изменяется" },
+      description = "Изменился список подписчиков" },
     { id = constants.EVT_DEPEND_BLOCK,
-      description = "Дерево зависимости меняется" },
+      description = "Изменились зависимости" },
     { id = constants.EVT_OTHER,
-      description = "Любое поле, не упомянутое выше изменений" },
+      description = "Изменилось другое поле" },
 ] %]
 
 [% neg_events = [
     { id = constants.EVT_UNCONFIRMED,
-      description = " $terms.bug находится в неподтвержденном состоянии" },
+      description = "$terms.Bug ещё не подтверждена" },
     { id = constants.EVT_CHANGED_BY_ME,
       description = "Изменения были сделаны мной" },
 ] %]
@@ -150,9 +150,9 @@ document.write('<input type="button" value="Отключить все уведо
     { id = constants.REL_ASSIGNEE,
       description = "Исполнитель" },
     { id = constants.REL_REPORTER,
-      description = "Автор" },
+      description = "Инициатор" },
     { id = constants.REL_CC,
-      description = "Получатели копии" },
+      description = "Подписчики" },
 ] %]
 
 [% IF Param('useqacontact') %]
@@ -172,10 +172,10 @@ document.write('<input type="button" value="Отключить все уведо
 <thead>
   <tr>
     <td colspan="[% num_columns FILTER html %]" align="center" width="50%">
-      <b>Когда мои отношения с этим [% terms.bug %] is:</b>
+      <b>Моя роль в [% terms.bug_obj %]:</b>
     </td>
     <td rowspan="2" width="40%">
-      <b>Я должен получать оповещения о:</b>
+      <b>Уведомлять о событиях:</b>
     </td>
   </tr>
 
@@ -247,14 +247,12 @@ document.write('<input type="button" value="Отключить все уведо
 <b>Дублирование оповещений</b>
 
 <p>
-Если вы наблюдаете за пользователем, это как если бы вы стояли на его месте для получения электронной почты. Электронная почта отправляется или не отправляется согласно <u>твой</u>
-преференции для <u>их</u> Отношение к [% terms.bug %]
-(например). Назначатель.
+Вы получаете уведомления с учётом роли наблюдаемого пользователя в [% terms.bug_obj %]. Например, если он исполнитель, действуют ваши настройки для исполнителя.
 </p>
 
 <p>
 [% IF watchedusers.size %]
-Вы замещаете пользователей:
+Вы наблюдаете за пользователями:
   </p>
   <p>
     <select id="watched_by_you" name="watched_by_you" multiple="multiple" size="5">
@@ -289,10 +287,10 @@ document.write('<input type="button" value="Отключить все уведо
   [% END %]
 </p>
 
-<b>Игнорировать [% terms.Bugs %]</b>
+<b>Не получать уведомления о выбранных [% terms.bugs_obj %]</b>
 
 <p>
-  Вы можете указать список [% terms.bugs %] Вы никогда не хотите получать уведомления по электронной почте, добавляя свой идентификатор (идентификаторы) в виде списка, разделенного запятой. Удаление [% terms.abug %] Выбрав его из текущего проигнорированного списка, вы повторно включите уведомления по электронной почте. [% terms.bug %].
+  Введите через запятую номера [% terms.bugs_gen %], по которым не хотите получать письма. Чтобы возобновить уведомления, удалите нужную [% terms.bug_acc %] из списка.
 </p>
 [% IF user.bugs_ignored.size %]
   <p>
@@ -320,6 +318,6 @@ document.write('<input type="button" value="Отключить все уведо
   </p>
 [% END %]
 
-<p>Добавить [% terms.bugs %]:<br>
+<p>Добавить [% terms.bugs_acc %]:<br>
   <input type="text" id="add_ignored_bugs"
          name="add_ignored_bugs" size="60"></p>

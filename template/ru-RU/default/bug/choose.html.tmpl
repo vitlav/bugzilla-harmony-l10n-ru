@@ -21,7 +21,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% UNLESS header_done %]
-  [% PROCESS bug/process/header.html.tmpl title = "Поиск по $terms.bug номер" %]
+  [% PROCESS bug/process/header.html.tmpl title = "Поиск $terms.bug_gen по номеру" %]
   [% header_done = 1 %]
 [% END %]
 
@@ -37,9 +37,9 @@
 
 <form method="get" action="[% basepath FILTER none %]show_bug.cgi" data-no-csrf>
   <p>
-    Вы можете найти один [% terms.bug %] Войдя в его [% terms.bug %] Ид здесь:
+    Номер [% terms.bug_gen %]:
     <input name="id" size="6">
-    <input type="submit" id="show" value="Покажите мне это [% terms.Bug %]">
+    <input type="submit" id="show" value="Показать [% terms.bug_acc %]">
   </p>
 </form>
 

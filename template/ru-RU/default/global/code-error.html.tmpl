@@ -129,7 +129,7 @@
 
   [% ELSIF error == "extension_disabled" %]
     [% title = "Расширение отключено" %]
-    Вы не можете получить доступ к этой странице, потому что расширение[% name FILTER html %]Он инвалид.
+    Вы не можете получить доступ к этой странице, потому что расширение [% name FILTER html %] Он инвалид.
 
   [% ELSIF error == "extension_must_be_subclass" %]
     <code>[% package FILTER html %]</code> из
@@ -214,7 +214,7 @@
     Введённый штамп времени <code>[% timestamp FILTER html %]</code> не удалось преобразовать в действительную дату и время.
 
   [% ELSIF error == "invalid_webservergroup" %]
-    Группа [% group FILTER html %]не существует. Проверьте значение параметра $webservergroup в [% constants.bz_locations.localconfig FILTER html %].
+    Группа [% group FILTER html %] не существует. Проверьте значение параметра $webservergroup в [% constants.bz_locations.localconfig FILTER html %].
 
   [% ELSIF error == "mismatched_bug_ids_on_obsolete" %]
     Приложение [% attach_id FILTER html %] прикрепляется к другому [% terms.bug %], Но вы пытались пометить его как устаревший, создавая новую привязанность к нему.
@@ -229,7 +229,7 @@
 
   [% ELSIF error == "flag_unexpected_object" %]
     [% title = "Недопустимый объект согласования" %]
-    Флаги не могут быть установлены для объектов типа [% caller FILTER html %]. Они могут быть установлены только для [% terms.bugs %] и прикреплений.
+    Флаги не могут быть установлены для объектов типа [% caller FILTER html %]. Они могут быть установлены только для [% terms.bugs_gen %] и прикреплений.
 
   [% ELSIF error == "flag_type_requestee_disabled" %]
     [% title = "Флаг не запрашивается у конкретного лица" %]

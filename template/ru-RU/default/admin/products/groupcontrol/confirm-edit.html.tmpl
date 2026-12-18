@@ -27,13 +27,13 @@
 [% PROCESS global/header.html.tmpl title = title %]
 [% FOREACH group = mandatory_groups %]
 <P>
-группа[% group.name FILTER html %]"Влияние" [% group.count %]
+группа [% group.name FILTER html %]"Влияние" [% group.count %]
 [%+ terms.bugs %] ' с этого момента является обязательной и будет добавлена к списку групп каждой
 [% END %]
 
 [% FOREACH group = na_groups %]
 <P>
-группа[% group.name FILTER html %]"Влияние" [% group.count %]&nbsp;
+группа [% group.name FILTER html %]"Влияние" [% group.count %]&nbsp;
 [% terms.bugs %] Для которых группа больше не применяется и будет удалена.[% END %]
 <form action="[% basepath FILTER none %]editproducts.cgi" method="post">
 

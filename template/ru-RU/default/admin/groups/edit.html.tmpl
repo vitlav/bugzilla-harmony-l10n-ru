@@ -124,7 +124,7 @@
 
     [% IF group.is_bug_group %]
       <tr>
-        <th>Использовать для [% terms.Bugs %]:</th>
+        <th>Использовать для [% terms.bugs_gen %]:</th>
         <td>
           <input type="checkbox" name="isactive"
                  value="1" [% 'checked="checked"' IF group.is_active %]>
@@ -142,7 +142,7 @@
         (&quot;Члены группы <var>X</var> автоматически включены в
          [%+ group.name FILTER html %]&quot;)</th>
       <th>Группы, включающие данную группу<br>
-        (&quot;Члены группы [% group.name FILTER html %]автоматически включаются в ...&quot;)</th>
+        (&quot;Члены группы [% group.name FILTER html %] автоматически включаются в ...&quot;)</th>
     </tr>
     <tr>
       <td class="one">

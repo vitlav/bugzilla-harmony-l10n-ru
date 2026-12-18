@@ -299,7 +299,7 @@
         <h2 id="header-search-label">Быстрый поиск</h2>
         <span class="icon" aria-hidden="true"></span>
         <input role="searchbox" id="quicksearch_top" class="dropdown-button" name="quicksearch" autocomplete="off"
-               value="[% quicksearch FILTER html %]" placeholder="Поиск [% terms.Bugs %]"
+               value="[% quicksearch FILTER html %]" placeholder="Поиск [% terms.bugs_gen %]"
                title="Войдите в [% terms.bug %] количество или некоторые поисковые термины" aria-controls="header-search-dropdown"
                aria-labelledby="header-search-label">
         [% PROCESS "global/header-search-dropdown.html.tmpl" %]
@@ -308,9 +308,9 @@
     <nav id="header-nav">
       <ul class="links">
         <li class="link-browse">
-          <a href="[% basepath FILTER none %]describecomponents.cgi" title="просматривать [% terms.bugs %] по компонентам">
+          <a href="[% basepath FILTER none %]describecomponents.cgi" title="Просмотр [% terms.bugs_gen %] по компонентам">
             <span class="icon" aria-hidden="true"></span>
-            <span class="label">просматривать</span>
+            <span class="label">Обзор</span>
           </a>
         </li>
         <li class="link-search">
@@ -321,7 +321,7 @@
         </li>
         [% IF user.id %]
           <li class="link-file">
-            <a href="[% basepath FILTER none %]enter_bug.cgi" title="Файл новый [% terms.bug %]">
+            <a href="[% basepath FILTER none %]enter_bug.cgi" title="Создать [% terms.bug_acc %]">
               <span class="icon" aria-hidden="true"></span>
               <span class="label">Создать задачу</span>
             </a>

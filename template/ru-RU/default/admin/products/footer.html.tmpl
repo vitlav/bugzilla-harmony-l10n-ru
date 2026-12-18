@@ -58,7 +58,7 @@
 
 [% IF product && !no_edit_product_link %]
   Редактировать продукт <a
-  title="Редактировать продукт[% product.name FILTER html %]'
+  title="Редактировать продукт [% product.name FILTER html %]'
          [%- classification_text %]"
   href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=[% product.name FILTER uri %]">
         '[% product.name FILTER html %]'</a>.

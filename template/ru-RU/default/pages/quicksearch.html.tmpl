@@ -69,7 +69,7 @@
 
   <li>Просто нарисовать <strong>номер</strong> В поле поиска вы попадете прямо в [% terms.bug %] с этим удостоверением.
     [% IF Param('usebugaliases') %]
-      Кроме того, просто набрав <strong>псевдоним</strong> из [% terms.abug %]
+      Кроме того, просто набрав <strong>псевдоним</strong> из [% terms.bug_gen %]
       Вы будете вести вас к этому [% terms.bug %].
     [% END %]
   </li>
@@ -272,7 +272,7 @@
     </tr>
     <tr>
       <td class="field_name">[% field_descs.priority FILTER html %]</td>
-      <td class="field_nickname">"<strong>P1</strong>" (как слово в любом месте поискового запроса) означает "найти [% terms.bugs %] с наивысшим приоритетом". "P2" означает второй по важности приоритет и т.д.
+      <td class="field_nickname">"<strong>P1</strong>" (как слово в любом месте поискового запроса) означает "найти [% terms.bugs_acc %] с наивысшим приоритетом". "P2" означает второй по важности приоритет и т.д.
         <p>Поиск по "<strong>Р1-3</strong>" найдёт [% terms.bugs %] с любым из трёх самых высоких приоритетов и т.д.</p>
       </td>
     </tr>

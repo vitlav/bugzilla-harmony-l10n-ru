@@ -117,7 +117,7 @@
           <tr>
           <td>&nbsp;</td>
           <td>
-            [% Param('passwdqc_desc') FILTER html_light %]
+            [% IF Param('passwdqc_desc') == 'The password must be complex.' %]Используйте сложный пароль.[% ELSE %][% Param('passwdqc_desc') FILTER html_light %][% END %]
           </td>
           </tr>
           <tr>
