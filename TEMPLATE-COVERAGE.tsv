@@ -190,7 +190,7 @@ bug/tagging.html.tmpl	ru-RU
 bug/time.html.tmpl	upstream
 config.js.tmpl	upstream
 config.rdf.tmpl	upstream
-email/bugmail-common.txt.tmpl	upstream
+email/bugmail-common.txt.tmpl	ru-RU
 email/bugmail-header.txt.tmpl	ru-RU
 email/bugmail.html.tmpl	ru-RU
 email/bugmail.txt.tmpl	ru-RU

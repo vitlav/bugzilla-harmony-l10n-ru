@@ -36,7 +36,7 @@
 [% END %]
 [% IF referenced_bugs.size %]
 
-Упомянуто [% terms.Bugs %]:
+Упомянутые задачи:
 
 [% FOREACH ref = referenced_bugs %]
 [%+ urlbase %]show_bug.cgi?id=[% ref.id %]
@@ -64,15 +64,16 @@
     [% IF !isnew && changer.id != last_changer %]
       [% last_changer = changer.id %]
       [% IF change.blocker %]
-        [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug %] [%+ change.blocker.id %], у которой изменился статус.
+        [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug_gen %] [%+ change.blocker.id %], у которой изменился статус.
 
 [%+ terms.Bug %] [%+ change.blocker.id %] Аннотация: [% change.blocker.short_desc %]
 [%+ urlbase %]show_bug.cgi?id=[% change.blocker.id %]
       [% ELSE %]
-        [%~ changer.identity %] changed:
+Автор изменений: [% changer.identity %]
       [% END %]
 
-           Что |Удалено |Добавлено ----------------------------------------------------------------------------
+[%+ format_columns(3, "Что", "Удалено", "Добавлено") -%]
+-----------------------------------------------------------------------------
 [%+ END %][%# End of IF. This indentation is intentional! ~%]
     [% PROCESS "email/bugmail-common.txt.tmpl"%]
     [%~ IF isnew %]

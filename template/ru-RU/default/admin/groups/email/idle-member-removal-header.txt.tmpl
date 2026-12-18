@@ -8,5 +8,5 @@
 [% PROCESS global/variables.none.tmpl %]
 From: [% Param('mailfrom') %]
 To: [% group.owner.email %]
-Subject: [[% terms.BugzillaTitle %]] Члены праздной группы отстранены от [% group.name %]
+Subject: [[% terms.BugzillaTitle || terms.Bugzilla %]] Из группы «[% group.name %]» исключены неактивные участники
 X-Bugzilla-Type: admin

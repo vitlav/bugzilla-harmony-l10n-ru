@@ -26,29 +26,29 @@ To: [% emailaddress %]
 Subject: [% PROCESS subject %]
 X-Bugzilla-Type: admin
 
-Запрос был аннулирован с адреса [% remoteaddress %].
+С адреса [% remoteaddress %] отменили запрос.
 
-Если вы не просили об этом, это может быть либо честным.
-Ошибка или попытка взломать вашу [% terms.Bugzilla %] account.
+Если вы не отменяли запрос, возможно, кто-то ошибся или попытался
+получить доступ к вашей учётной записи в [% terms.Bugzilla %].
+Проверьте сведения ниже. Если они вызывают подозрения, перешлите
+письмо администратору по адресу [% Param('maintainer') %].
 
-Ознакомьтесь с параметрами жетона и перешлите это сообщение по адресу [% Param('maintainer') %] , если у вас есть подозрения.
-
-            Жетон: [% token %]
-       Тип жетона: [% tokentype %]
-             Пользователь: [% emailaddress %]
-       Дата выдачи: [% issuedate FILTER time("%Y-%m-%d %H:%M:%S %Z", timezone) %]
-       Данные: [% eventdata %]
-Причина отказа: [% PROCESS cancelactionmessage %]
+Токен: [% token %]
+Тип токена: [% tokentype %]
+Пользователь: [% emailaddress %]
+Дата выдачи: [% issuedate FILTER time("%d.%m.%Y %H:%M:%S %Z", timezone) %]
+Данные: [% eventdata %]
+Причина отмены: [% PROCESS cancelactionmessage %]
 
 [% BLOCK subject %]
   [% IF tokentype == 'new_account' %]
-    Отменен запрос на регистрацию пользователя
+    Отменён запрос на регистрацию пользователя
   [% ELSIF tokentype == 'password' %]
-    Отменен запрос на изменение пароля
+    Отменён запрос на изменение пароля
   [% ELSIF tokentype == 'emailnew' OR tokentype == 'emailold' %]
-    Отменен запрос на изменение адреса электронной почты
+    Отменён запрос на изменение адреса электронной почты
   [% ELSE %]
-    [% tokentype %] Токен отменен
+    [% tokentype %] — токен отменён
   [% END %]
 [% END %]
 
@@ -57,23 +57,23 @@ X-Bugzilla-Type: admin
     Пользователь [% email %] уже существует.
 
   [% ELSIF cancelaction == 'email_change_canceled' %]
-    Отменен запрос на изменение адреса электронной почты с [% old_email %] на [% new_email %] .
+    Отменён запрос на изменение адреса электронной почты с [% old_email %] на [% new_email %].
 
   [% ELSIF cancelaction == 'email_change_canceled_reinstated' %]
-    Отменен запрос на изменение адреса электронной почты на [% new_email %] . Восстановлены прежние значения.
+    Отменён запрос на изменение адреса электронной почты на [% new_email %]. Восстановлены прежние значения.
 
   [% ELSIF cancelaction == 'emailold_change_canceled' %]
-    Отменен запрос на изменение адреса электронной почты на [% new_email %] .
+    Отменён запрос на изменение адреса электронной почты на [% new_email %].
 
   [% ELSIF cancelaction == 'password_change_canceled' %]
-    Запрос на изменение пароля отменен пользователем.
+    Запрос на изменение пароля отменён пользователем.
 
   [% ELSIF cancelaction == 'account_creation_canceled' %]
-    Создание учетной записи пользователя [% emailaddress %]
-    отменено.
+    Создание учётной записи пользователя [% emailaddress %]
+    отменёно.
 
   [% ELSIF cancelaction == 'user_logged_in' %]
-    Запрос на изменение пароля отменен входом в систему.
+    Запрос на изменение пароля отменён после входа в систему.
 
   [% ELSIF cancelaction == 'wrong_token_for_changing_passwd' %]
     Попытка использовать токен для смены пароля.
@@ -85,7 +85,7 @@ X-Bugzilla-Type: admin
     Попытка использовать токен для подтверждения изменения адреса.
 
   [% ELSIF cancelaction == 'wrong_token_for_creating_account' %]
-    Попытка использовать токен для создания учетной записи.
+    Попытка использовать токен для создания учётной записи.
 
   [% ELSIF cancelaction == 'wrong_token_for_mfa' %]
     Вы пытались использовать токен для MFA.
@@ -96,6 +96,6 @@ X-Bugzilla-Type: admin
     Функция отмены токена в [% terms.Bugzilla %] вызвана с неизвестным действием «[% cancelaction %]».
     Передайте метку действия, определённую в файле cancel-token.txt.tmpl.
 
-    Если вы не разработчик [% terms.Bugzilla %] , пожалуйста, перешлите это сообщение администратору: [% Param('maintainer') %].
+    Если вы не разработчик [% terms.Bugzilla %], пожалуйста, перешлите это сообщение администратору: [% Param('maintainer') %].
   [% END %]
 [% END %]
