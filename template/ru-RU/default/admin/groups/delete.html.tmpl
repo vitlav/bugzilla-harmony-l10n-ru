@@ -66,7 +66,7 @@
   [% END %]
 
   [% IF group.bugs.size %]
-    <p><b>[% group.bugs.size FILTER html %] [%+ terms.bug %] Отчеты видны только этой группе. Вы не можете удалить эту группу, пока
+    <p><b>[% group.bugs.size FILTER html %] [%+ terms.bug %] Отчёты видны только этой группе. Вы не можете удалить эту группу, пока
      [%+ terms.bugs %] используют его.</b>
 
     <br><a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=bug_group&amp;type0-0-0=equals&amp;value0-0-0=
@@ -135,16 +135,16 @@
     <p>
       <b>Там
       [% IF shared_queries > 1 %]
-         [% shared_queries %] Сохраненные поиски
+         [% shared_queries %] Сохранённые поиски
       [% ELSE %]
-        Сохраненный поиск
+        Сохранённый поиск
       [% END %]
       делится с этой группой.</b>
       Если вы удалите эту группу,
       [% IF shared_queries > 1 %]
-        Сохраненные поиски
+        Сохранённые поиски
       [% ELSE %]
-        Сохраненный поиск
+        Сохранённый поиск
       [% END %]
       Он снова станет частным.
     </p>

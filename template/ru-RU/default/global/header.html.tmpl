@@ -446,7 +446,7 @@
 [%# Show banner for users who have email disabled due to bounces %]
 [% IF user.bounce_count AND user.email_disabled %]
   <div id="message">
-    Изменить уведомления электронной почты были отключены для вашей учетной записи из-за проблем с доставкой на ваш адрес.
+    Изменить уведомления электронной почты были отключены для вашей учётной записи из-за проблем с доставкой на ваш адрес.
     <a href="/bounced_emails/[% user.id FILTER uri %]" id="bounced_emails_link">Просмотр недавних ошибок и реактивация электронной почты</a>.
   </div>
 [% END %]
