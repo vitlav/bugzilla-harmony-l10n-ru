@@ -237,7 +237,7 @@
         [% IF bugs.size > 1 && caneditbugs && !dotweak %]
           | <a id="change-several" href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]
             [%- "&order=$qorder" FILTER html IF order %]&amp;tweak=1"
-            >Изменения&nbsp;Несколько&nbsp;[% terms.Bugs %]&nbsp;по адресу&nbsp;Один раз</a>
+            >Изменить несколько [% terms.bugs_gen %] сразу</a>
         [% END %]
       [% END %]
     </td>

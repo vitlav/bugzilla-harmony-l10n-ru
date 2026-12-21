@@ -101,10 +101,10 @@ field.rep_platform	Платформа	5.2 global/field-descs
 field.reporter	Инициатор	5.2 global/field-descs
 field.reporter_accessible	Инициатор доступен?	5.2 global/field-descs
 field.reporter_realname	Полное имя инициатора	5.2 global/field-descs
-field.requestees.login_name	Инициатор согласования	5.2 global/field-descs
+field.requestees.login_name	Адресат запроса	Harmony global/field-descs
 field.resolution	Решение	5.2 global/field-descs
 field.see_also	Ссылки	5.2 global/field-descs
-field.setters.login_name	Исполнитель согласования	5.2 global/field-descs
+field.setters.login_name	Установивший флаг	Harmony global/field-descs
 field.setting	Настройка	5.2 global/field-descs
 field.settings	Настройки	5.2 global/field-descs
 field.short_desc	Аннотация	5.2 global/field-descs

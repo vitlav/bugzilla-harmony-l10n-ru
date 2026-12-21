@@ -29,16 +29,16 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-           title = "$terms.Bugzilla Система Quip"
-           header = "Добавьте своё изречение"
+           title = "Цитаты в $terms.Bugzilla"
+           header = "Придумайте остроумный заголовок"
  %]
 
 [% IF added_quip %]
   <p>
     <font color="red">
-      Ваша мысль '<tt>[% added_quip FILTER html %]</tt>' была добавлена.
+      Ваша цитата «<tt>[% added_quip FILTER html %]</tt>» добавлена.
       [% IF Param("quip_list_entry_control") == "moderated" AND !user.in_group('bz_quip_moderators') %]
-        Она будет использована после подтверждения.
+        Она появится в заголовках после одобрения модератором.
       [% END %]
     </font>
   </p>
@@ -47,26 +47,28 @@
 [% IF deleted_quip %]
   <p>
     <font color="red">
-      Цитата '<tt>[% deleted_quip FILTER html %]</tt>' была удалена.
+      Цитата «<tt>[% deleted_quip FILTER html %]</tt>» удалена.
     </font>
   </p>
 [% END %]
 
 [% IF approved or unapproved %]
-  <p>[% approved.size %] цитат разрешено и [% unapproved.size %] цитат запрещено</p>
+  <p>Одобрено цитат: [% approved.size %]. Не одобрено: [% unapproved.size %].</p>
 [% END %]
 
 
 <p>
-  [% terms.Bugzilla %] выбирает случайную цитату из копилки для заголовка каждого список
-  [% terms.bug %] list.
+  Для заголовка каждого списка [% terms.bugs_gen %] система [% terms.Bugzilla %]
+  выбирает случайную цитату.
 </p>
 
 [% IF Param("quip_list_entry_control") != "closed" %]
   <p>
-    Вы можете добавлять свои свои изречения. Напишите что-нибудь мудрое, остроумное или просто смешное (пожалуйста, не пишите грубостей и непристойностей) и нажмите педаль.
+    Вы можете пополнить коллекцию цитат. Напишите что-нибудь остроумное,
+    забавное или даже скучное (только без грубостей и непристойностей, пожалуйста)
+    и нажмите кнопку «Добавить цитату».
     [% IF Param("quip_list_entry_control") == "moderated" AND !user.in_group('bz_quip_moderators') %]
-      Ваша цитата будет добавлена в копилку после подтверждения.
+      Цитата появится в заголовках только после одобрения модератором.
     [% END %]
   </p>
 
@@ -76,18 +78,18 @@
            value="[% issue_hash_token(['create-quips']) FILTER html %]">
     <input size="80" name="quip">
     <p>
-      <input type="submit" id="add" value="Добавить">
+      <input type="submit" id="add" value="Добавить цитату">
     </p>
   </form>
 [% ELSE %]
-  <p>Добавление цитат в данный момент запрещено.
+  <p>Сейчас добавлять цитаты нельзя.
   </p>
 [% END %]
 
 [% IF show_quips %]
   [% IF !user.in_group('bz_quip_moderators') %]
     <h2>
-      Что сейчас в копилке:
+      Все цитаты
     </h2>
     <ul>
       [% FOREACH quipid = quipids %]
@@ -96,9 +98,11 @@
       [% END %]
     </ul>
   [% ELSE %]
-    <h2>Редактировать существующие цитаты:</h2>
+    <h2>Редактирование цитат</h2>
     <p>
-      <strong>Примечание:</strong> Только разрешенные цитаты будут показаны. Если в настройках системы параметр 'quip_list_entry_control' установлен в <q>открытый</q>, введённые цитаты будут автоматически разрешены.
+      В заголовках появляются только одобренные цитаты.
+      Если для параметра <code>quip_list_entry_control</code> задано значение
+      <code>open</code>, новые цитаты одобряются автоматически.
     </p>
     <form name="editform" method="post" action="[% basepath FILTER none %]quips.cgi">
       <input type="hidden" name="action" value="approve">
@@ -109,7 +113,7 @@
           <th>Цитата</th>
           <th>Автор</th>
           <th>Действие</th>
-          <th>Разрешение</th>
+          <th>Одобрена</th>
         </tr></thead><tbody>
         [% FOREACH quipid = quipids %]
           <tr>
@@ -158,7 +162,7 @@
   [% END %]
 [% ELSE %]
   <p>
-    Те, кому нравится их мудрость в больших дозах, могут
+    Любители мудрости в больших дозах могут
     <a href="[% basepath FILTER none %]quips.cgi?action=show">посмотреть
     [% IF user.in_group('bz_quip_moderators') %]
       и изменить
