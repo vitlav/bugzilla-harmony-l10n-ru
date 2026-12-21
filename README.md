@@ -28,6 +28,11 @@ that template along with the patch.
 Copy `extensions/ComponentWatching/template/ru-RU` into the extension's
 `template` directory for the initial button labels.
 
+The Etersoft fork also provides a local etiquette page. Only installations
+with that page should copy `sites/etersoft/template/ru/default/pages/etiquette.html.tmpl`
+into the active Russian locale's `default/pages/` directory.
+Etersoft uses `ru` for its Russian templates, including extension templates.
+
 Select Russian in your browser's language preferences. On the baseline
 revision, browser language detection on native Mojolicious routes such as the
 home page requires the change proposed in [Harmony PR #202](https://github.com/bugzilla/harmony/pull/202).
