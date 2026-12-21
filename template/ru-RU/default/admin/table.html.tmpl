@@ -160,6 +160,8 @@
         [% IF content_use_field && field_descs.exists(row.${col.name}) %]
            [% colname = row.${col.name} %]
            [% field_descs.${colname} FILTER html %]
+        [% ELSIF col.name == 'default_bug_type' %]
+           [% display_value('bug_type', row.default_bug_type) FILTER html %]
         [% ELSIF content %]
             [% content FILTER html_light %]
         [% ELSE %]

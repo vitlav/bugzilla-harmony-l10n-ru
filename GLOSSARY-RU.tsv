@@ -133,6 +133,9 @@ resolution.WORKSFORME	Невоспроизводимая	5.2
 resolution.MOVED	Перемещена	5.2
 resolution.INCOMPLETE	Недостаточно данных	Harmony
 resolution.LATER	Позже	Harmony
+bug_type.defect	Дефект	Harmony
+bug_type.enhancement	Улучшение	Harmony
+bug_type.task	Задача	Harmony
 bug_severity.blocker	Чрезвычайная	5.2
 bug_severity.critical	Критическая	5.2
 bug_severity.major	Серьёзная	5.2

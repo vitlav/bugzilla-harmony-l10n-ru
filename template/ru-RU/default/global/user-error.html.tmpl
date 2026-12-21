@@ -296,11 +296,11 @@
                    [% bug_id FILTER uri %]&amp;GoAheadAndLogIn=1">войти в аккаунт</a> с соответствующими разрешениями.
 
   [% ELSIF error == "bug_type_required" %]
-    [% title = "Требуемый тип задачи" %]
-    Чтобы подать новый [% terms.bug %], Для начала необходимо выбрать тип:
+    [% title = "Не выбран тип задачи" %]
+    Чтобы создать [% terms.bug_acc %], выберите её тип:
     [% FOREACH type = bug_fields.bug_type.legal_values.pluck('name') %]
       [% IF loop.last %] или [% ELSIF !loop.first %], [% END %]
-      <strong>[% type FILTER html %]</strong>
+      <strong>[% display_value('bug_type', type) FILTER html %]</strong>
     [% END %].
 
   [% ELSIF error == "bug_url_invalid" %]

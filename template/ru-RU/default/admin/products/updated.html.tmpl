@@ -70,7 +70,8 @@
 
 [% IF changes.default_bug_type.defined %]
   <p>
-  Обновленный дефолт [% terms.bug %] Тип из '[% changes.default_bug_type.0 FILTER html %]"К"[% product.default_bug_type FILTER html %]'.
+  Тип [% terms.bug_gen %] по умолчанию изменён с «[% display_value('bug_type', changes.default_bug_type.0) FILTER html %]»
+  на «[% display_value('bug_type', product.default_bug_type) FILTER html %]».
   </p>
 [% END %]
 

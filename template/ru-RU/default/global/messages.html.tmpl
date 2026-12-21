@@ -216,7 +216,7 @@
         <li>Описание изменено на '[% comp.description FILTER html_light %]'</li>
       [% END %]
       [% IF changes.default_bug_type.defined %]
-        <li>По умолчанию [% terms.bug %] Тип обновлен до '[% comp.default_bug_type FILTER html %]'</li>
+        <li>Тип [% terms.bug_gen %] по умолчанию изменён на «[% display_value('bug_type', comp.default_bug_type) FILTER html %]»</li>
       [% END %]
       [% IF changes.initialowner.defined %]
         <li>Ответственный исполнитель заменен на '[% comp.default_assignee.login FILTER html %]'</li>

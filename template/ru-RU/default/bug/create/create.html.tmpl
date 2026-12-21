@@ -238,7 +238,7 @@ TUI_hide_default('expert_fields');
   <tr>
     <td colspan="2">
       <input type="button" id="expert_fields_controller"
-             value="Скрыть передовые поля" onClick="toggleAdvancedFields()">
+             value="Скрыть дополнительные поля" onClick="toggleAdvancedFields()">
       [%# Show the link if the browser supports JS %]
       <script [% script_nonce FILTER none %]>
         YAHOO.util.Dom.removeClass('expert_fields_controller',
@@ -430,12 +430,12 @@ TUI_hide_default('expert_fields');
       %]
       [% UNLESS assigned_to_disabled %]
         <span id="take_bug">
-          <button title="Назначьте себе"
+          <button title="Взять на себя"
                   type="button" class="minor" aria-controls="assigned_to"
-                  onclick="return take_bug('[% user.login FILTER js %]')">Бери.</button>
+                  onclick="return take_bug('[% user.login FILTER js %]')">Взять на себя</button>
         </span>
       [% END %]
-      <noscript>(Оставить пустой для присвоения компоненту по умолчанию цессионария)</noscript>
+      <noscript>(Оставьте поле пустым, чтобы назначить исполнителя компонента по умолчанию)</noscript>
     </td>
 
 [% IF Param("useqacontact") %]
@@ -518,7 +518,7 @@ TUI_hide_default('expert_fields');
   [% IF feature_enabled('jsonrpc') AND !cloned_bug_id
         AND user.settings.possible_duplicates.value == 'on' %]
     <tr id="possible_duplicates_container" class="bz_default_hidden">
-      <th>возможный<br>Дубликаты:</th>
+      <th>Возможные<br>дубликаты:</th>
       <td colspan="3">
         <div id="possible_duplicates"></div>
         <script [% script_nonce FILTER none %]>
@@ -810,7 +810,7 @@ TUI_hide_default('expert_fields');
       <input type="submit" id="commit" value="Создать задачу">
       &nbsp;&nbsp;&nbsp;&nbsp;
       <input type="submit" name="maketemplate" id="maketemplate" class="secondary"
-             value="Запомните ценности как закладочный шаблон"
+             value="Создать ссылку на шаблон"
              onclick="bz_no_validate_enter_bug=true" class="expert_fields">
     </td>
   </tr>

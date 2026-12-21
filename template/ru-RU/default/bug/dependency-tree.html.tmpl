@@ -128,8 +128,8 @@
         <span class="icon" aria-hidden="true"></span>
       </button>
     [% END %]
-    <span class="bug-type-label iconic" title="[% bug.bug_type FILTER html %]"
-          aria-label="[% bug.bug_type FILTER html %]" data-type="[% bug.bug_type FILTER html %]">
+    <span class="bug-type-label iconic" title="[% display_value('bug_type', bug.bug_type) FILTER html %]"
+          aria-label="[% display_value('bug_type', bug.bug_type) FILTER html %]" data-type="[% bug.bug_type FILTER html %]">
       <span class="icon" aria-hidden="true"></span>
     </span>
     <span class="summary[% ' deep' IF tree.dependencies.$bugid.size %][% ' duplicated' IF global.seen.$bugid %]">

@@ -2,7 +2,7 @@
 
 This preview targets Bugzilla Harmony commit
 [3da95cc44](https://github.com/bugzilla/harmony/commit/3da95cc44f0c0c3bcef6be1f3d6a57d1db6ee267).
-The current package includes 281 Russian templates for the core interface and
+The current package includes 282 Russian templates for the core interface and
 its Russian setup catalog. It covers the main pages, advanced search controls,
 administration, account and security settings, notifications, and the core
 JavaScript messages listed in the [translation status](TRANSLATION-STATUS.md).

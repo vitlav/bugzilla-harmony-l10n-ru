@@ -32,13 +32,13 @@
 %]
 
 <p>
-  Вы можете добавить эту ссылку:
-  &ldquo;<a href="[% basepath FILTER none %]enter_bug.cgi?[% url FILTER html %]">
-  [% IF short_desc %]
+  Добавьте ссылку «<a href="[% basepath FILTER none %]enter_bug.cgi?[% url FILTER html %]">
+  [%- IF short_desc -%]
     [% short_desc FILTER html %]
-  [% ELSE %]
-    [% terms.Bug %] шаблон входа
-  [% END %]</a>&rdquo;. Эта закладка поднимет <em>Введите [% terms.Bug %]</em> Страница с парафированными полями, как вы просили.
+  [%- ELSE -%]
+    Шаблон [% terms.bug_gen %]
+  [%- END -%]</a>» в закладки.
+  По этой ссылке откроется форма создания [% terms.bug_gen %] с уже заполненными полями.
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

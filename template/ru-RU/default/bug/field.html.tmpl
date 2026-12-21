@@ -191,7 +191,7 @@
               <label for="[% option_id FILTER html %]">
                 [% IF field.name == 'bug_type'%]
                   <span class="bug-type-label iconic-text" data-type="[% legal_value.name FILTER html %]">
-                    <span class="icon" aria-hidden="true"></span>[% legal_value.name FILTER html %]
+                    <span class="icon" aria-hidden="true"></span>[% display_value(field.name, legal_value.name) FILTER html %]
                   </span>
                 [% ELSE %]
                   [%- display_value(field.name, legal_value.name) FILTER html ~%]
