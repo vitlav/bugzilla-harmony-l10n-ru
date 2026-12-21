@@ -152,7 +152,7 @@
       </p>
     [% ELSE %]
       <p>
-        Двухфакторная аутентификация уже <b>disabled</b>.
+        Двухфакторная аутентификация уже <b>отключена</b>.
       </p>
     [% END %]
     <input type="hidden" name="mfa_action" id="mfa-action" value="enable">
@@ -173,8 +173,8 @@
       [% IF Param("duo_host")  %]
         <button type="button" id="mfa-select-duo">Duo Security</button><br>
         <blockquote>
-          Требуется a <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">Duo Security</a>
-          Аккаунт (рекомендуется для сотрудников Mozilla).
+          Нужна учётная запись <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">Duo Security</a>
+          (рекомендуется сотрудникам Mozilla).
         </blockquote>
       [% END %]
     </div>
