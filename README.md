@@ -20,6 +20,14 @@ To localize messages stored directly in core JavaScript, apply
 `git apply /path/to/pack/patches/core-js-ru.patch` in the Harmony checkout.
 The patched JavaScript uses Russian only when the page language is Russian.
 
+For the optional MyDashboard, ComponentWatching and InlineHistory extensions, apply
+`patches/extensions-js-ru.patch` after the core patch. It uses the same
+`bugzillaUiText` helper. Check it with `git apply --check` before applying it.
+InlineHistory reads the duplicate ID from the Russian comment template, so update
+that template along with the patch.
+Copy `extensions/ComponentWatching/template/ru-RU` into the extension's
+`template` directory for the initial button labels.
+
 Select Russian in your browser's language preferences. On the baseline
 revision, browser language detection on native Mojolicious routes such as the
 home page requires the change proposed in [Harmony PR #202](https://github.com/bugzilla/harmony/pull/202).

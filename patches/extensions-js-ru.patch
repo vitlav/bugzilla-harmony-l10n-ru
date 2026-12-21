@@ -1,0 +1,348 @@
+--- a/extensions/ComponentWatching/web/js/overlay.js
++++ b/extensions/ComponentWatching/web/js/overlay.js
+@@ -20,6 +20,14 @@
+    */
+   constructor() {
+     this._method = 'component-watching';
++    this.buttonLabels = new Map([
++      ['Watch', 'Подписаться'],
++      ['Unwatch', 'Отписаться'],
++      ['Watch This Product', 'Подписаться на продукт'],
++      ['Unwatch This Product', 'Отписаться от продукта'],
++      ['Watch This Component', 'Подписаться на компонент'],
++      ['Unwatch This Component', 'Отписаться от компонента'],
++    ]);
+     this.buttons = document.querySelectorAll('button.component-watching');
+
+     // Check if the user is logged in and the API key is available. If not, remove the Watch buttons.
+@@ -114,19 +122,21 @@
+   update_button($button, disabled, watchId = undefined) {
+     const { product, component } = $button.dataset;
+
++    const label = $button.getAttribute(watchId ? 'data-label-unwatch' : 'data-label-watch')
++      || (watchId ? 'Unwatch' : 'Watch');
++    $button.textContent = bugzillaUiText(label, this.buttonLabels.get(label) || label);
++
+     if (watchId) {
+       $button.dataset.watchId = watchId;
+-      $button.textContent = $button.getAttribute('data-label-unwatch') || 'Unwatch';
+       $button.title = component ?
+-        `Stop watching the ${component} component` :
+-        `Stop watching all components in the ${product} product`;
++        bugzillaUiText(`Stop watching the ${component} component`, `Отписаться от компонента «${component}»`) :
++        bugzillaUiText(`Stop watching all components in the ${product} product`, `Отписаться от всех компонентов продукта «${product}»`);
+     } else {
+       delete $button.dataset.watchId;
+
+-      $button.textContent = $button.getAttribute('data-label-watch') || 'Watch';
+       $button.title = component ?
+-        `Start watching the ${component} component` :
+-        `Start watching all components in the ${product} product`;
++        bugzillaUiText(`Start watching the ${component} component`, `Подписаться на компонент «${component}»`) :
++        bugzillaUiText(`Start watching all components in the ${product} product`, `Подписаться на все компоненты продукта «${product}»`);
+     }
+
+     $button.disabled = disabled;
+@@ -150,11 +160,11 @@
+         await this.unwatch(watchId);
+
+         if (component) {
+-          message = `You are no longer watching the ${component} component`;
++          message = bugzillaUiText(`You are no longer watching the ${component} component`, `Вы отписались от компонента «${component}»`);
+
+           this.get_buttons(product, component).forEach($button => this.update_button($button, false));
+         } else {
+-          message = `You are no longer watching all components in the ${product} product`;
++          message = bugzillaUiText(`You are no longer watching all components in the ${product} product`, `Вы отписались от всех компонентов продукта «${product}»`);
+
+           this.get_buttons(product).forEach($button => this.update_button($button, false));
+         }
+@@ -162,11 +172,11 @@
+         const watch = await this.watch(product, component);
+
+         if (component) {
+-          message = `You are now watching the ${component} component`;
++          message = bugzillaUiText(`You are now watching the ${component} component`, `Вы подписались на компонент «${component}»`);
+
+           this.get_buttons(product, component).forEach($button => this.update_button($button, false, watch.id));
+         } else {
+-          message = `You are now watching all components in the ${product} product`;
++          message = bugzillaUiText(`You are now watching all components in the ${product} product`, `Вы подписались на все компоненты продукта «${product}»`);
+
+           this.get_buttons(product).forEach($button => {
+             if ($button.dataset.component) {
+@@ -178,7 +188,7 @@
+         }
+       }
+     } catch (ex) {
+-      message = 'Your watch list could not be updated. Please try again later.';
++      message = bugzillaUiText('Your watch list could not be updated. Please try again later.', 'Не удалось обновить подписки. Повторите попытку позже.');
+       code = 1;
+     }
+
+--- a/extensions/InlineHistory/web/inline-history.js
++++ b/extensions/InlineHistory/web/inline-history.js
+@@ -13,43 +13,36 @@
+   init: function() {
+     Dom = YAHOO.util.Dom;
+
+-    var reDuplicate = /^\*\*\* \S+ \d+ has been marked as a duplicate of this/;
+-    var reBugId = /show_bug\.cgi\?id=(\d+)/;
++    // English templates do not supply the duplicate ID as an attribute.
++    var reDuplicate = /^\*\*\* \S+ (\d+) has been marked as a duplicate of this \S+\. \*\*\*$/;
+     var reHours = /Additional hours worked: \d+\.\d+/;
+
+     var comments = Dom.getElementsByClassName("bz_comment", 'div', 'comments');
+-    for (var i = 1, il = comments.length; i < il; i++) {
+-      // remove 'has been marked as a duplicate of this bug' comments
+-      var textDiv = Dom.getElementsByClassName('bz_comment_text', 'pre', comments[i]);
+-      if (textDiv) {
+-        var match = reDuplicate.exec(textDiv[0].textContent || textDiv[0].innerText);
+-        if (match) {
+-          // grab the comment and bug number from the element
+-          var comment = comments[i];
+-          var number = comment.id.substr(1);
+-          var time = this.trim(Dom.getElementsByClassName('bz_comment_time', 'span', comment)[0].innerHTML);
+-          var dupeId = 0;
+-          match = reBugId.exec(Dom.get('comment_text_' + number).innerHTML);
+-          if (match)
+-            dupeId = match[1];
+-          // remove the element
+-          comment.parentNode.removeChild(comment);
+-          comments[i] = false;
+-          // update the HTML for the history item to include the comment number
+-          if (dupeId == 0)
+-            continue;
+-          for (var j = 0, jl = ih_activity.length; j < jl; j++) {
+-            var item = ih_activity[j];
+-            if (item[5] == dupeId && item[1] == time) {
+-              // insert comment number and link into the header
+-              item[3] = item[3].substr(0, item[3].length - 6) // remove trailing </div>
+-                // add comment number
+-                + '<span class="bz_comment_number" id="c' + number + '">'
+-                + '<a href="#c' + number + '">Comment ' + number + '</a>'
+-                + '</span>'
+-                + '</div>';
+-              break;
+-            }
++    for (var i = 0, il = comments.length; i < il; i++) {
++      var comment = comments[i];
++      if (comment.id == 'c0')
++        continue;
++
++      var dupeId = comment.getAttribute('data-duplicate-id');
++      if (!dupeId) {
++        var text = comment.querySelector('.bz_comment_text');
++        var match = text && reDuplicate.exec(this.trim(text.textContent));
++        dupeId = match && match[1];
++      }
++      if (dupeId) {
++        var number = comment.id.substr(1);
++        var time = this.trim(comment.querySelector('.bz_comment_time').textContent);
++        for (var j = 0; j < ih_activity.length; j++) {
++          var item = ih_activity[j];
++          if (item[5] == dupeId && item[1] == time) {
++            // Transfer the anchor only when the corresponding history entry exists.
++            item[3] = item[3].slice(0, -6)
++              + '<span class="bz_comment_number" id="c' + number + '">'
++              + '<a href="#c' + number + '">' + bugzillaUiText('Comment ', 'Комментарий ') + number + '</a>'
++              + '</span></div>';
++            comment.parentNode.removeChild(comment);
++            comments[i] = false;
++            break;
+           }
+         }
+       }
+@@ -110,7 +103,8 @@
+           }
+         }
+
+-        var inline = (mainUser == user && time == mainTime);
++        // Duplicate entries need their own header for the comment link.
++        var inline = !item[5] && mainUser == user && time == mainTime;
+         var currentDiv = document.createElement("div");
+
+         // place ih_cc class on parent container if it's the only child
+--- a/extensions/MyDashboard/web/js/flags.js
++++ b/extensions/MyDashboard/web/js/flags.js
+@@ -46,7 +46,7 @@
+                 Y.one(`#${type}_loading`).addClass('bz_default_hidden');
+                 Y.one(`#${type}_count_refresh`).removeClass('bz_default_hidden');
+                 Y.one(`#${type}_flags_found`)
+-                    .setHTML(`${results.length} ${(results.length === 1 ? 'request' : 'requests')} found`);
++                    .setHTML(bugzillaUiText(`${results.length} ${(results.length === 1 ? 'request' : 'requests')} found`, `Найдено запросов: ${results.length}`));
+
+                 dataTable[type].set('data', results);
+                 dataTable[type].render(`#${type}_table`);
+@@ -54,7 +54,7 @@
+                 Y.one(`#${type}_loading`).addClass('bz_default_hidden');
+                 Y.one(`#${type}_count_refresh`).removeClass('bz_default_hidden');
+
+-                dataTable[type].showMessage(`Failed to load requests.`);
++                dataTable[type].showMessage(bugzillaUiText(`Failed to load requests.`, 'Не удалось загрузить запросы.'));
+             }
+         };
+
+@@ -100,7 +100,7 @@
+                     (MyDashboard.splinter_base.indexOf('?') == -1 ? '?' : '&') +
+                     'bug=' + encodeURIComponent(o.data.bug_id) +
+                     '&attachment=' + encodeURIComponent(o.data.attach_id) +
+-                    '" target="_blank" title="Review this patch">' +
++                    '" target="_blank" title="' + bugzillaUiText('Review this patch', 'Проверить патч') + '">' +
+                     o.value.htmlEncode() + '</a>';
+             }
+             else {
+@@ -122,16 +122,16 @@
+         // Requestee
+         dataTable.requestee = new Y.DataTable({
+             columns: [
+-                { key: "requester", label: "Requester", sortable: true },
+-                { key: "type", label: "Type", sortable: true,
++                { key: "requester", label: bugzillaUiText("Requester", "Инициатор запроса"), sortable: true },
++                { key: "type", label: bugzillaUiText("Type", "Тип"), sortable: true,
+                 formatter: flagNameFormatter, allowHTML: true },
+-                { key: "bug_id", label: "Bug", sortable: true,
++                { key: "bug_id", label: bugzillaUiText("Bug", "Задача"), sortable: true,
+                 formatter: bugLinkFormatter, allowHTML: true },
+-                { key: "updated", label: "Updated", sortable: true,
++                { key: "updated", label: bugzillaUiText("Updated", "Изменено"), sortable: true,
+                 formatter: updatedFormatter, allowHTML: true }
+             ],
+             strings: {
+-                emptyMessage: 'No requests found.',
++                emptyMessage: bugzillaUiText('No requests found.', 'Запросов не найдено.'),
+             }
+         });
+
+@@ -147,17 +147,17 @@
+         // Requester
+         dataTable.requester = new Y.DataTable({
+             columns: [
+-                { key:"requestee", label:"Requestee", sortable:true,
++                { key:"requestee", label:bugzillaUiText("Requestee", "Адресат запроса"), sortable:true,
+                 formatter: requesteeFormatter, allowHTML: true },
+-                { key:"type", label:"Type", sortable:true,
++                { key:"type", label:bugzillaUiText("Type", "Тип"), sortable:true,
+                 formatter: flagNameFormatter, allowHTML: true },
+-                { key:"bug_id", label:"Bug", sortable:true,
++                { key:"bug_id", label:bugzillaUiText("Bug", "Задача"), sortable:true,
+                 formatter: bugLinkFormatter, allowHTML: true },
+-                { key: "updated", label: "Updated", sortable: true,
++                { key: "updated", label: bugzillaUiText("Updated", "Изменено"), sortable: true,
+                 formatter: updatedFormatter, allowHTML: true }
+             ],
+             strings: {
+-                emptyMessage: 'No requests found.',
++                emptyMessage: bugzillaUiText('No requests found.', 'Запросов не найдено.'),
+             }
+         });
+
+--- a/extensions/MyDashboard/web/js/query.js
++++ b/extensions/MyDashboard/web/js/query.js
+@@ -29,6 +29,30 @@
+             default_query    = "assignedbugs";
+             refresh_interval = null;
+
++        // Only built-in queries have headings. Saved searches keep their user-defined names.
++        const queries = new Map([
++            ['assignedbugs', { heading: 'Назначены мне', description: 'Открытые задачи, в которых вы исполнитель.' }],
++            ['newbugs', { heading: 'Новые задачи от меня', description: 'Ваши новые и неподтверждённые задачи.' }],
++            ['inprogressbugs', { heading: 'Задачи от меня в работе', description: 'Ваши задачи, которые уже взяли в работу.' }],
++            ['openccbugs', { heading: 'Мои подписки', description: 'Открытые задачи, на которые вы подписаны.' }],
++            ['mentorbugs', { heading: 'Я наставник', description: 'Открытые задачи, в которых вы наставник.' }],
++            ['lastvisitedbugs', { heading: 'Обновлены с последнего посещения',
++                description: 'Задачи, которые изменились после вашего последнего просмотра.', mark_read: 'Отметить как просмотренные' }],
++            ['interestingbugs', { heading: 'Интересные задачи',
++                description: 'Задачи, которые могут вас заинтересовать.', mark_read: 'Убрать из интересных' }],
++            ['nevervisitbugs', { heading: 'Ещё не просмотрены',
++                description: 'Открытые задачи с вашим участием, которые вы ещё не просматривали.', mark_read: 'Отметить как просмотренные' }],
++            ['qacontactbugs', { heading: 'На моей приёмке', description: 'Открытые задачи, в которых вы отвечаете за приёмку.' }],
++            ['mybugs', { heading: 'Мои задачи' }],
++        ]);
++
++        document.querySelectorAll('#standard_queries option, #saved_queries option[value="mybugs"]').forEach(option => {
++            const query = queries.get(option.value);
++            if (query && (option.value !== 'mybugs' || option.textContent === 'My Bugs')) {
++                option.textContent = bugzillaUiText(option.textContent, query.heading);
++            }
++        });
++
+         // Grab last used query name from cookie or use default
+         var query_cookie = Y.Cookie.get("my_dashboard_query");
+         if (query_cookie) {
+@@ -68,14 +92,17 @@
+
+             try {
+                 const { result } = await Bugzilla.API.get('mydashboard/run_bug_query', { query: query_name });
+-                const { buffer, bugs, description, heading, mark_read } = result;
++                const { buffer, bugs } = result;
++                const translated = result.heading && queries.get(result.name);
++                const { description, heading, mark_read } = bugzillaUiText(result, translated || result);
++                const count = bugzillaUiText(`${bugs.length} bugs found`, `Найдено задач: ${bugs.length}`);
+
+                 Y.one('#query_loading').addClass('bz_default_hidden');
+                 Y.one('#query_count_refresh').removeClass('bz_default_hidden');
+                 Y.one("#query_container .query_description").setHTML(description);
+                 Y.one("#query_container .query_heading").setHTML(heading);
+                 Y.one("#query_bugs_found").setHTML(`<a href="${BUGZILLA.config.basepath}buglist.cgi?${buffer}" ` +
+-                    `target="_blank">${bugs.length} bugs found</a>`);
++                    `target="_blank">${count}</a>`);
+
+                 bugQueryTable.set('data', bugs);
+                 bugQueryTable.render("#query_table");
+@@ -95,7 +122,7 @@
+                 Y.one('#query_loading').addClass('bz_default_hidden');
+                 Y.one('#query_count_refresh').removeClass('bz_default_hidden');
+
+-                bugQueryTable.showMessage(`Failed to load bug list.`);
++                bugQueryTable.showMessage(bugzillaUiText(`Failed to load bug list.`, 'Не удалось загрузить список задач.'));
+             }
+         };
+
+@@ -108,21 +135,28 @@
+           `<a href="${BUGZILLA.config.basepath}show_bug.cgi?id=${data.bug_id}" target="_blank">
+           ${isNaN(value) ? value.htmlEncode().wbr() : value}</a>`;
+
++        const typeNames = new Map([['defect', 'Дефект'], ['enhancement', 'Улучшение'], ['task', 'Задача']]);
++        const typeFormatter = ({ value }) => {
++            const type = value || '';
++            const label = bugzillaUiText(type, typeNames.get(type) || type).htmlEncode();
++            return `<span class="bug-type-label iconic" title="${label}" aria-label="${label}" ` +
++                   `data-type="${type.htmlEncode()}"><span class="icon" aria-hidden="true"></span></span>`;
++        };
++
+         bugQueryTable = new Y.DataTable({
+             columns: [
+                 { key: Y.Plugin.DataTableRowExpansion.column_key, label: ' ', sortable: false },
+-                { key: "bug_type", label: "T", allowHTML: true, sortable: true,
+-                formatter: '<span class="bug-type-label iconic" title="{value}" aria-label="{value}" ' +
+-                           'data-type="{value}"><span class="icon" aria-hidden="true"></span></span>' },
+-                { key: "bug_id", label: "Bug", sortable: true, allowHTML: true, formatter: link_formatter },
+-                { key: "changeddate", label: "Updated", formatter: updatedFormatter,
++                { key: "bug_type", label: bugzillaUiText("T", "Тип"), allowHTML: true, sortable: true,
++                formatter: typeFormatter },
++                { key: "bug_id", label: bugzillaUiText("Bug", "Задача"), sortable: true, allowHTML: true, formatter: link_formatter },
++                { key: "changeddate", label: bugzillaUiText("Updated", "Изменена"), formatter: updatedFormatter,
+                 allowHTML: true, sortable: true },
+-                { key: "priority", label: "Pri", sortable: true, allowHTML: true},
+-                { key: "bug_status", label: "Status", sortable: true },
+-                { key: "short_desc", label: "Summary", sortable: true, allowHTML: true, formatter: link_formatter },
++                { key: "priority", label: bugzillaUiText("Pri", "Приоритет"), sortable: true, allowHTML: true},
++                { key: "bug_status", label: bugzillaUiText("Status", "Состояние"), sortable: true },
++                { key: "short_desc", label: bugzillaUiText("Summary", "Аннотация"), sortable: true, allowHTML: true, formatter: link_formatter },
+             ],
+             strings: {
+-                emptyMessage: 'Zarro Boogs found'
++                emptyMessage: bugzillaUiText('Zarro Boogs found', 'Задач не найдено.')
+             }
+         });
+
+@@ -151,7 +185,7 @@
+                             Y.one('#last_changes_stub_' + bug_id).setHTML(last_changes_template(last_changes));
+                         })();
+                     } catch ({ message }) {
+-                        bugQueryTable.showMessage(`Failed to load last changes.`);
++                        bugQueryTable.showMessage(bugzillaUiText(`Failed to load last changes.`, 'Не удалось загрузить последние изменения.'));
+                     }
+
+                     return stub_template({bug_id: bug_id});

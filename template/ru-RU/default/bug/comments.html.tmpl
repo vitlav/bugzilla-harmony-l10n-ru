@@ -154,7 +154,11 @@
   [% comment_text = comment.body_full %]
   [% RETURN IF comment_text == '' AND (comment.work_time - 0) != 0 AND !user.is_timetracker %]
 
-    <div id="c[% comment.count %]" class="bz_comment[% " bz_private" IF comment.is_private %]
+    <div id="c[% comment.count %]"
+         [% IF comment.type == constants.CMT_HAS_DUPE %]
+           data-duplicate-id="[% comment.extra_data FILTER html %]"
+         [% END %]
+         class="bz_comment[% " bz_private" IF comment.is_private %]
                 [% " bz_default_collapsed" IF comment.collapsed %]
                 [% " bz_comment_hilite" IF marks.${comment.count} %]
                 [% " bz_first_comment" IF comment.count == description %]">
