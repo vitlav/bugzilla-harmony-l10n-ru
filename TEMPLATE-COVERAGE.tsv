@@ -49,7 +49,7 @@ admin/custom_fields/confirm-delete.html.tmpl	ru-RU
 admin/custom_fields/create.html.tmpl	ru-RU
 admin/custom_fields/edit.html.tmpl	ru-RU
 admin/custom_fields/list.html.tmpl	ru-RU
-admin/default_select.html.tmpl	upstream
+admin/default_select.html.tmpl	ru-RU
 admin/fieldvalues/confirm-delete.html.tmpl	ru-RU
 admin/fieldvalues/create.html.tmpl	ru-RU
 admin/fieldvalues/edit.html.tmpl	ru-RU

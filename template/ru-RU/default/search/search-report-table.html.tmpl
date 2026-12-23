@@ -30,7 +30,7 @@ var queryform = "reportform"
 [% END %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Формирование отчета"
+  title = "Формирование отчёта"
   generate_api_token = 1
   onload = "doOnSelectProduct(0)"
   javascript = js_data
@@ -46,7 +46,7 @@ var queryform = "reportform"
   [% terms.bugs %] .
 </p>
 
-[% button_name = "Генерировать отчет" %]
+[% button_name = "Генерировать отчёт" %]
 
 <form method="get" action="[% basepath FILTER none %]report.cgi" name="reportform" id="reportform">
 

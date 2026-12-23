@@ -186,7 +186,18 @@ email1 =>
       _ " Выберите классификацию, чтобы сократить список." %]
 [% END %]
 
+[%# Only show these descriptions when the fields are available. %]
+[% optional_help = {
+  bug_interest_ts => "Дата и время, когда задача попала в список интересных.",
+  comment_tag => "Тег, присвоенный комментарию к задаче.",
+  productive_time => "Время работы над задачей, учтённое как продуктивное.",
+  "requestees.login_name" => "Пользователь, которому адресован запрос по флагу.",
+  "setters.login_name" => "Пользователь, который установил флаг.",
+} %]
 [% FOREACH help_field = bug_fields.keys %]
+  [% IF optional_help.$help_field.defined %]
+    [% vars.help_html.$help_field = optional_help.$help_field %]
+  [% END %]
 
   [%# Add help for custom fields. %]
   [% IF !vars.help_html.${help_field}.defined %]
@@ -200,9 +211,11 @@ email1 =>
 
   [%# Add help for the search types, for query.cgi. %]
   [% type_desc = BLOCK %]
-    Способ поиска по полю «[% vars.field_descs.${help_field} FILTER html %]».
+    Определяет, как сравнивать значение поля «[% vars.field_descs.${help_field} FILTER html %]» с поисковым запросом.
   [% END %]
   [% SET type_name = help_field _ '_type' %]
+  [% vars.field_descs.$type_name = "Условие поиска по полю «${vars.field_descs.$help_field}»"
+       UNLESS vars.field_descs.$type_name.defined %]
   [% vars.help_html.$type_name = type_desc %]
 [% END %]
 

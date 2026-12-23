@@ -300,7 +300,7 @@
         <span class="icon" aria-hidden="true"></span>
         <input role="searchbox" id="quicksearch_top" class="dropdown-button" name="quicksearch" autocomplete="off"
                value="[% quicksearch FILTER html %]" placeholder="Поиск [% terms.bugs_gen %]"
-               title="Войдите в [% terms.bug %] количество или некоторые поисковые термины" aria-controls="header-search-dropdown"
+               title="Введите номер [% terms.bug_gen %] или текст для поиска" aria-controls="header-search-dropdown"
                aria-labelledby="header-search-label">
         [% PROCESS "global/header-search-dropdown.html.tmpl" %]
       </section>
@@ -446,7 +446,7 @@
 [%# Show banner for users who have email disabled due to bounces %]
 [% IF user.bounce_count AND user.email_disabled %]
   <div id="message">
-    Изменить уведомления электронной почты были отключены для вашей учетной записи из-за проблем с доставкой на ваш адрес.
+    Изменить уведомления электронной почты были отключены для вашей учётной записи из-за проблем с доставкой на ваш адрес.
     <a href="/bounced_emails/[% user.id FILTER uri %]" id="bounced_emails_link">Просмотр недавних ошибок и реактивация электронной почты</a>.
   </div>
 [% END %]

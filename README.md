@@ -2,7 +2,7 @@
 
 This preview targets Bugzilla Harmony commit
 [3da95cc44](https://github.com/bugzilla/harmony/commit/3da95cc44f0c0c3bcef6be1f3d6a57d1db6ee267).
-The current package includes 281 Russian templates for the core interface and
+The current package includes 282 Russian templates for the core interface and
 its Russian setup catalog. It covers the main pages, advanced search controls,
 administration, account and security settings, notifications, and the core
 JavaScript messages listed in the [translation status](TRANSLATION-STATUS.md).
@@ -19,6 +19,19 @@ To localize messages stored directly in core JavaScript, apply
 `git apply --check /path/to/pack/patches/core-js-ru.patch` first, then
 `git apply /path/to/pack/patches/core-js-ru.patch` in the Harmony checkout.
 The patched JavaScript uses Russian only when the page language is Russian.
+
+For the optional MyDashboard, ComponentWatching and InlineHistory extensions, apply
+`patches/extensions-js-ru.patch` after the core patch. It uses the same
+`bugzillaUiText` helper. Check it with `git apply --check` before applying it.
+InlineHistory reads the duplicate ID from the Russian comment template, so update
+that template along with the patch.
+Copy `extensions/ComponentWatching/template/ru-RU` into the extension's
+`template` directory for the initial button labels.
+
+The Etersoft fork also provides a local etiquette page. Only installations
+with that page should copy `sites/etersoft/template/ru/default/pages/etiquette.html.tmpl`
+into the active Russian locale's `default/pages/` directory.
+Etersoft uses `ru` for its Russian templates, including extension templates.
 
 Select Russian in your browser's language preferences. On the baseline
 revision, browser language detection on native Mojolicious routes such as the

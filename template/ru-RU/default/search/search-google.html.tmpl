@@ -9,23 +9,25 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Поиск " _ terms.Bugs _ " Использование Google"
+  title = "Поиск $terms.bugs_gen через Google"
 %]
 
 [% WRAPPER search/tabs.html.tmpl %]
 
 <p>
-  Используйте <a href="https://www.google.com/">Google</a> Поисковая система для поиска [% terms.Bugzilla +%] [%+ terms.bugs %]. Найди [% terms.bugs %] Вы ищете, вводя слова, которые лучше всего описывают это.
+  Чтобы найти [% terms.bugs_acc %] через <a href="https://www.google.com/">Google</a>,
+  введите слова, которые описывают проблему.
 </p>
 
 <p>
-  Например, если [% terms.bug %] Вы ищете сбой браузера, когда вы заходите на безопасный веб-сайт со встроенной анимацией Flash, вы можете искать «безопасную SSL-вспышку».
+  Например, если браузер аварийно закрывается при переходе на сайт по HTTPS,
+  попробуйте запрос «сбой браузера HTTPS».
 </p>
 
 <p>
   <span style="color:red;">*</span>
-  Google индексирует только общедоступные [% terms.bugs %] И все они могут быть не представлены.
-<p>
+  Google индексирует только общедоступные [% terms.bugs_acc %]. Некоторые из них могут не попасть в результаты поиска.
+</p>
 
 <form method="get" action="https://www.google.com/search" data-no-csrf>
 <input type="hidden" name="sitesearch" value="bugzilla.mozilla.org">

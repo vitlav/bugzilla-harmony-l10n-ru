@@ -6,9 +6,10 @@ and the earlier Harmony port.
 
 ## Coverage
 
-The package includes 278 Russian core templates and one core setup catalog.
+The package includes 282 Russian core templates and one core setup catalog.
+The count includes the additional field reference page (`pages/fields.html.tmpl`).
 The [file inventory](TEMPLATE-COVERAGE.tsv) lists all 325 files under
-`template/en/default`. The 46 paths served from upstream consist of routing
+`template/en/default`. The 44 paths served from upstream consist of routing
 wrappers, code, and machine-readable formats with no ready user-interface
 text identified in the scan. Russian setup catalogs for Push and Example
 are retained from the preceding package.

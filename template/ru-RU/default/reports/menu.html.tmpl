@@ -26,7 +26,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Подготовка отчетов и диаграмм"
+  title = "Подготовка отчётов и диаграмм"
   doc_section = "reporting.html"
 %]
 
@@ -42,7 +42,7 @@
   </li>
   <li id="report_tabular">
     <strong>
-      <a href="[% basepath FILTER none %]query.cgi?format=report-table">Отчеты</a>
+      <a href="[% basepath FILTER none %]query.cgi?format=report-table">Отчёты</a>
     </strong> - таблицы количества задач в 1, 2 или 3 измерениях, в формате HTML или CSV.
   </li>
   [% IF feature_enabled('graphical_reports') %]

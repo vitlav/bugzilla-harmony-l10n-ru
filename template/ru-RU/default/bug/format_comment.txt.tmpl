@@ -38,7 +38,7 @@ X[% comment_body %]
 
 *** Эта [% terms.bug %] Он был отмечен как дубликат [% terms.bug %] [%+ comment.extra_data %] ***
 [% ELSIF comment.type == constants.CMT_HAS_DUPE %]
-*** [% terms.Bug %] [%+ comment.extra_data %] Он был отмечен как дубликат этого [% terms.bug %]. ***
+*** [% terms.Bug %] [%+ comment.extra_data %] отмечена как дубликат этой [% terms.bug_gen %]. ***
 [% ELSIF comment.type == constants.CMT_ATTACHMENT_CREATED %]
 [% UNLESS exclude_attachment %]
 Создано attachment [% comment.extra_data %]

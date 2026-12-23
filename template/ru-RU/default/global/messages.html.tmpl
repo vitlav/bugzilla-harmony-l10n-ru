@@ -31,21 +31,21 @@
 
 [% message = BLOCK %]
   [% IF    message_tag == "account_created" %]
-    Учетная запись [% otheruser.login FILTER html %] создана успешно.
+    Учётная запись [% otheruser.login FILTER html %] создана успешно.
     [% IF groups.size %]
       Проверьте и измените при необходимости принадлежность к группам.
     [% END %]
 
   [% ELSIF message_tag == "account_creation_canceled" %]
-    [% title = "Создание учетной записи отменено" %]
-    Создание учетной записи [% account FILTER html %] отменено.
+    [% title = "Создание учётной записи отменено" %]
+    Создание учётной записи [% account FILTER html %] отменено.
 
   [% ELSIF message_tag == "account_updated" %]
     [% IF changed_fields.size
           + groups_added_to.size + groups_removed_from.size
           + groups_granted_rights_to_bless.size + groups_denied_rights_to_bless.size %]
       [% title = "Пользователь $loginold обновленный" %]
-      Выполнены следующие изменения учетной записи
+      Выполнены следующие изменения учётной записи
       [%+ loginold FILTER html %]:
       <ul>
         [% FOREACH field = changed_fields %]
@@ -65,7 +65,7 @@
             [% ELSIF field == 'is_enabled' %]
               Пользователь был [% otheruser.is_enabled ? 'enabled' : 'disabled' %].
             [% ELSIF field == 'extern_id' %]
-              ID внешней учетной записи пользователя был изменён.
+              ID внешней учётной записи пользователя был изменён.
             [% ELSIF field == 'disable_mail' %]
               [% IF otheruser.email_disabled %]
                 Уведомления о задачах отключены.
@@ -104,7 +104,7 @@
         [% END %]
         [% IF groups_denied_rights_to_bless.size %]
           <li>
-            Учетной записи было отказано в праве благословлять
+            Учётной записи было отказано в праве благословлять
             [%+ groups_denied_rights_to_bless.join(', ') FILTER html %]
             группа[% 's' IF groups_denied_rights_to_bless.size > 1 %].
           </li>
@@ -112,16 +112,16 @@
       </ul>
     [% ELSE %]
       [% title = "Пользователь $otheruser.login не меняться" %]
-      Никаких изменений учетной записи
+      Никаких изменений учётной записи
       [%+ otheruser.login FILTER html %] не указано.
     [% END %]
 
   [% ELSIF message_tag == "account_deleted" %]
     [% title = "Пользователь $otheruser.login удалено" %]
-    Учетная запись [% otheruser.login FILTER html %] успешно удалена.
+    Учётная запись [% otheruser.login FILTER html %] успешно удалена.
 
   [% ELSIF message_tag == "account_disabled" %]
-    Учетная запись пользователя [% account FILTER html %] Он отключен, поэтому вы не можете изменить его пароль.
+    Учётная запись пользователя [% account FILTER html %] Он отключен, поэтому вы не можете изменить его пароль.
 
   [% ELSIF message_tag == "attachment_creation_failed" %]
      Задача создана, но приложение добавить не удалось. Воспользуйтесь ссылкой «Добавить приложение» ниже.
@@ -216,16 +216,16 @@
         <li>Описание изменено на '[% comp.description FILTER html_light %]'</li>
       [% END %]
       [% IF changes.default_bug_type.defined %]
-        <li>По умолчанию [% terms.bug %] Тип обновлен до '[% comp.default_bug_type FILTER html %]'</li>
+        <li>Тип [% terms.bug_gen %] по умолчанию изменён на «[% display_value('bug_type', comp.default_bug_type) FILTER html %]»</li>
       [% END %]
       [% IF changes.initialowner.defined %]
         <li>Ответственный исполнитель заменен на '[% comp.default_assignee.login FILTER html %]'</li>
       [% END %]
       [% IF changes.initialqacontact.defined %]
         [% IF comp.default_qa_contact.id %]
-          <li>Ответственный за приемку заменен на '[% comp.default_qa_contact.login FILTER html %]'</li>
+          <li>Ответственный за приёмку заменен на '[% comp.default_qa_contact.login FILTER html %]'</li>
         [% ELSE %]
-          <li>Ответственный за приемку не назначен</li>
+          <li>Ответственный за приёмку не назначен</li>
         [% END %]
       [% END %]
       [% IF changes.triage_owner_id.defined %]
@@ -656,7 +656,7 @@
     Введите полное имя администратора:
 
   [% ELSIF message_tag == "install_admin_get_password" %]
-    Введите пароль учетной записи администратора:
+    Введите пароль учётной записи администратора:
 
   [% ELSIF message_tag == "install_admin_created" %]
     [% user.login FILTER html %] Теперь он настроен как администратор.
@@ -731,7 +731,7 @@
     Переименование таблицы '[% old FILTER html %]' в '[% new FILTER html %]'...
 
   [% ELSIF message_tag == "install_urlbase_default" %]
-    Теперь по окончании установки [% terms.Bugzilla %] перейдите на страницу 'Настройки системы' (по ссылке внизу страницы учетной записи администратора) для проверки значений настроек - в частности, необходимо настроить параметр 'urlbase'.
+    Теперь по окончании установки [% terms.Bugzilla %] перейдите на страницу 'Настройки системы' (по ссылке внизу страницы учётной записи администратора) для проверки значений настроек - в частности, необходимо настроить параметр 'urlbase'.
 
   [% ELSIF message_tag == "install_reset_password" %]
     Укажите пароль для пользователя [% user.login FILTER html %]:

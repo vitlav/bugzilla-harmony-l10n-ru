@@ -90,7 +90,7 @@
 
     <th>
       <label for="bug_severity">
-        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_severity">Серьезность</a>:
+        <a href="https://wiki.mozilla.org/BMO/UserGuide/BugFields#bug_severity">Серьёзность</a>:
       </label>
     </th>
     <td>
@@ -176,7 +176,7 @@
 
   [% IF Param("useqacontact") %]
     <tr>
-      <th><label for="qa_contact">Приемка:</label></th>
+      <th><label for="qa_contact">Приёмка:</label></th>
       <td colspan="3">
         [% INCLUDE global/userselect.html.tmpl
              id => "qa_contact"
@@ -185,7 +185,7 @@
              size => 40
         %]
         <input type="checkbox" id="set_default_qa_contact" name="set_default_qa_contact" value="1">
-        <label for="set_default_qa_contact">Установить ответственного за приемку компонента</label>
+        <label for="set_default_qa_contact">Установить ответственного за приёмку компонента</label>
       </td>
     </tr>
   [% END %]

@@ -46,7 +46,7 @@
 
         [% class = (user.in_group('editusers') || user.in_group('disableusers') || user.can_bless) ? "" : "forbidden" %]
         <dt id="users" class="[% class %]"><a href="[% basepath FILTER none %]editusers.cgi">Пользователи</a></dt>
-        <dd class="[% class %]">Создание новых учетных записей и изменение существующих. Управление членством пользователей в группах.</dd>
+        <dd class="[% class %]">Создание новых учётных записей и изменение существующих. Управление членством пользователей в группах.</dd>
 
         [% class = (Param('useclassification') && user.in_group('editclassifications')) ? "" : "forbidden" %]
         <dt id="classifications" class="[% class %]"><a href="[% basepath FILTER none %]editclassifications.cgi">Разделы</a></dt>

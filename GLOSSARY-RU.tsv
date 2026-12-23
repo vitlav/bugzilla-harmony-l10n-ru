@@ -64,7 +64,7 @@ field.attachments.isprivate	Приложение конфиденциально	
 field.attachments.submitter	Создатель приложения	5.2 global/field-descs
 field.blocked	Блокирует	5.2 global/field-descs
 field.bug_group	Группа	5.2 global/field-descs
-field.bug_severity	Серьезность	5.2 global/field-descs
+field.bug_severity	Серьёзность	5.2 global/field-descs
 field.bug_status	Состояние	5.2 global/field-descs
 field.changeddate	Дата последнего изменения	5.2 global/field-descs
 field.cc	Подписчики	5.2 global/field-descs
@@ -94,17 +94,17 @@ field.owner_idle_time	Время бездействия исполнителя	5
 field.priority	Приоритет	5.2 global/field-descs
 field.product_id	Код продукта	5.2 global/field-descs
 field.product	Продукт	5.2 global/field-descs
-field.qa_contact	Приемка	5.2 global/field-descs
-field.qa_contact_realname	Полное имя приемщика	5.2 global/field-descs
+field.qa_contact	Приёмка	5.2 global/field-descs
+field.qa_contact_realname	Полное имя приёмщика	5.2 global/field-descs
 field.remaining_time	Осталось времени	5.2 global/field-descs
 field.rep_platform	Платформа	5.2 global/field-descs
 field.reporter	Инициатор	5.2 global/field-descs
 field.reporter_accessible	Инициатор доступен?	5.2 global/field-descs
 field.reporter_realname	Полное имя инициатора	5.2 global/field-descs
-field.requestees.login_name	Инициатор согласования	5.2 global/field-descs
+field.requestees.login_name	Адресат запроса	Harmony global/field-descs
 field.resolution	Решение	5.2 global/field-descs
 field.see_also	Ссылки	5.2 global/field-descs
-field.setters.login_name	Исполнитель согласования	5.2 global/field-descs
+field.setters.login_name	Установивший флаг	Harmony global/field-descs
 field.setting	Настройка	5.2 global/field-descs
 field.settings	Настройки	5.2 global/field-descs
 field.short_desc	Аннотация	5.2 global/field-descs
@@ -133,9 +133,12 @@ resolution.WORKSFORME	Невоспроизводимая	5.2
 resolution.MOVED	Перемещена	5.2
 resolution.INCOMPLETE	Недостаточно данных	Harmony
 resolution.LATER	Позже	Harmony
+bug_type.defect	Дефект	Harmony
+bug_type.enhancement	Улучшение	Harmony
+bug_type.task	Задача	Harmony
 bug_severity.blocker	Чрезвычайная	5.2
 bug_severity.critical	Критическая	5.2
-bug_severity.major	Серьезная	5.2
+bug_severity.major	Серьёзная	5.2
 bug_severity.normal	Существенная	5.2
 bug_severity.minor	Незначительная	5.2
 bug_severity.trivial	Тривиальная	5.2

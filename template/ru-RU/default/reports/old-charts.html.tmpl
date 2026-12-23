@@ -20,6 +20,7 @@
   #%]
 
 [% PROCESS "global/field-descs.none.tmpl" %]
+[% PROCESS "global/value-descs.none.tmpl" %]
 
 [% PROCESS global/header.html.tmpl
   title = "Диаграммы по $terms.bugs_dat"
@@ -39,7 +40,7 @@
           <td align="center">
             <select id="product" name="product">
               [% FOREACH product = products %]
-                <option value="[% product FILTER html %]">[% product FILTER html %]</option>
+                <option value="[% product FILTER html %]">[% IF product == '-All-' %]Все продукты[% ELSE %][% product FILTER html %][% END %]</option>
               [% END %]
             </select>
           </td>
@@ -48,12 +49,13 @@
           <th>Данные для диаграммы:</th>
           <td align="center">
             <select id="datasets" name="datasets" multiple="multiple" size="5">
-              [%# We cannot use translated statuses and resolutions from field-descs.none.html
-                # because old charts do not distinguish statuses from resolutions. %]
+              [%# Legacy datasets have no field name. Keep unknown values intact. %]
               [% FOREACH dataset = datasets %]
-                <option value="[% dataset.value FILTER html %]"
+                [% key = dataset.value %]
+                <option value="[% key FILTER html %]"
                   [% " selected=\"selected\"" IF dataset.selected %]>
-                  [% dataset.value FILTER html %]</option>
+                  [% (value_descs.bug_status.$key || value_descs.resolution.$key ||
+                      value_descs.bug_severity.$key || key) FILTER html %]</option>
               [% END %]
             </select>
           </td>

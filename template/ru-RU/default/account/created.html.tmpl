@@ -26,13 +26,13 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% title = BLOCK %]
-  Запрос на создание учетной записи '[% login FILTER html %]' зарегистрирован
+  Запрос на создание учётной записи '[% login FILTER html %]' зарегистрирован
 [% END %]
 
 [% PROCESS global/header.html.tmpl title = title %]
 
 <p>
-  Вам направлено по электронной почте сообщение со ссылкой для подтверждения создания учетной записи. Ссылка будет аннулирована, если Вы не подтвердите создание в течение [% constants.MAX_TOKEN_AGE FILTER html %] [%+ numeral(constants.MAX_TOKEN_AGE, 'дня', 'дней', 'дней') FILTER html %].
+  Вам направлено по электронной почте сообщение со ссылкой для подтверждения создания учётной записи. Ссылка будет аннулирована, если Вы не подтвердите создание в течение [% constants.MAX_TOKEN_AGE FILTER html %] [%+ numeral(constants.MAX_TOKEN_AGE, 'дня', 'дней', 'дней') FILTER html %].
 </p>
 
 [% PROCESS global/footer.html.tmpl %]
