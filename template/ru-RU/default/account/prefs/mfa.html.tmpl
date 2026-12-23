@@ -139,16 +139,16 @@
   [% ELSE %]
     [% IF Bugzilla.request_cache.mfa_warning %]
       <p class="mfa-warning-msg">
-        Ты <b>должен быть</b> Возможность двухфакторной аутентификации
         [% UNLESS Bugzilla.request_cache.mfa_grace_period_expired %]
-          перед <i>[% Bugzilla.user.mfa_required_date FILTER time %]</i>. После этой даты вы будете ограничены этой страницей до тех пор, пока не будет настроена 2FA.
+          <b>Включите двухфакторную аутентификацию</b> до <i>[% Bugzilla.user.mfa_required_date FILTER time %]</i>.
+          После этой даты вам будет доступна только эта страница, пока вы не завершите настройку.
         [% ELSE %]
-          Прежде чем продолжать использовать [% terms.Bugzilla %].
+          Чтобы продолжить работу в [% terms.Bugzilla %], <b>включите двухфакторную аутентификацию</b>.
         [% END %]
       </p>
       <p>
-        <b>Нужна помощь в создании 2FA?</b>
-        Вы можете хотеть <a href="[% MFA_HOWTO FILTER html %]">Прочитайте эти исчерпывающие инструкции</a>.
+        <b>Нужна помощь с настройкой?</b>
+        Прочитайте <a href="[% MFA_HOWTO FILTER html %]">подробную инструкцию</a>.
       </p>
     [% ELSE %]
       <p>
@@ -246,8 +246,8 @@
           <img src="[% basepath FILTER none %]images/duo.png" id="duo-logo" width="32" height="32">
           Проверка с помощью Duo Security будет выполнена до обновления вашей учётной записи.<br>
 
-          Ты должен быть <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">
-          Зарегистрированный в Duo Security через login.mozilla.com</a> Вы можете использовать Duo 2FA.
+          Чтобы использовать Duo для двухфакторной аутентификации, сначала
+          <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">зарегистрируйтесь в Duo Security через login.mozilla.com</a>.
         </p>
 
       </div>

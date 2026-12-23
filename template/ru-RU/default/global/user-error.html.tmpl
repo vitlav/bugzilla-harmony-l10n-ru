@@ -1254,7 +1254,7 @@
 
   [% ELSIF error == "need_quip" %]
     [% title = "Укажите цитату" %]
-    [% docslinks = {'quips.html' => 'О цитатах'} %]
+    [% docslinks = {'administering/quips.html' => 'О цитатах'} %]
     Введите цитату в текстовое поле.
 
   [% ELSIF error == "new_password_missing" %]
@@ -1296,7 +1296,7 @@
 
   [% ELSIF error == "no_new_quips" %]
     [% title = "Добавление цитат запрещено" %]
-    [% admindocslinks = {'quips.html' => 'Управление цитатами'} %]
+    [% admindocslinks = {'administering/quips.html' => 'Управление цитатами'} %]
     Настройками системы запрещено добавление новых цитат.
 
   [% ELSIF error == "no_page_specified" %]
