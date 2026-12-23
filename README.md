@@ -19,6 +19,8 @@ To localize messages stored directly in core JavaScript, apply
 `git apply --check /path/to/pack/patches/core-js-ru.patch` first, then
 `git apply /path/to/pack/patches/core-js-ru.patch` in the Harmony checkout.
 The patched JavaScript uses Russian only when the page language is Russian.
+Russian JavaScript messages take the word for a bug from
+`global/variables.none.tmpl`, so update the templates along with the patches.
 
 For the optional MyDashboard, ComponentWatching and InlineHistory extensions, apply
 `patches/extensions-js-ru.patch` after the core patch. It uses the same

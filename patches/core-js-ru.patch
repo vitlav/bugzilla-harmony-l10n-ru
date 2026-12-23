@@ -1,6 +1,6 @@
 --- a/js/global.js
 +++ b/js/global.js
-@@ -18,6 +18,10 @@
+@@ -18,6 +18,15 @@
 
  var BUGZILLA = $("#bugzilla-global").data("bugzilla");
 
@@ -8,10 +8,15 @@
 +    return /^ru(?:-|$)/i.test(document.documentElement.lang) ? russian : english;
 +}
 +
++// The terms come from global/variables.none.tmpl through the page header.
++function bugzillaTerm(name, fallback) {
++    return BUGZILLA?.terms?.[name] || fallback;
++}
++
  $(function () {
    $('body').addClass("platform-" + navigator.platform);
    $('.show_mini_login_form').on("click", function (event) {
-@@ -43,7 +47,7 @@
+@@ -43,7 +52,7 @@
    });
    $('.quicksearch_check_empty').on("submit", function (event) {
        if (this.quicksearch.value == '') {
@@ -20,7 +25,7 @@
            event.preventDefault();
        }
    });
-@@ -65,11 +69,11 @@
+@@ -65,11 +74,11 @@
      var new_query_text = document.getElementById('lob_new_query_text');
 
      if (action == "add") {
@@ -34,7 +39,7 @@
          new_query_text.style.display = 'none';
      }
  }
-@@ -150,7 +154,7 @@
+@@ -150,7 +159,7 @@
      if (mini_login.value != "" && mini_password.value != "") {
          return true;
      } else {
@@ -107,8 +112,8 @@
          initialLoad: false,
 -        MSG_EMPTY: 'No matching bugs found.',
 -        MSG_ERROR: 'An error occurred while searching for bugs, please try again.'
-+        MSG_EMPTY: bugzillaUiText('No matching bugs found.', "Подходящих задач не найдено."),
-+        MSG_ERROR: bugzillaUiText('An error occurred while searching for bugs, please try again.', "Ошибка поиска задач. Повторите попытку.")
++        MSG_EMPTY: bugzillaUiText('No matching bugs found.', `Подходящих ${bugzillaTerm('bugs_gen', 'задач')} не найдено.`),
++        MSG_ERROR: bugzillaUiText('An error occurred while searching for bugs, please try again.', `Ошибка поиска ${bugzillaTerm('bugs_gen', 'задач')}. Повторите попытку.`)
        }
      );
    },
@@ -145,7 +150,7 @@
 +      'and sharing the link in a bug comment instead.',
 +      `Размер файла (<strong>${(file_size / 1024).toFixed(1)} МБ</strong>) превышает допустимый предел ` +
 +      `(<strong>${(max_size / 1024).toFixed(1)} МБ</strong>). Загрузите файл в файловое хранилище ` +
-+      'и добавьте ссылку в комментарий к задаче.'
++      `и добавьте ссылку в комментарий к ${bugzillaTerm('bug_dat', 'задаче')}.`
 +    ) : '';
 +    const message_short = invalid ? bugzillaUiText('File too large', "Слишком большой файл") : '';
 

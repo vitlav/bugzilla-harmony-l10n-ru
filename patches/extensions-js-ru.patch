@@ -202,7 +202,7 @@
 +                { key: "type", label: bugzillaUiText("Type", "Тип"), sortable: true,
                  formatter: flagNameFormatter, allowHTML: true },
 -                { key: "bug_id", label: "Bug", sortable: true,
-+                { key: "bug_id", label: bugzillaUiText("Bug", "Задача"), sortable: true,
++                { key: "bug_id", label: bugzillaUiText("Bug", bugzillaTerm('Bug', 'Задача')), sortable: true,
                  formatter: bugLinkFormatter, allowHTML: true },
 -                { key: "updated", label: "Updated", sortable: true,
 +                { key: "updated", label: bugzillaUiText("Updated", "Изменено"), sortable: true,
@@ -225,7 +225,7 @@
 +                { key:"type", label:bugzillaUiText("Type", "Тип"), sortable:true,
                  formatter: flagNameFormatter, allowHTML: true },
 -                { key:"bug_id", label:"Bug", sortable:true,
-+                { key:"bug_id", label:bugzillaUiText("Bug", "Задача"), sortable:true,
++                { key:"bug_id", label:bugzillaUiText("Bug", bugzillaTerm('Bug', 'Задача')), sortable:true,
                  formatter: bugLinkFormatter, allowHTML: true },
 -                { key: "updated", label: "Updated", sortable: true,
 +                { key: "updated", label: bugzillaUiText("Updated", "Изменено"), sortable: true,
@@ -245,19 +245,19 @@
 
 +        // Only built-in queries have headings. Saved searches keep their user-defined names.
 +        const queries = new Map([
-+            ['assignedbugs', { heading: 'Назначены мне', description: 'Открытые задачи, в которых вы исполнитель.' }],
-+            ['newbugs', { heading: 'Новые задачи от меня', description: 'Ваши новые и неподтверждённые задачи.' }],
-+            ['inprogressbugs', { heading: 'Задачи от меня в работе', description: 'Ваши задачи, которые уже взяли в работу.' }],
-+            ['openccbugs', { heading: 'Мои подписки', description: 'Открытые задачи, на которые вы подписаны.' }],
-+            ['mentorbugs', { heading: 'Я наставник', description: 'Открытые задачи, в которых вы наставник.' }],
++            ['assignedbugs', { heading: 'Назначены мне', description: `Открытые ${bugzillaTerm('bugs', 'задачи')}, в которых вы исполнитель.` }],
++            ['newbugs', { heading: `Новые ${bugzillaTerm('bugs', 'задачи')} от меня`, description: `Ваши новые и неподтверждённые ${bugzillaTerm('bugs', 'задачи')}.` }],
++            ['inprogressbugs', { heading: `${bugzillaTerm('Bugs', 'Задачи')} от меня в работе`, description: `Ваши ${bugzillaTerm('bugs', 'задачи')}, которые уже взяли в работу.` }],
++            ['openccbugs', { heading: 'Мои подписки', description: `Открытые ${bugzillaTerm('bugs', 'задачи')}, на которые вы подписаны.` }],
++            ['mentorbugs', { heading: 'Я наставник', description: `Открытые ${bugzillaTerm('bugs', 'задачи')}, в которых вы наставник.` }],
 +            ['lastvisitedbugs', { heading: 'Обновлены с последнего посещения',
-+                description: 'Задачи, которые изменились после вашего последнего просмотра.', mark_read: 'Отметить как просмотренные' }],
-+            ['interestingbugs', { heading: 'Интересные задачи',
-+                description: 'Задачи, которые могут вас заинтересовать.', mark_read: 'Убрать из интересных' }],
++                description: `${bugzillaTerm('Bugs', 'Задачи')}, которые изменились после вашего последнего просмотра.`, mark_read: 'Отметить как просмотренные' }],
++            ['interestingbugs', { heading: `Интересные ${bugzillaTerm('bugs', 'задачи')}`,
++                description: `${bugzillaTerm('Bugs', 'Задачи')}, которые могут вас заинтересовать.`, mark_read: 'Убрать из интересных' }],
 +            ['nevervisitbugs', { heading: 'Ещё не просмотрены',
-+                description: 'Открытые задачи с вашим участием, которые вы ещё не просматривали.', mark_read: 'Отметить как просмотренные' }],
-+            ['qacontactbugs', { heading: 'На моей приёмке', description: 'Открытые задачи, в которых вы отвечаете за приёмку.' }],
-+            ['mybugs', { heading: 'Мои задачи' }],
++                description: `Открытые ${bugzillaTerm('bugs', 'задачи')} с вашим участием, которые вы ещё не просматривали.`, mark_read: 'Отметить как просмотренные' }],
++            ['qacontactbugs', { heading: 'На моей приёмке', description: `Открытые ${bugzillaTerm('bugs', 'задачи')}, в которых вы отвечаете за приёмку.` }],
++            ['mybugs', { heading: `Мои ${bugzillaTerm('bugs', 'задачи')}` }],
 +        ]);
 +
 +        document.querySelectorAll('#standard_queries option, #saved_queries option[value="mybugs"]').forEach(option => {
@@ -278,7 +278,7 @@
 +                const { buffer, bugs } = result;
 +                const translated = result.heading && queries.get(result.name);
 +                const { description, heading, mark_read } = bugzillaUiText(result, translated || result);
-+                const count = bugzillaUiText(`${bugs.length} bugs found`, `Найдено задач: ${bugs.length}`);
++                const count = bugzillaUiText(`${bugs.length} bugs found`, `Найдено ${bugzillaTerm('bugs_gen', 'задач')}: ${bugs.length}`);
 
                  Y.one('#query_loading').addClass('bz_default_hidden');
                  Y.one('#query_count_refresh').removeClass('bz_default_hidden');
@@ -295,7 +295,7 @@
                  Y.one('#query_count_refresh').removeClass('bz_default_hidden');
 
 -                bugQueryTable.showMessage(`Failed to load bug list.`);
-+                bugQueryTable.showMessage(bugzillaUiText(`Failed to load bug list.`, 'Не удалось загрузить список задач.'));
++                bugQueryTable.showMessage(bugzillaUiText(`Failed to load bug list.`, `Не удалось загрузить список ${bugzillaTerm('bugs_gen', 'задач')}.`));
              }
          };
 
@@ -321,8 +321,8 @@
 -                { key: "changeddate", label: "Updated", formatter: updatedFormatter,
 +                { key: "bug_type", label: bugzillaUiText("T", "Тип"), allowHTML: true, sortable: true,
 +                formatter: typeFormatter },
-+                { key: "bug_id", label: bugzillaUiText("Bug", "Задача"), sortable: true, allowHTML: true, formatter: link_formatter },
-+                { key: "changeddate", label: bugzillaUiText("Updated", "Изменена"), formatter: updatedFormatter,
++                { key: "bug_id", label: bugzillaUiText("Bug", bugzillaTerm('Bug', 'Задача')), sortable: true, allowHTML: true, formatter: link_formatter },
++                { key: "changeddate", label: bugzillaUiText("Updated", "Изменено"), formatter: updatedFormatter,
                  allowHTML: true, sortable: true },
 -                { key: "priority", label: "Pri", sortable: true, allowHTML: true},
 -                { key: "bug_status", label: "Status", sortable: true },
@@ -333,7 +333,7 @@
              ],
              strings: {
 -                emptyMessage: 'Zarro Boogs found'
-+                emptyMessage: bugzillaUiText('Zarro Boogs found', 'Задач не найдено.')
++                emptyMessage: bugzillaUiText('Zarro Boogs found', `${bugzillaTerm('zeroSearchResults', 'Задач не найдено')}.`)
              }
          });
 

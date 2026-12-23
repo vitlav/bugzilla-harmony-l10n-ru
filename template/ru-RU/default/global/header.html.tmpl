@@ -127,15 +127,24 @@
             string => {
                 # Please keep these in alphabetical order.
                 bug_type_required =>
-                    "Выберите тип задачи.",
+                    "Выберите тип ${terms.bug_gen}.",
                 component_required =>
                     "Выберите компонент.",
                 description_required =>
-                    "Введите описание задачи.",
+                    "Введите описание ${terms.bug_gen}.",
                 short_desc_required =>
-                    "Введите краткое описание задачи.",
+                    "Введите краткое описание ${terms.bug_gen}.",
                 version_required =>
                     "Выберите версию."
+            },
+            # Configured terms for the Russian strings in JavaScript.
+            terms => {
+                Bug => terms.Bug,
+                Bugs => terms.Bugs,
+                bug_dat => terms.bug_dat,
+                bugs => terms.bugs,
+                bugs_gen => terms.bugs_gen,
+                zeroSearchResults => terms.zeroSearchResults,
             }
         };
     %]
