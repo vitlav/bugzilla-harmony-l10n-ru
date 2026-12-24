@@ -35,12 +35,12 @@
     [% IF type == 'created' %]
         <a title="[% attachment.description FILTER html %]"
            href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">Приложение №[% attachment.id FILTER none %]</a>
-        в [% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] создано
+        к [% "$terms.bug_dat $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] создано
     [% ELSE %]
-        Изменения в
+        Изменения
         <a title="[% attachment.description FILTER html %]"
-           href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">приложение [% attachment.id FILTER none %]</a>
-        из [% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] представленный
+           href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">приложения [% attachment.id FILTER none %]</a>
+        [% "$terms.bug_gen $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %] сохранены
     [% END %]
   </dt>
   <dd>
@@ -51,8 +51,9 @@
     [% IF content_type_method == 'autodetect' %]
       <p>
         <b>Примечание:</b> [% terms.Bugzilla %] автоматически определила тип
-        <em>[% attachment.contenttype FILTER html %]</em> Для этой привязанности. Если это неправильно, исправьте значение, отредактировав приложение
-        <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">детали</a>.
+        <em>[% attachment.contenttype FILTER html %]</em> для этого приложения. Если тип определён неверно,
+        исправьте его в <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id FILTER none %]&amp;action=edit">свойствах
+        приложения</a>.
       </p>
     [% END %]
 
@@ -62,5 +63,5 @@
 </dl>
 
 <p class="change-summary attachment extra">
-<a href="[% basepath FILTER none %]attachment.cgi?bugid=[% attachment.bug_id FILTER none %]&amp;action=enter">Создать еще одну привязку [% terms.Bug %] [%+ attachment.bug_id FILTER none %]</a>
+<a href="[% basepath FILTER none %]attachment.cgi?bugid=[% attachment.bug_id FILTER none %]&amp;action=enter">Добавить ещё одно приложение к [% terms.bug_dat %] [%+ attachment.bug_id FILTER none %]</a>
 </p>

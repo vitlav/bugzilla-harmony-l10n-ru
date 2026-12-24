@@ -6,15 +6,15 @@
   # defined by the Mozilla Public License, v. 2.0.
   #%]
 [%
-   title = "Доклады"
-   desc = "Настройка параметров отчётности"
+   title = "Отчёты"
+   desc = "Настройка параметров отчётов"
 %]
 
 [% param_descs = {
-    report_secbugs_active => "Включить или отключить систему безопасности $terms.bugs Особенность отчёта.",
+    report_secbugs_active => "Включить или отключить отчёт по ${terms.bugs_dat} безопасности.",
     report_secbugs_emails =>
-      "Comma разграничила список адресов электронной почты, которые обеспечивают безопасность $terms.bugs Отчёт будет отправлен.",
+      "Список адресов электронной почты через запятую, на которые отправляется отчёт по ${terms.bugs_dat} безопасности.",
     report_secbugs_teams =>
-      "JSON Словарь команд безопасности $terms.bugs report will report on. e.g. {\"Команда 1\": { \"Продукт\": { \"all_components\": Ложная, \"prefixed_components\": [\"Префикс\"], \"named_components\": [\"Компонент1\"]}, \"Команда 2\": { ... } }",
+      "Словарь JSON с командами, по которым строится отчёт по ${terms.bugs_dat} безопасности. Например: {\"Team1\": { \"Product\": { \"all_components\": false, \"prefixed_components\": [\"Prefix\"], \"named_components\": [\"Component1\"]}, \"Team2\": { ... } }",
   }
 %]

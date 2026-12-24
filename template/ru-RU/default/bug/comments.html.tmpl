@@ -29,7 +29,7 @@
 <!--
   /* Adds the reply text to the 'comment' textarea */
   function replyToComment(id, real_id, name) {
-      var prefix = "(Ответ на комментарий пользователя " + name + ", №" + id + ")\n";
+      var prefix = "(Ответ на комментарий " + id + " пользователя " + name + ")\n";
       var replytext = "";
       [% IF user.settings.quote_replies.value == 'quoted_reply' %]
         /* pre id="comment_name_N" */

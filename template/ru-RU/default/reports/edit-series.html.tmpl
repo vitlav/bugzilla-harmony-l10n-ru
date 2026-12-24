@@ -62,12 +62,12 @@
 </p>
 
 <p>
-  <a href="[% basepath FILTER none %]query.cgi?[% default.query FILTER html %]">Просмотр серий поиска по параметрам</a> |
+  <a href="[% basepath FILTER none %]query.cgi?[% default.query FILTER html %]">Условия поиска набора данных</a> |
   <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;namedcmd=
     [% default.category FILTER uri %]-
     [% default.subcategory FILTER uri %]-
     [% default.name FILTER uri %]&amp;remaction=runseries&amp;series_id=
-    [% default.series_id %]">Запуск серии Search</a>
+    [% default.series_id %]">Выполнить поиск набора данных</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

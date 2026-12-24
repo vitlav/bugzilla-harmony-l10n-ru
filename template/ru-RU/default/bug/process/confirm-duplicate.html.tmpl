@@ -29,22 +29,24 @@
 
 [% PROCESS global/variables.none.tmpl %]
 [% PROCESS global/header.html.tmpl title="Предупреждение о дублировании" %]
-[% orig_bug = "$terms.bug $original_bug_id"
+[% orig_bug = "$terms.bug_gen $original_bug_id"
      FILTER bug_link(original_bug_id) %]
 
 <p>
-  При маркировке [% terms.abug %] Как дубликат, репортер дубликата обычно добавляется в список оригинала. Разрешения на [% orig_bug FILTER none %] (оригинал) в настоящее время установлен таким образом, что репортер обычно не может видеть его.
+  Когда [% terms.bug %] помечается как дубликат, её инициатор обычно добавляется
+  в список подписчиков оригинала. Права доступа у [% orig_bug FILTER none %] (оригинала)
+  сейчас настроены так, что инициатор, как правило, не может её видеть.
 </p>
 
 <p>
   <b>Добавление инициатора в список подписчиков [% orig_bug FILTER none %]
   [% IF cclist_accessible %]
-    немедленно даст
+    сразу даст
   [% ELSE %]
     может в будущем дать
   [% END %]
-  предоставить им доступ к просмотру этого [% terms.bug %].</b>
-  Вы хотите это сделать?
+  ему доступ к просмотру этой [% terms.bug_gen %].</b>
+  Добавить его?
 </p>
 
 <form method="post" action="[% basepath FILTER none %]process_bug.cgi">
@@ -53,14 +55,14 @@
 
 <p>
   <input type="radio" name="confirm_add_duplicate" value="1">
-    Да, добавьте репортера в список CC [% orig_bug FILTER none %]
+    Да, добавить инициатора в список подписчиков [% orig_bug FILTER none %]
 </p>
 <p>
   <input type="radio" name="confirm_add_duplicate" value="0" checked="checked">
-    Нет, не добавляйте репортера в список CC. [% orig_bug FILTER none %]
+    Нет, не добавлять инициатора в список подписчиков [% orig_bug FILTER none %]
 </p>
 <p>
-  [% "Отменить изменения и вернуться к $terms.bug $duplicate_bug_id"
+  [% "Отказаться от моих изменений и вернуться к $terms.bug_dat $duplicate_bug_id"
      FILTER bug_link(duplicate_bug_id) FILTER none %]
 </p>
 <p>

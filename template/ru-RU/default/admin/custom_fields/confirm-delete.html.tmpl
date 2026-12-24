@@ -21,7 +21,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% title = BLOCK %]
-  Удаление настраиваемого атрибута '[% field.name FILTER html %]' ([% field.description FILTER html %])
+  Удаление настраиваемого атрибута «[% field.name FILTER html %]» ([% field.description FILTER html %])
 [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -31,7 +31,7 @@
 
 <table class="standard">
 <tr>
-  <th valign="top" align="left">Поле</th>
+  <th valign="top" align="left">Свойство</th>
   <th valign="top" align="left">Значение</th>
 </tr>
 <tr>
@@ -51,15 +51,16 @@
 <h2>Подтверждение</h2>
 
 <p>
-  Вы уверены, что хотите удалить это поле из базы данных?<br>
-  <em>Это действие будет успешным только в том случае, если поле устарело и никогда не использовалось в других областях. [% terms.abug FILTER html %].</em>
+  Вы действительно хотите удалить этот атрибут из базы данных?<br>
+  <em>Удаление пройдёт успешно, только если атрибут отключён (устарел)
+  и ни разу не использовался ни в одной [% terms.bug_obj FILTER html %].</em>
 </p>
 
 <a href="[% basepath FILTER none %]editfields.cgi?action=delete&amp;name=[% field.name FILTER html %]&amp;token=[% token FILTER html %]">
-  Удалить поле [% field.description FILTER html %]'</a>
+  Удалить атрибут «[% field.description FILTER html %]»</a>
 
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться в список существующих пользовательских полей</a>
+  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться к списку настраиваемых атрибутов</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

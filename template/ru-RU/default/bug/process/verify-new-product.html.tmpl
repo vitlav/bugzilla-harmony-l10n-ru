@@ -34,7 +34,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-  title = 'Изменения при смене продукта...' %]
+  title = 'Уточнение полей для нового продукта...' %]
 
 <form action="[% basepath FILTER none %]process_bug.cgi" method="post">
 
@@ -50,8 +50,8 @@
 <input type="hidden" name="confirm_product_change" value="1">
 
 [%# Verify the version, component, and target milestone fields. %]
-<h3>Подтвердите версию, компонент
-  [%- ", Целевой камень"
+<h3>Уточните версию, компонент
+  [%- ", план"
       IF Param("usetargetmilestone")
          && bug.check_can_change_field('target_milestone', 0, 1) %]</h3>
 
@@ -59,11 +59,14 @@
 [% IF Param("usetargetmilestone")
    && bug.check_can_change_field('target_milestone', 0, 1)
 %]
-  Вы перемещаете [% terms.bug %]в продукт
-  <b>[% product.name FILTER html %]</b>, Версия, компонент и/или целевые вехи поля больше не являются правильными. Пожалуйста, установите правильную версию, компонент и целевую веху сейчас:
+  Вы переносите [% terms.bugs_acc %] в продукт
+  <b>[% product.name FILTER html %]</b>, и значения полей «Версия», «Компонент»
+  и/или «Запланировано» больше не подходят. Выберите правильные версию, компонент
+  и план:
 [% ELSE %]
-  Вы перемещаете [% terms.bug %]в продукт
-  <b>[% product.name FILTER html %]</b>, Версия и поля компонентов больше не являются правильными. Пожалуйста, установите правильную версию и компонент сейчас:
+  Вы переносите [% terms.bugs_acc %] в продукт
+  <b>[% product.name FILTER html %]</b>, и значения полей «Версия» и «Компонент»
+  больше не подходят. Выберите правильные версию и компонент:
 [% END %]
 </p>
 
@@ -112,11 +115,13 @@
 </table>
 
 [% IF verify_bug_groups %]
-  <h3>Подтвердить [% terms.Bug %] Группа</h3>
+  <h3>Уточните группы [% terms.bug_gen %]</h3>
 
   [% IF old_groups.size %]
-    <p>Эти группы не являются законными для [% product.name FILTER html %] продукт или вам не разрешается ограничивать [% terms.bugs %] для этих групп.<br>
-    <b>[%+ terms.Bugs %] больше не будет ограничена этими группами и может стать публичной, если ни одна другая группа не применяется:</b><br>
+    <p>Эти группы недопустимы для продукта «[% product.name FILTER html %]»,
+    или вам не разрешено ограничивать доступ к [% terms.bugs_dat %] этими группами.<br>
+    <b>Доступ к [% terms.bugs_dat %] больше не будет ограничен этими группами;
+    если не действует никакая другая группа, [% terms.bugs %] станут общедоступными:</b><br>
     [% FOREACH group = old_groups %]
       <input type="checkbox" id="group_[% group.id FILTER html %]"
              name="groups" disabled="disabled" value="[% group.name FILTER html %]">
@@ -148,7 +153,8 @@
   [% CALL Bugzilla.check_default_product_security_group(product, old_groups, optional_groups) %]
 
   [% IF optional_groups.size %]
-    <p>Эти группы являются факультативными. Вы можете принять решение ограничить [% terms.bugs %] членами следующих групп:<br>
+    <p>Эти группы необязательны. Вы можете ограничить доступ к [% terms.bugs_dat %]
+    одной или несколькими из следующих групп:<br>
     [% FOREACH group = optional_groups %]
       <input type="hidden" name="defined_groups"
              value="[% group.group.name FILTER html %]">
@@ -167,7 +173,8 @@
   [% END %]
 
   [% IF mandatory_groups.size %]
-    <p>Следующие группы обязательны. Видимость [% terms.bugs %] автоматически ограничена членами следующих групп:<br>
+    <p>Эти группы обязательны: доступ к [% terms.bugs_dat %] будет автоматически
+    ограничен этими группами:<br>
     [% FOREACH group = mandatory_groups %]
       <input type="checkbox" id="group_[% group.group.id FILTER html %]"
               checked="checked" disabled="disabled"

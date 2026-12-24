@@ -7,11 +7,12 @@
   #%]
 
 [% PROCESS global/header.html.tmpl
-   title = "Запрос на доступ к вашей учётной записи" %]
+   title = "Запрос доступа к вашей учётной записи" %]
 
 <h1>[% title FILTER html %] </h1>
 <p>
-  Сайт третьей стороны <em>[% client.description FILTER html %]</em> Мы хотели бы иметь следующий доступ к вашему [% terms.Bugzilla %] account.
+  Сторонний сайт <em>[% client.description FILTER html %]</em> запрашивает следующий доступ
+  к вашей учётной записи [% terms.Bugzilla %].
 </p>
 
 <p>
@@ -24,8 +25,8 @@
   </ul>
 </p>
 
-<p>Вы хотите, чтобы этот веб-сайт имел вышеуказанный доступ к вашему [% terms.Bugzilla %]
-  счет?</p>
+<p>Предоставить этому сайту указанный выше доступ к вашей учётной записи
+  [%+ terms.Bugzilla %]?</p>
 
 <div>
   <form action="/oauth/authorize" method="get">

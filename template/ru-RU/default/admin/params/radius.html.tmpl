@@ -18,37 +18,37 @@
   #%]
 [%
    title = "RADIUS"
-   desc = "Настройки, необходимые для использования аутентификации RADIUS"
+   desc = "Настройте эти параметры, прежде чем выбирать RADIUS способом аутентификации"
 %]
 
 [% param_descs = {
-  RADIUS_server => "Имя (и дополнительный порт) вашего сервера RADIUS " _
-                   "(например). <code>radius.company.com</code>, или " _
+  RADIUS_server => "Имя (и, при необходимости, порт) вашего сервера RADIUS " _
+                   "(например, <code>radius.company.com</code> или " _
                    "<code>radius.company.com:portnum</code>).<br>" _
-                   "Требуется только если " _
-                   "<a href=\"?section=auth#user_verify_class_desc\"> " _
-                   "<code>user_verify_class</code> параметр</a> содержит " _
+                   "Нужен, только если " _
+                   "<a href=\"?section=auth#user_verify_class_desc\">параметр " _
+                   "<code>user_verify_class</code></a> содержит " _
                    "<code>RADIUS</code>.",
 
   RADIUS_secret => "Секрет вашего сервера RADIUS.<br>" _
-                   "Требуется только если " _
-                   "<a href=\"?section=auth#user_verify_class_desc\"> " _
-                   "<code>user_verify_class</code> параметр</a> содержит " _
+                   "Нужен, только если " _
+                   "<a href=\"?section=auth#user_verify_class_desc\">параметр " _
+                   "<code>user_verify_class</code></a> содержит " _
                    "<code>RADIUS</code>.",
 
-  RADIUS_NAS_IP => "Атрибут NAS-IP-Address используется при обмене " _
-                   "Данные с вашего сервера RADIUS. " _
-                   "Если не уточняется, <code>127.0.0.1</code> будет использоваться.<br>" _
-                   "Полезно только тогда, когда " _
-                   "<a href=\"?section=auth#user_verify_class_desc\"> " _
-                   "<code>user_verify_class</code> параметр</a> " _
+  RADIUS_NAS_IP => "Атрибут NAS-IP-Address, используемый при обмене " _
+                   "данными с сервером RADIUS. " _
+                   "Если не задан, используется <code>127.0.0.1</code>.<br>" _
+                   "Имеет смысл, только если " _
+                   "<a href=\"?section=auth#user_verify_class_desc\">параметр " _
+                   "<code>user_verify_class</code></a> " _
                    "содержит <code>RADIUS</code>.",
 
-  RADIUS_email_suffix => "Суффикс для добавления к имени пользователя RADIUS, чтобы сформировать " _
-                         "Адрес электронной почты.<br>" _
-                         "Полезно только тогда, когда " _
-                         "<a href=\"?section=auth#user_verify_class_desc\"> " _
-                         "<code>user_verify_class</code> параметр</a> " _
+  RADIUS_email_suffix => "Суффикс, добавляемый к имени пользователя RADIUS для получения " _
+                         "адреса электронной почты.<br>" _
+                         "Имеет смысл, только если " _
+                         "<a href=\"?section=auth#user_verify_class_desc\">параметр " _
+                         "<code>user_verify_class</code></a> " _
                          "содержит <code>RADIUS</code>.",
   }
 %]

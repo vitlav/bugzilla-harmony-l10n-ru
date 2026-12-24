@@ -454,7 +454,7 @@ TUI_hide_default('expert_fields');
        custom_userlist => qa_contacts_list
        aria_description => qa_contact_desc
      %]
-      <noscript>(Оставьте пустой, чтобы назначить контакт qa по умолчанию)</noscript>
+      <noscript>(Оставьте пустым, чтобы назначить ответственного за приёмку по умолчанию)</noscript>
     </td>
   </tr>
 [% END %]
@@ -732,18 +732,18 @@ TUI_hide_default('expert_fields');
 [% IF tracking_flags.size || display_flags %]
   <tbody class="expert_fields">
     <tr>
-      <th>Флаги:</th>
+      <th>Согласования:</th>
       <td colspan="3">
         <div id="bug_flags_false" class="bz_default_hidden">
-          <input type="button" value="Настроить флаги [% terms.bug_gen FILTER html %]" onClick="handleWantsBugFlags(true)">
+          <input type="button" value="Установить согласования [% terms.bug_gen FILTER html %]" onClick="handleWantsBugFlags(true)">
         </div>
 
         <div id="bug_flags_true">
-          <input type="button" id="btn_no_bug_flags" value="Не устанавливать флаги [% terms.bug_gen %]"
+          <input type="button" id="btn_no_bug_flags" value="Не устанавливать согласования [% terms.bug_gen %]"
                  class="bz_default_hidden"  onClick="handleWantsBugFlags(false)">
 
           <fieldset>
-            <legend>Флаги [% terms.bug_gen %]</legend>
+            <legend>Согласования [% terms.bug_gen %]</legend>
             <table>
               <tr>
                 [% Hook.process('bug_flags') %]
@@ -805,7 +805,7 @@ TUI_hide_default('expert_fields');
   [% Hook.process("form") %]
 
   <tr>
-    <th>&nbsp;</th>
+    <th></th>
     <td colspan="3">
       <input type="submit" id="commit" value="Создать задачу">
       &nbsp;&nbsp;&nbsp;&nbsp;
@@ -834,7 +834,7 @@ TUI_hide_default('expert_fields');
     <img src="[% basepath FILTER none %]extensions/BMO/web/images/guided.png" width="16" height="16" alt="">
     Перейти к помощнику [% terms.Bugzilla %]
   </a>
-  | <a href="[% basepath FILTER none %]page.cgi?id=custom_forms.html">Специальные формы создания [% terms.bugs_gen %]</a>
+  | <a href="[% basepath FILTER none %]page.cgi?id=custom_forms.html">Специальные формы создания задач</a>
 </div>
 
 [% PROCESS global/footer.html.tmpl %]

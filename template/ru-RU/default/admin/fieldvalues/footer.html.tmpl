@@ -30,25 +30,25 @@
 <p>
 
 [% UNLESS no_add_link %]
-  <a title="Добавить значение для &#x27;[% field.description FILTER html %] Поле."
+  <a title="Добавить значение атрибута «[% field.description FILTER html %]»"
      href="[% basepath FILTER none %]editvalues.cgi?action=add&amp;field=
-          [%- field.name FILTER uri %]">Добавить</a> ценность.
+          [%- field.name FILTER uri %]">Добавить</a> значение.
 [% END %]
 
 [% IF value.defined && !no_edit_link %]
-  Редактировать значение <a
-  title="Редактировать значение &#x27;[% value.name FILTER html %]&quot;Для&quot;
-         [%- field.name FILTER html %]&quot;Поле&quot;"
+  Изменить значение <a
+  title="Изменить значение «[% value.name FILTER html %]» атрибута «
+         [%- field.name FILTER html %]»"
   href="[% basepath FILTER none %]editvalues.cgi?action=edit&amp;field=
         [%- field.name FILTER uri %]&amp;value=
         [%- value.name FILTER uri %]">
-        '[% value.name FILTER html %]'</a>.
+        «[% value.name FILTER html %]»</a>.
 [% END %]
 
 [% UNLESS no_edit_other_link %]
-  Редактировать другие значения для <a
+  Изменить другие значения атрибута <a
   href="[% basepath FILTER none %]editvalues.cgi?field=
-        [%- field.name FILTER uri %]">'[% field.description FILTER html %]'</a> field.
+        [%- field.name FILTER uri %]">«[% field.description FILTER html %]»</a>.
 
 [% END %]
 

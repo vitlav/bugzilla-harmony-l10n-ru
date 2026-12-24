@@ -26,7 +26,7 @@
 
 [% IF action == "insert" %]
   [% title = BLOCK %]
-    Создать вид согласования для [% type.target_type == "bug" ? terms.Bugs : "Attachments" %]
+    Создание вида согласования для [% type.target_type == "bug" ? terms.bugs_gen : "приложений" %]
     [% IF type.id %]
       На основе [% type.name FILTER html %]
     [% END %]
@@ -65,13 +65,13 @@
 
   [%# Add a hidden button at the top of the form so that the user pressing "return"
     # really submit the form, as expected. %]
-  <input type="submit" id="commit" value="Отправить" style="display: none;">
+  <input type="submit" id="commit" value="Сохранить" style="display: none;">
 
   <table id="form" cellspacing="0" cellpadding="4" border="0">
     <tr>
       <th>Название:</th>
       <td>
-        краткое название, описывающее тему согласования.<br>
+        краткое название этого вида согласования.<br>
         <input type="text" name="name" value="[% type.name FILTER html %]" size="50"
                maxlength="50" [%- ' disabled="disabled"' UNLESS can_fully_edit %]>
       </td>
@@ -80,7 +80,7 @@
     <tr>
       <th>Описание:</th>
       <td>
-        подробное описание согласования.<br>
+        подробное описание этого вида согласования.<br>
         [% INCLUDE global/textarea.html.tmpl
           name           = 'description'
           minrows        = 4
@@ -95,10 +95,14 @@
       <th>Категория:</th>
 
       <td>
-        продукты/компоненты, к которым должны принадлежать (включение) или не принадлежать (исключение) [% type.target_type == "bug" ? terms.bugs : "attachments" %]
-        , чтобы пользователи могли использовать согласования этого вида.
+        продукты/компоненты, к которым должны (включения) или не должны (исключения)
+        относиться [% type.target_type == "bug" ? terms.bugs : "приложения" %],
+        чтобы пользователи могли устанавливать для них согласования этого вида.
         [% UNLESS can_fully_edit %]
-          <p class="warning">Этот тип согласования также применяется к некоторым продуктам, которые вам не разрешено изменять (и которые поэтому не отображаются в расположенных ниже списках). Ваши ограниченные права означают, что вы можете только добавлять или удалять этот тип согласования из продуктов или в продукты, которые вы можете изменять, но вы не можете изменять другие свойства этого типа согласования.</p>
+          <p class="warning">Этот вид согласования применяется также к некоторым продуктам,
+          которые вам не разрешено изменять (поэтому они не показаны в списках ниже).
+          С вашими ограниченными правами можно только добавлять этот вид согласования
+          в доступные вам продукты или удалять его из них, но не менять другие его свойства.</p>
         [% END %]
         <table>
           <tr>
@@ -122,13 +126,13 @@
                                    name="categoryAction-exclude" value="Исключить">
             </td>
             <td style="vertical-align: top;">
-              <b>Включая:</b><br>
+              <b>Включения:</b><br>
               [% PROCESS category_select name="inclusion_to_remove" categories = inclusions %]<br>
               <input type="submit" id="categoryAction-removeInclusion"
                      name="categoryAction-removeInclusion" value="Удалить включение">
             </td>
             <td style="vertical-align: top;">
-              <b>Исключая:</b><br>
+              <b>Исключения:</b><br>
               [% PROCESS category_select name="exclusion_to_remove" categories = exclusions %]<br>
               <input type="submit" id="categoryAction-removeExclusion"
                      name="categoryAction-removeExclusion" value="Удалить исключение">
@@ -141,7 +145,8 @@
     <tr>
       <th>Порядок сортировки:</th>
       <td>
-        число в интервале между 1 и [% constants.MAX_SMALLINT FILTER none %] для управления порядком отображения согласований; по умолчанию они отображаются в алфавитном порядке.<br>
+        число от 1 до [% constants.MAX_SMALLINT FILTER none %], задающее порядок этого вида
+        в списках; не заполняйте, если порядок не важен или виды должны идти по алфавиту.<br>
         <input type="text" name="sortkey" value="[% type.sortkey || 1 FILTER html %]" size="5"
                maxlength="5" [% ' disabled="disabled"' UNLESS can_fully_edit %]>
       </td>
@@ -153,7 +158,7 @@
         <input type="checkbox" id="is_active" name="is_active"
                [%- ' disabled="disabled"' UNLESS can_fully_edit %]
                [% " checked" IF type.is_active || !type.is_active.defined %]>
-        <label for="is_active">разрешить (согласования видны пользователю и могут быть изменены)</label>
+        <label for="is_active">активный (согласования этого вида видны в интерфейсе, их можно устанавливать)</label>
       </td>
     </tr>
 
@@ -163,17 +168,20 @@
         <input type="checkbox" id="is_requestable" name="is_requestable"
                [%- ' disabled="disabled"' UNLESS can_fully_edit %]
                [% " checked" IF type.is_requestable || !type.is_requestable.defined %]>
-        <label for="is_requestable">разрешить запрашивать потребность в согласовании</label>
+        <label for="is_requestable">можно запрашивать (пользователи могут запросить установку согласования этого вида)</label>
       </td>
     </tr>
 
     <tr>
       <th>Список подписчиков:</th>
       <td>
-        список пользователей, которые должны получать оповещения, когда кто-либо запрашивает согласование этого вида. Адреса разделяются запятыми и не обязательно соответствуют пользователям [% terms.Bugzilla %] .
+        если согласование можно запрашивать — кто получает копии писем о запросах.
+        Полные адреса почты через запятую; это не обязательно учётные записи
+        [%+ terms.Bugzilla %].
         [% IF Param('emailsuffix') %]
-          Обратите внимание на то, что параметр 'emailsuffix'
-          <kbd>[% Param('emailsuffix') %]</kbd> здесь <em>не используется</em> . Адреса следует указать полностью.
+          Обратите внимание: заданный суффикс emailsuffix
+          <kbd>[% Param('emailsuffix') %]</kbd> к этим адресам <em>не</em> добавляется,
+          поэтому при необходимости укажите его явно.
         [% END %]<br>
         <input type="text" name="cc_list" value="[% type.cc_list FILTER html %]" size="80"
                maxlength="200" [%- ' disabled="disabled"' UNLESS can_fully_edit %]>
@@ -186,7 +194,8 @@
         <input type="checkbox" id="is_requesteeble" name="is_requesteeble"
                [%- ' disabled="disabled"' UNLESS can_fully_edit %]
                [% " checked" IF type.is_requesteeble || !type.is_requesteeble.defined %]>
-        <label for="is_requesteeble">разрешить запрашивать согласование конкретным пользователем (в отличие от запроса "кому-нибудь")</label>
+        <label for="is_requesteeble">адресный запрос (можно запросить согласование у конкретного
+          пользователя, а не «у кого-нибудь»)</label>
       </td>
     </tr>
 
@@ -196,14 +205,16 @@
         <input type="checkbox" id="is_multiplicable" name="is_multiplicable"
                [%- ' disabled="disabled"' UNLESS can_fully_edit %]
                [% " checked" IF type.is_multiplicable || !type.is_multiplicable.defined %]>
-        <label for="is_multiplicable">многократное (допускает несколько согласований этого вида [% type.target_type == "bug" ? terms.bug : "attachment" %])</label>
+        <label for="is_multiplicable">многократное (у одной [% type.target_type == "bug" ? terms.bug_gen : "приложения" %]
+          может быть несколько согласований этого вида)</label>
       </td>
     </tr>
 
     <tr>
       <th>Ответственные:</th>
       <td>
-        Группа пользователей, имеющих право одобрять и отклонять согласования этого вида (если поле не заполнено, все пользователи имеют такое право).<br>
+        группа, которой разрешено одобрять и отклонять согласования этого вида
+        (чтобы это могли делать все пользователи, не выбирайте группу).<br>
         [% PROCESS group_select selname = "grant_group" %]
       </td>
     </tr>
@@ -211,8 +222,9 @@
     <tr>
       <th>Инициаторы:</th>
       <td>
-        Группа пользователей, имеющих право запрашивать согласования (если поле не заполнено, все пользователи имеют такое право).<br>
-        Не имеет эффекта если не определена группа ответственных!<br>
+        если согласования этого вида можно запрашивать — группа, которой это разрешено
+        (чтобы запрашивать могли все пользователи, не выбирайте группу).<br>
+        Без группы ответственных группа инициаторов сама по себе ничего не меняет!<br>
         [% PROCESS group_select selname = "request_group" %]
       </td>
     </tr>
@@ -222,7 +234,7 @@
     <tr>
       <th>&nbsp;</th>
       <td>
-        <input type="submit" id="save" value="[% action == "insert" ? "Create" : "Save Changes" %]">
+        <input type="submit" id="save" value="[% action == "insert" ? "Создать" : "Сохранить" %]">
       </td>
     </tr>
 

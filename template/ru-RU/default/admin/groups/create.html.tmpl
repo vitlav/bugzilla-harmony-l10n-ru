@@ -35,9 +35,9 @@
 
 <form method="post" action="[% basepath FILTER none %]editgroups.cgi">
   <table border="1" cellpadding="4" cellspacing="0"><tr>
-    <th>Новое имя</th>
-    <th>Новое описание</th>
-    <th>Новый шаблон пользователя</th>
+    <th>Имя</th>
+    <th>Описание</th>
+    <th>Регулярное выражение для пользователей</th>
     <th>Использовать для [% terms.bugs_gen %]</th>
   </tr><tr>
     <td><input size="20" name="name"></td>
@@ -75,7 +75,7 @@
 
   <input type="checkbox" id="insertnew" name="insertnew" value="1"
     [% IF Param("makeproductgroups") %] checked[% END %]>
-  <label for="insertnew">Добавить новую группу во все имеющиеся продукты.</label>
+  <label for="insertnew">Добавить новую группу во все существующие продукты</label>
   <p>
   <input type="submit" id="create" value="Добавить">
   <input type="hidden" name="action" value="new">

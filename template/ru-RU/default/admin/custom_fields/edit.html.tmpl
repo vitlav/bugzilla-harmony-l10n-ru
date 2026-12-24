@@ -20,7 +20,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% title = BLOCK %]
-  Редактировать пользовательское поле [% field.name FILTER html %]' ([% field.description FILTER html %])
+  Изменение настраиваемого атрибута «[% field.name FILTER html %]» ([% field.description FILTER html %])
 [% END %]
 
 [% javascript = BLOCK %]
@@ -35,7 +35,8 @@
 %]
 
 <p>
-  Описание — короткий текст, объясняющий смысл атрибута, и используемый в качестве обозначения атрибута в элементах интерфейса.
+  Описание — очень короткая строка, описывающая атрибут; она используется
+  как его подпись в интерфейсе.
 </p>
 
 <form id="edit_field" action="[% basepath FILTER none %]editfields.cgi" method="GET">
@@ -45,7 +46,7 @@
       <td>[% field.name FILTER html %]</td>
 
       <th>
-        <label for="enter_bug">Можно установить на [% terms.bug %] creation:</label>
+        <label for="enter_bug">Задаётся при создании [% terms.bug_gen %]:</label>
       </th>
       <td><input type="checkbox" id="enter_bug" name="enter_bug" value="1"
                  [%- " checked" IF field.enter_bug %]
@@ -57,7 +58,7 @@
                  value="[% field.description FILTER html %]"></td>
 
       <th>
-        <label for="new_bugmail">показанный в [% terms.bug %] Почта для новых [% terms.bugs %]:</label>
+        <label for="new_bugmail">Показывать в письме о новой [% terms.bug_obj %]:</label>
       </th>
       <td><input type="checkbox" id="new_bugmail" name="new_bugmail" value="1"
                  [%- " checked" IF field.mailhead %]></td>
@@ -66,7 +67,7 @@
       <th class="narrow_label">Тип:</th>
       <td>[% field_types.${field.type} FILTER html %]</td>
 
-      <th><label for="obsolete">Неактивен:</label></th>
+      <th><label for="obsolete">Устаревший:</label></th>
       <td><input type="checkbox" id="obsolete" name="obsolete" value="1"
                  [%- " checked" IF field.obsolete %]></td>
     </tr>
@@ -76,7 +77,7 @@
         <input type="text" id="sortkey" name="sortkey" size="6" maxlength="6"
                value="[% field.sortkey FILTER html %]">
       </td>
-      <th align="right"><label for="is_mandatory">Обязателен:</label></th>
+      <th align="right"><label for="is_mandatory">Обязательный:</label></th>
       <td><input type="checkbox" id="is_mandatory" name="is_mandatory" value="1"
                  [%- ' checked="checked"' IF field.is_mandatory %]></td>
     </tr>
@@ -89,15 +90,18 @@
           <input type="text" id="reverse_desc" name="reverse_desc" size="40"
                  value="[% field.reverse_desc FILTER html %]">
           <br>
-          Используйте эту этикетку для списка [% terms.bugs %] Эта ссылка на
-          [%+ terms.abug %] с этим
-          [%+ field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %] Поле. Например, если описание является «Является дубликатом», обратное описание будет «Дубликаты этого». [% terms.bug %]". Оставьте пустой, чтобы отключить список для этого поля.
+          Подпись для списка [% terms.bugs_gen %], которые ссылаются на
+          [%+ terms.bug_acc %] через этот атрибут типа
+          «[% field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %]».
+          Например, если описание — «Дубликат», то обратное описание —
+          «Дубликаты этой [% terms.bug_gen %]». Оставьте пустым, чтобы не
+          показывать такой список для этого атрибута.
         </td>
       [% ELSE %]
         <td colspan="2">&nbsp;</td>
       [% END %]
       <th>
-        <label for="visibility_field_id">Условия отображения:</label>
+        <label for="visibility_field_id">Показывать атрибут, только если:</label>
       </th>
       <td>
         <select name="visibility_field_id" id="visibility_field_id"
@@ -134,7 +138,8 @@
       <tr>
         <th>&nbsp;</th>
         <td>
-          <a href="[% basepath FILTER none %]editvalues.cgi?field=[% field.name FILTER uri %]">Редактировать правовые ценности для этой области</a>.
+          <a href="[% basepath FILTER none %]editvalues.cgi?field=[% field.name FILTER uri %]">Изменить
+            допустимые значения этого атрибута</a>.
         </td>
 
         <th>
@@ -170,13 +175,15 @@
 
 [% IF field.obsolete %]
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi?action=del&amp;name=[% field.name FILTER html %]">Удалите это поле из базы данных.</a><br>
-  Это действие будет успешным только в том случае, если пользовательское поле никогда не было использовано в [% terms.abug %].<br>
+  <a href="[% basepath FILTER none %]editfields.cgi?action=del&amp;name=[% field.name FILTER html %]">Удалить
+    этот атрибут из базы данных</a><br>
+  Удаление пройдёт успешно, только если атрибут ни разу не использовался
+  ни в одной [% terms.bug_obj %].<br>
 </p>
 [% END %]
 
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться в список существующих пользовательских полей</a>
+  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться к списку настраиваемых атрибутов</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

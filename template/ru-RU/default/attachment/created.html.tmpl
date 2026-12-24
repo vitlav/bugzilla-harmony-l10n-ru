@@ -54,8 +54,9 @@
     [% IF contenttypemethod == 'autodetect' %]
       <p>
         <b>Примечание:</b> [% terms.Bugzilla %] автоматически определила тип
-        <em>[% attachment.contenttype FILTER html %]</em> Для этой привязанности. Если это неправильно, исправьте значение, отредактировав приложение
-        <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">детали</a>.
+        <em>[% attachment.contenttype FILTER html %]</em> для этого приложения. Если тип определён неверно,
+        исправьте его в <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">свойствах
+        приложения</a>.
       </p>
     [% END %]
 
@@ -65,7 +66,7 @@
 </dl>
 
 <p>
-<a href="[% basepath FILTER none %]attachment.cgi?bugid=[% attachment.bug_id %]&amp;action=enter">Создать еще одну привязку [% terms.Bug %] [%+ attachment.bug_id %]</a>
+<a href="[% basepath FILTER none %]attachment.cgi?bugid=[% attachment.bug_id %]&amp;action=enter">Добавить ещё одно приложение к [% terms.bug_dat %] [%+ attachment.bug_id %]</a>
 </p>
 
 [%# BMO: allow experimental UIs to replace show-bug %]

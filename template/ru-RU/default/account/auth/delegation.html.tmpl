@@ -7,22 +7,24 @@
   #%]
 
 [% PROCESS global/header.html.tmpl
-   title = "Аутентичная заявка делегации" %]
+   title = "Запрос делегирования аутентификации" %]
 
 <h1>[% title FILTER html %] </h1>
 
-<p>Сайт третьей стороны (<a href="[% callback_base FILTER html %]">[% callback_base FILTER html %]</a>) хотели бы иметь <strong>полный</strong> доступ к вашему [% terms.Bugzilla %] account.</p>
+<p>Сторонний сайт (<a href="[% callback_base FILTER html %]">[% callback_base FILTER html %]</a>)
+  запрашивает <strong>полный</strong> доступ к вашей учётной записи [% terms.Bugzilla %].</p>
 
-<p>Описание сайта гласит:
+<p>Описание сайта:
   <blockquote>
     [% description FILTER html %]
   </blockquote></p>
 
-<p>Новый [% terms.Bugzilla %] Ключ API[% IF description %], с описанием '[% description FILTER truncate(10) FILTER html %]'[% END %] Также будут созданы. Вы можете просмотреть или обновить ключ в <a href="[% basepath FILTER html %]userprefs.cgi?tab=apikey">
-  Ваши предпочтения</a>.</p>
+<p>Также будет создан новый ключ API [% terms.Bugzilla %][% IF description %] с описанием
+  «[% description FILTER truncate(10) FILTER html %]»[% END %]. Просмотреть или изменить ключ можно
+  в <a href="[% basepath FILTER html %]userprefs.cgi?tab=apikey">ваших настройках</a>.</p>
 
-<p>Вы хотите, чтобы этот сайт имел <strong>полный</strong> доступ к вашему [% terms.Bugzilla %]
-  счет?</p>
+<p>Предоставить этому сайту <strong>полный</strong> доступ к вашей учётной записи
+  [%+ terms.Bugzilla %]?</p>
 
 <div>
   <form action="[% basepath FILTER none %]auth.cgi" method="post">

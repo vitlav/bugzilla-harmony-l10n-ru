@@ -20,7 +20,7 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Атрибуты"
+  title = "Настраиваемые атрибуты"
   doc_section = "custom-fields.html"
 %]
 
@@ -29,7 +29,7 @@
 [% columns = [
      {
        name => "name"
-       heading => "Изменить..."
+       heading => "Изменить атрибут…"
        contentlink => "editfields.cgi?action=edit&amp;name=%%name%%"
      },
      {
@@ -46,19 +46,19 @@
      },
      {
        name => "enter_bug"
-       heading => "Редактируемый на $terms.Bug создание"
+       heading => "Задаётся при создании ${terms.bug_gen}"
      },
      {
        name => "mailhead"
-       heading => "в ${terms.Bug}почта $terms.Bug создание"
+       heading => "В письме о создании ${terms.bug_gen}"
      },
      {
        name => "obsolete"
-       heading => "Неактивный"
+       heading => "Устаревший"
      },
      {
        name => "is_mandatory"
-       heading => "Обязателен"
+       heading => "Обязательный"
      },
      {
        name => "action"
@@ -86,7 +86,7 @@
 [% overrides.action.obsolete = {
      "1" => {
        override_content => 1
-       content => "Delete"
+       content => "Удалить"
        override_contentlink => 1
        contentlink => delete_contentlink
      }
@@ -100,7 +100,7 @@
 %]
 
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi?action=add">Добавить новое пользовательское поле</a>
+  <a href="[% basepath FILTER none %]editfields.cgi?action=add">Добавить настраиваемый атрибут</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

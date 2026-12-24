@@ -41,12 +41,12 @@
   [% PROCESS bug/process/header.html.tmpl %]
 [% END %]
 
-<h1>Обнаружен конфликт доступа!</h1>
+<h1>Обнаружен конфликт версий!</h1>
 
 <p>
-  Кто-то внес изменения в
-  [%+ "$terms.bug $bug.id" FILTER bug_link(bug) FILTER none %]
-  В то же время вы пытались. Внесены следующие изменения:
+  Кто-то другой изменил
+  [%+ "$terms.bug_acc $bug.id" FILTER bug_link(bug) FILTER none %]
+  одновременно с вами. Были внесены следующие изменения:
 </p>
 
 <p>
@@ -82,8 +82,8 @@
              value="[% bug.delta_ts FILTER html %]">
       [% PROCESS "global/hidden-fields.html.tmpl"
           exclude="^Bugzilla_login|Bugzilla_password|delta_ts$" %]
-      <input type="submit" id="process" value="Сохранить изменения">
-        Все перечисленные изменения будут потеряны
+      <input type="submit" id="process" value="Всё равно сохранить мои изменения">
+        Все перечисленные выше изменения будут перезаписаны
         [% ", кроме добавленных комментариев" IF comments.size > start_at %].
     </form>
   </li>
@@ -102,8 +102,8 @@
     </li>
   [% END %]
   <li>
-    Отменить мои изменения,
-    [%+ "пересматривать $terms.bug $bug.id" FILTER bug_link(bug) FILTER none %]
+    Отказаться от моих изменений и
+    [%+ "вернуться к $terms.bug_dat $bug.id" FILTER bug_link(bug) FILTER none %]
   </li>
 </ul>
 

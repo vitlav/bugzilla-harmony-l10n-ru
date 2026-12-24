@@ -7,7 +7,7 @@
   #%]
 
 [% INCLUDE global/header.html.tmpl
-  title = "Статус в очереди на работу"
+  title = "Состояние очереди заданий"
   style_urls = [ "skins/standard/admin.css" ]
 %]
 
@@ -15,9 +15,10 @@
 
   <p class="report_information">
     [% IF too_many_jobs %]
-      [% job_count FILTER html %] Найденные рабочие места, ограничивающие результаты [% constants.JOB_QUEUE_VIEW_MAX_JOBS FILTER html %] jobs.
+      Найдено заданий: [% job_count FILTER html %],
+      показаны первые [% constants.JOB_QUEUE_VIEW_MAX_JOBS FILTER html %].
     [% ELSE %]
-      [% jobs.size FILTER none %] Рабочие места(ы) в очереди.
+      Заданий в очереди: [% jobs.size FILTER none %].
     [% END %]
   </p>
 
@@ -25,10 +26,10 @@
   <thead>
   <tr>
     <th>Следующая попытка после</th>
-    <th>Граф ошибок</th>
+    <th>Число ошибок</th>
     <th>Время ошибки</th>
     <th>Сообщение об ошибке</th>
-    <th>Работа</th>
+    <th>Задание</th>
   </tr>
   </thead>
   <tbody>
@@ -53,7 +54,7 @@
       </td>
       <td>
         [% IF job.grabbed_until %]
-          отложенный
+          Отложено
         [% ELSIF job.error_count %]
           [% job.error_message FILTER html %]
         [% ELSE %]
@@ -69,7 +70,7 @@
 [% ELSE %]
 
   <p class="report_information">
-    Очередь на работу пуста.
+    Очередь заданий пуста.
   </p>
 
 [% END %]

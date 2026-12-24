@@ -19,8 +19,8 @@
   #                 Frédéric Buclin <LpSolit@gmail.com>
   #%]
 [%
-   title = "$terms.Bug Менять политику"
-   desc = "Настройка $terms.bug Менять политику"
+   title = "Правила изменения ${terms.bugs_gen}"
+   desc = "Настройка правил изменения ${terms.bugs_gen}"
 %]
 
 [% PROCESS "global/field-descs.none.tmpl" %]
@@ -28,30 +28,30 @@
 [% accept_status = display_value('bug_status', 'IN_PROGRESS') FILTER html %]
 
 [% param_descs = {
-  duplicate_or_move_bug_status => "Когда $terms.abug Помечается как дубликат другого " _
-                                  "или переносится на другую установку, использовать $terms.bug status."
+  duplicate_or_move_bug_status => "Статус, который получает ${terms.bug}, когда её помечают дубликатом другой " _
+                                  "или переносят в другую установку."
 
-  letsubmitterchoosepriority => "Если это так, то люди покоряются $terms.bugs может " _
-                                "Выберите первоначальный приоритет для этого. ${terms.bug}. " _
-                                "Если выключить, то все $terms.bugs изначально имеют дефолт " _
-                                "Приоритет выбран ниже.",
+  letsubmitterchoosepriority => "Если включено, пользователи, создающие ${terms.bugs}, могут " _
+                                "сами выбрать начальный приоритет ${terms.bug_gen}. " _
+                                "Если выключено, все новые ${terms.bugs} получают приоритет " _
+                                "по умолчанию, выбранный ниже.",
 
-  letsubmitterchoosemilestone => "Если это так, то люди покоряются $terms.bugs может " _
-                                 "Выберите цель для этого ${terms.bug}. " _
-                                 "Если выключить, то все $terms.bugs изначально имеют дефолт " _
-                                 "Веха для продукта, который подается в.",
+  letsubmitterchoosemilestone => "Если включено, пользователи, создающие ${terms.bugs}, могут " _
+                                 "сами выбрать план (поле «${field_descs.target_milestone}») ${terms.bug_gen}. " _
+                                 "Если выключено, все новые ${terms.bugs} получают план " _
+                                 "по умолчанию для продукта, в котором создаются.",
 
   musthavemilestoneonaccept =>
-    "Если вы используете ${field_descs.target_milestone}, Вы хотите, чтобы требовать"
-    _ " чтобы веха была установлена для того, чтобы пользователь установил"
-    _ "  ${terms.abug}Статус для ${accept_status}?",
+    "Если вы используете поле «${field_descs.target_milestone}», требовать ли,"
+    _ " чтобы план был задан, прежде чем пользователь сможет перевести"
+    _ " ${terms.bug_acc} в статус ${accept_status}?",
 
-  commentonchange_resolution => "Если эта опция включена, пользователю необходимо ввести короткий " _
-                                "Замечание, если резолюция $terms.bug changes.",
+  commentonchange_resolution => "Если включено, пользователь должен написать краткий " _
+                                "комментарий при изменении решения по ${terms.bug_dat}.",
 
-  commentonduplicate => "Если эта опция включена, пользователю необходимо ввести короткий комментарий. " _
-                        "если $terms.bug Помечено как дубликат.",
+  commentonduplicate => "Если включено, пользователь должен написать краткий комментарий, " _
+                        "когда ${terms.bug} помечается дубликатом.",
 
-  noresolveonopenblockers => "Дон\'t разрешать $terms.bugs решаться как фиксированная " _
-                             "Если у них есть неразрешенные проблемы." }
+  noresolveonopenblockers => "Не разрешать закрывать ${terms.bugs} с решением FIXED, " _
+                             "пока у них есть нерешённые зависимости." }
 %]

@@ -135,7 +135,7 @@ status_whiteboard =>
   "Строка для произвольных меток и сведений о текущем состоянии работы.",
 
 target_milestone =>
-  "В поле «$vars.field_descs.target_milestone» исполнитель указывает, к какой вехе рассчитывает решить задачу.",
+  "В поле «$vars.field_descs.target_milestone» исполнитель указывает план, в рамках которого рассчитывает решить задачу.",
 
 version =>
   "Версия программы, в которой обнаружена проблема.",
@@ -191,8 +191,8 @@ email1 =>
   bug_interest_ts => "Дата и время, когда задача попала в список интересных.",
   comment_tag => "Тег, присвоенный комментарию к задаче.",
   productive_time => "Время работы над задачей, учтённое как продуктивное.",
-  "requestees.login_name" => "Пользователь, которому адресован запрос по флагу.",
-  "setters.login_name" => "Пользователь, который установил флаг.",
+  "requestees.login_name" => "Пользователь, которого просят согласовать задачу или приложение.",
+  "setters.login_name" => "Пользователь, который установил согласование.",
 } %]
 [% FOREACH help_field = bug_fields.keys %]
   [% IF optional_help.$help_field.defined %]
@@ -206,7 +206,7 @@ email1 =>
       [% field_types.$field_type FILTER html %]
     [%- END %]
     [% vars.help_html.${help_field} =
-      "Пользовательское поле типа «$field_type_desc» в этом экземпляре ${terms.Bugzilla}." %]
+      "Настраиваемое поле типа «$field_type_desc» в этом экземпляре ${terms.Bugzilla}." %]
   [% END %]
 
   [%# Add help for the search types, for query.cgi. %]

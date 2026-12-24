@@ -27,16 +27,17 @@
 [% dontchange = "--do_not_change--" %]
 <input type="hidden" name="dontchange" value="[% dontchange FILTER html %]">
 <input type="hidden" name="token" value="[% token FILTER html %]">
-<input type="button" id="uncheck_all" name="uncheck_all" value="Проверить все">
-<input type="button" id="check_all" name="check_all" value="Проверьте все">
+<input type="button" id="uncheck_all" name="uncheck_all" value="Снять все отметки">
+<input type="button" id="check_all" name="check_all" value="Отметить все">
 <hr>
 
 <p style="font-size: var(--font-size-small);">
- Чтобы изменить несколько [% terms.bugs %]:</p>
+ Чтобы изменить несколько [% terms.bugs_gen %]:</p>
 <ol style="font-size: var(--font-size-small);">
-  <li>Отметьте [% terms.bugs %] в списке сверху.</li>
-  <li>Введите изменения в предлагаемой форме. При необходимости добавьте комментарий.</li>
-  <li>Нажмите кнопку <em>Сохранить</em> .</li>
+  <li>Отметьте в списке выше [% terms.bugs %], которые нужно изменить.</li>
+  <li>Внесите изменения в поля формы ниже. Если изменение требует
+   пояснения, напишите его в поле комментария.</li>
+  <li>Нажмите кнопку <em>Сохранить</em>.</li>
 </ol>
 
 <table id="form">
@@ -136,7 +137,7 @@
   </tr>
   [% IF user.is_timetracker %]
     <tr>
-      <th><label for="estimated_time">Предполагаемые часы:</label></th>
+      <th><label for="estimated_time">Оценка времени (ч):</label></th>
       <td>
         <input id="estimated_time"
                name="estimated_time"
@@ -148,7 +149,7 @@
           editable = 1, allow_dont_change = 1 %]
     </tr>
     <tr>
-      <th><label for="remaining_time">Оставшиеся часы:</label></th>
+      <th><label for="remaining_time">Осталось времени (ч):</label></th>
       <td>
         <input id="remaining_time"
                name="remaining_time"
@@ -170,7 +171,7 @@
            size => 40
       %]
       <input type="checkbox" id="set_default_assignee" name="set_default_assignee" value="1">
-      <label for="set_default_assignee">Передать ответственному за компонент</label>
+      <label for="set_default_assignee">Сбросить исполнителя на значение по умолчанию</label>
     </td>
   </tr>
 
@@ -185,14 +186,14 @@
              size => 40
         %]
         <input type="checkbox" id="set_default_qa_contact" name="set_default_qa_contact" value="1">
-        <label for="set_default_qa_contact">Установить ответственного за приёмку компонента</label>
+        <label for="set_default_qa_contact">Сбросить ответственного за приёмку на значение по умолчанию</label>
       </td>
     </tr>
   [% END %]
 
   <tr>
 
-    <th><label for="masscc">Подписка:</label></th>
+    <th><label for="masscc">Подписчики:</label></th>
     <td colspan="3">
       [% INCLUDE global/userselect.html.tmpl
            id => "masscc"
@@ -202,8 +203,8 @@
            multiple => 5
       %]
       <select name="ccaction">
-        <option value="add">Добавить в список</option>
-        <option value="remove">Исключить из списка</option>
+        <option value="add">Добавить в список подписчиков</option>
+        <option value="remove">Удалить из списка подписчиков</option>
       </select>
     </td>
 
@@ -224,7 +225,7 @@
         <select name="keywordaction">
           <option value="add">Добавить ключевые слова</option>
           <option value="remove">Удалить ключевые слова</option>
-          <option value="set">Сделайте ключевые слова именно этим списком.</option>
+          <option value="set">Заменить ключевые слова этим списком</option>
         </select>
       </td>
 
@@ -234,14 +235,14 @@
   <tr>
     <th>
       <label for="dependson">
-          Зависит от:
+          Зависимости:
       </label>
     </th>
     <td colspan="3">
       <input id="dependson" name="dependson" size="40">
       <select name="dependson_action">
-          <option value="add">Добавить к списку</option>
-          <option value="remove">Исключить из списка</option>
+          <option value="add">Добавить эти номера</option>
+          <option value="remove">Удалить эти номера</option>
       </select>
     </td>
   </tr>
@@ -255,8 +256,8 @@
     <td colspan="3">
       <input id="blocked" name="blocked" size="40">
       <select name="blocked_action">
-          <option value="add">Добавить к списку</option>
-          <option value="remove">Исключить из списка</option>
+          <option value="add">Добавить эти номера</option>
+          <option value="remove">Удалить эти номера</option>
       </select>
     </td>
   </tr>
@@ -271,8 +272,8 @@
       <td colspan="3">
         <input id="regresses" name="regresses" size="40">
         <select name="regresses_action">
-            <option value="add">Добавить к списку</option>
-            <option value="remove">Исключить из списка</option>
+            <option value="add">Добавить эти номера</option>
+            <option value="remove">Удалить эти номера</option>
         </select>
       </td>
     </tr>
@@ -280,14 +281,14 @@
     <tr>
       <th>
         <label for="regressed_by">
-            В регрессе:
+            Причины регрессии:
         </label>
       </th>
       <td colspan="3">
         <input id="regressed_by" name="regressed_by" size="40">
         <select name="regressed_by_action">
-            <option value="add">Добавить к списку</option>
-            <option value="remove">Исключить из списка</option>
+            <option value="add">Добавить эти номера</option>
+            <option value="remove">Удалить эти номера</option>
         </select>
       </td>
     </tr>
@@ -339,7 +340,7 @@
          onClick="updateCommentTagControl(this, form)">
    <label for="newcommentprivacy">
      Сделать комментарий конфиденциальным (видимым только членам группы
-     <strong>[% Param('insidergroup') FILTER html %]</strong> )
+     <strong>[% Param('insidergroup') FILTER html %]</strong>)
    </label>
 [% END %]
 <br>
@@ -364,11 +365,11 @@
     }
   </script>
 
-  <b>Принадлежность группам:</b><br>
+  <b>Группы:</b><br>
   <table border="1">
     <tr>
-      <th>Удалить<br>[% terms.bugs %]<br>из этой<br>группа</th>
-      <th>Добавить<br>[% terms.bugs %]<br>в эту<br>группа</th>
+      <th>Удалить<br>[% terms.bugs %]<br>из этой<br>группы</th>
+      <th>Добавить<br>[% terms.bugs %]<br>в эту<br>группу</th>
       <th>Группа:</th>
     </tr>
 
@@ -403,7 +404,8 @@
   </table>
 
   [% IF foundinactive %]
-    <p style="font-size: var(--font-size-small);">(Примечание: [% terms.Bugs %] не может быть добавлено к [% FILTER inactive %]закрытые группы[% END %]невозможно. Удаление — разрешено.)</p>
+    <p style="font-size: var(--font-size-small);">(Примечание: [% terms.bugs %] нельзя добавлять в [% FILTER inactive %]неактивные
+    группы[% END %], можно только удалять из них.)</p>
   [% END %]
 
 [% END %]

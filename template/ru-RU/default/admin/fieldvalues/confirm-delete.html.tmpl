@@ -20,7 +20,8 @@
   #%]
 
 [% title = BLOCK %]
-  Удалить значение '[% value.name FILTER html %]"Из-за"[% field.description FILTER html %]' ([% field.name FILTER html %]) поле
+  Удаление значения «[% value.name FILTER html %]» атрибута
+  «[% field.description FILTER html %]» ([% field.name FILTER html %])
 [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -30,11 +31,11 @@
 
 <table class="standard">
 <tr>
-  <th valign="top" align="left">Поле</th>
+  <th valign="top" align="left">Атрибут</th>
   <th valign="top" align="left">Значение</th>
 </tr>
 <tr>
-  <td valign="top">Атрибут:</td>
+  <td valign="top">Название атрибута:</td>
   <td valign="top">[% field.description FILTER html %]</td>
 </tr>
 <tr>
@@ -45,9 +46,9 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF value.bug_count %]
-  <a title="Список [% terms.bugs_gen %] где
-            [%- field.description FILTER html %]Это так.
-            [%- value.name FILTER html %]'"
+  <a title="Список [% terms.bugs_gen %], у которых «
+            [%- field.description FILTER html %]» имеет значение «
+            [%- value.name FILTER html %]»"
      href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=
            [%- value.name FILTER uri %]">
    [%- value.bug_count FILTER html %]</a>
@@ -65,26 +66,30 @@
       || value.controlled_values_array.size
 %]
 
-  <p>Извините, но "[% value.name FILTER html %]"Значение не может быть исключено из"[% field.description FILTER html %] поле по следующей причине(ам):</p>
+  <p>Значение «[% value.name FILTER html %]» нельзя удалить из атрибута
+    «[% field.description FILTER html %]» по следующим причинам:</p>
 
   <ul class="warningmessages">
     [% IF value.is_default %]
-      <li>'[% value.name FILTER html %]'является значением по умолчанию для '[% field.description FILTER html %] Поле.
+      <li>«[% value.name FILTER html %]» — значение по умолчанию для атрибута
+        «[% field.description FILTER html %]».
         [% IF user.in_group('tweakparams') %]
-          Сначала ты должен <a href="[% basepath FILTER none %]editparams.cgi?section=bugfields">Изменить значение по умолчанию</a> Для этого поля, прежде чем вы можете удалить это значение.
+          Чтобы удалить это значение, сначала
+          <a href="[% basepath FILTER none %]editparams.cgi?section=bugfields">измените
+          значение по умолчанию</a> для этого атрибута.
         [% END %]
       </li>
     [% END %]
 
     [% IF value.bug_count %]
       <li>
-        Перед удалением измените значение поля «[% field.description FILTER html %]» в следующих задачах:
+        Перед удалением замените значение атрибута «[% field.description FILTER html %]» на другое в [% terms.bugs_obj %]:
         <a href="[% basepath FILTER none %]buglist.cgi?[% field.name FILTER uri %]=[%- value.name FILTER uri %]">[% value.bug_count FILTER html %] [%+ numeral(value.bug_count, terms.bug, terms.bug_gen, terms.bugs_gen) FILTER html %]</a>.
       </li>
     [% END %]
 
     [% IF value_count == 1 %]
-      <li>'[% value.name FILTER html %]Это последнее значение для[%- field.description FILTER html %]', and so it can not be deleted.
+      <li>«[% value.name FILTER html %]» — последнее значение атрибута «[% field.description FILTER html %]», поэтому его нельзя удалить.
       </li>
     [% END %]
 
@@ -117,7 +122,7 @@
 
 [% ELSE %]
 
-  <p>Удалить значение?</p>
+  <p>Вы действительно хотите удалить это значение?</p>
 
   <form method="post" action="[% basepath FILTER none %]editvalues.cgi">
     <input type="submit" value="Да, удалить" id="delete">

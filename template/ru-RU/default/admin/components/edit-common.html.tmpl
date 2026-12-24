@@ -41,14 +41,14 @@
   </td>
 </tr>
 <tr>
-  <th class="field_label"><label for="bug_description_template">Новый [% terms.bug %] Шаблон комментариев:</label></th>
+  <th class="field_label"><label for="bug_description_template">Шаблон комментария для новых [% terms.bugs_gen %]:</label></th>
   <td><textarea rows="8" cols="64" wrap="virtual" name="bug_description_template"
                 placeholder="[% product.bug_description_template FILTER html %]">
         [% comp.bug_description_template FILTER html %]</textarea>
   </td>
 </tr>
 <tr>
-  <th class="field_label"><label for="default_bug_type">Тип задачи по умолчанию:</label></th>
+  <th class="field_label"><label for="default_bug_type">Тип [% terms.bug_gen %] по умолчанию:</label></th>
   <td>
     [% INCLUDE admin/default_select.html.tmpl
         field_name   = 'default_bug_type'

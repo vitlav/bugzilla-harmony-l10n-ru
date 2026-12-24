@@ -24,7 +24,7 @@
 [% END %]
 
 [% PROCESS global/header.html.tmpl
-           title = "Создание атрибута"
+           title = "Добавление настраиваемого атрибута"
            onload = "document.getElementById('new_bugmail').disabled = true;"
            doc_section = "custom-fields.html#add-custom-fields"
            style_urls = ['skins/standard/admin.css']
@@ -36,12 +36,20 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
 </script>
 
 <p>
-  Добавление пользовательских полей может сделать интерфейс [% terms.Bugzilla %] Очень сложно. Многие администраторы, которые являются новыми для [% terms.Bugzilla %] Начните с добавления множества пользовательских полей, а затем их пользователи жалуются на то, что интерфейс «слишком сложный». Пожалуйста, тщательно продумайте, прежде чем добавлять какие-либо пользовательские поля. Возможно, это тот случай, когда [% terms.Bugzilla %] Вы уже делаете то, что вам нужно, и вы просто еще не включили правильную функцию.
+  Настраиваемые атрибуты могут сильно усложнить интерфейс [% terms.Bugzilla %].
+  Многие администраторы, только начав работать с [% terms.Bugzilla %],
+  добавляют множество настраиваемых атрибутов, а потом пользователи жалуются,
+  что интерфейс «слишком сложный». Хорошо подумайте, прежде чем добавлять
+  атрибуты. Возможно, [% terms.Bugzilla %] уже умеет то, что вам нужно,
+  и достаточно включить соответствующую функцию.
 </p>
 
 <ul>
-  <li>Имена пользовательских атрибутов должны начинаться с "cf_", чтобы не допустить совпадения с именами стандартных полей. Если не указать, "cf_" будет автоматически добавлено в начало имени.</li>
-  <li>Описание — короткий текст, объясняющий смысл атрибута, и используемый в качестве обозначения атрибута в элементах интерфейса.</li>
+  <li>Имена настраиваемых атрибутов должны начинаться с «cf_», чтобы отличаться
+      от стандартных полей. Если не указать «cf_» в начале имени, префикс
+      будет добавлен автоматически.</li>
+  <li>Описание — очень короткая строка, описывающая атрибут; она используется
+      как его подпись в интерфейсе.</li>
 </ul>
 
 <form id="add_field" action="[% basepath FILTER none %]editfields.cgi" method="GET">
@@ -53,7 +61,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
       </td>
 
       <th>
-        <label for="enter_bug">Можно установить на [% terms.bug %] creation:</label>
+        <label for="enter_bug">Задаётся при создании [% terms.bug_gen %]:</label>
       </th>
       <td>
         <input type="checkbox" id="enter_bug" name="enter_bug" value="1"
@@ -65,7 +73,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
       <td><input type="text" id="desc" name="desc" value="" size="40"></td>
 
       <th>
-        <label for="new_bugmail">показанный в [% terms.bug %] Почта для новых [% terms.bugs %]:</label>
+        <label for="new_bugmail">Показывать в письме о новой [% terms.bug_obj %]:</label>
       </th>
       <td><input type="checkbox" id="new_bugmail" name="new_bugmail" value="1"></td>
     </tr>
@@ -80,7 +88,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
         </select>
       </td>
 
-      <th><label for="obsolete">Неактивен:</label></th>
+      <th><label for="obsolete">Устаревший:</label></th>
       <td><input type="checkbox" id="obsolete" name="obsolete" value="1"></td>
     </tr>
     <tr>
@@ -89,7 +97,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
         <input type="text" id="sortkey" name="sortkey" size="6" maxlength="6">
       </td>
 
-      <th align="right"><label for="is_mandatory">Обязателен:</label></th>
+      <th align="right"><label for="is_mandatory">Обязательный:</label></th>
       <td><input type="checkbox" id="is_mandatory" name="is_mandatory" value="1"></td>
     </tr>
 
@@ -100,13 +108,14 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
       <td>
         <input type="text" id="reverse_desc" name="reverse_desc" value="" size="40" disabled="disabled">
         <br>
-        Используйте эту этикетку для списка [% terms.bugs %] Эта ссылка на
-        [%+ terms.abug %] с этим
-        [%+ field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %]
-        Поле. Например, если описание является «Является дубликатом», обратное описание будет «Дубликаты этого». [% terms.bug %]". Оставьте пустой, чтобы отключить список для этого поля.
+        Подпись для списка [% terms.bugs_gen %], которые ссылаются на
+        [%+ terms.bug_acc %] через этот атрибут типа
+        «[% field_types.${constants.FIELD_TYPE_BUG_ID} FILTER html %]». Например, если описание — «Дубликат», то обратное описание —
+        «Дубликаты этой [% terms.bug_gen %]». Оставьте пустым, чтобы не
+        показывать такой список для этого атрибута.
       </td>
       <th>
-        <label for="visibility_field_id">Условия отображения:</label>
+        <label for="visibility_field_id">Показывать атрибут, только если:</label>
       </th>
       <td>
         <select name="visibility_field_id" id="visibility_field_id"
@@ -159,7 +168,7 @@ YAHOO.util.Event.onDOMReady(function() {onChangeType(document.getElementById('ty
 </form>
 
 <p>
-  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться в список существующих пользовательских полей</a>
+  <a href="[% basepath FILTER none %]editfields.cgi">Вернуться к списку настраиваемых атрибутов</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

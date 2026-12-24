@@ -42,8 +42,8 @@ var queryform = "reportform"
 [% PROCESS "search/search-report-select.html.tmpl" %]
 
 <p>
-  Выберите поля для использования в качестве осей координат, затем уточните критерии выбора
-  [% terms.bugs %] .
+  Выберите одно или несколько полей для осей, затем с помощью остальной части
+  формы уточните, какие [% terms.bugs %] войдут в отчёт.
 </p>
 
 <script [% script_nonce FILTER none %]><!--
@@ -63,7 +63,7 @@ var queryform = "reportform"
 // -->
 </script>
 
-[% button_name = "Генерировать отчёт" %]
+[% button_name = "Построить отчёт" %]
 
 <form method="get" action="[% basepath FILTER none %]report.cgi" name="reportform" id="reportform">
 
@@ -74,10 +74,10 @@ var queryform = "reportform"
       <noscript><small>(кроме круговых диаграмм)</small><br></noscript>
       [% PROCESS select name = 'y_axis_field' %]<br>
       <br>
-        <b>Отображать наборы данных:</b><br>
+        <b>Наборы данных на графике:</b><br>
         <input type="radio" name="cumulate" value="0"
         [% " checked" IF default.cumulate.0 != "1" %]>
-        Рядом<br>
+        По отдельности<br>
         <input type="radio" name="cumulate" value="1"
         [% " checked" IF default.cumulate.0 == "1" %]>
         С накоплением
@@ -95,9 +95,9 @@ var queryform = "reportform"
     <td rowspan="2">
       <b>Вид:</b><br>
       [% chart_formats = [
-        { name => "line", description => "Графический график" },
-        { name => "bar",  description => "Бар-чарт" },
-        { name => "pie",  description => "Пироговая карта" } ] %]
+        { name => "line", description => "Линейный график" },
+        { name => "bar",  description => "Гистограмма" },
+        { name => "pie",  description => "Круговая диаграмма" } ] %]
       [% default.chart_format.0 = default.chart_format.0 || "bar" %]
 
       [% FOREACH chart_format = chart_formats %]
@@ -116,7 +116,7 @@ var queryform = "reportform"
     <td align="left">
       <b>Горизонтальная ось:</b>
       [% PROCESS select name = 'x_axis_field' %]<br>
-      <label for="x_labels_vertical"><b>Подписи вертикально:</b></label>
+      <label for="x_labels_vertical"><b>Вертикальные подписи:</b></label>
       <input type="checkbox" name="x_labels_vertical" id="x_labels_vertical"
              value="1"
          [% " checked" IF default.x_labels_vertical.0 == "1" %]>

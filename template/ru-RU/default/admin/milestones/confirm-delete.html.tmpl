@@ -39,7 +39,7 @@
   <th valign="top" align="left">Значение</th>
 </tr>
 <tr>
-  <td valign="top">Название плана:</td>
+  <td valign="top">План:</td>
   <td valign="top">[% milestone.name FILTER html %]</td>
 </tr>
 <tr>
@@ -50,7 +50,7 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF milestone.bug_count %]
-  <a title="Список [% terms.bugs_gen %] нацелены на веху &#x27;
+  <a title="Список [% terms.bugs_gen %], запланированных на &#x27;
            [% milestone.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?target_milestone=[% milestone.name FILTER uri %]&amp;product=
           [%- product.name FILTER uri %]">
@@ -68,19 +68,19 @@
 
   <table border="0" cellpadding="20" width="70%" bgcolor="red">
   <tr><td>
-    Число задач с этим этапом:
+    Число [% terms.bugs_gen %] с этим планом:
     [% IF milestone.bug_count > 1 %]
        [% milestone.bug_count FILTER none %]
     [% ELSE %]
       1
     [% END %]
-    При удалении этого этапа <b><blink>все</blink></b> его задачи будут перенесены на этап «[% product.default_milestone FILTER html %]», установленный по умолчанию для продукта «[% product.name FILTER html %]».
+    При удалении этого плана <b><blink>все</blink></b> его [% terms.bugs %] будут перенесены на план «[% product.default_milestone FILTER html %]», установленный по умолчанию для продукта «[% product.name FILTER html %]».
   </td></tr>
   </table>
 
 [% END %]
 
-<p>Вы действительно хотите удалить этот этап?<p>
+<p>Удалить этот план?</p>
 
 <form method="post" action="[% basepath FILTER none %]editmilestones.cgi">
   <input type="submit" id="delete" value="Да, удалить">

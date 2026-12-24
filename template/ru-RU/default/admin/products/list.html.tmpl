@@ -54,7 +54,7 @@
      },
      {
        name => "is_active"
-       heading => "Открыт для новых $terms.Bugs"
+       heading => "Открыт для новых $terms.bugs_gen"
        yesno_field => 1
      },
 ] %]
@@ -63,7 +63,7 @@
 
   [% columns.push({
        name => "bug_count"
-       heading => "$terms.Bug Граф"
+       heading => "Число $terms.bugs_gen"
        align => 'right'
        contentlink => 'buglist.cgi?product=%%name%%'
      })
@@ -88,7 +88,7 @@
 [% IF !showbugcounts %]
 
   <p><a href="[% basepath FILTER none %]editproducts.cgi?showbugcounts=1[% classification_url_part %]">
-      Таблица отображения с [% terms.bug %] Счет (медленнее)</a></p>
+      Показать таблицу с числом [% terms.bugs_gen %] (медленнее)</a></p>
 
 [% END %]
 

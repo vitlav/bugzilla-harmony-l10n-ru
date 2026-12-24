@@ -77,7 +77,7 @@
 
   [% IF Param('usetargetmilestone') %]
     <tr>
-      <td>Ссылка на план:</td>
+      <td>Ссылка на планы:</td>
       <td>
         [% IF product.milestone_url %]
           <a href="[% product.milestone_url FILTER html %]">
@@ -105,7 +105,7 @@
     <td>
       [% IF product.components.size > 0 %]
         <a href="[% basepath FILTER none %]editcomponents.cgi?product=[% product.name FILTER uri %]"
-           title="Редактировать компоненты для продукта [% product.name FILTER html %]'">
+           title="Изменить компоненты продукта '[% product.name FILTER html %]'">
           Компоненты:
         </a>
       [% ELSE %]
@@ -162,7 +162,7 @@
       <td valign="top">
         [% IF product.milestones.size > 0 %]
           <a href="[% basepath FILTER none %]editmilestones.cgi?product=[%- product.name FILTER uri %]">
-            Вирусы:
+            Планы:
           </a>
         [% ELSE %]
           Планы:
@@ -185,7 +185,7 @@
     <td>
       [% IF product.bug_count %]
         <a href="[% basepath FILTER none %]buglist.cgi?product=[% product.name FILTER uri %]"
-           title="Список [% terms.bugs_gen %] Для продукта [% product.name FILTER html %]'">
+           title="Список [% terms.bugs_gen %] продукта '[% product.name FILTER html %]'">
           [% product.bug_count FILTER html %]
         </a>
       [% ELSE %]
@@ -201,36 +201,35 @@
 
   [% IF !Param("allowbugdeletion") %]
 
-    <p>Число задач продукта:
+    <p>Число [% terms.bugs_gen %] продукта:
 
     [% IF product.bug_count > 1 %]
-       [% product.bug_count FILTER html %]
+       [% product.bug_count FILTER html %].
     [% ELSE %]
-      1
+      1.
     [% END %]
 
     Перед удалением продукта перенесите в другой продукт
 
     [% IF product.bug_count > 1 %]
-       эти задачи
+       эти [% terms.bugs %].</p>
     [% ELSE %]
-       эту задачу
+       эту [% terms.bug_acc %].</p>
     [% END %]
 
-    .</p>
 
   [% ELSE %]
 
     <table border="0" cellpadding="20" width="70%" bgcolor="red">
       <tr>
         <td>
-          Число задач продукта:
+          Число [% terms.bugs_gen %] продукта:
           [% IF product.bug_count > 1 %]
              [% product.bug_count FILTER html %]
           [% ELSE %]
             1
           [% END %]
-          При удалении продукта <b><blink>все</blink></b> его задачи и их история также будут удалены.
+          При удалении продукта <b><blink>все</blink></b> его [% terms.bugs %] и их история также будут удалены.
         </td>
       </tr>
     </table>
@@ -243,12 +242,13 @@
 
 [% IF product.bug_count == 0 || Param('allowbugdeletion') %]
 
-  <p>Вы действительно хотите удалить продукт?</p>
+  <p>Удалить этот продукт?</p>
 
   <form method="post" action="[% basepath FILTER none %]editproducts.cgi">
     <input type="checkbox" id="delete_series" name="delete_series" value=1>
     <label for="delete_series">
-      Удалить все связанные серии (вы также можете удалить их позже, посетив веб-сайт). <a href="[% basepath FILTER none %]chart.cgi?category=[% product.name FILTER html %]">Новая страница Charts</a>.)
+      Удалить все связанные серии данных (их можно удалить и позже на странице
+      <a href="[% basepath FILTER none %]chart.cgi?category=[% product.name FILTER html %]">графиков</a>)
     </label><p>
     <input type="submit" id="delete" value="Да, удалить">
     <input type="hidden" name="action" value="delete">

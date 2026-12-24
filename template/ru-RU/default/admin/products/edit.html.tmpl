@@ -67,7 +67,7 @@
     <tr>
       <th align="right" valign="top">
         <a href="[% basepath FILTER none %]editversions.cgi?product=[% product.name FILTER uri %]">
-        Редактировать версии:</a>
+        Изменить версии:</a>
       </th>
       <td>
         [%- IF product.versions.size -%]
@@ -84,7 +84,7 @@
       <tr>
         <th align="right" valign="top">
           <a href="[% basepath FILTER none %]editmilestones.cgi?product=[% product.name FILTER uri %]">
-          Редактировать вехи:</a>
+          Изменить планы:</a>
         </th>
         <td>
           [%- IF product.milestones.size -%]
@@ -102,7 +102,7 @@
       <th align="right" valign="top">
         <a href="[% basepath FILTER none %]editproducts.cgi?action=editgroupcontrols&product=
           [%- product.name FILTER uri %]">
-          Редактировать групповые контроль доступа:
+          Изменить доступ групп:
         </a>
       </th>
       <td>
@@ -116,7 +116,7 @@
               [% IF g.canedit %], Редакторы[% END %]
               [% IF g.editcomponents %], Компоненты[% END %]
               [% IF g.canconfirm %], Подтверждение[% END %]
-              [% IF g.editbugs %], Редактировать любые ошибки[% END %]
+              [% IF g.editbugs %], Правка [% terms.bugs_gen %][% END %]
             [% ELSE %]
               НЕАКТИВНА
             [% END %]

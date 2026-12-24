@@ -50,7 +50,7 @@
     allow_html_content => 1
    }
    {name               => 'userregexp'
-    heading            => 'Шаблон пользователя'
+    heading            => 'Регулярное выражение для пользователей'
    }
    {name               => 'is_active_bug_group'
     heading            => "Использовать для $terms.bugs_gen"
@@ -128,7 +128,7 @@
   overrides = overrides
 %]
 
-<p><a href="[% basepath FILTER none %]editgroups.cgi?action=add">Создать группу</a></p>
+<p><a href="[% basepath FILTER none %]editgroups.cgi?action=add">Добавить группу</a></p>
 
 <p>
   <b>Имя</b> группы передают функции <code>B<!-- blah -->ugzilla->user->in_group()</code>

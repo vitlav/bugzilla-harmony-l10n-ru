@@ -21,29 +21,32 @@
 
 [% PROCESS global/variables.none.tmpl %]
 [% title = BLOCK %]
-  Подтвердите смену группы, сопоставленной продукту '[%- product.name FILTER html %]'
+  Подтверждение изменения доступа групп к продукту '[%- product.name FILTER html %]'
 [% END %]
 
 [% PROCESS global/header.html.tmpl title = title %]
 [% FOREACH group = mandatory_groups %]
 <P>
-группа [% group.name FILTER html %]"Влияние" [% group.count %]
-[%+ terms.bugs %] ' с этого момента является обязательной и будет добавлена к списку групп каждой
+Группа '[% group.name FILTER html %]' затрагивает [% group.count %]
+[%+ numeral(group.count, terms.bug_acc, terms.bugs_acc, terms.bugs_gen) %]: группа теперь
+обязательна для них и будет к ним добавлена.
 [% END %]
 
 [% FOREACH group = na_groups %]
 <P>
-группа [% group.name FILTER html %]"Влияние" [% group.count %]&nbsp;
-[% terms.bugs %] Для которых группа больше не применяется и будет удалена.[% END %]
+Группа '[% group.name FILTER html %]' затрагивает [% group.count %]&nbsp;
+[%+ numeral(group.count, terms.bug_acc, terms.bugs_acc, terms.bugs_gen) %]: группа к ним больше
+не применяется и будет у них удалена.[% END %]
 <form action="[% basepath FILTER none %]editproducts.cgi" method="post">
 
   [% PROCESS "global/hidden-fields.html.tmpl" exclude="^Bugzilla_(login|password)$" %]
 
   <br>
-     Нажмите "Сохранить", чтобы произвести действия, указанные выше. Если вы не хотите этого, нажмите "Назад", чтобы вернуться на предыдущую страницу.
+     Нажмите «Продолжить», чтобы применить изменения, включая указанные выше.
+     Если вы не хотите этих изменений, вернитесь на предыдущую страницу кнопкой «Назад» браузера.
   <p>
     <input type="hidden" name="confirmed" value="confirmed">
-    <input type="submit" id="update" value="Сохранить">
+    <input type="submit" id="update" value="Продолжить">
   </p>
 
 </form>

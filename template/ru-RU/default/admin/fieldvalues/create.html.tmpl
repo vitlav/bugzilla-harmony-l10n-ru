@@ -19,14 +19,15 @@
   #%]
 
 [% title = BLOCK %]
-  Добавить ценность для '[% field.description FILTER html %]' ([% field.name FILTER html %]) поле
+  Добавление значения атрибута «[% field.description FILTER html %]» ([% field.name FILTER html %])
 [% END %]
 [% PROCESS global/header.html.tmpl
   title = title
 %]
 
 <p>
-  Эта страница позволяет добавить новое значение для '[% field.description FILTER html %] Поле.
+  На этой странице можно добавить новое значение атрибута
+  «[% field.description FILTER html %]».
 </p>
 
 <form method="post" action="[% basepath FILTER none %]editvalues.cgi">
@@ -56,15 +57,16 @@
       <tr>
         <th>&nbsp;</th>
         <td>
-          Обратите внимание: Тип состояния может быть указан только при создании, изменение впоследствии запрещено.
+          Примечание: признак «в работе/закрыта» задаётся только сейчас, при
+          создании состояния. Изменить его потом нельзя.
         </td>
       </tr>
     [% END %]
     [% IF field.value_field %]
       <tr>
         <th align="right">
-          <label for="visibility_value_id">Появляется только тогда, когда
-           [%+ field.value_field.description FILTER html %] Назначено для:
+          <label for="visibility_value_id">Показывать, только если
+           «[%- field.value_field.description FILTER html %]» равно:
           </label>
         </th>
         <td>
@@ -80,12 +82,12 @@
               </option>
             [% END %]
           </select>
-          <small>(Чтобы значение отображалось непрерывно, оставьте без выбора.)</small>
+          <small>(Оставьте пустым, чтобы значение показывалось всегда.)</small>
         </td>
       </tr>
     [% END %]
   </table>
-  <input type="submit" id="create" value="Создать">
+  <input type="submit" id="create" value="Добавить">
   <input type="hidden" name="action" value="new">
   <input type="hidden" name='field' value="[% field.name FILTER html %]">
   <input type="hidden" name="token" value="[% token FILTER html %]">

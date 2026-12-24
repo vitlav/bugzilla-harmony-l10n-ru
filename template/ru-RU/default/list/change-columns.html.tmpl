@@ -22,7 +22,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Формат вывода"
+  title = "Выбор столбцов"
   javascript_urls = [ "js/change-columns.js" ]
   onload = "initChangeColumns()"
 %]
@@ -32,11 +32,11 @@
 </p>
 
 [% PROCESS "global/field-descs.none.tmpl" %]
-[% field_descs.short_short_desc     = "Резюме (первые 60 символов)" %]
-[% field_descs.short_desc           = "Резюме (полное)" %]
-[% field_descs.assigned_to_realname = "$field_descs.assigned_to Настоящее имя" %]
-[% field_descs.reporter_realname    = "$field_descs.reporter Настоящее имя" %]
-[% field_descs.qa_contact_realname  = "$field_descs.qa_contact Настоящее имя" %]
+[% field_descs.short_short_desc     = "Аннотация (первые 60 символов)" %]
+[% field_descs.short_desc           = "Аннотация (полностью)" %]
+[% field_descs.assigned_to_realname = "$field_descs.assigned_to (настоящее имя)" %]
+[% field_descs.reporter_realname    = "$field_descs.reporter (настоящее имя)" %]
+[% field_descs.qa_contact_realname  = "$field_descs.qa_contact (настоящее имя)" %]
 
 [%# Create a mapping of field descriptions to field names, so that
   # the "Available Columns" list can be sorted alphabetically by
@@ -54,9 +54,9 @@
   <input type="hidden" name="rememberedquery" value="[% buffer FILTER html %]">
     <table>
       <tr>
-        <th><div id="avail_header" class="bz_default_hidden">Доступные поля</div></th>
+        <th><div id="avail_header" class="bz_default_hidden">Доступные столбцы</div></th>
         <th></th>
-        <th colspan="2">Выбранные поля</th>
+        <th colspan="2">Выбранные столбцы</th>
       </tr>
       <tr>
         <td>
@@ -127,7 +127,7 @@
              value="[% issue_hash_token([saved_search.id, saved_search.name]) FILTER html %]">
       <input type="checkbox" id="save_columns_for_search" checked="checked"
              name="save_columns_for_search" value="1">
-      <label for="save_columns_for_search">Сохранить формат вывода для условия отбора '[% saved_search.name FILTER html %]'</label>
+      <label for="save_columns_for_search">Сохранить этот набор столбцов только для поиска «[% saved_search.name FILTER html %]»</label>
     </p>
   [% ELSE %]
     <input type="hidden" name="token"
@@ -135,11 +135,11 @@
   [% END %]
 
   <p>
-    <input type="submit" id="change" value="Изменить поля">
+    <input type="submit" id="change" value="Изменить столбцы">
   </p>
 
   <input type="submit" id="resetit" class="secondary" name="resetit"
-         value="Перезагрузить [% terms.Bugzilla %] по умолчанию">
+         value="Сбросить на значения [% terms.Bugzilla %] по умолчанию">
 </form>
 
 [% PROCESS global/footer.html.tmpl %]

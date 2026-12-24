@@ -26,7 +26,7 @@
   #                    version the user wants to delete.
   #%]
 
-[% title = BLOCK %]Удалить версию продукта '[% product.name FILTER html %]'
+[% title = BLOCK %]Удаление версии продукта '[% product.name FILTER html %]'
   [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -50,7 +50,7 @@
   <td valign="top">[% terms.Bugs %]:</td>
   <td valign="top">
 [% IF version.bug_count %]
-  <a title="Список [% terms.bugs_gen %] Ориентирован на версию
+  <a title="Список [% terms.bugs_gen %] с версией '
            [%- version.name FILTER html %]'"
      href="[% basepath FILTER none %]buglist.cgi?version=[% version.name FILTER uri %]&amp;product=
           [%- product.name FILTER uri %]">
@@ -70,7 +70,7 @@
   </p>
 [% ELSE %]
 
-  <p>Удалить версию?</p>
+  <p>Удалить эту версию?</p>
 
   <form method="post" action="[% basepath FILTER none %]editversions.cgi">
     <input type="submit" id="delete" value="Да, удалить">

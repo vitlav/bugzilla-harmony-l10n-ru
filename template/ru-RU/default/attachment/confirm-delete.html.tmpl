@@ -21,7 +21,7 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% title = BLOCK %]
-  Исключить приложение [% a.id FILTER html %] из [% terms.bug_gen %] [%+ a.bug_id FILTER html %]
+  Удалить приложение [% a.id FILTER html %] из [% terms.bug_gen %] [%+ a.bug_id FILTER html %]
 [% END %]
 
 [% PROCESS global/header.html.tmpl
@@ -49,7 +49,7 @@
     <td valign="top">[% a.description FILTER html %]</td>
   </tr>
   <tr>
-    <td valign="top">Содержащийся в [% terms.Bug %]:</td>
+    <td valign="top">[% terms.Bug %]:</td>
     <td valign="top">[% a.bug_id FILTER bug_link(a.bug_id) FILTER none %]</td>
   </tr>
   <tr>
@@ -67,12 +67,12 @@
 <table border="0" cellpadding="20" width="70%" bgcolor="red">
   <tr>
     <td>
-      Отменить удаление приложения <b>невозможно</b> .
+      Содержимое приложения будет удалено <b>безвозвратно</b>.
     </td>
   </tr>
 </table>
 
-<p>Подтвердите удаление приложения</p>
+<p>Вы действительно хотите удалить это приложение?</p>
 
 <form action="[% basepath FILTER none %]attachment.cgi" method="POST">
   <label for="reason">Причина удаления:</label>
@@ -85,8 +85,8 @@
 </form>
 
 <p>
-  Нет, отмените это удаление и вернитесь к
-  [%+ "$terms.bug " _ a.bug_id FILTER bug_link(a.bug_id) FILTER none %].
+  Нет, отменить удаление и вернуться к
+  [%+ "$terms.bug_dat " _ a.bug_id FILTER bug_link(a.bug_id) FILTER none %].
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

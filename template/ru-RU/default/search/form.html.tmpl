@@ -196,7 +196,7 @@ TUI_hide_default('custom_search_query');
     Подробные сведения о [% terms.bug_obj %]
   </a>
   <span class="section_help">Уточните поиск по полям:
-    Комментарии, [%+ field_descs.bug_file_loc FILTER html %],
+    [%+ field_descs.longdesc FILTER html %], [%+ field_descs.bug_file_loc FILTER html %],
     [% IF Param('usestatuswhiteboard') %] [%+ field_descs.status_whiteboard FILTER html %], [%+ END %]
     [% IF use_keywords %] [%+ field_descs.keywords FILTER html %], [%+ END %]
     [% IF user.is_timetracker %] [%+ field_descs.deadline FILTER html %], [%+ END %]
@@ -258,7 +258,7 @@ TUI_hide_default('custom_search_query');
     <div id="bug_id_container">
       <input type="text" name="bug_id" id="bug_id"
            value="[% default.bug_id.0 FILTER html %]" size="20">
-           <small class="field_help">(раздельный список)</small>
+           <small class="field_help">(через запятую)</small>
     </div>
     должны быть
     <select name="bug_id_type" id="bug_id_type">

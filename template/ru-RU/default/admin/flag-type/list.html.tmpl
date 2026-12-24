@@ -37,15 +37,23 @@
 %]
 
 <p>
-  Флаги являются маркерами, которые определяют, является ли [% terms.abug %] или прикрепление было предоставлено или отказано в каком-либо статусе. Флаги отображаются в пользовательском интерфейсе как имя и символ статуса («+» для само собой разумеющегося, «-» для отрицаемого и «?» для запрашиваемых пользователями статусов).
+  Согласования — это отметки, показывающие, одобрено или отклонено что-либо
+  для [% terms.bug_gen %] или приложения. В интерфейсе согласование выглядит как
+  название и символ состояния («+» — одобрено, «-» — отклонено, «?» — запрошено
+  пользователем).
 </p>
 
 <p>
-  Например, вы можете описать согласование "review" для пользователей, которые запрашивают инспекцию предлагаемых изменений. Когда автор запросит инспекцию, приложение будет помечено "review?". Когда рецензент изучит изменения, пометка изменится на "review+" либо "review-" в зависимости от принятого решения.
+  Например, можно завести согласование «review», чтобы пользователи запрашивали
+  ревью своих патчей. Когда автор патча запрашивает ревью, у приложения появляется
+  отметка «review?». Когда рецензент проверит патч, отметка сменится на «review+»
+  или «review-» — в зависимости от того, прошёл ли патч ревью.
 </p>
 
 <p>
-  Можно выбрать виды согласований, допустимые для конкретного продукта и компонента. Если продукт выбран без указания компонента, отображаются виды согласований, допустимые хотя бы для одного из компонентов.
+  Список видов согласований можно ограничить доступными для конкретного продукта
+  и компонента. Если выбран продукт без компонента, показываются виды, доступные
+  хотя бы для одного компонента этого продукта.
 </p>
 
 <form id="flagtype_form" name="flagtype_form" action="[% basepath FILTER none %]editflagtypes.cgi" method="get">
@@ -76,14 +84,14 @@
       <td>
         <input type="checkbox" id="show_flag_counts" name="show_flag_counts" value="1"
                [%+ 'checked="checked"' IF show_flag_counts %]>
-        <label for="show_flag_counts">Показать статистику согласований</label>
+        <label for="show_flag_counts">Показать число согласований</label>
       </td>
       <td><input type="submit" id="submit" value="Выбрать"></td>
     </tr>
   </table>
 </form>
 
-<h3>Типы флагов для [% terms.bugs_gen %]</h3>
+<h3>Виды согласований для [% terms.bugs_gen %]</h3>
 
 [% PROCESS display_flag_types types=bug_types types_id='bugs' %]
 
@@ -96,7 +104,7 @@
 [% PROCESS display_flag_types types=attachment_types types_id='attachments' %]
 
 <p>
-  <a href="[% basepath FILTER none %]editflagtypes.cgi?action=enter&amp;target_type=attachment">Создайте тип флага для прикреплений</a>
+  <a href="[% basepath FILTER none %]editflagtypes.cgi?action=enter&amp;target_type=attachment">Создать вид согласования для приложений</a>
 </p>
 
 [% PROCESS global/footer.html.tmpl %]
@@ -106,16 +114,16 @@
   <table id="flag_types_[% types_id FILTER html %]" class="standard">
   <thead>
     <tr>
-      <th>Изменить имя ...</th>
+      <th>Изменить название…</th>
       <th>Описание</th>
       <th>Порядок сортировки</th>
       <th>Параметры</th>
       <th>Ответственные</th>
       <th>Инициаторы</th>
       [% IF show_flag_counts %]
-        <th>Статистика</th>
+        <th>Согласования</th>
         [%# Note to translators: translate the strings in quotes only. %]
-        [% state_desc = {granted = 'granted' denied = 'denied' pending = 'pending'} %]
+        [% state_desc = {granted = 'одобрено' denied = 'отклонено' pending = 'запрошено'} %]
       [% END %]
       <th>Действия</th>
     </tr>
@@ -156,7 +164,7 @@
           </td>
         [% END %]
         <td>
-          <a href="[% basepath FILTER none %]editflagtypes.cgi?action=copy&amp;id=[% type.id %]">Копия</a>
+          <a href="[% basepath FILTER none %]editflagtypes.cgi?action=copy&amp;id=[% type.id %]">Копировать</a>
           | <a href="[% basepath FILTER none %]editflagtypes.cgi?action=confirmdelete&amp;id=[% type.id %]">Удалить</a>
         </td>
       </tr>

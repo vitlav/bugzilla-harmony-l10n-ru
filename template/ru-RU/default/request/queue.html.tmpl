@@ -51,13 +51,16 @@
 </script>
 
 [% BLOCK js_comp %]
-  cpts[править править код][% n %]'] = [
+  cpts['[% n %]'] = [
     [%- FOREACH comp = prod.components %]'[% comp.name FILTER js %]'[% ", " UNLESS loop.last %] [%- END -%]];
   [% n = n+1 %]
 [% END %]
 
 <p>
-Вошедшим в систему пользователям по умолчанию отображаются только согласования, адресованные пользователю или запрошенные им. Критерии отображения могут быть изменены ниже. Анонимным пользователям отображаются все согласования, доступ к которым не ограничен членством в группах.
+Если вы вошли в систему, по умолчанию показываются только запросы, сделанные вами
+или адресованные вам. Условия можно изменить с помощью формы ниже.
+Без входа в систему по умолчанию показываются все ожидающие запросы, доступ
+к которым не ограничен группами.
 </p>
 
 <form id="request_form" name="request_form" action="[% basepath FILTER none %]request.cgi" method="get">
@@ -65,7 +68,7 @@
 
   <table id="filtering">
     <tr>
-      <th>Инициатор:</th>
+      <th>Запросивший:</th>
       <td>
         [% INCLUDE global/userselect.html.tmpl
            id => "requester"
@@ -73,7 +76,7 @@
            value => cgi.param('requester')
            size => 20
            emptyok => 1
-           field_title => "Адрес электронной почты запрашивающего"
+           field_title => "Адрес электронной почты запросившего"
         %]
       </td>
       <th>Продукт:</th>
@@ -101,7 +104,7 @@
           [% END %]
         </select>
       </td>
-      <th>Вид согласования:</th>
+      <th>Согласование:</th>
       <td>
         [% PROCESS "global/select-menu.html.tmpl"
                     name="type"
@@ -122,7 +125,7 @@
 
     </tr>
     <tr>
-      <th>Адресат:</th>
+      <th>Согласующий:</th>
       <td>
         [% INCLUDE global/userselect.html.tmpl
            id => "requestee"
@@ -131,7 +134,7 @@
            size => 20
            emptyok => 1
            hyphenok => 1
-           field_title => "адрес электронной почты или \"-\" (дефис) для запросов без запроса"
+           field_title => "Адрес электронной почты согласующего или \"-\" (дефис) для запросов без согласующего"
         %]
       </td>
       <th>Компонент:</th>
@@ -147,10 +150,10 @@
       <th>Группировать по:</th>
       <td>
         [% groups = {
-            "Requester" => 'requester' ,
-            "Requestee" => 'requestee',
-            "Flag" => 'type' ,
-            "Product/Component" => 'category'
+            "Запросивший" => 'requester' ,
+            "Согласующий" => 'requestee',
+            "Согласование" => 'type' ,
+            "Продукт/компонент" => 'category'
           } %]
         [% PROCESS "global/select-menu.html.tmpl" name="group" options=groups default=cgi.param('group') %]
       </td>
@@ -168,18 +171,19 @@
     </tr>
   </table>
 
-  <p>(* Логическое соединение/расхождение между запрашивающим и запрашивающим)</p>
+  <p>(* Логическое И/ИЛИ между условиями на запросившего
+          и согласующего)</p>
 </form>
 
 [% column_headers = {
-      "type"       => "Флаг" ,
+      "type"       => "Согласование" ,
       "status"     => "Статус" ,
       "bug"        => "$terms.Bug" ,
       "attachment" => "Приложение" ,
-      "requester"  => "Запрашивающий" ,
-      "requestee"  => "Запрос" ,
+      "requester"  => "Запросивший" ,
+      "requestee"  => "Согласующий" ,
       "created"    => "Открыто" ,
-      "category"   => "Product/Component"    } %]
+      "category"   => "Продукт/компонент"    } %]
 
 [% DEFAULT display_columns = ["requester", "requestee", "type", "bug", "attachment", "created"]
            group_field     = "Requestee"
@@ -192,7 +196,7 @@
 
 [% IF requests.size == 0 %]
   <p>
-    Нет незавершенных согласований.
+    Нет запросов.
   </p>
 [% ELSE %]
   [% FOREACH request = requests %]
@@ -218,7 +222,7 @@
   [% END %]
   [% PROCESS display_buglist %]
   <br><br>
-  <a href="[% basepath FILTER none %]request.cgi?[% urlquerypart FILTER html %]&amp;ctype=csv">(Просмотр всего списка как CSV)</a>
+  <a href="[% basepath FILTER none %]request.cgi?[% urlquerypart FILTER html %]&amp;ctype=csv">(весь список в формате CSV)</a>
 [% END %]
 
 [% PROCESS global/footer.html.tmpl %]
@@ -255,9 +259,9 @@
   [% IF request.attach_id %]
     <a href="[% basepath FILTER none %]attachment.cgi?id=[% request.attach_id %]">
       [% request.attach_id %]: [%+ request.attach_summary FILTER html %]</a>
-    [<a href="[% basepath FILTER none %]attachment.cgi?id=[% request.attach_id %]&amp;action=edit">детали</a>]
+    [<a href="[% basepath FILTER none %]attachment.cgi?id=[% request.attach_id %]&amp;action=edit">подробнее</a>]
   [% ELSE %]
-    Не применяется
+    Н/Д
   [% END %]
 [% END %]
 
@@ -286,6 +290,6 @@
   </table>
   [% NEXT UNLESS buglist.keys.size %]
   <a href="[% basepath FILTER none %]buglist.cgi?bug_id=
-           [%- buglist.keys.nsort.join(",") FILTER html %]">(см.
-  [%+ terms.bug %] список</a>
+           [%- buglist.keys.nsort.join(",") FILTER html %]">(показать
+  списком [%+ terms.bugs_gen %])</a>
 [% END %]

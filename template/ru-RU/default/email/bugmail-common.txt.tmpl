@@ -29,7 +29,7 @@
 [% END %]
 
 [% IF change.attach_id %]
-  [% field_label = field_label.replace('^(?:Attachment |Вложение )?', "Вложение №${change.attach_id} ") %]
+  [% field_label = field_label.replace('^(?:Attachment |Приложение |Вложение )?', "Приложение №${change.attach_id} ") %]
 [% END %]
 
 [% IF change.field_name == 'longdescs.isprivate' %]

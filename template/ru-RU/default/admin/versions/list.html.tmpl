@@ -26,7 +26,7 @@
 
 [% PROCESS global/variables.none.tmpl %]
 
-[% title = BLOCK %]Выберите версию '[% product.name FILTER html %]'[% END %]
+[% title = BLOCK %]Выберите версию продукта '[% product.name FILTER html %]'[% END %]
 [% PROCESS global/header.html.tmpl
   title = title
 %]
@@ -82,7 +82,7 @@
 [% IF ! showbugcounts %]
 
   <p><a href="[% basepath FILTER none %]editversions.cgi?product=[% product.name FILTER uri %]&amp;showbugcounts=1">
-      Таблица отображения с [% terms.bug %] Счет (медленнее)</a></p>
+      Показать таблицу с числом [% terms.bugs_gen %] (медленнее)</a></p>
 
 [% END %]
 

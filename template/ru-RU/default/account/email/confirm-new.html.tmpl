@@ -44,7 +44,7 @@
           <td>[% email FILTER html %]</td>
         </tr>
         <tr>
-          <th align="right"><small><i>(НЕ ОБЯЗАТЕЛЬНО)</i></small> <label for="realname">Полное имя</label>:</th>
+          <th align="right"><small><i>(необязательно)</i></small> <label for="realname">Полное имя</label>:</th>
           <td><input type="text" id="realname" name="realname" value=""></td>
         </tr>
         <tr>
@@ -69,18 +69,18 @@
 </form>
 
 <p>
-  Эта учётная запись не будет создана, если эта форма не будет заполнена.
+  Учётная запись не будет создана, если не заполнить эту форму до
   <u>[% expiration_ts FILTER time("%B %e, %Y at %H:%M %Z") %]</u>.
 </p>
 
 <p>
-  Если Вы не хотите создавать учётную запись с этим адресом электронной почты, нажмите кнопку "Отказ от регистрации" и данные о Вас будут удалены.
+  Если вы не хотите создавать учётную запись с этим адресом электронной почты, нажмите кнопку «Отказаться от регистрации», и данные о вас будут удалены.
 </p>
 
 <form id="cancel_account_form" method="post" action="[% basepath FILTER none %]token.cgi">
   <input type="hidden" name="t" value="[% token FILTER html %]">
   <input type="hidden" name="a" value="cancel_new_account">
-  <input type="submit" id="confirm" value="Отказ от регистрации">
+  <input type="submit" id="confirm" value="Отказаться от регистрации">
 </form>
 
 [% PROCESS global/footer.html.tmpl %]

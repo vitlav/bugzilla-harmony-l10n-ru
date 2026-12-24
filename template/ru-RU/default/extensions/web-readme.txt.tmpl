@@ -6,6 +6,9 @@
   # defined by the Mozilla Public License, v. 2.0.
   #%]
 
-Файлы, доступные из Интернет, типа файлов JavaScript, CSS и изображений размещаются в этом каталоге. Вы можете ссылаться на них напрямую в вашем HTML. Например, если у вас есть файл с именем "style.css" и ваше расширение называется "Foo", вы можете поместить его в "extensions/Foo/web/style.css", и сослаться на него в HTML как:
+В этом каталоге размещаются файлы, доступные через веб: JavaScript, CSS,
+изображения. На них можно ссылаться прямо из HTML. Например, если у вас есть
+файл "style.css", а расширение называется "Foo", поместите файл в
+"extensions/Foo/web/style.css" и сошлитесь на него в HTML так:
 
 <link href="[% basepath FILTER none %]extensions/Foo/web/style.css" rel="stylesheet" type="text/css">

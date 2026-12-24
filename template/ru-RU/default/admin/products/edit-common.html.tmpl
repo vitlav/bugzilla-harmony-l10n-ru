@@ -25,7 +25,7 @@
 
 [% IF Param('useclassification') %]
   <tr>
-    <th align="right"><b>Классификация:</b></th>
+    <th align="right"><b>Раздел:</b></th>
     <td><b>[% classification.name FILTER html %]</b></td>
   </tr>
 [% END %]
@@ -43,7 +43,7 @@
   </td>
 </tr>
 <tr>
-  <th align="right">Новый [% terms.bug %] Шаблон комментариев:</th>
+  <th align="right">Шаблон комментария для новых [% terms.bugs_gen %]:</th>
   <td><textarea rows="8" cols="64" wrap="virtual" name="bug_description_template">
         [% product.bug_description_template FILTER html %]</textarea>
   </td>
@@ -80,7 +80,7 @@
 [% END %]
 
 <tr>
-  <th align="right">Открыт для регистрации [% terms.bug %] entry:</th>
+  <th align="right">Открыт для создания [% terms.bugs_gen %]:</th>
   <td><input type="checkbox" name="is_active" value="1"
        [% ' checked="checked"' IF product.is_active %]>
   </td>

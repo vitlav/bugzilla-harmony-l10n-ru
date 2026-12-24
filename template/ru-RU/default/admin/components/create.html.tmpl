@@ -24,7 +24,7 @@
   #               which the component belongs.
   #%]
 
-[% title = BLOCK %]Создание компонента продукта ' [% product.name FILTER html %] '[% END %]
+[% title = BLOCK %]Добавление компонента в продукт '[% product.name FILTER html %]'[% END %]
 [% PROCESS global/header.html.tmpl
   javascript_urls = [ "js/field.js" ]
   title = title

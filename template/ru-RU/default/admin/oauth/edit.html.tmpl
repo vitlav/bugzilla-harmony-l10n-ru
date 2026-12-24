@@ -1,5 +1,5 @@
 [% PROCESS global/header.html.tmpl
-  title = "Клиент OAuth2"
+  title = "Изменение клиента OAuth2"
   onload = "document.forms['f'].client_id.select()"
 %]
 
@@ -19,14 +19,14 @@
       <td>[% client.secret FILTER html %]</td>
     </tr>
     <tr>
-      <th class="field_label"><label for="active">Активно:</label></th>
+      <th class="field_label"><label for="active">Активен:</label></th>
       <td><input id="active" name="active" type="checkbox" value="1"
                  [%+ 'checked="checked"' IF client.active %]></td>
     </tr>
     <tr>
-      <th class="field_label"><label for="scopes">Сферы:</label></th>
+      <th class="field_label"><label for="scopes">Области доступа:</label></th>
       <td>
-        По крайней мере, один из необходимых<br>
+        Нужна хотя бы одна<br>
         <table>
         [% FOREACH scope = scopes %]
           <tr>

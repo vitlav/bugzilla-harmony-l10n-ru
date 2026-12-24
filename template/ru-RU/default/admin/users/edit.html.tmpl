@@ -89,7 +89,7 @@ $(function() {
             [% IF editusers %]
               <td style="text-align: center; font-weight: bold">|</td>
             [% END %]
-            <th colspan="2">Включен в группы</th>
+            <th colspan="2">Включён в группы</th>
           </tr>
           [% FOREACH group = groups %]
             [% perms = permissions.${group.id} %]
@@ -140,7 +140,7 @@ $(function() {
 
     [% IF otheruser.groups_owned.size %]
       <tr>
-        <th>Группы, принадлежащие:</th>
+        <th>Владелец групп:</th>
         <td>
           [% can_edit_groups = user.in_group('creategroups') %]
           [% FOREACH group = otheruser.groups_owned %]
@@ -177,20 +177,20 @@ $(function() {
 
   [% IF editusers %]
     , <a href="[% basepath FILTER none %]editusers.cgi?action=activity&amp;userid=[% otheruser.id %]"
-     title="Просмотреть историю аккаунта на &#x27;
-     [%- otheruser.login FILTER html %]'">Просмотр истории аккаунта</a>
+     title="История учётной записи '
+     [%- otheruser.login FILTER html %]'">История учётной записи</a>
     или <a href="[% basepath FILTER none %]editusers.cgi?action=admin_activity&amp;userid=[% otheruser.id %]"
-          title="Просмотреть историю аккаунта на &#x27;
-          [%- otheruser.login FILTER html %]'">Посмотреть историю Admin</a>
+          title="История учётной записи '
+          [%- otheruser.login FILTER html %]'">История административных действий</a>
   [% END %]
 </p>
 </form>
 <p>
-  Пользователь включен в отмеченные группы и в группы, помеченные серым цветом. Серый цвет указывает на неявное включение, связанное с принадлежностью другой группе (квадратные скобки) или соответствием маске группы ('*').
+  Пользователь включён в отмеченные группы и в группы, помеченные серым цветом. Серый цвет указывает на неявное включение, связанное с принадлежностью другой группе (квадратные скобки) или соответствием маске группы ('*').
 </p>
 [% IF editusers %]
   <p>
-    Квадратные скобки около левой отметки указывают на возможность управлять включением в группу неявно, путем включения в другие группы.
+    Квадратные скобки около левой отметки указывают на возможность управлять включением в группу неявно, путём включения в другие группы.
   </p>
 [% END %]
 
@@ -213,13 +213,12 @@ $(function() {
     [% END %]
   [% END %]
   [% IF listselectionvalues.matchtype != 'exact' %]
-    идти
     <a href="[% basepath FILTER none %]editusers.cgi?action=list[% INCLUDE listselectionurlparams %]">вернуться к списку пользователей</a>,
   [% END %]
   [% IF editusers OR listselectionvalues %]
     или
   [% END %]
-  <a href="[% basepath FILTER none %]editusers.cgi">Найти других пользователей</a>.
+  <a href="[% basepath FILTER none %]editusers.cgi">найти других пользователей</a>.
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

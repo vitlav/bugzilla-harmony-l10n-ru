@@ -50,14 +50,18 @@
 
 <form method="post" action="[% basepath FILTER none %]editgroups.cgi">
   [% IF group.members_non_inherited.size %]
-    <p><b>[% group.members_non_inherited.size FILTER html %] Пользователи принадлежат непосредственно к этой группе. Вы не можете удалить эту группу, пока есть пользователи.</b>
+    <p><b>Пользователей, непосредственно входящих в эту группу:
+      [%+ group.members_non_inherited.size FILTER html %]. Пока в группе есть
+      пользователи, удалить её нельзя.</b>
 
     <br><a href="[% basepath FILTER none %]editusers.cgi?action=list&amp;groupid=
-                 [%- group.id FILTER uri %]&amp;grouprestrict=1">Покажите, какие пользователи</a> - <label><input type="checkbox" name="removeusers">Исключить всех автоматически.</label></p>
+                 [%- group.id FILTER uri %]&amp;grouprestrict=1">Показать
+    этих пользователей</a> — <label><input type="checkbox" name="removeusers">Исключить
+    из группы всех пользователей</label></p>
   [% END %]
 
   [% IF group.granted_by_direct(constants.GROUP_MEMBERSHIP).size %]
-    <p><b>Члены этой группы унаследовали членство в следующих группах:</b></p>
+    <p><b>Участники этой группы наследуют членство в следующих группах:</b></p>
     <ul>
       [% FOREACH grantor = group.granted_by_direct(constants.GROUP_MEMBERSHIP) %]
         <li>[% grantor.name FILTER html %]</li>
@@ -66,19 +70,24 @@
   [% END %]
 
   [% IF group.bugs.size %]
-    <p><b>[% group.bugs.size FILTER html %] [%+ terms.bug %] Отчёты видны только этой группе. Вы не можете удалить эту группу, пока
-     [%+ terms.bugs %] используют его.</b>
+    <p><b>[% terms.Bugs_gen %], видимых только этой группе:
+     [%+ group.bugs.size FILTER html %]. Пока группа используется
+     в [% terms.bugs_obj %], удалить её нельзя.</b>
 
     <br><a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=bug_group&amp;type0-0-0=equals&amp;value0-0-0=
-                 [%- group.name FILTER uri %]">Покажите мне, какой [% terms.bugs %]</a> -
-    <label><input type="checkbox" name="removebugs">Удалить все [% terms.bugs %] Для меня это групповое ограничение.</label></p>
+                 [%- group.name FILTER uri %]">Показать
+    эти [% terms.bugs %]</a> —
+    <label><input type="checkbox" name="removebugs">Снять ограничение этой
+    группы со всех [% terms.bugs_gen %]</label></p>
 
-    <p><b>ПРИМЕЧАНИЕ:</b> Вполне возможно сделать конфиденциальным [% terms.bugs %]
-    Проверяем эту коробку. Это <B>сильно</B> Предлагаю вам пересмотреть [% terms.bugs %] В этой группе перед проверкой коробки.</p>
+    <p><b>ВНИМАНИЕ:</b> установив этот флажок, вы можете сделать
+    конфиденциальные [% terms.bugs %] общедоступными. <B>Настоятельно</B>
+    рекомендуем просмотреть [% terms.bugs %] этой группы, прежде чем
+    устанавливать флажок.</p>
   [% END %]
 
   [% IF group.products.size %]
-    <p><b>Эта группа сопоставлена со следующими продуктами:</b></p>
+    <p><b>Эта группа связана со следующими продуктами:</b></p>
     [% SET any_hidden = 0 %]
     <ul>
       [% FOREACH data = group.products %]
@@ -114,49 +123,54 @@
           [%- data.product.name FILTER html %]</a>
           ([% active.join(', ') FILTER html %])
           [% IF hidden %]
-            <strong>Предупреждение: В настоящее время этот продукт скрыт. Удаление этой группы сделает этот продукт общедоступным.
+            <strong>ВНИМАНИЕ: сейчас этот продукт скрыт.
+            После удаления этой группы он станет виден всем.
             </strong>
           [% END %]</li>
       [% END %]
     </ul>
 
-    <p><label><input type="checkbox" name="unbind">Удалить группу и удалить эти права доступа.</label></p>
+    <p><label><input type="checkbox" name="unbind">Всё равно удалить группу
+      и снять эти настройки доступа</label></p>
   [% END %]
 
   [% IF group.flag_types.size %]
-    <p><b>Эта группа ограничивает тех, кто может вносить изменения в флаги определенных типов. Вы не можете удалить эту группу, пока есть типы флагов.</b>
+    <p><b>Эта группа ограничивает круг тех, кто может менять согласования
+    определённых видов. Пока есть виды согласований, использующие эту группу,
+    удалить её нельзя.</b>
 
     <br><a href="[% basepath FILTER none %]editflagtypes.cgi?action=list&amp;group=
-                 [%- group.id FILTER uri %]">Покажите, какие типы</a> -
-    <label><input type="checkbox" name="removeflags">Удалить соответствующие ограничения для согласований.</label></p>
+                 [%- group.id FILTER uri %]">Показать
+    эти виды</a> —
+    <label><input type="checkbox" name="removeflags">Убрать эту группу
+    из всех видов согласований</label></p>
   [% END %]
 
   [% IF shared_queries %]
     <p>
-      <b>Там
+      <b>С этой группой
       [% IF shared_queries > 1 %]
-         [% shared_queries %] Сохранённые поиски
+        совместно используются сохранённые поиски ([% shared_queries %])
       [% ELSE %]
-        Сохранённый поиск
-      [% END %]
-      делится с этой группой.</b>
-      Если вы удалите эту группу,
+        совместно используется сохранённый поиск
+      [%- END %].</b>
+      Если удалить эту группу,
       [% IF shared_queries > 1 %]
-        Сохранённые поиски
+        эти сохранённые поиски снова станут личными.
       [% ELSE %]
-        Сохранённый поиск
+        этот сохранённый поиск снова станет личным.
       [% END %]
-      Он снова станет частным.
     </p>
   [% END %]
 
   <h2>Подтверждение</h2>
 
-  <p>Вы действительно хотите удалить группу.?</p>
+  <p>Вы действительно хотите удалить эту группу?</p>
   [% IF group.users.size || group.bugs.size || group.products.size
         || group.flags.size
   %]
-    <p><b>Вы должны отметить все флаги на этой странице или исправить описанные проблемы вручную до начала удаления.</b></p>
+    <p><b>Чтобы продолжить, сначала установите все флажки выше или устраните
+          указанные проблемы.</b></p>
   [% END %]
 
   <p>
@@ -167,6 +181,6 @@
   </p>
 </form>
 
-Возвращайся в <a href="[% basepath FILTER none %]editgroups.cgi">групповой список</a>.
+Вернуться к <a href="[% basepath FILTER none %]editgroups.cgi">списку групп</a>.
 
 [% PROCESS global/footer.html.tmpl %]

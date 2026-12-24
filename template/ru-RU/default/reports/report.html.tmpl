@@ -116,7 +116,7 @@
         [% END %]width=[% width %]&amp;height=[% height %]
       [% END %]
 
-      <img alt="Диаграмма" src="[% imageurl %]"
+      <img alt="Графический отчёт" src="[% imageurl %]"
         width="[% width %]" height="[% height %]" style="padding:8px;background:#FFF;">
     [% END %]
     <br>
@@ -125,10 +125,10 @@
   <table>
     <tr>
       <td>
-        [% formats = [ { name => "pie",   description => "Пирог" },
-                       { name => "bar",   description => "Барбара" },
-                       { name => "line",  description => "Линия" },
-                       { name => "table", description => "Столик" } ] %]
+        [% formats = [ { name => "pie",   description => "Круговая" },
+                       { name => "bar",   description => "Гистограмма" },
+                       { name => "line",  description => "Линейная" },
+                       { name => "table", description => "Таблица" } ] %]
 
         [% formaturl = basepath _ "report.cgi?$switchbase&amp;width=$width" _
                        "&amp;height=$height&amp;action=wrap" %]
@@ -153,13 +153,13 @@
           [% format FILTER html %][% END %]
         <td align="center">
           <a href="[% sizeurl %]&amp;width=[% width %]&amp;height=
-                   [% height + 100 %]">Высокий</a><br>
+                   [% height + 100 %]">Выше</a><br>
           <a href="[% sizeurl %]&amp;width=[% width - 100 %]&amp;height=
-                   [% height %]">тоньше</a> *
+                   [% height %]">Уже</a> *
           <a href="[% sizeurl %]&amp;width=[% width + 100 %]&amp;height=
-                   [% height %]">торт</a>&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                   [% height %]">Шире</a>&nbsp;&nbsp;&nbsp;&nbsp;<br>
           <a href="[% sizeurl %]&amp;width=[% width %]&amp;height=
-                   [% height - 100 %]">Короче</a><br>
+                   [% height - 100 %]">Ниже</a><br>
         </td>
       [% END %]
     </tr>
@@ -167,11 +167,11 @@
 
   <p>
     [% IF format == "table" %]
-      <a href="[% basepath FILTER none %]query.cgi?[% switchbase %]&amp;format=report-table">Редактировать этот доклад</a>
+      <a href="[% basepath FILTER none %]query.cgi?[% switchbase %]&amp;format=report-table">Редактировать этот отчёт</a>
     [% ELSE %]
       <a href="[% basepath FILTER none %]query.cgi?[% switchbase %]&amp;chart_format=
         [% format FILTER uri %]&amp;format=report-graph&amp;cumulate=[% cumulate %]">
-        Редактировать этот доклад
+        Редактировать этот отчёт
       </a>
     [% END %]
   </p>

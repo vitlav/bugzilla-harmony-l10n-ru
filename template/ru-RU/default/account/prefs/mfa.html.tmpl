@@ -26,14 +26,15 @@
   <input type="hidden" name="mfa_action" id="mfa-action" value="" data-nopassword="true">
   [% IF Bugzilla.request_cache.mfa_warning %]
     <p>
-      Ваша учётная запись требует двухфакторной аутентификации для настройки перед использованием. [% terms.Bugzilla %]
+      Для вашей учётной записи нужно настроить двухфакторную аутентификацию, прежде чем пользоваться [% terms.Bugzilla %].
     </p>
   [% END %]
   <p>
-    Прежде чем включить двухфакторную аутентификацию, вы должны установить пароль в своей учётной записи. Чтобы сделать это в вашей учётной записи, нажмите «Сбросить пароль»; это отправит вам по электронной почте инструкции для запуска процесса сброса пароля.
+    Прежде чем включить двухфакторную аутентификацию, нужно задать пароль для вашей учётной записи.
+    Для этого нажмите «Сбросить пароль» — вам придёт письмо с инструкциями по сбросу пароля.
   </p>
   <p>
-    В рамках этого перехода вы больше не сможете использовать GitHub для входа в систему. [% terms.Bugzilla %].
+    После этого вы больше не сможете входить в [% terms.Bugzilla %] через GitHub.
   </p>
   [% RETURN %]
 [% END %]
@@ -43,7 +44,7 @@
     <input type="hidden" name="mfa_action" id="mfa-action" value="">
 
     <p>
-      Вот ваши коды восстановления.
+      Ваши коды восстановления.
     </p>
 
     [% INCLUDE recovery_blurb %]
@@ -53,7 +54,7 @@
 
   [% ELSIF user.mfa %]
     <p>
-      Двухфакторная аутентификация уже <b>включенный</b> использовать
+      Двухфакторная аутентификация <b>включена</b>, способ:
       <b>[% SWITCH user.mfa %]
         [% CASE "TOTP" %]TOTP
         [% CASE "Duo" %]Duo Security
@@ -63,51 +64,51 @@
 
     <div class="mfa-buttons">
       <div>
-        <button type="button" id="mfa-disable">Отключение двухфакторной аутентификации</button>
+        <button type="button" id="mfa-disable">Отключить двухфакторную аутентификацию</button>
         [% INCLUDE "mfa/protected.html.tmpl" %]
       </div>
       <div>
-        <button type="button" id="mfa-recovery">Создавать печатные коды восстановления</button>
+        <button type="button" id="mfa-recovery">Создать коды восстановления для печати</button>
         [% INCLUDE "mfa/protected.html.tmpl" %]
       </div>
     </div>
 
     <p class="mfa-api-blurb">
       [% IF user.settings.api_key_only.value == 'on' %]
-        Для обеспечения двухфакторной аутентификации также требуются системы, которые взаимодействуют с [% terms.Bugzilla %]API для использования <a href="[% basepath FILTER none %]userprefs.cgi?tab=apikey">Ключи API</a>
-        для аутентификации.<br>
+        После включения двухфакторной аутентификации системы, работающие с API [% terms.Bugzilla %],
+        также должны использовать для аутентификации <a href="[% basepath FILTER none %]userprefs.cgi?tab=apikey">ключи API</a>.<br>
         <br>
-        Несмотря на то, что это ограничение не рекомендуется, оно может быть снято путем изменения
-        <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требуется аутентификация ключей API для запросов API</a>
-        preference.
+        Это ограничение можно снять (не рекомендуется), изменив настройку
+        «<a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требовать аутентификацию по ключу API для запросов к API</a>».
       [% ELSE %]
-        Системы, которые взаимодействуют с [% terms.Bugzilla %]API не требуется для использования ключей API.<br>
-        Изменить
-        <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требуется аутентификация ключей API для запросов API</a>
-        Предпочтение для обеспечения использования ключей API.
+        Системам, работающим с API [% terms.Bugzilla %], не обязательно использовать ключи API.<br>
+        Чтобы требовать использования ключей API, измените настройку
+        «<a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требовать аутентификацию по ключу API для запросов к API</a>».
       [% END %]
     </p>
 
     [% IF user.mfa  %]
       <p class="mfa-disable-blurb">
-        Вам нужно будет отключить двухфакторную аутентификацию, чтобы перейти на другой метод. Будет небольшое количество времени, когда ваша учётная запись не будет такой безопасной, поэтому вы можете использовать ее.
-        <a href="[% basepath FILTER none %]userprefs.cgi?tab=sessions">сессии</a> Страница для входа во все другие сеансы, кроме текущего, после настройки нового метода.
+        Чтобы перейти на другой способ, нужно сначала отключить двухфакторную аутентификацию.
+        Какое-то время ваша учётная запись будет защищена слабее, поэтому после настройки нового способа
+        можно завершить все сеансы, кроме текущего, на странице
+        <a href="[% basepath FILTER none %]userprefs.cgi?tab=sessions">сеансов</a>.
       </p>
     [% END %]
 
     <div id="mfa-recovery-container" style="display:none">
       <p>
-        Ваш текущий пароль и код проверки необходимы для генерации кодов восстановления.
+        Для создания кодов восстановления нужны текущий пароль и код подтверждения.
       </p>
       <ul>
-        <li><b>Создание кодов восстановления устаревших ранее созданных</b></li>
+        <li><b>После создания новых кодов восстановления ранее созданные перестают действовать</b></li>
       </ul>
       [% INCLUDE recovery_blurb %]
     </div>
 
     <div id="mfa-disable-container" style="display:none">
       <p>
-        Ваш текущий пароль и код проверки необходимы для отключения двухфакторной аутентификации.
+        Для отключения двухфакторной аутентификации нужны текущий пароль и код подтверждения.
       </p>
     </div>
 
@@ -130,7 +131,7 @@
 
         <p>
           <img src="[% basepath FILTER none %]images/duo.png" id="duo-logo" width="32" height="32">
-          Проверка с помощью Duo Security будет выполнена до обновления вашей учётной записи.
+          Перед изменением учётной записи будет выполнена проверка через Duo Security.
         </p>
 
       [% END %]
@@ -160,12 +161,12 @@
 
     <div id="mfa-select" class="mfa-buttons">
       <p>
-        Выберите двухфакторную систему, которую вы хотите использовать:
+        Выберите способ двухфакторной аутентификации:
       </p>
 
-      <button type="button" id="mfa-select-totp">Одноразовый пароль (TOTP)</button><br>
+      <button type="button" id="mfa-select-totp">Одноразовый пароль по времени (TOTP)</button><br>
       <blockquote>
-        Требуется смартфон и приложение TOTP (например,
+        Нужны смартфон и приложение TOTP (например,
         <a href="https://support.google.com/accounts/answer/1066447" target="_blank" rel="noopener noreferrer">Google Authenticator</a>
         или <a href="https://freeotp.github.io/" target="_blank" rel="noopener noreferrer">Red Hat FreeOTP</a>),
       </blockquote>
@@ -181,7 +182,7 @@
 
     <div id="mfa-enable-shared" style="display:none">
       <p>
-        Ваш текущий пароль необходим для двухфакторной аутентификации.
+        Для включения двухфакторной аутентификации нужен текущий пароль.
       </p>
       <p>
         <label for="mfa-password">Текущий пароль:</label>
@@ -193,13 +194,14 @@
     <div id="mfa-enable-totp" style="display:none">
 
       <div id="mfa-totp-throbber">
-        Создание нового QR-кода. <img src="[% basepath FILTER none %]images/throbber.gif" width="16" height="11">
+        Создание нового QR-кода… <img src="[% basepath FILTER none %]images/throbber.gif" width="16" height="11">
       </div>
 
       <div id="mfa-totp-issued" style="display:none">
         <iframe id="mfa-enable-totp-frame" src="[% basepath FILTER none %]userprefs.cgi?tab=mfa&frame=totp" tabindex="-1"></iframe>
         <div id="mfa-totp-blurb">
-          Сканируйте QR-код с помощью <a href="#" id="mfa-totp-apps">Приложение TOTP</a>, Затем введите шестизначный код, который генерирует приложение.<br>
+          Отсканируйте этот QR-код <a href="#" id="mfa-totp-apps">приложением TOTP</a>,
+          затем введите шестизначный код, который покажет приложение.<br>
           <br>
           <label id="mfa-totp-enable-code">Код:</label>
           <input type="text" name="code" id="mfa-totp-enable-code"
@@ -209,8 +211,8 @@
       </div>
 
       <p>
-        Если у вас есть проблемы с зачислением, это может быть связано с неточным временем на вашем устройстве.<br>
-        Пожалуйста, проверьте, что время на вашем устройстве точное. <b>http://time.is/</b>.
+        Если подключить приложение не удаётся, возможно, на устройстве неточно установлено время.<br>
+        Проверьте точность времени на устройстве на сайте <b>http://time.is/</b>.
       </p>
 
       <div id="mfa-totp-apps-popup" class="mfa-totp-popup" style="display:none">
@@ -222,7 +224,7 @@
           </li>
           <li>Windows Phone:
             <a href="http://www.windowsphone.com/en-us/store/app/authenticator/021dd79f-0598-e011-986b-78e7d1fa76f8"
-                target="_blank rel="noopener noreferrer"">аутентификатор</a>
+                target="_blank" rel="noopener noreferrer">Authenticator</a>
           </li>
         </ul>
         <a href="https://en.wikipedia.org/wiki/Time-based_One-time_Password_Algorithm#Client_implementations" target="_blank" rel="noopener noreferrer">
@@ -238,13 +240,13 @@
       <div id="mfa-enable-duo" style="display:none">
 
         <p>
-          <label title="Как правило, это ваше имя пользователя Mozilla LDAP." id="mfa-duo-user-label" for="mfa-duo-user">Имя пользователя Duo:</label>
+          <label id="mfa-duo-user-label" for="mfa-duo-user">Имя пользователя Duo:</label>
           <input type="text" name="username" id="mfa-duo-user">
         </p>
 
         <p>
           <img src="[% basepath FILTER none %]images/duo.png" id="duo-logo" width="32" height="32">
-          Проверка с помощью Duo Security будет выполнена до обновления вашей учётной записи.<br>
+          Перед изменением учётной записи будет выполнена проверка через Duo Security.<br>
 
           Чтобы использовать Duo для двухфакторной аутентификации, сначала
           <a href="https://mana.mozilla.org/wiki/display/SD/DuoSecurity" target="_blank" rel="noopener noreferrer">зарегистрируйтесь в Duo Security через login.mozilla.com</a>.
@@ -257,19 +259,20 @@
 
   <div id="mfa-confirm" style="display:none">
     <p>
-      Параметры двухфакторной аутентификации не будут обновляться до тех пор, пока вы не
-      <b>Сохранить изменения</b>.
+      Настройки двухфакторной аутентификации изменятся только после нажатия
+      <b>«Сохранить изменения»</b>.
     </p>
 
     <p class="mfa-api-blurb" style="display:none">
-      Для обеспечения двухфакторной аутентификации также потребуются системы, которые взаимодействуют с системой. [% terms.Bugzilla %]API для использования <a href="[% basepath FILTER none %]userprefs.cgi?tab=apikey">Ключи API</a>
-      для аутентификации. Несмотря на то, что это ограничение не рекомендуется, оно может быть снято путем изменения
-      <a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требуется аутентификация ключей API для запросов API</a>
-      Предпочтение после 2FA включено.
+      После включения двухфакторной аутентификации системы, работающие с API [% terms.Bugzilla %],
+      должны будут использовать для аутентификации <a href="[% basepath FILTER none %]userprefs.cgi?tab=apikey">ключи API</a>.
+      Это ограничение можно снять (не рекомендуется), изменив после включения 2FA настройку
+      «<a href="[% basepath FILTER none %]userprefs.cgi?tab=settings#api_key_only">Требовать аутентификацию по ключу API для запросов к API</a>».
     </p>
 
     <p>
-      <em>Предупреждение:</em> Изменение настроек двухфакторной аутентификации автоматически приведет к выходу из других сеансов входа, за исключением текущего.
+      <em>Внимание:</em> при изменении настроек двухфакторной аутентификации все сеансы,
+      кроме текущего, будут автоматически завершены.
     </p>
 
   </div>
@@ -278,9 +281,9 @@
 
 [% BLOCK recovery_blurb %]
   <ul>
-    <li>Эти коды могут быть использованы, если вы потеряете второй фактор.</li>
-    <li>Пожалуйста, храните их безопасно в закрытом шкафу дома.</li>
-    <li>Если есть сомнения, создайте и распечатайте новые коды восстановления.</li>
-    <li><b>Не храните эти коды в электронном виде.</b></li>
+    <li>Эти коды пригодятся, если вы потеряете второй фактор</li>
+    <li>Храните их в надёжном месте, например в запертом шкафу дома</li>
+    <li>Если есть сомнения, создайте и распечатайте новые коды восстановления</li>
+    <li><b>Не храните эти коды в электронном виде</b></li>
   </ul>
 [% END %]

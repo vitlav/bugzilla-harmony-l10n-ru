@@ -31,7 +31,7 @@
 [% END %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Создать новую серию данных"
+  title = "Создать новый набор данных"
   generate_api_token = 1
   onload = "doOnSelectProduct(0);"
   javascript = js_data
@@ -45,14 +45,14 @@
 [% PROCESS search/form.html.tmpl %]
 
 <p>
-  <input type="submit" id="action-search" name="action-search" value="Найти">
-  посмотреть какой [% terms.bugs %] Они будут включены в этот набор данных.
+  <input type="submit" id="action-search" name="action-search" value="Выполнить поиск">
+  — чтобы увидеть, какие [% terms.bugs %] войдут в этот набор данных.
 </p>
 
 <h3>Параметры набора данных</h3>
 
 [% PROCESS reports/series.html.tmpl
-   button_name = "Создать Data Set" %]
+   button_name = "Создать набор данных" %]
   <input type="hidden" name="action" value="create">
   <input type="hidden" name="token" value="[% issue_hash_token(['create-series']) FILTER html %]">
 

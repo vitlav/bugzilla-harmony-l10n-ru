@@ -53,12 +53,12 @@
       YAHOO.bugzilla.commentTagging.init([% user.can_tag_comments ? 'true' : 'false' %]);
       YAHOO.bugzilla.commentTagging.min_len = [% constants.MIN_COMMENT_TAG_LENGTH FILTER js %];
       YAHOO.bugzilla.commentTagging.max_len = [% constants.MAX_COMMENT_TAG_LENGTH FILTER js %];
-      YAHOO.bugzilla.commentTagging.label = 'Метки комментариев:';
+      YAHOO.bugzilla.commentTagging.label = 'Теги комментариев:';
       YAHOO.bugzilla.commentTagging.min_len_error =
-        'Минимальная длина метки, символов:
+        'Минимальная длина тега, символов:
         [%~ " " _ constants.MIN_COMMENT_TAG_LENGTH FILTER js %].';
       YAHOO.bugzilla.commentTagging.max_len_error =
-        'Максимальная длина метки, символов:
+        'Максимальная длина тега, символов:
         [%~ " " _ constants.MAX_COMMENT_TAG_LENGTH FILTER js %].';
     </script>
   [% END %]
@@ -502,7 +502,7 @@
               [% INCLUDE global/user.html.tmpl who = bug.assigned_to %]
               (<a href="#" id="bz_assignee_edit_action">изменить</a>)
               [% IF bug.assigned_to.id != user.id %]
-                (<a title="Переназначьте себя"
+                (<a title="Назначить себя исполнителем"
                     href="#" id="bz_assignee_take_action">взять на себя</a>)
               [% END %]
             </span>
@@ -517,7 +517,7 @@
             %]
             <br>
             <input type="checkbox" id="set_default_assignee" name="set_default_assignee" value="1">
-            <label id="set_default_assignee_label" for="set_default_assignee">Перезагрузить Assignee до дефолта</label>
+            <label id="set_default_assignee_label" for="set_default_assignee">Сбросить исполнителя на значение по умолчанию</label>
           </div>
           <script>
            hideEditableField('bz_assignee_edit_container',
@@ -551,7 +551,7 @@
               [% INCLUDE global/user.html.tmpl who = bug.qa_contact %]
               (<a href="#" id="bz_qa_contact_edit_action">изменить</a>)
               [% IF bug.qa_contact.id != user.id %]
-                (<a title="Измените QA-контакт для себя"
+                (<a title="Назначить себя ответственным за приёмку"
                     href="#" id="bz_qa_contact_take_action">взять на себя</a>)
               [% END %]
             </span>
@@ -567,7 +567,7 @@
             %]
             <br>
             <input type="checkbox" id="set_default_qa_contact" name="set_default_qa_contact" value="1">
-            <label for="set_default_qa_contact" id="set_default_qa_contact_label">Перезагрузить QA-контакт по умолчанию</label>
+            <label for="set_default_qa_contact" id="set_default_qa_contact_label">Сбросить ответственного за приёмку на значение по умолчанию</label>
           </div>
           <script>
             hideEditableField('bz_qa_contact_edit_container',
@@ -889,7 +889,7 @@
         [% END %]
         [% IF user.id || bug.cc.size %]
           <span id="cc_edit_area_showhide_container" class="bz_default_hidden">
-            (<a href="#" id="cc_edit_area_showhide">[% IF user.id %]изменить[% ELSE %]шоу[% END %]</a>)
+            (<a href="#" id="cc_edit_area_showhide">[% IF user.id %]изменить[% ELSE %]показать[% END %]</a>)
           [% IF user.id && bug.cc.size %]
             <br>
             <ul class="cc_list_display">
@@ -965,7 +965,7 @@
       </th>
       <td>
         <input type="hidden" name="defined_bug_ignored" value="1">
-        <span title="Вы по-прежнему будете получать электронные письма с запросами флага, направленными на вас.">
+        <span title="Письма с запросами согласования, адресованными вам, по-прежнему будут приходить.">
           <input type="checkbox" name="bug_ignored" id="bug_ignored" value="1"
                  [% ' checked="checked"' IF user.is_bug_ignored(bug.id) %]>
           (Не уведомлять об этой [% terms.bug_obj %])
@@ -1014,7 +1014,7 @@
   [% IF show_bug_flags %]
     <tr>
       <th class="field_label">
-        <label>Флаги:</label>
+        <label>Согласования:</label>
       </th>
       <td>
         [% IF bug.flag_types.size > 0 %]
@@ -1024,8 +1024,8 @@
         [% END %]
         [% IF show_more_flags && bug.check_can_change_field('flagtypes.name', 0, 1) %]
           <span id="bz_flags_more_container" class="bz_default_hidden">
-            [% IF !bug_flags_set %]<em>Пока еще никто не установил</em>[% END %]
-            (<a href="#" id="bz_flags_more_action">[% IF !bug_flags_set %]набор[% ELSE %]больше[% END %] флаги</a>)
+            [% IF !bug_flags_set %]<em>Пока не установлены</em>[% END %]
+            (<a href="#" id="bz_flags_more_action">[% IF !bug_flags_set %]установить согласования[% ELSE %]другие согласования[% END %]</a>)
           </span>
           <script [% script_nonce FILTER none %]>
             YAHOO.util.Dom.removeClass('bz_flags_more_container', 'bz_default_hidden');

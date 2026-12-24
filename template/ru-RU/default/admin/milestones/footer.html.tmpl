@@ -38,15 +38,15 @@
 <p>
 
 [% UNLESS no_add_milestone_link %]
-  <a title="Добавьте веху в продукт [% product.name FILTER html %]'"
+  <a title="Добавить план в продукт «[% product.name FILTER html %]»"
      href="[% basepath FILTER none %]editmilestones.cgi?action=add&amp;product=
-          [%- product.name FILTER uri %]">Добавить</a> Веха в истории.
+          [%- product.name FILTER uri %]">Добавить</a> план.
 [% END %]
 
 [% IF milestone.name && !no_edit_milestone_link %]
-  Веха редактирования <a
-  title="Edit Milestone[править править код][% milestone.name FILTER html %]&#x27; продукта &#x27;
-         [%- product.name FILTER html %]'"
+  Изменить план <a
+  title="Изменить план «[% milestone.name FILTER html %]» продукта «
+         [%- product.name FILTER html %]»"
   href="[% basepath FILTER none %]editmilestones.cgi?action=edit&amp;product=
         [%- product.name FILTER uri %]&amp;milestone=
         [%- milestone.name FILTER uri %]">
@@ -60,7 +60,7 @@
 
 [% END %]
 
-  Редактировать продукт <a
+  Изменить продукт <a
   href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=
         [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
 

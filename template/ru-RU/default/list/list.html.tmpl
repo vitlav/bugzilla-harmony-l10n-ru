@@ -30,7 +30,7 @@
 
 [% PROCESS "global/field-descs.none.tmpl" %]
 
-[% DEFAULT title = "Список $terms.bugs_gen" %]
+[% DEFAULT title = "Список задач" %]
 [% IF searchname || defaultsavename || quicksearch %]
   [% title = title _ ": " _ (searchname || defaultsavename || quicksearch) FILTER html %]
 [% ELSE %]
@@ -58,7 +58,7 @@
 <div class="bz_query_head">
   [% IF searchname || defaultsavename || quicksearch %]
     <h1>[% (searchname || defaultsavename || quicksearch) FILTER html %]</h1>
-  [% ELSIF title != "$terms.Bug List" %]
+  [% ELSIF title != "Список задач" %]
     [%# Already filtered #%]
     <h1>[% title FILTER none %]</h1>
   [% END %]
@@ -69,10 +69,10 @@
 
   [% IF debug %]
     <div class="bz_query_debug">
-      <p>Полное время выполнения: [% query_time FILTER html %] сек.</p>
+      <p>Общее время выполнения: [% query_time FILTER html %] с</p>
       [% FOREACH query = queries %]
         <p>[% query.sql FILTER html %]</p>
-        <p>Время выполнения: [% query.time FILTER html %] сек</p>
+        <p>Время выполнения: [% query.time FILTER html %] с</p>
         [% IF query.explain %]
           <pre>[% query.explain FILTER html %]</pre>
         [% END %]
@@ -91,7 +91,8 @@
 
 [% IF toolong %]
   <h2 class="bz_smallminded">
-    Этот список слишком длинный для [% terms.Bugzilla %] Маленький ум; Следующие / Прев / Первые / Последние кнопки не будут отображаться на отдельных [% terms.bugs %].
+    Этот список слишком длинный для [% terms.Bugzilla %], поэтому на страницах
+    [%+ terms.bugs_gen %] не будет кнопок «Следующая», «Предыдущая», «Первая», «Последняя».
   </h2>
 [% END %]
 
@@ -150,7 +151,8 @@
 [% PROCESS num_results %]
 
 [% IF bugs.size == 0 %]
-  <p>Мы не смогли найти ни одного [% terms.bugs %] Соответствие вашим поисковым запросам. Вы можете попробовать поиск с меньшим количеством или другими терминами.</p>
+  <p>Не найдено ни одной [% terms.bug_gen %], соответствующей условиям поиска.
+  Попробуйте сократить или изменить условия.</p>
   <ul class="zero_result_links">
     <li>[% PROCESS enter_bug_link %]</li>
     [% IF one_product.defined %]
@@ -204,10 +206,11 @@
           </form>
           [% IF time_summary_limited %]
             <small>
-              Краткое описание времени включает только [% terms.bugs %] показано выше. Для того, чтобы увидеть резюме времени для всех [% terms.bugs %] Найденный в поиске, вы можете
+              Сводка времени включает только показанные выше [% terms.bugs %]. Чтобы
+              получить сводку времени по всем найденным [% terms.bugs_dat %], можно
               <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]
                        [%- "&order=$qorder" FILTER html IF order %]&limit=0">
-                Показать все результаты поиска</a>.</small>
+                показать все результаты поиска</a>.</small>
           [% END %]
         [% END %]
       </td>
@@ -252,7 +255,7 @@
         <a id="forget-search" href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=forget&amp;namedcmd=
                 [% searchname FILTER uri %]&amp;token=
                 [% issue_hash_token([search_id, searchname]) FILTER uri %]">
-          Забудь.&nbsp;Поиск&nbsp;'[% searchname FILTER html %]'</a>
+          Удалить&nbsp;условие&nbsp;отбора&nbsp;«[% searchname FILTER html %]»</a>
       </td>
     [% ELSE %]
       <td>&nbsp;</td>
@@ -266,7 +269,7 @@
           <input type="hidden" name="remtype" value="asnamed">
           <input type="hidden" name="token" value="[% issue_hash_token(['savedsearch']) FILTER html %]">
           <input type="text" id="save_newqueryname" name="newqueryname" size="20"
-                 title="Имя нового запроса" value="[% defaultsavename FILTER html %]">
+                 title="Название нового условия отбора" value="[% defaultsavename FILTER html %]">
         </form>
       </td>
     [% END %]
@@ -302,7 +305,7 @@
            [%- IF one_product.defined %]?product=
              [%- one_product.name FILTER uri %][% END %]">Создать [% terms.bug_acc %]
    [% IF one_product.defined %]
-     для продукта "[% one_product.name FILTER html %]"
+     в продукте «[% one_product.name FILTER html %]»
    [% END %]</a>
 [% END %]
 
@@ -311,19 +314,20 @@
     [% IF bugs.size == 0 %]
       <h2>[% terms.zeroSearchResults %].</h2>
     [% ELSIF default_limited AND bugs.size >= Param('default_search_limit') %]
-      Показаны только первые результаты. Лимит: [% Param('default_search_limit') FILTER html %].
+      Результат ограничен: показано не более [% Param('default_search_limit') FILTER html %]
+      [%+ terms.bugs_gen %].
       <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]
-              [%- "&order=$qorder" FILTER html IF order %]&limit=0">Посмотреть все результаты поиска по этому запросу</a>.
+              [%- "&order=$qorder" FILTER html IF order %]&limit=0">Показать все результаты поиска</a>.
       [% time_summary_limited = 1 %]
     [% ELSIF bugs.size == 1 %]
       Найдена одна [% terms.bug %].
     [% ELSE %]
-      [% bugs.size %] [%+ numeral(bugs.size, terms.bug, terms.bug_gen, terms.bugs_gen) FILTER html %].
+      Найдено [% terms.bugs_gen %]: [% bugs.size %].
     [% END %]
     [% IF elastic %]
       <br>
       Время поиска в Elasticsearch: [% elastic_query_time FILTER html %] с.
-      <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]&amp;elastic=0">Попробуйте без ElasticSearch</a>
+      <a href="[% basepath FILTER none %]buglist.cgi?[% urlquerypart FILTER html %]&amp;elastic=0">Искать без Elasticsearch</a>
     [% ELSIF was_elastic %]
       <br>
       Время поиска: [% query_time FILTER html %] с.

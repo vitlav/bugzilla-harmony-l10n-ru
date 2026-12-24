@@ -63,7 +63,7 @@
 
   [% IF detailed %]
     <h4 style="margin: 0">
-      Всего [% global.remaining FILTER format("%.2f") %] ч остается от первоначальной оценки [% global.estimated FILTER format("%.2f") %] ч
+      Всего осталось [% global.remaining FILTER format("%.2f") %] ч из первоначальной оценки [% global.estimated FILTER format("%.2f") %] ч
       [% IF global.deadline %]
         (срок [% global.deadline FILTER html %])
       [% END %]

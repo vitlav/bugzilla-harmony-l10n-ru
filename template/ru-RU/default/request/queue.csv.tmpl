@@ -8,15 +8,15 @@
 [% PROCESS "global/field-descs.none.tmpl" %]
 
 [% column_headers = {
-  "type"            => "Флаг",
+  "type"            => "Согласование",
   "status"          => field_descs.bug_status,
   "bug_summary"     => field_descs.short_desc,
   "bug_id"          => field_descs.bug_id,
-  "attach_summary"  => "Описание прикрепления",
-  "attach_id"       => "Идентификатор прикрепления",
-  "requester"       => "Запрашивающий",
-  "requestee"       => "Запрос",
-  "created"         => "созданный",
+  "attach_summary"  => "Описание приложения",
+  "attach_id"       => "ID приложения",
+  "requester"       => "Запросивший",
+  "requestee"       => "Согласующий",
+  "created"         => "Создано",
   "category"        => field_descs.product _ ": " _ field_descs.component,
 } %]
 
@@ -25,7 +25,7 @@
                       "attach_summary", "created", "category"] %]
 
 [% IF requests.size == 0 %]
-No requests.
+Запросов нет.
 [% ELSE %]
   [% FOREACH column = display_columns %]
     [% column_headers.$column FILTER csv %][% ',' IF NOT loop.last() %]

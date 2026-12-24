@@ -49,7 +49,7 @@
 [% image_map %]
 
 <p>
-  Незакрытые [% terms.bugs %] обозначены зеленым цветом.
+  Зелёные круги обозначают незакрытые [% terms.bugs %].
 </p>
 
 [% IF image_map %]
@@ -65,22 +65,22 @@
 <form action="[% basepath FILTER none %]showdependencygraph.cgi" method="GET">
   <table>
     <tr>
-      <th align="left"><label for="id">[% terms.Bug %] номера</label>:</th>
+      <th align="left"><label for="id">Номера [% terms.bugs_gen %]</label>:</th>
       <td><input id="id" name="id" value="[% bug_id %]"></td>
       <td>
         <input type="checkbox" id="showsummary" name="showsummary" [% " checked" IF showsummary %]>
-        <label for="showsummary">Показать резюме всех показанных [% terms.bugs %]</label>
+        <label for="showsummary">Показывать аннотации всех [% terms.bugs_gen %] на диаграмме</label>
       </td>
     </tr>
 
     <tr>
-      <th align="left"><label for="display">Показать:</label></th>
+      <th align="left"><label for="display">Показывать:</label></th>
       <td colspan="2">
         <select id="display" name="display">
           <option value="tree"[% 'selected="selected"' IF (!display || display == "tree") %]>
-            Ограничить до [% terms.bugs %] Иметь прямые отношения с вступившими [% terms.bugs %]</option>
+            Только [% terms.bugs %], напрямую связанные с указанными</option>
           <option value="web" [% 'selected="selected"' IF display == "web" %]>
-            Показать все [% terms.bugs %] Иметь какие-либо отношения с вступившими [% terms.bugs %]</option>
+            Все [% terms.bugs %], так или иначе связанные с указанными</option>
         </select>
       </td>
     </tr>
@@ -89,10 +89,10 @@
       <th align="left"><label for="rankdir">Ориентация:</label></th>
       <td colspan="2">
         <select id="rankdir" name="rankdir">
-          <option value="TB"[% " selected" IF rankdir == "TB" %]>сверху вниз</option>
-          <option value="BT"[% " selected" IF rankdir == "BT" %]>снизу вверх</option>
-          <option value="LR"[% " selected" IF rankdir == "LR" %]>слева направо</option>
-          <option value="RL"[% " selected" IF rankdir == "RL" %]>справа налево</option>
+          <option value="TB"[% " selected" IF rankdir == "TB" %]>Сверху вниз</option>
+          <option value="BT"[% " selected" IF rankdir == "BT" %]>Снизу вверх</option>
+          <option value="LR"[% " selected" IF rankdir == "LR" %]>Слева направо</option>
+          <option value="RL"[% " selected" IF rankdir == "RL" %]>Справа налево</option>
         </select>
       </td>
     </tr>

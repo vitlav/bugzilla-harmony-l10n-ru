@@ -124,7 +124,7 @@
       [% IF tree.dependencies.$bugid.size && !global.seen.$bugid %] aria-expanded="true"[% END %]>
     [% IF tree.dependencies.$bugid.size && ! global.seen.$bugid %]
       <button type="button" role="button" class="iconic expander"
-              title="Нажмите, чтобы расширить или разрушить эту часть дерева. Удерживайте клавишу Ctrl или Command во время нажатия, чтобы расширить или разрушить все поддеревья.">
+              title="Нажмите, чтобы развернуть или свернуть эту часть дерева. Если при нажатии удерживать клавишу Ctrl или Command, развернутся или свернутся все поддеревья.">
         <span class="icon" aria-hidden="true"></span>
       </button>
     [% END %]
@@ -167,7 +167,7 @@
 [% BLOCK buginfo %]
   [% display_value("bug_status", bug.bug_status) FILTER html -%] [%+ display_value("resolution", bug.resolution) FILTER html %];
   [%-%] исполнитель [% bug.assigned_to.login FILTER email FILTER html %]
-  [%-%][% "; Цель: " _ bug.target_milestone IF bug.target_milestone %]
+  [%-%][% "; План: " _ bug.target_milestone IF bug.target_milestone %]
 [% END %]
 
 [%###########################################################################%]

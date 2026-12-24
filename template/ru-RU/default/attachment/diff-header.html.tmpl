@@ -26,7 +26,7 @@
   [% IF attachid %]
 Приложение №[% attachid %] для [% terms.bug_gen %] #[% bugid %]
   [% ELSE %]
-Интердифф #[% oldid %] и #[% newid %] для [% terms.bug_gen %] #[% bugid %]
+Сравнение приложений #[% oldid %] и #[% newid %] для [% terms.bug_gen %] #[% bugid %]
   [% END %]
 [% END %]
 
@@ -39,12 +39,12 @@
 [% IF headers %]
   [% header = BLOCK %]
     [% IF attachid %]
-      Приложение #[% attachid %]: [% description FILTER html %]
+      Приложение №[% attachid %]: [% description FILTER html %]
     [% ELSE %]
       Сравнение приложений #[% oldid %]: <a href="[% PROCESS diffurl id=oldid %]">[% old_desc FILTER html %]</a>
       и #[% newid %]: <a href="[% PROCESS diffurl id=newid %]">[% new_desc FILTER html %]</a>
     [% END %]
-    для <a href="[% basepath FILTER none %]show_bug.cgi?id=[% bugid %]">[% terms.bug %] #[% bugid %]</a>
+    для <a href="[% basepath FILTER none %]show_bug.cgi?id=[% bugid %]">[% terms.bug_gen %] #[% bugid %]</a>
   [% END %]
   [% subheader = BLOCK %]
     [% bugsummary FILTER html %]
@@ -68,8 +68,8 @@
   [% IF headers %]
     <a href="[% PROCESS viewurl id=attachid %]">Просмотр</a>
     | <a href="[% PROCESS editurl id=attachid %]">Подробности</a>
-    | <a href="[% PROCESS diffurl id=attachid %]&amp;context=[% context FILTER uri %]&amp;collapsed=[% collapsed FILTER uri %]&amp;headers=[% headers FILTER uri %]&amp;format=raw">сырой&nbsp;единый</a>
-    Возвращаясь к [% "$terms.bug $bugid" FILTER bug_link(bugid) FILTER none %]
+    | <a href="[% PROCESS diffurl id=attachid %]&amp;context=[% context FILTER uri %]&amp;collapsed=[% collapsed FILTER uri %]&amp;headers=[% headers FILTER uri %]&amp;format=raw">Исходный&nbsp;unified&nbsp;diff</a>
+    | Вернуться к [% "$terms.bug_dat $bugid" FILTER bug_link(bugid) FILTER none %]
   [% END %]
   [% IF other_patches.size > 0 %]
     [% IF headers %] |[%END%]
@@ -82,7 +82,7 @@
         >[% patch.desc FILTER html %]</option>
       [% END %]
       </select>
-      и данным патчем
+      и этим патчем
       <input type="submit" id="diff" value="Сравнить">
       <input type="hidden" name="action" value="interdiff">
       <input type="hidden" name="newid" value="[% attachid %]">
@@ -92,8 +92,8 @@
   <br>
 [% ELSE %]
   [% IF headers %]
-    <a href="[% basepath FILTER none %]attachment.cgi?oldid=[% oldid %]&amp;newid=[% newid %]&amp;action=interdiff&amp;format=raw">Сырой единый</a>
-    Возвращаясь к [% "$terms.bug $bugid" FILTER bug_link(bugid) FILTER none %]
+    <a href="[% basepath FILTER none %]attachment.cgi?oldid=[% oldid %]&amp;newid=[% newid %]&amp;action=interdiff&amp;format=raw">Исходный unified diff</a>
+    | Вернуться к [% "$terms.bug_dat $bugid" FILTER bug_link(bugid) FILTER none %]
     |
   [% END %]
 [% END %]
@@ -137,7 +137,7 @@
   [% ELSIF warning == "interdiff2" %]
     сравнение двух патчей может быть неточным в силу ограничений [%+ terms.Bugzilla %] при сравнении патчей между разными ревизиями файла.
   [% ELSIF warning == "interdiff3" %]
-    Interdiff столкнулся с ошибками при сравнении этих патчей.
+    при сравнении этих патчей программа interdiff выдала ошибки.
   [% END %]
 </h2>
 [% ELSE %]

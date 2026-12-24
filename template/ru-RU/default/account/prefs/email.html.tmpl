@@ -36,7 +36,8 @@
 [% PROCESS global/variables.none.tmpl %]
 
 <p>
-  Если вам не нравится получать уведомление о «тривиальных» изменениях [% terms.bugs %], Вы можете использовать настройки ниже, чтобы отфильтровать некоторые или все уведомления.
+  Если вы не хотите получать уведомления о «незначительных» изменениях [% terms.bugs_gen %],
+  с помощью настроек ниже можно отключить часть уведомлений или все уведомления.
 </p>
 
 <script [% script_nonce FILTER none %]>
@@ -92,7 +93,7 @@ document.write('<input type="button" value="Отключить все уведо
         value="1"
         [% " checked"
            IF user.mail_settings.${constants.REL_ANY}.${constants.EVT_REQUESTED_FLAG} %]>
-      <label for="[% prefname %]">Сообщать мне, когда кто-то дает запрошенное мной согласование</label>
+      <label for="[% prefname %]">Сообщать мне, когда кто-то даёт запрошенное мной согласование</label>
       <br>
     </td>
   </tr>
@@ -122,15 +123,15 @@ document.write('<input type="button" value="Отключить все уведо
     { id = constants.EVT_COMPONENT,
       description = "Изменился продукт или компонент" },
     { id = constants.EVT_PROJ_MANAGEMENT,
-      description = "Изменились приоритет, состояние, серьёзность или срок выполнения" },
+      description = "Изменились приоритет, состояние, серьёзность или план" },
     { id = constants.EVT_COMMENT,
       description = "Добавлены новые комментарии" },
     { id = constants.EVT_ATTACHMENT,
       description = "Добавлены новые приложения" },
     { id = constants.EVT_ATTACHMENT_DATA,
-      description = "Изменились сведения о приложении" },
+      description = "Изменились данные приложения" },
     { id = constants.EVT_KEYWORD,
-      description = "Поле ключевых слов изменяется" },
+      description = "Изменились ключевые слова" },
     { id = constants.EVT_CC,
       description = "Изменился список подписчиков" },
     { id = constants.EVT_DEPEND_BLOCK,
@@ -143,7 +144,7 @@ document.write('<input type="button" value="Отключить все уведо
     { id = constants.EVT_UNCONFIRMED,
       description = "$terms.Bug ещё не подтверждена" },
     { id = constants.EVT_CHANGED_BY_ME,
-      description = "Изменения были сделаны мной" },
+      description = "Изменение сделано мной" },
 ] %]
 
 [% relationships = [
@@ -157,7 +158,7 @@ document.write('<input type="button" value="Отключить все уведо
 
 [% IF Param('useqacontact') %]
   [% relationships.push({ id = constants.REL_QA,
-                          description = "Ответственный за проверку" }) %]
+                          description = "Ответственный за приёмку" }) %]
 [% END %]
 
 
@@ -219,7 +220,7 @@ document.write('<input type="button" value="Отключить все уведо
       &nbsp;
     </td>
     <td width="40%">
-      <b>кроме (имеет приоритет):</b>
+      <b>но не уведомлять, если (имеет приоритет над выбранным выше):</b>
     </td>
   </tr>
 </thead>
@@ -244,15 +245,18 @@ document.write('<input type="button" value="Отключить все уведо
 </table>
 
 <hr>
-<b>Дублирование оповещений</b>
+<b>Замещение пользователей</b>
 
 <p>
-Вы получаете уведомления с учётом роли наблюдаемого пользователя в [% terms.bug_obj %]. Например, если он исполнитель, действуют ваши настройки для исполнителя.
+Замещая пользователя, вы получаете почту так, как если бы были на его месте: письмо
+отправляется или не отправляется по <u>вашим</u> настройкам для <u>его</u> роли в [% terms.bug_obj %]
+(например, если он исполнитель — по вашим настройкам для исполнителя).
+Это удобно, когда вы замещаете коллегу на время отпуска.
 </p>
 
 <p>
 [% IF watchedusers.size %]
-Вы наблюдаете за пользователями:
+Вы замещаете пользователей:
   </p>
   <p>
     <select id="watched_by_you" name="watched_by_you" multiple="multiple" size="5">
@@ -294,7 +298,7 @@ document.write('<input type="button" value="Отключить все уведо
 </p>
 [% IF user.bugs_ignored.size %]
   <p>
-    В настоящее время вы игнорируете:
+    Уведомления отключены для [% terms.bugs_gen %]:
     <table>
     [% FOREACH bug = user.bugs_ignored %]
       <tr>
@@ -309,7 +313,7 @@ document.write('<input type="button" value="Отключить все уведо
           [% IF user.can_see_bug(bug.id) %]
             - [% bug.summary FILTER html %]
           [% ELSE %]
-            (частный)
+            (приватная)
           [% END %]
         </td>
       </tr>

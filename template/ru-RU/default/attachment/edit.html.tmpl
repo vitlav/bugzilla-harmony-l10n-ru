@@ -79,13 +79,13 @@
             <em>удалено</em>
           [% END %], создано [%+ INCLUDE global/user.html.tmpl who = attachment.attacher %]
           [% IF attachment.isprivate %];
-            <span class="bz_private">видимо только для <strong>[% Param('insidergroup') FILTER html %]</strong> членов группы</span>
+            <span class="bz_private">видно только членам группы <strong>[% Param('insidergroup') FILTER html %]</strong></span>
           [% END %]
         </div>
       </div>
       <div id="attachment_information_edit">
         <span class="bz_hide">
-          (<a href="javascript:toggle_attachment_details_visibility();">скрываться</a>)
+          (<a href="javascript:toggle_attachment_details_visibility();">скрыть</a>)
         </span>
         <div id="attachment_description">
           <label for="description">Описание:</label>&nbsp;
@@ -162,11 +162,12 @@
 
       <div id="attachment_view_window">
         [% IF !attachment.datasize %]
-          <div><b>Содержание приложения удалено.</b></div>
+          <div><b>Содержимое приложения удалено.</b></div>
         [% ELSIF !Param("allow_attachment_display") %]
           <div id="view_disabled">
             <p><b>
-              Приложение недоступно для просмотра в целях безопасности согласно ограничениям установленным администратором [% terms.Bugzilla %] .
+              Приложение нельзя просмотреть в браузере: это запрещено ограничениями
+              безопасности, которые установил администратор [% terms.Bugzilla %].
             </b></p>
             <p><b>
               Для того, чтобы увидеть приложение, вы сначала должны
@@ -230,16 +231,16 @@
                     document.write('<iframe id="viewDiffFrame" class="bz_default_hidden"><\/iframe>');
                   [% END %]
                   [% IF user.id %]
-                    document.write('<button type="button" id="editButton" onclick="editAsComment(patchviewerinstalled);">Редактировать приложение как комментарий<\/button>');
-                    document.write('<button type="button" id="undoEditButton" onclick="undoEditAsComment(patchviewerinstalled);" class="bz_default_hidden">Отменить редактирование как комментария<\/button>');
-                    document.write('<button type="button" id="redoEditButton" onclick="redoEditAsComment(patchviewerinstalled);" class="bz_default_hidden">Повторить редактирование как комментария<\/button>');
+                    document.write('<button type="button" id="editButton" onclick="editAsComment(patchviewerinstalled);">Править приложение как комментарий<\/button>');
+                    document.write('<button type="button" id="undoEditButton" onclick="undoEditAsComment(patchviewerinstalled);" class="bz_default_hidden">Отменить правку<\/button>');
+                    document.write('<button type="button" id="redoEditButton" onclick="redoEditAsComment(patchviewerinstalled);" class="bz_default_hidden">Повторить правку<\/button>');
                     var editFrame = document.getElementById('editFrame');
                     if (editFrame) {
                       editFrame.disabled = false;
                     }
                   [% END %]
                   [% IF use_patchviewer %]
-                    document.write('<button type="button" id="viewDiffButton" onclick="viewDiff(attachment_id, patchviewerinstalled);">Показать изменения во приложении<\/button>');
+                    document.write('<button type="button" id="viewDiffButton" onclick="viewDiff(attachment_id, patchviewerinstalled);">Показать приложение как diff<\/button>');
                   [% END %]
                   document.write('<button type="button" id="viewRawButton" onclick="viewRaw(patchviewerinstalled);" class="bz_default_hidden">Показать исходное содержимое приложения<\/button>');
                 }

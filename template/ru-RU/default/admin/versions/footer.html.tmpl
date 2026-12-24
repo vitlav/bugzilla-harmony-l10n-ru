@@ -36,15 +36,15 @@
 <p>
 
 [% UNLESS no_add_version_link %]
-  <a title="Создать версию продукта &#x27;[% product.name FILTER html %]'"
+  <a title="Добавить версию в продукт '[% product.name FILTER html %]'"
      href="[% basepath FILTER none %]editversions.cgi?action=add&amp;product=
           [%- product.name FILTER uri %]">Добавить</a> новую версию.
 [% END %]
 
 [% IF version.name && !no_edit_version_link %]
-  Редактировать версию <a
-  title="Редактировать версию [% version.name FILTER html %]&#x27; продукта &#x27;
-         [%- product.name FILTER html %]»"
+  Изменить версию <a
+  title="Изменить версию '[% version.name FILTER html %]' продукта '
+         [%- product.name FILTER html %]'"
   href="[% basepath FILTER none %]editversions.cgi?action=edit&amp;product=
         [%- product.name FILTER uri %]&amp;version=
         [%- version.name FILTER uri %]">
@@ -58,7 +58,7 @@
 
 [% END %]
 
-  Редактировать продукт <a
+  Изменить продукт <a
   href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=
         [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
 

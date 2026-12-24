@@ -30,7 +30,7 @@
         [% IF !otheruser.in_group('bz_sudo_protect') %]
           <br>
           <a href="[% basepath FILTER none %]relogin.cgi?action=prepare-sudo&amp;target_login=
-          [%- otheruser.login FILTER uri %]">Олицетворение этого пользователя</a>
+          [%- otheruser.login FILTER uri %]">Работать от имени этого пользователя</a>
         [% END %]
       [% END %]
     [% ELSE %]
@@ -98,21 +98,21 @@
 
 [% IF editusers || disableusers %]
   <tr>
-    <th><label for="disable_mail">[% terms.Bug %] Почта отключена:</label></th>
+    <th><label for="disable_mail">Отключить почту о [% terms.bugs_obj %]:</label></th>
     <td>
       <input type="checkbox" name="disable_mail" id="disable_mail" value="1"
       [% IF otheruser.email_disabled %] checked="checked" [% END %]>
       <label for="disable_mail">
-        (Это влияет на [% terms.bug %] почтовая рассылка и хьюнимейл, а не сброс пароля или другие не-[% terms.bug %]- связанные электронные письма
+        (Действует на уведомления о [% terms.bugs_obj %] и письма оповещений, но не на сброс пароля и другие письма, не связанные с [% terms.bugs_abl %])
       </label>
     </td>
   </tr>
   [% IF otheruser.bounce_count %]
   <tr>
-    <th><label for="reset_bounce">Скачать Bounce Count</label></th>
+    <th><label for="reset_bounce">Сбросить счётчик недоставленных писем</label></th>
     <td>
       <input type="checkbox" name="reset_bounce" id="reset_bounce" value="1">
-      (<a href="/bounced_emails/[% otheruser.id FILTER uri %]" title="View Bounce История электронной почты">
+      (<a href="/bounced_emails/[% otheruser.id FILTER uri %]" title="Посмотреть историю недоставленных писем">
         [% otheruser.bounce_count FILTER html %]</a>)
     </td>
   </tr>
@@ -129,28 +129,28 @@
          cols           = 60
          defaultcontent = otheruser.disabledtext
        %]<br>
-      (Если не пустой, то аккаунт будет отключен, и этот текст должен объяснить почему.)
+      (Если поле не пустое, учётная запись будет отключена, а этот текст должен объяснять причину.)
     </td>
   </tr>
 [% END %]
 
 [% IF editform && editusers %]
   <tr>
-    <th><label for="mfa">Двухфакторный аут:</label></th>
+    <th><label for="mfa">Двухфакторная аутентификация:</label></th>
     <td>
       [% IF user.in_group('bz_can_disable_mfa') %]
         [% IF otheruser.mfa %]
           <select name="mfa" value="mfa">
-            <option value="">инвалид</option>
+            <option value="">Отключить</option>
             [% SWITCH otheruser.mfa %]
               [% CASE "TOTP" %]
-                <option value="TOTP" selected>Включено - TOTP</option>
+                <option value="TOTP" selected>Включена — TOTP</option>
               [% CASE "Duo" %]
-                <option value="Duo" selected>Обсуждение Duo Security</option>
+                <option value="Duo" selected>Включена — Duo Security</option>
             [% END %]
           </select>
         [% ELSE %]
-          инвалид
+          Отключена
         [% END %]
       [% ELSE %]
         [% otheruser.mfa ? "Enabled - " _ otheruser.mfa : "Disabled" FILTER html %]

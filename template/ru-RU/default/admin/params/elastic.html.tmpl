@@ -6,17 +6,17 @@
   # defined by the Mozilla Public License, v. 2.0.
   #%]
 [%
-   title = "Эластика"
-   desc = "Интеграция Elasticsearch"
+   title = "Elasticsearch"
+   desc = "Настройка интеграции с Elasticsearch"
 %]
 
 [% param_descs = {
-    elasticsearch => "Включить или отключить функцию эластичного поиска."
+    elasticsearch => "Включить или отключить использование Elasticsearch."
     elasticsearch_nodes =>
-      "Укажите один из нескольких серверов, разделенных пространствами, используя имя хоста[:port] " _
-      "Нотификация (например: localhost).",
+      "Один или несколько серверов через пробел в формате hostname[:port] " _
+      "(например: localhost).",
 
     elasticsearch_index =>
-      "Название индекса для поиска задач, комментариев и т.д.",
+      "Имя индекса для поиска по ${terms.bugs_dat}, комментариям и т. д.",
   }
 %]

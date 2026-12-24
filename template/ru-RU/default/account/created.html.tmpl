@@ -32,7 +32,7 @@
 [% PROCESS global/header.html.tmpl title = title %]
 
 <p>
-  Вам направлено по электронной почте сообщение со ссылкой для подтверждения создания учётной записи. Ссылка будет аннулирована, если Вы не подтвердите создание в течение [% constants.MAX_TOKEN_AGE FILTER html %] [%+ numeral(constants.MAX_TOKEN_AGE, 'дня', 'дней', 'дней') FILTER html %].
+  Вам направлено по электронной почте сообщение со ссылкой для подтверждения создания учётной записи. Ссылка будет аннулирована, если вы не подтвердите создание в течение [% constants.MAX_TOKEN_AGE FILTER html %] [%+ numeral(constants.MAX_TOKEN_AGE, 'дня', 'дней', 'дней') FILTER html %].
 </p>
 
 [% PROCESS global/footer.html.tmpl %]

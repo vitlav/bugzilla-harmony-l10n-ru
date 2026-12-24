@@ -33,22 +33,22 @@
 </script>
 
 <p>
-  Здесь можно задать допустимые переходы между состояниями задачи.
-  При повторном открытии задачи [% terms.Bugzilla %] предлагает только одно из двух состояний:
+  Здесь можно задать допустимые переходы между состояниями [% terms.bug_gen %].
+  При повторном открытии [% terms.bug_gen %] [% terms.Bugzilla %] предлагает только одно из двух состояний:
   «[% display_value("bug_status", "UNCONFIRMED") FILTER html %]» или
   «[% display_value("bug_status", "REOPENED") FILTER html %]».
-  Рекомендуется разрешить оба перехода. Выбор зависит от того, была ли задача когда-либо подтверждена.
+  Рекомендуется разрешить оба перехода. Выбор зависит от того, была ли [% terms.bug %] когда-либо подтверждена.
 </p>
 
 <form id="workflow_form" method="POST" action="[% basepath FILTER none %]editworkflow.cgi">
 <table>
   <tr>
     <th colspan="2">&nbsp;</th>
-    <th colspan="[% statuses.size FILTER html %]">В</th>
+    <th colspan="[% statuses.size FILTER html %]">В состояние</th>
   </tr>
 
   <tr>
-    <th rowspan="[% statuses.size + 2 FILTER html %]">Из</th>
+    <th rowspan="[% statuses.size + 2 FILTER html %]">Из состояния</th>
     <th>&nbsp;</th>
     [% FOREACH status = statuses %]
       <th class="col-header[% status.is_open ? " open-status" : " closed-status" %]">
@@ -85,7 +85,7 @@
 </table>
 
 <p>
-  Если задачу помечают как дубликат или переносят в другую установку, она автоматически переходит в состояние
+  Если [% terms.bug_acc %] помечают как дубликат или переносят в другую установку, она автоматически переходит в состояние
   <b>[% display_value("bug_status", Param("duplicate_or_move_bug_status")) FILTER html %]</b>.
   Переходы в это состояние обязательны, поэтому изменить их в таблице нельзя.<br>
   Выбрать другое состояние можно на странице

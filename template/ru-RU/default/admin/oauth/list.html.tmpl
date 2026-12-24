@@ -5,12 +5,12 @@
 [% columns = [
      {
        name => "description"
-       heading => "Редактировать клиент..."
+       heading => "Изменить клиента..."
        contentlink => "admin/oauth/edit?id=%%id%%"
      },
      {
        name => "active"
-       heading => "Активно"
+       heading => "Активен"
        yesno_field => 1
      }
      {
@@ -30,6 +30,6 @@
      overrides = overrides
 %]
 
-<a title="Добавить клиента" href="[% basepath FILTER none %]admin/oauth/create">Добавить</a> Клиент.
+<a title="Добавить клиента" href="[% basepath FILTER none %]admin/oauth/create">Добавить</a> клиента.
 
 [% PROCESS global/footer.html.tmpl %]

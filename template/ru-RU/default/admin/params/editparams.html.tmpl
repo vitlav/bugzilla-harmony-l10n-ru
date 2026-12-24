@@ -44,7 +44,7 @@
 
 [% title = BLOCK %]
   [% IF curpanel == -1 %]
-    Указатель параметров
+    Список параметров
   [% ELSE %]
     Параметры:
     [%+ current_panel.title FILTER html %]
@@ -66,7 +66,7 @@
       <table id="menu">
         <tr>
           <td class="index [% 'selected_section' IF curpanel == -1 %]">
-            <a href="[% basepath FILTER none %]editparams.cgi?section=index" title="Все параметры">Указатель</a>
+            <a href="[% basepath FILTER none %]editparams.cgi?section=index" title="Показать все параметры">Все параметры</a>
           </td>
         </tr>
         [% FOREACH panel = panels %]
@@ -86,22 +86,21 @@
         [% END %]
       </table>
       <div class="contribute"><strong>Обратите внимание:</strong>
-        Над [% terms.Bugzilla %] работают только добровольцы.
-        Лучший способ поблагодарить их — <a href="https://www.bugzilla.org/contribute/">помочь проекту</a>.
-        Даже если вы не программируете, у нас найдётся много других дел, в которых нужна помощь.
+        B[% %]ugzilla разрабатывают добровольцы. Помочь проекту можно и без опыта программирования. <a href="https://www.bugzilla.org/contribute/">Посмотрите, как принять участие</a>.
       </div>
     </td>
     <td id="panel-content">
       [% IF curpanel == -1 %]
-        <h2>Указатель параметров</h2>
+        <h2>Список параметров</h2>
         [% PROCESS admin/params/index.html.tmpl panels = panels %]
       [% ELSE %]
 
         <h2>[% current_panel.title FILTER html %]</h2>
 
         <p>
-          Изменение параметров настройки [% terms.Bugzilla %].<br>
-          Внимание! Установка "По умолчанию" на любом параметре приведет к потере его значения.
+          Здесь можно изменить основные рабочие параметры [% terms.Bugzilla %].
+          Будьте осторожны!<br>
+          Параметры, у которых отмечено «Сбросить», получат значения по умолчанию.
         </p>
 
         [%# CONTENT PANEL %]

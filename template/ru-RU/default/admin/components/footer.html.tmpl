@@ -31,22 +31,22 @@
 
 [% IF comp && !no_edit_component_link %]
   компонент <a
-  title="Изменить компонент &#x27;[% comp.name FILTER html %]'"
+  title="Изменить компонент '[% comp.name FILTER html %]'"
   href="[% basepath FILTER none %]editcomponents.cgi?action=edit&amp;product=
   [%- product.name FILTER uri %]&amp;component=[% comp.name FILTER uri %]">
    '[% comp.name FILTER html %]'</a>
-  или редактировать
+  или
 [% END %]
 
 [% IF !no_edit_other_components_link %]
 другие компоненты продукта <a
-  title="Выберите компонент продукта &#x27;[% product.name FILTER html %]&quot;Редактировать&quot;"
+  title="Выбрать для изменения компонент продукта '[% product.name FILTER html %]'"
   href="[% basepath FILTER none %]editcomponents.cgi?product=
-  [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>, или редактировать
+  [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>, или
 [% END %]
 
 продукт <a
-  title="Редактировать продукт [% product.name FILTER html %]'"
+  title="Изменить продукт '[% product.name FILTER html %]'"
   href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=
   [%- product.name FILTER uri %]">'[% product.name FILTER html %]'</a>.
 

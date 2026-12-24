@@ -28,7 +28,7 @@
 
 [% IF classification %]
   [% classification_text = BLOCK %]
-    Классификация '[% classification.name FILTER html %]'
+    раздела '[% classification.name FILTER html %]'
   [% END %]
 [% END %]
 
@@ -43,7 +43,8 @@
 
 [% IF changes.name.defined %]
   <p>
-  Название продукта изменено с '[% changes.name.0 FILTER html %]"К"<a href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=
+  Название продукта изменено с '[% changes.name.0 FILTER html %]' на
+  '<a href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=
   [%- product.name FILTER uri %]">[% product.name FILTER html %]</a>'.
   </p>
 [% END %]
@@ -58,13 +59,13 @@
 
 [% IF changes.isactive.defined %]
   <p>
-  Продукт
+  Продукт теперь
   [% IF product.is_active %]
-    открыт
+    открыт для
   [% ELSE %]
-    закрыт
+    закрыт для
   [% END %]
-  новый [% terms.bugs %].
+  новых [% terms.bugs_gen %].
   </p>
 [% END %]
 
@@ -77,7 +78,7 @@
 
 [% IF changes.defaultmilestone.defined %]
   <p>
-  План по умолчанию изменен с '[% changes.defaultmilestone.0 FILTER html %]' на '[% product.default_milestone FILTER html %]'.
+  План по умолчанию изменён с '[% changes.defaultmilestone.0 FILTER html %]' на '[% product.default_milestone FILTER html %]'.
   </p>
 [% END %]
 
@@ -85,15 +86,15 @@
   <p>
   [% IF product.allows_unconfirmed %]
     В продукте теперь можно использовать статус
-    [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %] .
+    [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %].
   [% ELSE %]
-    Изделие больше не позволяет
-    [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %] . Обратите внимание, что все
+    В продукте больше нельзя использовать статус
+    [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %]. Обратите внимание: все
     <a href="[% basepath FILTER none %]buglist.cgi?product=
             [%- product.name FILTER uri %]&amp;bug_status=UNCONFIRMED">
-    [%- terms.bugs %] которые в настоящее время имеют
-    [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %] статус</a>
-    Они останутся в этом статусе до тех пор, пока не будут отредактированы.
+    [%- terms.bugs %], которые сейчас имеют статус
+    [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %]</a>,
+    останутся в нём, пока их не изменят.
   [% END %]
   </p>
 [% END %]

@@ -35,12 +35,12 @@
 
 [% columns =
   [{name               => 'login_name'
-    heading            => 'Редактировать пользователя...'
+    heading            => 'Изменить пользователя...'
     contentlink        => 'editusers.cgi?action=edit&amp;userid=%%userid%%' _
                           listselectionurlparams
    }
    {name               => 'realname'
-    heading            => 'Настоящее имя'
+    heading            => 'Полное имя'
    }
    {name               => 'last_seen_date'
     heading            => 'Последний вход'
@@ -50,14 +50,14 @@
 
 [% IF editusers %]
   [% columns.push({
-    heading            => 'История счетов'
+    heading            => 'История учётной записи'
     content            => 'View'
     contentlink        => 'editusers.cgi?action=activity' _
                                   '&amp;userid=%%userid%%' _
                                   listselectionurlparams
    }
    {
-     heading     => 'Административная история'
+     heading     => 'История административных действий'
      content     => 'View'
      contentlink => 'editusers.cgi?action=admin_activity' _
                             '&amp;userid=%%userid%%' _
@@ -118,8 +118,8 @@
 %]
 
 <p>
-  Если вы не хотите изменять учётную запись пользователя в это время, вы можете
-  <a href="[% basepath FILTER none %]editusers.cgi">Найти других пользователей</a>
+  Если вы не хотите сейчас изменять учётную запись, вы можете
+  <a href="[% basepath FILTER none %]editusers.cgi">найти других пользователей</a>
   [% IF editusers %]
     или
     <a href="[% basepath FILTER none %]editusers.cgi?action=add[% INCLUDE listselectionurlparams %]">создать пользователя</a>

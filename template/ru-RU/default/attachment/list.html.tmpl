@@ -35,11 +35,11 @@ function toggle_display(link) {
     }
 
     if (YAHOO.util.Dom.hasClass(rows[0], 'bz_default_hidden')) {
-        link.innerHTML = "Показать Устаревший";
+        link.innerHTML = "Показать неактуальные";
         view_all.href = view_all.href + hide_obsolete_url_parameter
     }
     else {
-        link.innerHTML = "Скрыть устарелый";
+        link.innerHTML = "Скрыть неактуальные";
         view_all.href = view_all.href.replace(hide_obsolete_url_parameter,"");
     }
 

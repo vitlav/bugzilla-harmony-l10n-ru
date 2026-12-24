@@ -21,7 +21,8 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% title = BLOCK %]
-  Редактировать значение '[% value.name FILTER html %]"Для"[% field.description FILTER html %]' ([% field.name FILTER html %]) поле
+  Изменение значения «[% value.name FILTER html %]» атрибута
+  «[% field.description FILTER html %]» ([% field.name FILTER html %])
 [% END %]
 [% PROCESS global/header.html.tmpl
   title = title
@@ -60,8 +61,8 @@
     [% IF field.value_field %]
       <tr>
         <th align="right">
-          <label for="visibility_value_id">Появляется только тогда, когда
-           [%+ field.value_field.description FILTER html %] Назначено для:
+          <label for="visibility_value_id">Показывать, только если
+           «[%- field.value_field.description FILTER html %]» равно:
           </label>
         </th>
         <td>
@@ -79,19 +80,19 @@
               </option>
             [% END %]
           </select>
-          <small>(Чтобы значение отображалось непрерывно, оставьте без выбора.)</small>
+          <small>(Оставьте пустым, чтобы значение показывалось всегда.)</small>
         </td>
       </tr>
     [% END %]
     <tr>
-      <th align="right"><label for="is_active">с возможностью [% terms.bugs %]:</label></th>
+      <th align="right"><label for="is_active">Доступно в [% terms.bugs_obj %]:</label></th>
       <td><input id="is_active" name="is_active" type="checkbox" value="1"
            [%+ 'checked="checked"' IF value.is_active %]
            [%+ 'disabled="disabled"' IF value.is_default OR value.is_static %]>
            [% IF value.is_default %]
-             Значение задано в качестве умолчания в параметрах данного атрибута и не может быть заблокировано.
+             Это значение выбрано по умолчанию в параметрах этого атрибута. Его нельзя отключить.
            [% ELSIF value.is_static %]
-             Значение не может быть удалено или заблокировано.
+             Это значение нельзя удалить или отключить.
            [% END %]
            [% IF !(value.is_default OR value.is_static) %]
              <input id="defined_is_active" name="defined_is_active"

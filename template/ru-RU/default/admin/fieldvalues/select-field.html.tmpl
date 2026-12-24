@@ -26,13 +26,13 @@
 [% PROCESS global/variables.none.tmpl %]
 
 [% PROCESS global/header.html.tmpl
-  title = "Выберите атрибут"
+  title = "Значения какого атрибута изменить?"
 %]
 
 [% columns = [
      {
        name => "name"
-       heading => "Изменить значения атрибута..."
+       heading => "Изменить значения атрибута…"
        content_use_field = 1
        contentlink => "editvalues.cgi?field=%%name%%"
      }

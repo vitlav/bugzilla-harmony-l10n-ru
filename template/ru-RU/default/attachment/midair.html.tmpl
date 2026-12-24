@@ -37,10 +37,10 @@
 <h1>Обнаружен конфликт версий!</h1>
 
 <p>
-  Кто-то внес изменения в
+  Кто-то другой изменил
   <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">приложение [% attachment.id %]</a>
-  из [% "$terms.bug $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %]
-  В то же время вы пытались. Внесены следующие изменения:
+  [% "$terms.bug_gen $attachment.bug_id" FILTER bug_link(attachment.bug_id) FILTER none %]
+  одновременно с вами. Были внесены следующие изменения:
 </p>
 
 <p>
@@ -57,20 +57,21 @@
 [% END %]
 
 <p>
-Варианты выбора:
+Вы можете:
 </p>
 
 <ul>
   <li>
     <form method="post" action="[% basepath FILTER none %]attachment.cgi">
       [% PROCESS "global/hidden-fields.html.tmpl" exclude="^Bugzilla_(login|password)$" %]
-      <input type="submit" id="process" value="Сохранить мои изменения">
-        Это приведет к потере изменений, описанных выше.
+      <input type="submit" id="process" value="Всё равно сохранить мои изменения">
+        Изменения, описанные выше, будут перезаписаны.
     </form>
   </li>
   <li>
-    Отменить мои изменения,
-    <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">Восстановить привязанность [% attachment.id %]</a>
+    Отказаться от моих изменений и
+    <a href="[% basepath FILTER none %]attachment.cgi?id=[% attachment.id %]&amp;action=edit">вернуться
+    к приложению [% attachment.id %]</a>
   </li>
 </ul>
 

@@ -7,7 +7,7 @@
   #%]
 
 [% PROCESS global/header.html.tmpl
-  title = "Отброшенные электронные письма"
+  title = "Недоставленные письма"
   style_urls = [ "skins/standard/describecomponents.css" ]
 %]
 
@@ -15,14 +15,17 @@
 
 [% IF user.id == other_user.id AND other_user.bounce_count AND other_user.email_disabled %]
 <p>
-  Из-за проблем с доставкой электронной почты на вашу учётную запись мы временно отключили уведомления по электронной почте, отправляемые ей. Если вы чувствуете, что проблема была решена, вы можете повторно активировать доставку электронной почты ниже. После максимального [% bounce_max FILTER html %] bounces, мы отключим вход в вашу учётную запись, и вам нужно будет связаться с администратором, чтобы активировать ее.</p>
+  Из-за проблем с доставкой почты на адрес вашей учётной записи мы временно отключили отправку
+  на него уведомлений. Если вы считаете, что проблема устранена, ниже можно снова включить доставку
+  почты. После [% bounce_max FILTER html %] возвратов писем вход в вашу учётную запись будет
+  отключён, и для её восстановления нужно будет обратиться к администратору.</p>
 
 <form action="/bounced_emails/[% other_user.id FILTER uri %]">
   <input type="hidden" name="token" value="[% token FILTER html %]">
   <table>
     <tr>
       <td><input type="checkbox" name="enable_email" id="enable_email" value="1"></td>
-      <td>Я решил проблему и хотел бы, чтобы электронная почта для моей учётной записи была активирована.</td>
+      <td>Проблема устранена, прошу снова включить доставку почты для моей учётной записи.</td>
     </tr>
   </table>
   <br>
@@ -37,9 +40,9 @@
 <div class="list">
   [% FOREACH bounce = other_user.bounce_messages %]
     [% IF loop.first %]
-    <strong>текущий</strong>
+    <strong>Текущий</strong>
     [% ELSIF loop.count == 2 %]
-    <strong>пожилой</strong>
+    <strong>Более ранние</strong>
     [% END %]
     <section class="component">
     <header>
@@ -52,7 +55,7 @@
   [% END %]
 </div>
 [% ELSE %]
-Никаких отскакивающих сообщений электронной почты не было зафиксировано.
+Возвратов писем не зафиксировано.
 [% END %]
 
 [% PROCESS global/footer.html.tmpl %]

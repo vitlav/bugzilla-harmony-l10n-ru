@@ -28,8 +28,8 @@
 
 [% PROCESS global/variables.none.tmpl %]
 
-[% title = BLOCK %]Выберите значение для '[% field.description FILTER html %]'
-                   ([% field.name FILTER html %]) поле[% END %]
+[% title = BLOCK %]Значения атрибута «[% field.description FILTER html %]»
+                   ([% field.name FILTER html %])[% END %]
 [% PROCESS global/header.html.tmpl
   title = title
 %]
@@ -43,7 +43,7 @@
 [% columns = [
      {
        name => "name"
-       heading => "Редактировать значение поля..."
+       heading => "Изменить значение…"
        contentlink => edit_contentlink
      },
      {
@@ -52,13 +52,13 @@
      },
      {
        name => "isactive"
-       heading => "с возможностью $terms.bugs"
+       heading => "Доступно в ${terms.bugs_obj}"
        yesno_field => 1
      },
      {
        name => "action"
        heading => "Действие"
-       content => "Delete"
+       content => "Удалить"
        contentlink => delete_contentlink
      } ]
 %]
@@ -69,7 +69,7 @@
   [% IF check_value.is_static %]
     [% overrides.action.name.${check_value.name} = {
          override_content => 1
-         content => "(Non-deletable value)"
+         content => "(неудаляемое значение)"
          override_contentlink => 1
          contentlink => undef
        }
@@ -77,7 +77,7 @@
   [% ELSIF check_value.is_default %]
     [% overrides.action.name.${check_value.name} = {
          override_content => 1
-         content => "(Default value)"
+         content => "(значение по умолчанию)"
          override_contentlink => 1
          contentlink => undef
        }

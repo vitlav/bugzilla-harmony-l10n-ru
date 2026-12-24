@@ -20,7 +20,7 @@
 
 [% PROCESS global/variables.none.tmpl %]
 
-[% title = BLOCK %]Подтвердите удаление вида согласования '[% flag_type.name FILTER html %]'[% END %]
+[% title = BLOCK %]Подтверждение удаления вида согласования «[% flag_type.name FILTER html %]»[% END %]
 
 [% PROCESS global/header.html.tmpl
   title = title
@@ -29,18 +29,21 @@
 
 <p>
   [% IF flag_type.flag_count %]
-    Существуют [% flag_type.flag_count %] Флаги типа [% flag_type.name FILTER html %]. Если вы удалите этот тип, эти флаги также будут удалены.
+    Согласований вида «[% flag_type.name FILTER html %]»: [% flag_type.flag_count %].
+    Если удалить этот вид, эти согласования тоже будут удалены.
   [% END %]
 
-  Обратите внимание, что вместо удаления типа вы можете
+  Обратите внимание: вместо удаления вид можно
    <a href="[% basepath FILTER none %]editflagtypes.cgi?action=deactivate&amp;id=[% flag_type.id %]&amp;token=
-           [%- token FILTER html %]">деактивировать его</a>, В каком случае тип [% IF flag_type.flag_count %] и его флаги [% END %] останется в базе данных, но не появится в [% terms.Bugzilla %] UI.
+           [%- token FILTER html %]">отключить</a> —
+   тогда вид [% IF flag_type.flag_count %] и его согласования [% END %] останутся
+   в базе данных, но не будут показываться в интерфейсе [% terms.Bugzilla %].
 </p>
 
 <table>
    <tr>
       <td colspan="2">
-         Вы в самом деле хотите удалить этот вид согласования?
+         Вы действительно хотите удалить этот вид согласования?
       </td>
    </tr>
    <tr>
@@ -51,7 +54,7 @@
       </td>
       <td align="right">
          <a href="[% basepath FILTER none %]editflagtypes.cgi">
-            Нет, не удаляй.
+            Нет, не удалять
          </a>
       </td>
    </tr>

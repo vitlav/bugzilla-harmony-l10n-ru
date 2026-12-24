@@ -225,7 +225,7 @@
     [%# this puts the live bookmark up on Firefox for the Atom feed %]
     [% IF atomlink %]
        <link rel="alternate"
-             type="application/atom+xml" title="Кормление атомами"
+             type="application/atom+xml" title="Лента Atom"
              href="[% atomlink FILTER html %]">
     [% END %]
 
@@ -278,11 +278,11 @@
     <div class="warning">
       <div class="inner">
         <p>
-          Пожалуйста. <a href="[% basepath FILTER none %]userprefs.cgi?tab=mfa">Возможность двухфакторной аутентификации</a>
+          Включите <a href="[% basepath FILTER none %]userprefs.cgi?tab=mfa">двухфакторную аутентификацию</a>
           [% IF Param('mfa_group_grace_period') %]
-            перед <i>[% user.mfa_required_date FILTER time %]</i>.
+            до <i>[% user.mfa_required_date FILTER time %]</i>.
           [% ELSE %]
-            now.
+            прямо сейчас.
           [% END %]
         </p>
       </div>
@@ -330,7 +330,7 @@
         </li>
         [% IF user.id %]
           <li class="link-file">
-            <a href="[% basepath FILTER none %]enter_bug.cgi" title="Создать [% terms.bug_acc %]">
+            <a href="[% basepath FILTER none %]enter_bug.cgi" title="Создать задачу">
               <span class="icon" aria-hidden="true"></span>
               <span class="label">Создать задачу</span>
             </a>
@@ -339,8 +339,8 @@
         [% Hook.process('action-links') %]
       </ul>
       <div class="dropdown">
-        <button type="button" id="header-tools-menu-button" class="dropdown-button minor" title="Больше инструментов..."
-                aria-label="Больше инструментов..." aria-expanded="false" aria-haspopup="true" aria-controls="header-tools-menu">
+        <button type="button" id="header-tools-menu-button" class="dropdown-button minor" title="Другие инструменты"
+                aria-label="Другие инструменты" aria-expanded="false" aria-haspopup="true" aria-controls="header-tools-menu">
           <span class="icon" aria-hidden="true"></span>
         </button>
         <ul class="dropdown-content left" id="header-tools-menu" role="menu" style="display:none;">
@@ -350,7 +350,7 @@
             </li>
           [% END %]
           <li role="presentation">
-            <a href="[% basepath FILTER none %]report.cgi" role="menuitem" tabindex="-1">Доклады</a>
+            <a href="[% basepath FILTER none %]report.cgi" role="menuitem" tabindex="-1">Отчёты</a>
           </li>
           [% IF user.in_group('tweakparams') || user.in_group('editusers') || user.can_bless || user.in_group('disableusers')
                 || (Param('useclassification') && user.in_group('editclassifications'))
@@ -405,7 +405,7 @@
           </li>
           [% IF sudoer %]
             <li role="presentation">
-              <a href="[% basepath FILTER none %]relogin.cgi?action=end-sudo" role="menuitem" tabindex="-1">Завершите сеанс Sudo, выдавая себя за [% user.login FILTER html %]</a>
+              <a href="[% basepath FILTER none %]relogin.cgi?action=end-sudo" role="menuitem" tabindex="-1">Завершить сеанс sudo от имени [% user.login FILTER html %]</a>
             </li>
           [% END %]
         </ul>
@@ -455,8 +455,8 @@
 [%# Show banner for users who have email disabled due to bounces %]
 [% IF user.bounce_count AND user.email_disabled %]
   <div id="message">
-    Изменить уведомления электронной почты были отключены для вашей учётной записи из-за проблем с доставкой на ваш адрес.
-    <a href="/bounced_emails/[% user.id FILTER uri %]" id="bounced_emails_link">Просмотр недавних ошибок и реактивация электронной почты</a>.
+    Почтовые уведомления об изменениях для вашей учётной записи отключены из-за проблем с доставкой писем на ваш адрес.
+    <a href="/bounced_emails/[% user.id FILTER uri %]" id="bounced_emails_link">Посмотреть последние ошибки и снова включить почту</a>.
   </div>
 [% END %]
 

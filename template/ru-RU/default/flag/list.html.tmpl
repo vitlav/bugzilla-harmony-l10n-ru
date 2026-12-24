@@ -36,11 +36,11 @@
   [% UNLESS flag_no_header %]
     <tr>
       <th colspan="3">
-        Вид согласования:
+        Согласования:
       </th>
       [% IF any_flags_requesteeble %]
         <th>
-          Адресат:
+          Согласующий:
         </th>
       [% END %]
     </tr>
@@ -84,7 +84,7 @@
   [% FOREACH type = flag_types %]
     [% FOREACH flag = type.flags %]
       [% IF !flag_no_header AND !header_displayed %]
-        <p><b>Вид согласования:</b></p>
+        <p><b>Согласования:</b></p>
         [% header_displayed = 1 %]
       [% END %]
       [% IF flag.setter.name %]
@@ -129,7 +129,7 @@
                   disabled="disabled"
                 [% END %]
                 title="[% type.description FILTER html %]"
-                aria-label="[% type.name FILTER html %] Значение флага"
+                aria-label="Значение согласования «[% type.name FILTER html %]»"
                 onchange="toggleRequesteeField(this);"
                 class="flag_select flag_type-[% type.id %]"
                 data-id="[% type.id %]" data-name="[% type.name FILTER html %]"
@@ -146,13 +146,13 @@
         [% IF type.is_active && can_edit_flag %]
           [% IF (!flag && type.is_requestable && user.can_request_flag(type))
                  || (flag && (user.can_unset_flag(type, flag.status) || flag.status == "?")) %]
-            <option value="?" [% "selected" IF flag && flag.status == "?" %] aria-label="Запрошенный">?</option>
+            <option value="?" [% "selected" IF flag && flag.status == "?" %] aria-label="Запрошено">?</option>
           [% END %]
           [% IF user.can_set_flag(type) || (flag && flag.status == "+") %]
-            <option value="+" [% "selected" IF flag && flag.status == "+" %] aria-label="принятый">+</option>
+            <option value="+" [% "selected" IF flag && flag.status == "+" %] aria-label="Принято">+</option>
           [% END %]
           [% IF user.can_set_flag(type) || (flag && flag.status == "-") %]
-            <option value="-" [% "selected" IF flag && flag.status == "-" %] aria-label="отвергнутый">-</option>
+            <option value="-" [% "selected" IF flag && flag.status == "-" %] aria-label="Отклонено">-</option>
           [% END %]
         [% ELSE %]
           <option value="[% flag.status %]" selected="selected">[% flag.status %]</option>
@@ -188,7 +188,7 @@
                          custom_userlist => grant_list
                          disabled => !can_edit_flag
                          request_type => type.name
-                         aria_label => type.name _ " Flag Requestee"
+                         aria_label => type.name _ ": согласующий"
               %]
               [% Hook.process("requestee", "flag/list.html.tmpl") %]
             </span>

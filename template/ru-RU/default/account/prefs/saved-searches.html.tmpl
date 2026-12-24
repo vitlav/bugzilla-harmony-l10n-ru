@@ -59,7 +59,7 @@
         Удалить
       </th>
       <th>
-        Показать в Search Bar
+        Показывать на панели поиска
       </th>
       [% may_share = user.in_group(Param('querysharegroup')) && queryshare_groups.size %]
       [% IF may_share %]
@@ -100,7 +100,7 @@
         <td>[% q.name FILTER html %]</td>
         <td>
           <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=run&amp;namedcmd=[% q.name FILTER uri %]
-                   [% IF q.shared_with_group.id %]&amp;sharer_id=[% user.id FILTER uri %][% END %]">Беги.</a>
+                   [% IF q.shared_with_group.id %]&amp;sharer_id=[% user.id FILTER uri %][% END %]">Выполнить</a>
         </td>
         <td>
           <a href="[% basepath FILTER none %]query.cgi?[% q.edit_link FILTER html %]&amp;known_name=
@@ -108,11 +108,11 @@
         </td>
         <td>
           [% IF q.used_in_whine %]
-            Удалить из <a href="[% basepath FILTER none %]editwhines.cgi">нытье</a> первый
+            Сначала удалите из <a href="[% basepath FILTER none %]editwhines.cgi">оповещений</a>
           [% ELSE %]
             <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=forget&amp;namedcmd=
                      [% q.name FILTER uri %]&amp;token=
-                     [% issue_hash_token([q.id, q.name]) FILTER uri %]">Забудь.</a>
+                     [% issue_hash_token([q.id, q.name]) FILTER uri %]">Удалить</a>
           [% END %]
         </td>
         <td align="center">
@@ -139,7 +139,7 @@
                      %]class="bz_default_hidden"[% END %]>
                 <input type="checkbox" id="force_[% q.id FILTER html %]"
                        name="force_[% q.id FILTER html %]" value="1">
-                <label for="force_[% q.id FILTER html %]">Добавить в Search Bar</label>
+                <label for="force_[% q.id FILTER html %]">Добавить на панель поиска</label>
               </span>
             [% END %]
             [% IF q.shared_with_users %]
@@ -179,7 +179,7 @@
         Изменить
       </th>
       <th>
-        Показать в Search Bar
+        Показывать на панели поиска
       </th>
     </tr>
   </thead>
@@ -192,7 +192,7 @@
         <td>
           <a href="[% basepath FILTER none %]buglist.cgi?cmdtype=dorem&amp;remaction=run&amp;namedcmd=
                    [% q.name FILTER uri %]&amp;sharer_id=
-                   [% q.user.id FILTER uri %]">Беги.</a>
+                   [% q.user.id FILTER uri %]">Выполнить</a>
         </td>
         <td>
           <a href="[% basepath FILTER none %]query.cgi?[% q.edit_link FILTER html %]&amp;known_name=
@@ -210,5 +210,5 @@
   </tbody>
   </table>
 [% ELSE %]
-  <p>Нет условий отбора, опубликованных для Вас другими пользователями.</p>
+  <p>Нет условий отбора, опубликованных для вас другими пользователями.</p>
 [% END %]

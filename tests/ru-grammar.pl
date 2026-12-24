@@ -34,7 +34,7 @@ for my $n (0..125,211,212,214,221,222,225,1001){
  my $i=$n%100>=11 && $n%100<=14 ? 2 : $n%10==1 ? 0 : $n%10>=2 && $n%10<=4 ? 1 : 2;
  my @ids=(1)x$n;
  my $s=render($list.'[% PROCESS num_results %]',{bugs=>\@ids});
- check($s,$n==0?'Задач не найдено.':$n==1?'Найдена одна задача.':"$n ".(qw(задача задачи задач))[$i].'.');
+ check($s,$n==0?'Задач не найдено.':$n==1?'Найдена одна задача.':"Найдено задач: $n.");
  for my $mode (1,2){
   for my $hide (0,1){
    my $r=render($tree,{ids=>\@ids,type=>$mode,hide_resolved=>$hide,bugid=>42});

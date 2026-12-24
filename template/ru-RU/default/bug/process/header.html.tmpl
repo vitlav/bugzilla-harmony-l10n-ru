@@ -37,14 +37,13 @@
 [% IF    title_tag == "bug_processed" %]
   [% title = BLOCK %]
     [% IF Bugzilla.cgi.param('id') %]
-      [% terms.Bug %] [%+ id FILTER html %]
+      [% id FILTER html %] — задача обновлена
     [% ELSE %]
-      [% terms.Bugs %]
+      [% terms.Bugs %] обновлены
     [% END %]
-    обработанный
   [% END %]
 [% ELSIF title_tag == "mid_air" %]
-  [% title = "Обнаружен конфликт доступа!" %]
+  [% title = "Конфликт версий!" %]
 [% END %]
 
 [% Hook.process('title') %]

@@ -49,16 +49,16 @@
 [%# Strictly speaking, we should not have to check for a
     classification if they are enabled, but I'm just being paranoid %]
   [% IF Param('useclassification') && classification %]
-    (<a title="Добавить продукт в классификацию
+    (<a title="Добавить продукт в раздел '
                [%- classification.name FILTER html %]'"
          href="[% basepath FILTER none %]editproducts.cgi?action=add
-               [%- classification_url_part %]">Классификация ""[% classification.name FILTER html %]'</a>)
+               [%- classification_url_part %]">в раздел '[% classification.name FILTER html %]'</a>)
   [% END %].
 [% END %]
 
 [% IF product && !no_edit_product_link %]
-  Редактировать продукт <a
-  title="Редактировать продукт [% product.name FILTER html %]'
+  Изменить продукт <a
+  title="Изменить продукт '[% product.name FILTER html %]'
          [%- classification_text %]"
   href="[% basepath FILTER none %]editproducts.cgi?action=edit&amp;product=[% product.name FILTER uri %]">
         '[% product.name FILTER html %]'</a>.
@@ -70,13 +70,13 @@
   Изменить <a
   href="[% basepath FILTER none %]editproducts.cgi?
         [%- classification_url_part_start FILTER none %]">другие продукты
-          [% classification_text %]</a>.
+          [%+ classification_text %]</a>.
 
 [% END %]
 
 [% IF Param('useclassification') && classification
       && user.in_group('editclassifications') %]
-  Редактировать классификацию <a href="[% basepath FILTER none %]editclassifications.cgi?action=edit
+  Изменить раздел <a href="[% basepath FILTER none %]editclassifications.cgi?action=edit
     [%- classification_url_part %]">'
     [%- classification.name FILTER html %]'</a>.
 
