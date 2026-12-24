@@ -6,12 +6,13 @@ and the earlier Harmony port.
 
 ## Coverage
 
-The package includes 282 Russian core templates and one core setup catalog.
+The package includes 280 Russian core templates and one core setup catalog.
 The count includes the additional field reference page (`pages/fields.html.tmpl`).
 The [file inventory](TEMPLATE-COVERAGE.tsv) lists all 325 files under
-`template/en/default`. The 44 paths served from upstream consist of routing
+`template/en/default`. The 46 paths served from upstream consist of routing
 wrappers, code, and machine-readable formats with no ready user-interface
-text identified in the scan. Russian setup catalogs for Push and Example
+text identified in the scan, and the release notes for older versions, which
+are shown in English. Russian setup catalogs for Push and Example
 are retained from the preceding package.
 
 The core texts follow the wording proofread on a production Harmony
@@ -41,7 +42,7 @@ can legitimately appear in Latin characters.
 ## Verification
 
 The package was checked on a clean copy of the pinned Harmony revision.
-`tests/ru-grammar.pl` compiled all 284 Russian templates and passed 669 phrase
+`tests/ru-grammar.pl` compiled all 282 Russian templates and passed 669 phrase
 checks. The Harmony tests 004, 005, 008 and 009 passed. Test 012 reports user
 errors that upstream extensions define: their templates are not part of this
 package. Both patches apply to the pinned revision and to upstream commit

@@ -266,8 +266,8 @@ pages/bugzilla.dtd.tmpl	upstream
 pages/linked.html.tmpl	ru-RU
 pages/linkify.html.tmpl	ru-RU
 pages/quicksearch.html.tmpl	ru-RU
-pages/release-notes.html.tmpl	ru-RU
-pages/release-notes3.html.tmpl	ru-RU
+pages/release-notes.html.tmpl	upstream
+pages/release-notes3.html.tmpl	upstream
 pages/sudo.html.tmpl	ru-RU
 reports/chart.csv.tmpl	ru-RU
 reports/chart.html.tmpl	ru-RU
