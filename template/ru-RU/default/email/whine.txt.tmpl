@@ -26,7 +26,7 @@ X-Bugzilla-Type: whine
 
 [Данное сообщение сгенерировано автоматически.]
 
-В [% terms.Bugzilla %] вам назначены [% terms.bugs %] со статусом «[% display_value("bug_status", "CONFIRMED") %]».
+В [% terms.Bugzilla %] вам назначены [% terms.bugs %] в состоянии «[% display_value("bug_status", "CONFIRMED") %]».
 Они остаются без изменений не менее [% Param("whinedays") %] дн.
 
 Проверьте каждую [% terms.bug_acc %] и выберите подходящее действие.
@@ -34,9 +34,9 @@ X-Bugzilla-Type: whine
 1. Если вопрос уже решён, укажите решение.
 2. Если [% terms.bug %] относится к другому исполнителю, переназначьте её.
    Если исполнитель неизвестен, проверьте компонент и выберите исполнителя по умолчанию.
-3. Если вы берёте [% terms.bug_acc %] в работу, установите статус «[% display_value("bug_status", "IN_PROGRESS") %]».
+3. Если вы берёте [% terms.bug_acc %] в работу, установите состояние «[% display_value("bug_status", "IN_PROGRESS") %]».
 
-Список назначенных вам [% terms.bugs_gen %] со статусом «[% display_value("bug_status", "CONFIRMED") %]»:
+Список назначенных вам [% terms.bugs_gen %] в состоянии «[% display_value("bug_status", "CONFIRMED") %]»:
 [%+ urlbase %]buglist.cgi?bug_status=CONFIRMED&assigned_to=[% email FILTER uri %]
 
 Поиск [% terms.bugs_gen %]:

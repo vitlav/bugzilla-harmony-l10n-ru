@@ -124,7 +124,7 @@
     иначе учитываются только открытые [% terms.bugs %]).<br>
     <kbd>ALL reporter:userB@company.com</kbd></li>
   <li>Все открытые [% terms.bugs %] с уровнем серьёзности blocker или critical,
-    запланированные на этап 2.5.<br>
+    с планом 2.5.<br>
     <kbd>severity:blocker,critical milestone:2.5</kbd></li>
   <li>Все открытые [% terms.bugs %] с приоритетом P1 или P2 в компоненте
     Research &amp; Development (название компонента нужно заключить в кавычки,
@@ -142,12 +142,12 @@
 
 [% IF Bugzilla.active_custom_fields.size %]
   [% SET first_field = Bugzilla.active_custom_fields.0 %]
-  <p>Для пользовательских полей наряду с полным именем, которое начинается с
+  <p>Для настраиваемых полей наряду с полным именем, которое начинается с
     <kbd>cf_</kbd>, можно использовать часть имени <em>после</em> <kbd>cf_</kbd>.
     Эту часть тоже можно сокращать. Например, к полю
     <kbd>[% first_field.name FILTER html %]</kbd> можно обратиться и по имени
     <kbd>[% first_field.name.replace('^cf_') FILTER html %]</kbd>.
-    Если при этом имя пользовательского поля совпадёт с именем стандартного
+    Если при этом имя настраиваемого поля совпадёт с именем стандартного
     поля [% terms.Bugzilla %], преимущество всегда будет у стандартного поля.</p>
 [% END %]
 
@@ -345,7 +345,7 @@
       [% SET key = "flagtypes.name" %]
       <td class="field_name">[% field_descs.$key FILTER html %]</td>
       <td class="field_nickname">
-        <em>флаг</em><strong>?</strong><em>адресат запроса</em>
+        <em>согласование</em><strong>?</strong><em>согласующий</em>
       </td>
     </tr>
     <tr>
@@ -388,13 +388,13 @@
     <kbd>ALL @userA@company.com OR reporter:userA@company.com</kbd></li>
   <li>Все открытые [% terms.bugs %] в продукте productA, для которых выполняется
     хотя бы одно из трёх условий — уровень серьёзности blocker, critical или major,
-    приоритет P1 либо установленный флаг blocker+. При этом нужно исключить [% terms.bugs_acc %], назначенные
+    приоритет P1 либо установленное согласование blocker+. При этом нужно исключить [% terms.bugs_acc %], назначенные
     пользователям userB@company.com и userC@company.com. Предполагается,
     что по строкам userB и userC находятся только эти два пользователя.
     В противном случае пришлось бы указать их полные имена для входа.<br>
     <kbd>:productA sev:blocker,critical,major OR pri:P1 OR flag:blocker+ -assign:userB,userC</kbd></li>
-  <li>Все [% terms.bugs %] с решением FIXED, у которых установлен флаг blocker+
-    и не установлены флаги «approval+» и «approval?».<br>
+  <li>Все [% terms.bugs %] с решением FIXED, у которых установлено согласование blocker+
+    и нет согласований «approval+» и «approval?».<br>
     <kbd>FIXED flag:blocker+ -flag:approval+ -flag:approval?</kbd></li>
   <li>[% terms.Bugs %], в аннотации которых встречается фраза
     <em>That's a "unusual" issue</em> (двойные кавычки внутри фразы

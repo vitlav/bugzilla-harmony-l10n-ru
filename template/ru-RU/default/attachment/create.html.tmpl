@@ -85,7 +85,7 @@
             [% bug_statuses.push(bug_status) IF bug_status.is_open %]
           [% END %]
           [% IF bug_statuses.size %]
-            <label for="takebug">и установить статус</label>
+            <label for="takebug">и установить состояние</label>
             <select id="bug_status" name="bug_status">
               <option value="[% bug.status.name FILTER html %]">[% display_value("bug_status", bug.status.name) FILTER html %] (текущий)</option>
               [% FOREACH bug_status = bug_statuses %]

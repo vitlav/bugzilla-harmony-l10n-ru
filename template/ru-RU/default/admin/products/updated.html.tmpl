@@ -85,14 +85,14 @@
 [% IF changes.allows_unconfirmed.defined %]
   <p>
   [% IF product.allows_unconfirmed %]
-    В продукте теперь можно использовать статус
+    В продукте теперь можно использовать состояние
     [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %].
   [% ELSE %]
-    В продукте больше нельзя использовать статус
+    В продукте больше нельзя использовать состояние
     [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %]. Обратите внимание: все
     <a href="[% basepath FILTER none %]buglist.cgi?product=
             [%- product.name FILTER uri %]&amp;bug_status=UNCONFIRMED">
-    [%- terms.bugs %], которые сейчас имеют статус
+    [%- terms.bugs %], которые сейчас находятся в состоянии
     [%+ display_value('bug_status', 'UNCONFIRMED') FILTER html %]</a>,
     останутся в нём, пока их не изменят.
   [% END %]

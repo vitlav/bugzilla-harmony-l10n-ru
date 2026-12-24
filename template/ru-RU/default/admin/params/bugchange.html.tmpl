@@ -28,7 +28,7 @@
 [% accept_status = display_value('bug_status', 'IN_PROGRESS') FILTER html %]
 
 [% param_descs = {
-  duplicate_or_move_bug_status => "Статус, который получает ${terms.bug}, когда её помечают дубликатом другой " _
+  duplicate_or_move_bug_status => "Состояние, которое получает ${terms.bug}, когда её помечают дубликатом другой " _
                                   "или переносят в другую установку."
 
   letsubmitterchoosepriority => "Если включено, пользователи, создающие ${terms.bugs}, могут " _
@@ -44,7 +44,7 @@
   musthavemilestoneonaccept =>
     "Если вы используете поле «${field_descs.target_milestone}», требовать ли,"
     _ " чтобы план был задан, прежде чем пользователь сможет перевести"
-    _ " ${terms.bug_acc} в статус ${accept_status}?",
+    _ " ${terms.bug_acc} в состояние ${accept_status}?",
 
   commentonchange_resolution => "Если включено, пользователь должен написать краткий " _
                                 "комментарий при изменении решения по ${terms.bug_dat}.",

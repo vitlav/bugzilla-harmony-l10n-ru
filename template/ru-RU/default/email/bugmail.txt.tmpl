@@ -64,7 +64,7 @@
     [% IF !isnew && changer.id != last_changer %]
       [% last_changer = changer.id %]
       [% IF change.blocker %]
-        [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug_gen %] [%+ change.blocker.id %], у которой изменился статус.
+        [% terms.Bug %] [%+ bug.id %] зависит от [% terms.bug_gen %] [%+ change.blocker.id %], у которой изменилось состояние.
 
 [%+ terms.Bug %] [%+ change.blocker.id %] Аннотация: [% change.blocker.short_desc %]
 [%+ urlbase %]show_bug.cgi?id=[% change.blocker.id %]
