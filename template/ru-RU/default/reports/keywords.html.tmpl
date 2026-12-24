@@ -58,7 +58,7 @@
 
 <p>
   <a href="[% basepath FILTER html %]?show_inactive_keywords=[% show_inactive_keywords ? "1" : "0" FILTER none %]"
-     id="keywords_show_hide">[% show_inactive_keywords ? "Show" : "Hide" FILTER html %] Неактивные ключевые слова</a>
+     id="keywords_show_hide">[% show_inactive_keywords ? "Показать" : "Скрыть" FILTER html %] неактивные ключевые слова</a>
 </p>
 
 <table class="standard">
@@ -77,7 +77,7 @@
         [% keyword.name FILTER html %]
     </th>
     <td>[% keyword.description FILTER html_light %]</td>
-    <td>[% keyword.is_active ? "Yes" : "No" FILTER html %]</td>
+    <td>[% keyword.is_active ? "Да" : "Нет" FILTER html %]</td>
     <td align="center">
       [% IF keyword.bug_count > 0 %]
         <a href="[% basepath FILTER none %]buglist.cgi?keywords=[% keyword.name FILTER uri %]&amp;resolution=---">

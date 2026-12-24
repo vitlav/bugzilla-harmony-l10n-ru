@@ -219,18 +219,18 @@
         <li>Тип [% terms.bug_gen %] по умолчанию изменён на «[% display_value('bug_type', comp.default_bug_type) FILTER html %]»</li>
       [% END %]
       [% IF changes.initialowner.defined %]
-        <li>Исполнитель по умолчанию заменен на '[% comp.default_assignee.login FILTER html %]'</li>
+        <li>Исполнитель по умолчанию заменён на '[% comp.default_assignee.login FILTER html %]'</li>
       [% END %]
       [% IF changes.initialqacontact.defined %]
         [% IF comp.default_qa_contact.id %]
-          <li>Ответственный за приёмку заменен на '[% comp.default_qa_contact.login FILTER html %]'</li>
+          <li>Ответственный за приёмку заменён на '[% comp.default_qa_contact.login FILTER html %]'</li>
         [% ELSE %]
           <li>Ответственный за приёмку не назначен</li>
         [% END %]
       [% END %]
       [% IF changes.triage_owner_id.defined %]
         [% IF comp.triage_owner.id %]
-          <li>Ответственный за разбор заменен на '[% comp.triage_owner.login FILTER html %]'</li>
+          <li>Ответственный за разбор заменён на '[% comp.triage_owner.login FILTER html %]'</li>
         [% ELSE %]
           <li>Ответственный за разбор удалён</li>
         [% END %]

@@ -27,7 +27,7 @@
   #%]
 [% USE Bugzilla %]
 [% cgi = Bugzilla.cgi %]
-Пользователь-агент:       [%+ cgi.user_agent() %]
+Браузер (User-Agent):     [%+ cgi.user_agent() %]
 
 [%+ cgi.param("comment") IF cgi.param("comment") %]
 

@@ -52,7 +52,7 @@
     [% Hook.process('product_header') %]
   </header>
   <div class="instructions">
-    <p>Выберите компонент для просмотра незакрытых [% terms.bugs %] для этого компонента:</p>
+    <p>Выберите компонент для просмотра незакрытых [% terms.bugs_gen %] для этого компонента:</p>
   </div>
   <div class="list">
     [% FOREACH comp = product.components %]
@@ -79,7 +79,7 @@
       <ul class="people">
         <li>Исполнитель: [% INCLUDE global/user.html.tmpl who = comp.default_assignee %]</li>
         [% IF Param("useqacontact") %]
-        <li>Ответственный за проверку: [% INCLUDE global/user.html.tmpl who = comp.default_qa_contact %]</li>
+        <li>Ответственный за приёмку: [% INCLUDE global/user.html.tmpl who = comp.default_qa_contact %]</li>
         [% END %]
       </ul>
       [% END %]
