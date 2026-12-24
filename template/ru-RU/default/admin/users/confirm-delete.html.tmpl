@@ -112,7 +112,7 @@
             [% otheruser.login FILTER html %]
             <a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=attachments.submitter&type0-0-0=equals&value0-0-0=
                [%- otheruser.login FILTER uri %]">добавил(а)
-            [%+ attachments %] [%+ numeral(attachments, "приложение", "приложения", "приложений") %]</a>.
+            [%+ attachments %] [%+ numeral(attachments, "приложение", "приложения", "приложений") FILTER html %]</a>.
             Если удалить учётную запись, записи в базе данных станут
             несогласованными и
             [% IF attachments == 1 %]
@@ -128,7 +128,7 @@
             [% otheruser.login FILTER html %]
             <a href="[% basepath FILTER none %]buglist.cgi?emailreporter1=1&amp;emailtype1=exact&amp;email1=
                [%- otheruser.login FILTER uri %]">создал(а)
-            [%+ reporter %] [%+ numeral(reporter, terms.bug_acc, terms.bug_gen, terms.bugs_gen) %]</a>.
+            [%+ reporter %] [%+ numeral(reporter, terms.bug_acc, terms.bug_gen, terms.bugs_gen) FILTER html %]</a>.
             Если удалить учётную запись, записи в базе данных станут
             несогласованными и
             [% IF reporter == 1 %]
@@ -163,7 +163,7 @@
             <a href="[% basepath FILTER none %]buglist.cgi?field0-0-0=setters.login_name&amp;type0-0-0=equals&amp;value0-0-0=
                [%- otheruser.login FILTER uri %]">установил(а)
             или запросил(а)
-            [%+ flags.setter %] [%+ numeral(flags.setter, "согласование", "согласования", "согласований") %]</a>.
+            [%+ flags.setter %] [%+ numeral(flags.setter, "согласование", "согласования", "согласований") FILTER html %]</a>.
             Если удалить учётную запись, таблица согласований в базе данных
             станет несогласованной и
             [% IF flags.setter == 1 %]
@@ -182,7 +182,7 @@
             [% IF longdescs == 1 %]
               один комментарий в [% terms.bug_obj %]
             [% ELSE %]
-              [%+ longdescs %] [%+ numeral(longdescs, "комментарий", "комментария", "комментариев") %] в [% terms.bugs_obj %]
+              [%+ longdescs %] [%+ numeral(longdescs, "комментарий", "комментария", "комментариев") FILTER html %] в [% terms.bugs_obj %]
             [% END %]</a>.
             Если удалить учётную запись, таблица комментариев в базе данных
             станет несогласованной и
@@ -229,7 +229,7 @@
             [% IF assignee_or_qa == 1 %]
               одной [% terms.bug_obj %]
             [% ELSE %]
-              [%+ assignee_or_qa %] [%+ numeral(assignee_or_qa, terms.bug_obj, terms.bugs_obj, terms.bugs_obj) %]
+              [%+ assignee_or_qa %] [%+ numeral(assignee_or_qa, terms.bug_obj, terms.bugs_obj, terms.bugs_obj) FILTER html %]
             [% END %]</a>.
             Если удалить учётную запись, эти роли перейдут к исполнителю
             или ответственному за приёмку по умолчанию.
@@ -244,7 +244,7 @@
             [% IF cc == 1 %]
               [%+ terms.bug_gen %]
             [% ELSE %]
-              [%+ cc %] [%+ numeral(cc, terms.bug_gen, terms.bugs_gen, terms.bugs_gen) %]
+              [%+ cc %] [%+ numeral(cc, terms.bug_gen, terms.bugs_gen, terms.bugs_gen) FILTER html %]
             [% END %]</a>.
             Если удалить учётную запись, пользователь будет исключён из этих списков подписчиков.
           </li>
@@ -255,7 +255,7 @@
             [% IF component_cc == 1 %]
               одного компонента
             [% ELSE %]
-              [%+ component_cc %] [%+ numeral(component_cc, "компонента", "компонентов", "компонентов") %]
+              [%+ component_cc %] [%+ numeral(component_cc, "компонента", "компонентов", "компонентов") FILTER html %]
             [% END %].
             Если удалить учётную запись, пользователь будет исключён из этих списков подписчиков.
           </li>
@@ -275,7 +275,7 @@
             [% IF flags.requestee == 1 %]
               в одном запросе согласования
             [% ELSE %]
-              в [% flags.requestee %] [%+ numeral(flags.requestee, "запросе", "запросах", "запросах") %] согласования
+              в [% flags.requestee %] [%+ numeral(flags.requestee, "запросе", "запросах", "запросах") FILTER html %] согласования
             [% END %]</a>.
             Если удалить учётную запись,
             [% IF flags.requestee == 1 %]
@@ -292,7 +292,7 @@
             [% IF namedqueries == 1 %]
               есть [% 'общий ' IF namedquery_group_map %]сохранённый поиск
             [% ELSE %]
-              [%+ namedqueries FILTER html %] [%+ numeral(namedqueries, "сохранённый поиск", "сохранённых поиска", "сохранённых поисков") %]
+              [%+ namedqueries FILTER html %] [%+ numeral(namedqueries, "сохранённый поиск", "сохранённых поиска", "сохранённых поисков") FILTER html %]
             [% END %].
             [% IF namedqueries == 1 %]
               Этот сохранённый поиск будет удалён
@@ -330,7 +330,7 @@
             [% IF series == 1 %]
               серию данных для графиков
             [% ELSE %]
-              [%+ series %] [%+ numeral(series, "серию", "серии", "серий") %] данных для графиков
+              [%+ series %] [%+ numeral(series, "серию", "серии", "серий") FILTER html %] данных для графиков
             [% END %].
             [% IF series == 1 %]
               Эта серия будет удалена
@@ -346,7 +346,7 @@
             [% IF quips == 1 %]
               цитату
             [% ELSE %]
-              [%+ quips %] [%+ numeral(quips, "цитату", "цитаты", "цитат") %]
+              [%+ quips %] [%+ numeral(quips, "цитату", "цитаты", "цитат") FILTER html %]
             [% END %].
             Если удалить учётную запись,
             [% IF quips == 1 %]
@@ -373,7 +373,7 @@
               [% IF watch.watcher == 1 %]
                 одним пользователем
               [% ELSE %]
-                [%+ watch.watcher %] [%+ numeral(watch.watcher, "пользователем", "пользователями", "пользователями") %]
+                [%+ watch.watcher %] [%+ numeral(watch.watcher, "пользователем", "пользователями", "пользователями") FILTER html %]
               [% END %]
             [% END %].
             [% IF watch.watched + watch.watcher == 1 %]
@@ -390,7 +390,7 @@
             [% IF whine_events == 1 %]
               оповещение
             [% ELSE %]
-              [%+ whine_events %] [%+ numeral(whine_events, "оповещение", "оповещения", "оповещений") %]
+              [%+ whine_events %] [%+ numeral(whine_events, "оповещение", "оповещения", "оповещений") FILTER html %]
             [% END %].
             [% IF whine_events == 1 %]
               Это оповещение будет удалено
@@ -406,7 +406,7 @@
             [% IF whine_schedules == 1 %]
               оповещения
             [% ELSE %]
-              [%+ whine_schedules %] [%+ numeral(whine_schedules, "оповещения", "оповещений", "оповещений") %]
+              [%+ whine_schedules %] [%+ numeral(whine_schedules, "оповещения", "оповещений", "оповещений") FILTER html %]
             [% END %].
             Соответствующие расписания будут удалены вместе с учётной записью,
             а сами оповещения останутся без изменений.

@@ -28,14 +28,14 @@
 [% FOREACH group = mandatory_groups %]
 <P>
 Группа '[% group.name FILTER html %]' затрагивает [% group.count %]
-[%+ numeral(group.count, terms.bug_acc, terms.bugs_acc, terms.bugs_gen) %]: группа теперь
+[%+ numeral(group.count, terms.bug_acc, terms.bugs_acc, terms.bugs_gen) FILTER html %]: группа теперь
 обязательна для них и будет к ним добавлена.
 [% END %]
 
 [% FOREACH group = na_groups %]
 <P>
 Группа '[% group.name FILTER html %]' затрагивает [% group.count %]&nbsp;
-[%+ numeral(group.count, terms.bug_acc, terms.bugs_acc, terms.bugs_gen) %]: группа к ним больше
+[%+ numeral(group.count, terms.bug_acc, terms.bugs_acc, terms.bugs_gen) FILTER html %]: группа к ним больше
 не применяется и будет у них удалена.[% END %]
 <form action="[% basepath FILTER none %]editproducts.cgi" method="post">
 
