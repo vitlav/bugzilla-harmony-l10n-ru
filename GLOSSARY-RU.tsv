@@ -78,7 +78,7 @@ field.creation_ts	Дата регистрации	5.2 global/field-descs
 field.deadline	Срок	5.2 global/field-descs
 field.delta_ts	Время последнего изменения	5.2 global/field-descs
 field.dependson	Зависимости	5.2 global/field-descs
-field.dup_id	Повторная	5.2 global/field-descs
+field.dup_id	Дубликат	Harmony 5.9
 field.estimated_time	Оценка времени	5.2 global/field-descs
 field.everconfirmed	Подтверждена?	5.2 global/field-descs
 field.flagtypes.name	Согласования	5.2 global/field-descs
@@ -101,22 +101,22 @@ field.rep_platform	Платформа	5.2 global/field-descs
 field.reporter	Инициатор	5.2 global/field-descs
 field.reporter_accessible	Инициатор доступен?	5.2 global/field-descs
 field.reporter_realname	Полное имя инициатора	5.2 global/field-descs
-field.requestees.login_name	Адресат запроса	Harmony global/field-descs
+field.requestees.login_name	Согласующий	Harmony 5.9
 field.resolution	Решение	5.2 global/field-descs
 field.see_also	Ссылки	5.2 global/field-descs
-field.setters.login_name	Установивший флаг	Harmony global/field-descs
+field.setters.login_name	Установивший согласование	Harmony 5.9
 field.setting	Настройка	5.2 global/field-descs
 field.settings	Настройки	5.2 global/field-descs
 field.short_desc	Аннотация	5.2 global/field-descs
 field.short_short_desc	Аннотация	5.2 global/field-descs
 field.status_whiteboard	Заметки	5.2 global/field-descs
-field.tag	Условия отбора	5.2 global/field-descs
+field.tag	Личные метки	Harmony 5.9
 field.target_milestone	Запланировано	5.2 global/field-descs
 field.version	Версия	5.2 global/field-descs
 field.work_time	Отработано времени	5.2 global/field-descs
-bug_status.UNCONFIRMED	Неподтвержденная	5.2
+bug_status.UNCONFIRMED	Неподтверждённая	Harmony 5.9
 bug_status.NEW	Новая	5.2
-bug_status.CONFIRMED	Подтвержденная	5.2
+bug_status.CONFIRMED	Подтверждённая	Harmony 5.9
 bug_status.ASSIGNED	Назначена	5.2
 bug_status.REOPENED	Повторная	5.2
 bug_status.DEFERRED	Отложена	5.2
@@ -152,3 +152,14 @@ op_sys.All	Любая	5.2
 op_sys.Other	Другая	5.2
 rep_platform.All	Любая	5.2
 rep_platform.Other	Другая	5.2
+ui.milestone	план	Harmony 5.9
+ui.custom_field	настраиваемое поле	Harmony 5.9
+ui.flag	согласование	Harmony 5.9
+ui.requester	Запросивший	Harmony 5.9
+ui.requestee	Согласующий	Harmony 5.9
+ui.status	состояние	Harmony 5.9
+ui.attachment	приложение	Harmony 5.9
+ui.watch_component	Следить	Harmony 5.9
+ui.unwatch_component	Не следить	Harmony 5.9
+ui.watch_user	замещение	Harmony 5.9
+ui.qa_contact	ответственный за приёмку	Harmony 5.9
