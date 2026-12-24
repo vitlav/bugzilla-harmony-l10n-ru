@@ -40,9 +40,15 @@ can legitimately appear in Latin characters.
 
 ## Verification
 
-Template Toolkit parsed the 278 Russian templates. The seven changed
-JavaScript source files passed Node syntax checks. The patch applies to the
-pinned Harmony revision. Chromium passed 29 checks on a Harmony test installation.
-The run covered both Russian request tags, English fallback, registration and
-sign-in, search and its JavaScript dialog, bug and report pages, and account
-settings. Email delivery and rare administrative workflows were outside this run.
+The package was checked on a clean copy of the pinned Harmony revision.
+`tests/ru-grammar.pl` compiled all 284 Russian templates and passed 669 phrase
+checks. The Harmony tests 004, 005, 008 and 009 passed. Test 012 reports user
+errors that upstream extensions define: their templates are not part of this
+package. Both patches apply to the pinned revision and to upstream commit
+24cfd1aec, and the changed JavaScript files passed Node syntax checks.
+
+Chromium opened 28 pages in Russian and in English on that copy, including the
+home page, bug form, search, lists, preferences, reports, administration pages
+and My Dashboard. Bug pages and parts of My Dashboard stay in English, because
+their templates belong to extensions. Email delivery and rare administrative
+workflows were outside this run.
