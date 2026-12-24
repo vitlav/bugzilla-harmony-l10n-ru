@@ -81,7 +81,7 @@
   [% END %]
 
   [% IF user.settings.display_quips.value == 'on' %]
-    [% DEFAULT quip = "$terms.Bugzilla would like to put a random quip here, but no one has entered any." %]
+    [% DEFAULT quip = "Здесь могла бы быть случайная цитата, но пока никто не добавил ни одной." %]
     <span class="bz_quip">
       <a href="[% basepath FILTER none %]quips.cgi"><em>[% quip FILTER html %]</em></a>
     </span>

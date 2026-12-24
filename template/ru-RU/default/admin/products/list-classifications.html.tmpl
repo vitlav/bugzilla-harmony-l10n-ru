@@ -48,8 +48,8 @@
 
 [% IF user.in_group('editcomponents') %]
   [% columns.push({
-       heading => "Action..."
-       content => "Add product"
+       heading => "Действие"
+       content => "Добавить продукт"
        contentlink => 'editproducts.cgi?action=add&amp;classification=%%name%%' })
   %]
 [% END %]
