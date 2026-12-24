@@ -6,6 +6,8 @@ The current package includes 282 Russian templates for the core interface and
 its Russian setup catalog. It covers the main pages, advanced search controls,
 administration, account and security settings, notifications, and the core
 JavaScript messages listed in the [translation status](TRANSLATION-STATUS.md).
+Most texts were proofread in daily use on a production installation.
+The agreed terms are listed in the [glossary](GLOSSARY-RU.tsv).
 
 ## Installation
 
@@ -25,6 +27,8 @@ Russian JavaScript messages take the word for a bug from
 For the optional MyDashboard, ComponentWatching and InlineHistory extensions, apply
 `patches/extensions-js-ru.patch` after the core patch. It uses the same
 `bugzillaUiText` helper. Check it with `git apply --check` before applying it.
+The patch adds one field to `extensions/MyDashboard/lib/Queries.pm`, so restart
+the server afterwards. My Dashboard needs it to show relative dates in Russian.
 InlineHistory reads the duplicate ID from the Russian comment template, so update
 that template along with the patch.
 Copy `extensions/ComponentWatching/template/ru-RU` into the extension's

@@ -14,7 +14,11 @@ wrappers, code, and machine-readable formats with no ready user-interface
 text identified in the scan. Russian setup catalogs for Push and Example
 are retained from the preceding package.
 
-This revision covers additional core forms, messages, reports, labels,
+The core texts follow the wording proofread on a production Harmony
+installation, adapted to the upstream templates. Milestones, custom fields,
+flags, states and watching use the terms from the [glossary](GLOSSARY-RU.tsv).
+
+Earlier revisions covered additional core forms, messages, reports, labels,
 notifications, and account settings. The follow-up review addressed controls
 with embedded JavaScript, custom-search operators, saved search sorting,
 comment controls, attachment controls, mail preferences, administrative
